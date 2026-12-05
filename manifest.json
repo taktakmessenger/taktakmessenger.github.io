@@ -1,0 +1,20 @@
+{
+  "name": "TakTak — Vídeos cortos y juegos",
+  "short_name": "TakTak",
+  "description": "Plataforma de vídeos cortos, minijuegos y creación con IA.",
+  "lang": "es",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#05050a",
+  "theme_color": "#07070d",
+  "icons": [
+    {
+      "src": "taktak-cover.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

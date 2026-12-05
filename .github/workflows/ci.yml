@@ -1,0 +1,40 @@
+# GitHub Pages publica este repositorio en modo "legacy": sirve directamente la
+# raíz de la rama main (Settings → Pages → Deploy from a branch). Por eso aquí no
+# se despliega nada: solo se valida que el sitio publicado esté sano.
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Build y verificación del sitio
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Verificar sitio estático
+        run: npm run check

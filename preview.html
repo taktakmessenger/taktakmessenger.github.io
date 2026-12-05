@@ -1345,14 +1345,14 @@
 
       <!-- ================= CINEMATIC OPENING OVERLAY ================= -->
       <div id="splashOpeningOverlay" class="splash-opening-overlay">
-        <img src="copilot_image_1758359058839.jpeg" onerror="this.src='taktak_cover.jpeg'" class="splash-opening-logo" alt="TakTak" />
+        <img src="taktak-cover.png" class="splash-opening-logo" alt="TakTak" />
       </div>
 
       <!-- ================= COVER / PORTADA SPLASH & AUTH SCREEN ================= -->
       <div id="coverLandingScreen" class="cover-landing-screen">
         <div>
           <div class="cover-hero-glow">
-            <img src="copilot_image_1758359058839.jpeg" onerror="this.src='taktak_cover.jpeg'" class="cover-logo-img" alt="TakTak Logo" />
+            <img src="taktak-cover.png" class="cover-logo-img" alt="TakTak Logo" />
           </div>
           <h1 class="cover-title">TakTak</h1>
           <p class="cover-subtitle">Vídeos cortos en vertical, minijuegos y creación con IA.</p>
@@ -1414,7 +1414,7 @@
             </div>
 
             <div style="display: flex; align-items: center; gap: 10px; margin-top: 2px;">
-              <img id="coverGoogleAvatarPreview" src="copilot_image_1758359058839.jpeg" onerror="this.src='taktak_cover.jpeg'" style="width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 1px solid var(--taktak-cyan);" />
+              <img id="coverGoogleAvatarPreview" src="taktak-cover.png" style="width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 1px solid var(--taktak-cyan);" />
               <button type="button" id="btnPickGooglePhoto" class="badge-btn">
                 📷 Subir Foto de Perfil
               </button>
@@ -1459,7 +1459,7 @@
               <input type="text" id="inputPhoneName" class="form-input" placeholder="Nombre para mostrar" />
             </div>
             <div style="display: flex; align-items: center; gap: 10px;">
-              <img id="coverPhoneAvatarPreview" src="copilot_image_1758359058839.jpeg" onerror="this.src='taktak_cover.jpeg'" style="width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 1px solid var(--taktak-pink);" />
+              <img id="coverPhoneAvatarPreview" src="taktak-cover.png" style="width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 1px solid var(--taktak-pink);" />
               <button type="button" id="btnPickPhonePhoto" class="badge-btn">
                 📷 Subir Foto
               </button>
@@ -1474,7 +1474,7 @@
       <!-- ================= HEADER BAR ================= -->
       <header class="top-header-bar">
         <div class="brand-logo" id="btnLogoHome">
-          <img src="copilot_image_1758359058839.jpeg" onerror="this.src='taktak_cover.jpeg'" class="brand-logo-icon" />
+          <img src="taktak-cover.png" class="brand-logo-icon" />
           TakTak
         </div>
         
@@ -1811,7 +1811,7 @@
           <span>💰</span><span>Monetizar</span>
         </button>
         <button id="navProfile" class="nav-item-btn">
-          <img id="navAvatarImg" src="copilot_image_1758359058839.jpeg" onerror="this.src='taktak_cover.jpeg'" style="width: 24px; height: 24px; border-radius: 50%; object-fit: cover; border: 1px solid var(--taktak-pink);" />
+          <img id="navAvatarImg" src="taktak-cover.png" style="width: 24px; height: 24px; border-radius: 50%; object-fit: cover; border: 1px solid var(--taktak-pink);" />
           <span>Perfil</span>
         </button>
       </nav>
@@ -1825,7 +1825,7 @@
           </div>
           <div class="modal-body" style="text-align: center;">
             <div class="profile-avatar-wrapper" id="profileAvatarTrigger">
-              <img id="profAvatarDisplay" src="copilot_image_1758359058839.jpeg" onerror="this.src='taktak_cover.jpeg'" class="profile-avatar-img" />
+              <img id="profAvatarDisplay" src="taktak-cover.png" class="profile-avatar-img" />
               <div class="avatar-camera-badge">📷</div>
             </div>
             <h3 id="profNameDisplay" style="margin-top: 10px; font-size: 20px; font-family: var(--font-heading); font-weight: 800;">Mi Perfil</h3>
@@ -1963,7 +1963,7 @@
     let currentUser = {
       name: 'Usuario TakTak',
       username: 'usuario_taktak',
-      avatar: 'copilot_image_1758359058839.jpeg',
+      avatar: 'taktak-cover.png',
       bio: 'Creando contenido y jugando en TakTak 🚀✨',
       email: '',
       isLoggedIn: false
@@ -2090,7 +2090,7 @@
     }
 
     function updateProfileUI() {
-      const avatarSrc = currentUser.avatar || 'copilot_image_1758359058839.jpeg';
+      const avatarSrc = currentUser.avatar || 'taktak-cover.png';
       document.getElementById('navAvatarImg').src = avatarSrc;
       document.getElementById('profAvatarDisplay').src = avatarSrc;
       document.getElementById('profNameDisplay').innerText = currentUser.name;
@@ -2307,7 +2307,7 @@
           name: name,
           username: username,
           phone: phone,
-          avatar: selectedAvatarBase64 || 'copilot_image_1758359058839.jpeg',
+          avatar: selectedAvatarBase64 || 'taktak-cover.png',
           bio: `Verificado con teléfono (${phone}) 📱`
         });
       });
