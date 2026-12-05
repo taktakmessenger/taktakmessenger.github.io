@@ -1,0 +1,110 @@
+name: CI
+
+# Solo la rama que se despliega en Render y los PRs que la tocan. `main` es
+# otro proyecto (la maqueta estática) y allí no existen backend ni frontend,
+# así que ejecutar esto daría rojo por rutas que no existen.
+on:
+  push:
+    branches: [mejoras-mensajeria-taktak]
+    paths:
+      - 'backend/**'
+      - 'frontend/**'
+      - '.github/workflows/**'
+  pull_request:
+    paths:
+      - 'backend/**'
+      - 'frontend/**'
+      - '.github/workflows/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend:
+    name: Frontend (tests y build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Tests
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
+      - name: Comprobar que el manifest y el SEO salen en el build
+        run: |
+          test -f dist/manifest.webmanifest
+          test -f dist/robots.txt
+          test -f dist/sitemap.xml
+          grep -q 'rel="manifest"' dist/index.html
+
+  backend:
+    name: Backend (tests)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: backend
+    services:
+      mongo:
+        image: mongo:7
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.adminCommand({ ping: 1 })'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      # Los tests corren contra un mongod real, no un mock: las garantías de
+      # atomicidad de la wallet solo se ejercitan así. Hace falta replica set
+      # porque la app usa transacciones.
+      TEST_MONGODB_URI: mongodb://localhost:27017/taktak_test?replicaSet=rs0
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Iniciar replica set
+        run: |
+          docker exec ${{ job.services.mongo.id }} mongosh --quiet --eval \
+            'rs.initiate({_id:"rs0",members:[{_id:0,host:"localhost:27017"}]})'
+          for i in $(seq 1 30); do
+            state=$(docker exec ${{ job.services.mongo.id }} mongosh --quiet --eval \
+              'try { rs.status().members[0].stateStr } catch (e) { "" }' | tr -d '\r')
+            if [ "$state" = "PRIMARY" ]; then
+              echo "replica set en PRIMARY"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "el replica set no llegó a PRIMARY" >&2
+          exit 1
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Tests
+        run: npm test
