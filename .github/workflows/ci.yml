@@ -63,16 +63,6 @@ jobs:
     defaults:
       run:
         working-directory: backend
-    services:
-      mongo:
-        image: mongo:7
-        ports:
-          - 27017:27017
-        options: >-
-          --health-cmd "mongosh --quiet --eval 'db.adminCommand({ ping: 1 })'"
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 10
     env:
       # Los tests corren contra un mongod real, no un mock: las garantías de
       # atomicidad de la wallet solo se ejercitan así. Hace falta replica set
@@ -87,12 +77,22 @@ jobs:
           cache: npm
           cache-dependency-path: backend/package-lock.json
 
-      - name: Iniciar replica set
+      # `services:` no deja pasar argumentos al contenedor y sin `--replSet`
+      # mongosh responde "This node was not started with replication enabled".
+      # Se arranca a mano para poder dárselos.
+      - name: Levantar MongoDB en replica set
         run: |
-          docker exec ${{ job.services.mongo.id }} mongosh --quiet --eval \
+          docker run -d --name mongo -p 27017:27017 mongo:7 --replSet rs0 --bind_ip_all
+          for i in $(seq 1 60); do
+            if docker exec mongo mongosh --quiet --eval 'db.adminCommand({ ping: 1 }).ok' >/dev/null 2>&1; then
+              break
+            fi
+            sleep 1
+          done
+          docker exec mongo mongosh --quiet --eval \
             'rs.initiate({_id:"rs0",members:[{_id:0,host:"localhost:27017"}]})'
           for i in $(seq 1 30); do
-            state=$(docker exec ${{ job.services.mongo.id }} mongosh --quiet --eval \
+            state=$(docker exec mongo mongosh --quiet --eval \
               'try { rs.status().members[0].stateStr } catch (e) { "" }' | tr -d '\r')
             if [ "$state" = "PRIMARY" ]; then
               echo "replica set en PRIMARY"
@@ -101,6 +101,7 @@ jobs:
             sleep 2
           done
           echo "el replica set no llegó a PRIMARY" >&2
+          docker logs mongo | tail -20
           exit 1
 
       - name: Instalar dependencias
