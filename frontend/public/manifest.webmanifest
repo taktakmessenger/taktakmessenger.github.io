@@ -1,0 +1,22 @@
+{
+  "name": "TAK TAK: vídeos cortos, juegos y regalos",
+  "short_name": "TAK TAK",
+  "description": "Vídeos cortos en vertical, minijuegos, regalos, wallet TKC y TAK Creators.",
+  "lang": "es",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#07070d",
+  "theme_color": "#07070d",
+  "categories": ["social", "entertainment"],
+  "icons": [
+    {
+      "src": "/taktak-app-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
