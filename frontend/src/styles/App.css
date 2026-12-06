@@ -866,7 +866,7 @@
    Feed vertical (estilo TikTok) con ajuste por tarjeta.
    ------------------------------------------------------------------ */
 .reels {
-  height: calc(100dvh - var(--tabbar-h));
+  height: calc(100dvh - var(--tabbar-h) - var(--home-header-h, 0px));
   overflow-y: auto;
   scroll-snap-type: y mandatory;
   /* El desplazamiento es por tarjeta, no libre. */
@@ -966,7 +966,7 @@
 
 .reel {
   position: relative;
-  height: calc(100dvh - var(--tabbar-h));
+  height: calc(100dvh - var(--tabbar-h) - var(--home-header-h, 0px));
   scroll-snap-align: start;
   scroll-snap-stop: always;
   display: flex;
@@ -6621,6 +6621,11 @@
 .home {
   position: relative;
   height: 100%;
+  display: flex;
+  flex-direction: column;
+  /* Alto real de la barra superior. El feed descuenta este alto para no
+     quedar cortado por abajo. */
+  --home-header-h: 2.5rem;
 }
 
 /* El selector flota sobre el vídeo, como el "Para ti / Siguiendo" de TikTok.
@@ -6631,17 +6636,46 @@
    añadir la lupa, el renglón pasa a ser un flex para que los dos se coloquen
    solos y no se pisen cuando el texto del selector crece. */
 .home-topbar {
-  position: absolute;
-  top: calc(0.9rem + env(safe-area-inset-top, 0px));
-  left: 0;
-  right: 0;
+  position: relative;
   z-index: 6;
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0 0.75rem;
-  pointer-events: none;
+  justify-content: space-between;
+  gap: 0.75rem;
+  box-sizing: border-box;
+  min-height: var(--home-header-h);
+  padding: 0.4rem 1rem;
+  background: var(--surface-container-low, #18181b);
+  border-bottom: 1px solid var(--outline, #3f3f46);
+}
+
+.home-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.home-brand-mark {
+  display: inline-flex;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--pink, #ff2a85);
+}
+
+.home-brand-mark svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.home-brand-name {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text, #f5f5f7);
 }
 
 .home-topbar > * {
@@ -6728,14 +6762,14 @@
 
 /* El panel de vídeo ocupa todo el alto disponible bajo la barra. */
 .home-pane {
-  height: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
 }
 
 /* Las publicaciones no son a pantalla completa: van en una columna con scroll
    normal, así que este panel sí scrollea por su cuenta. */
 .home-pane-posts {
   overflow-y: auto;
-  padding-top: 3.2rem;
 }
 
 /* Dentro de Inicio la cabecera de Facetak sobra: ya está el selector. */

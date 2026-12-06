@@ -26,10 +26,18 @@ export default function Home(props) {
 
   return (
     <div className="home">
-      {/* El selector flota sobre el vídeo, centrado. La lupa ya no va aquí: subió
-          a la barra superior de la app, junto a la campana, y desde ahí busca
-          igual (abre Explorar). */}
-      <div className="home-topbar">
+      {/* Barra del feed: marca a la izquierda y el selector a la derecha, igual
+          que en el diseño de referencia. La lupa sigue en la barra superior de
+          la app, junto a la campana. */}
+      <header className="home-topbar">
+        <div className="home-brand">
+          <span className="home-brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1.2 5.6 5.2 3.2a1.4 1.4 0 0 1 0 2.4l-5.2 3.2a1.4 1.4 0 0 1-2.1-1.2V8.8a1.4 1.4 0 0 1 2.1-1.2Z" />
+            </svg>
+          </span>
+          <span className="home-brand-name">TakTak</span>
+        </div>
         <div className="home-switch" role="tablist" aria-label="Contenido de Inicio">
           <button
             type="button"
@@ -50,7 +58,7 @@ export default function Home(props) {
             Publicaciones
           </button>
         </div>
-      </div>
+      </header>
 
       <div className="home-pane" hidden={showingPosts}>
         <Feed {...props} paused={feedPaused} />
