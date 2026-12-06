@@ -42,7 +42,9 @@ async function main() {
   // externo que todavía no acepta conexiones. Conectar primero y morir si falla
   // dejaba el despliegue caído en bucle y sin puerto que comprobar; así la API
   // arranca, responde y se conecta sola en cuanto el servidor aparezca.
-  const server = app.listen(env.port, () => {
+  // 0.0.0.0 explícito: el proxy de Render entra desde fuera del contenedor y
+  // un bind a 127.0.0.1 dejaría el servicio inaccesible.
+  const server = app.listen(env.port, '0.0.0.0', () => {
     console.log(`🚀 TAK TAK API corriendo en puerto ${env.port}`);
   });
 

@@ -1,5 +1,17 @@
 # TAK TAK en Render: un solo servicio web (la web y la API juntas).
 #
+# Por qué NO se parte en dos servicios (Static Site + API):
+#
+#   El frontend no es independiente de la API. Llama a `/api` con rutas
+#   relativas (frontend/src/api/client.js), abre Socket.IO sin URL
+#   (io() en SocketContext.jsx) y pinta imágenes con `/api/discover/preview?...`
+#   como `src`. La política CSP que aplica el backend es `connect-src 'self'`.
+#   Con el sitio en un dominio y la API en otro, todo eso dejaría de resolver.
+#   Separarlos exige tocar el cliente, el socket, la CSP y CORS, y además gasta
+#   dos instancias del plan gratuito (750 h/mes): dos servicios 24/7 se agotan
+#   hacia el día 15 y Render suspende los dos. Un solo servicio sirve la web y
+#   la API desde el mismo origen, que es justo lo que la app espera.
+#
 # Despliegue estrictamente gratuito: nada de pago, nada que consuma de más.
 #
 #  - El frontend llama a `/api` y a Socket.IO con rutas relativas, así que todo
@@ -56,6 +68,11 @@ services:
       # último es `taktak-y7k2.onrender.com` y se colaba en los enlaces de
       # referidos y de correo, que deben salir siempre con `taktak.vip`.
       - key: CORS_ORIGIN
+        value: https://taktak.vip
+      # Alias de CORS_ORIGIN con el nombre que usa la convención de Render. El
+      # código lee primero CORS_ORIGIN y, si falta, CLIENT_URL. Se dejan los dos
+      # para que el panel se lea como espera cualquiera que venga de Render.
+      - key: CLIENT_URL
         value: https://taktak.vip
       - key: APP_URL
         value: https://taktak.vip

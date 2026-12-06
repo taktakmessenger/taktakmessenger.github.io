@@ -448,7 +448,9 @@ const env = {
   // Access tokens are short-lived; the refresh token (below) is what carries a
   // long session. A leaked access token is useless within the hour.
   accessTokenTtl: process.env.ACCESS_TOKEN_TTL || '1h',
-  corsOrigin: process.env.CORS_ORIGIN || '*',
+  // `CLIENT_URL` es el nombre que usa la convención de Render; `CORS_ORIGIN` es
+  // el que ya existía. Se aceptan ambos para no romper despliegues anteriores.
+  corsOrigin: process.env.CORS_ORIGIN || process.env.CLIENT_URL || '*',
 
   // Feed ranking model. Weights are relative, not absolute: only their ratios
   // matter. They encode product intent (a share is worth more than a like),
@@ -697,7 +699,7 @@ const env = {
 
   // CORS origin used for the Socket.IO handshake, which does not go through
   // the Express CORS middleware.
-  socketCorsOrigin: process.env.CORS_ORIGIN || '*',
+  socketCorsOrigin: process.env.CORS_ORIGIN || process.env.CLIENT_URL || '*',
 
   // Public base URL of the app. Reset links in emails must be absolute, and
   // building them from the request Host header would let an attacker point a
