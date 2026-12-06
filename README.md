@@ -1,50 +1,82 @@
 # TakTak 🎵 — Plataforma de Vídeos Cortos y Juegos
 
-TakTak es una plataforma moderna, interactiva y de alto rendimiento para subir, ver, compartir vídeos cortos en formato vertical y jugar minijuegos integrados (estilo TikTok / Reels / Douyin). Incluye soporte para aplicaciones Android (ExoPlayer + Firebase / Clean Architecture), backend escalable en Node.js/Express con soporte S3/MinIO y Cloudflare R2, y frontend PWA en React/Vite con modo standalone para GitHub Pages.
+TakTak es una plataforma de vídeos cortos en formato vertical con minijuegos, un backend Express con soporte S3/MinIO y Cloudflare R2, y un proyecto Android (Capacitor). El sitio público es estático y se publica con GitHub Pages.
+
+**Sitio en vivo:** https://taktakmessenger.github.io/
 
 ---
 
-## ⚡ Características Principales
+## 🗺️ Qué hay en el repositorio
 
-- 🎬 **Feed Vertical Inmersivo**: Desplazamiento tipo swipe con reproducción continua, autoplay suave, control rápido de sonido (🔇/🔊) y barra de progreso.
-- 🎮 **Plataforma de Minijuegos Integrados ("Juegos" 🎮)**: Pestaña con minijuegos interactivos (TakTak Beat Runner, desafíos de ritmo y reflejos) con registro y publicación de récords en el feed.
-- 🎥 **Grabador de Vídeo con Cámara en Vivo**: Grabación directa con la cámara web o móvil (`MediaRecorder` y permisos `CAMERA` + `RECORD_AUDIO`), previsualización instantánea y publicación con un clic.
-- 📤 **Carga de Archivos de Vídeo & Galería**: Selector local de archivos (`.mp4`, `.webm`) con soporte drag & drop y generación automática de previsualizaciones.
-- ❤️ **Interacciones Sociales**: Doble toque con ráfaga de corazones neón, contador reactivo de me gusta, drawer deslizable de comentarios en tiempo real y contador de compartidos.
-- 🔗 **Compartir Multiplataforma**: Integración directa con WhatsApp, Telegram, Twitter/X y copia rápida al portapapeles.
-- ✨ **AI Creation Studio**: Generador automático de clips cortos y guiones mediante el adaptador `MoneyPrinterTurbo`.
-- 🔍 **Búsqueda & Tendencias**: Filtrado instantáneo por hashtags (`#lifestyle`, `#gaming`, `#coding`, `#aivideo`, `#trend`).
-- 👤 **Gestión de Perfiles & Autenticación Flexible**: Inicio de sesión con Google, SMS/Teléfono o usuario Demo; perfil con avatar personalizable, edición de biografía y estadísticas.
-- 🌓 **Temas & Diseño Premium**: Modo oscuro profundo estilo TikTok (`#000000`/`#121212`), acentos neón (#FE2C55 / #25F4EE) y micro-animaciones a 60 FPS.
+| Ruta | Qué es | ¿Se publica? |
+|---|---|---|
+| `index.html` | Landing de TakTak.brave (acortador + panel de anuncios) | Sí, en `/` |
+| `taktak-app/index.html` | App completa (feed, juegos, perfil, pagos) en un solo archivo | Sí, en `/taktak-app/` |
+| `preview.html` | Copia de `taktak-app/index.html` con rutas relativas a la raíz | Sí, en `/preview.html` |
+| `landing/` | Landing alternativa con `404.html` y `_redirects` | Sí, en `/landing/` |
+| `Taktak.brave/` | Variante de la landing de TakTak.brave | Sí, en `/Taktak.brave/` |
+| `manifest.json` | Manifest PWA (icono, colores, modo standalone) | Sí |
+| `server/` | API Express (MongoDB, pagos, minería, P2P) | No, se despliega aparte |
+| `android/` | Proyecto Capacitor/Android | No |
+| `src/` | App React + Vite | **No. Hoy no está conectada a ninguna página publicada** |
 
 ---
 
-## 🚀 Inicio Rápido
+## 🚀 Cómo se publica el sitio
 
-### 1. Ejecución Web Inmediata (Zero-Build / GitHub Pages)
-Simplemente abre `index.html` o `preview.html` en cualquier navegador web moderno (Chrome, Edge, Safari, Firefox) o sírvelo directamente con cualquier servidor estático.
+GitHub Pages está configurado en modo **legacy** (*Settings → Pages → Deploy from a branch*), con origen `main` y ruta `/`. Eso significa que **lo que se publica es el contenido de la rama, no un artefacto de build**. No hay paso de compilación ni de despliegue: al hacer push a `main`, Pages sirve los archivos tal cual.
 
-### 2. Frontend React + Vite (`taktak-web`)
+Por eso el workflow de CI **no despliega nada**, solo valida. Si en el futuro se quiere publicar un artefacto generado por Vite, hay que cambiar el origen de Pages a "GitHub Actions" y añadir un job de despliegue; hasta entonces, cualquier workflow de `deploy-pages` fallará porque el sitio no está configurado para Actions.
+
+### Reglas al tocar archivos publicados
+
+- Las rutas son sensibles a mayúsculas y no hay reescrituras: `taktak-app/index.html` solo puede referenciar archivos dentro de `taktak-app/` o con `../`.
+- Cualquier recurso nuevo debe existir en el repositorio. `npm run check` falla si una página referencia algo que no está.
+- Los archivos JSON no deben llevar BOM ni CRLF: el BOM rompe el parseo de Vite y de Node.
+
+---
+
+## 🧑‍💻 Desarrollo
+
 ```bash
-cd taktak-web
-npm install
-npm run dev
+npm ci
+npm run dev      # http://localhost:3000, con proxy de /api, /uploads y /feed a localhost:4000
 ```
-> La app estará disponible en `http://localhost:3000`.
 
-### 3. Backend Express API (`taktak-api`)
 ```bash
-cd taktak-api
-npm install
-npm start
+npm run build    # compila con Vite y deja el resultado en dist/
+npm run check    # valida páginas, referencias locales, manifest y configuraciones
+npm run verify   # build + check (lo mismo que ejecuta la CI)
 ```
-> API disponible en `http://localhost:4000`.
 
-### 4. Infraestructura Docker Completa (Opcional)
+`npm run build` genera `dist/` a partir de `index.html` y de `public/`. Es una comprobación de que la cadena de herramientas (PostCSS, Tailwind, Vite) funciona; el sitio que se publica sigue siendo la raíz de la rama.
+
+### Sobre `src/`
+
+`src/` contiene una app React (feed, chat, póker, P2P con libp2p, vistas de administración) que **no está enlazada desde ninguna página publicada**: no hay `<script type="module" src="/src/main.tsx">` en `index.html`. Además le faltan dependencias declaradas (`@radix-ui/*`, `libp2p`, `helia`, `webtorrent`, `socket.io-client`, `recharts`, `vaul`…) y no pasa `tsc`. La CI no la compila ni la typechequea a propósito.
+
+Si se quiere convertir en la app real, hay que decidir una de dos cosas y hacerlo en un PR aparte:
+
+1. Conectarla: añadir el entrypoint a un HTML propio, declarar las dependencias que faltan y arreglar los errores de tipos.
+2. Archivarla: moverla a `legacy/` y dejar claro que el producto actual es el HTML estático.
+
+---
+
+## 🔧 Backend (`server/`)
+
+```bash
+cd server
+npm install
+npm start        # API en http://localhost:4000
+```
+
+### Infraestructura Docker (opcional)
+
 ```bash
 docker-compose up -d
 ```
-- **MinIO S3**: `http://localhost:9000` (Consola: `http://localhost:9001`, user: `minioadmin` / pass: `minioadmin`)
+
+- **MinIO S3**: `http://localhost:9000` (consola: `http://localhost:9001`, `minioadmin` / `minioadmin`)
 - **PostgreSQL**: `localhost:5432` (db: `taktak`, user: `taktak`, pass: `taktakpass`)
 - **Redis**: `localhost:6379`
 
@@ -52,8 +84,8 @@ docker-compose up -d
 
 ## 🔥 Configuración de Firebase (Firestore & Storage)
 
-### Variables de Entorno (`.env`)
-Configura tu archivo `taktak-web/.env`:
+Variables de entorno en `.env` (usa `.env.example` como plantilla):
+
 ```env
 VITE_FIREBASE_API_KEY=AIzaSyTuApiKeyFirebase
 VITE_FIREBASE_AUTH_DOMAIN=tu-proyecto.firebaseapp.com
