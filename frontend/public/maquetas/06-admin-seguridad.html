@@ -1,0 +1,234 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TakTak — Panel de Administración y Seguridad</title>
+  <script src="./tailwind.js"></script>
+  <script src="./config-06.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+
+  <div class="relative w-full max-w-md mx-auto min-h-[884px] bg-dark-surface flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Contextual Header -->
+    <header class="sticky top-0 z-30 bg-dark-surface border-b border-dark-outline px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Volver" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container text-dark-on-surface hover:bg-dark-surface-container-high transition-transform duration-state-change active:scale-95">
+          <span class="material-symbols-outlined">arrow_back</span>
+        </button>
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Admin y Seguridad</h1>
+      </div>
+
+      <span data-design-text-token="label-sm" class="font-label text-label-sm rounded-full bg-dark-surface-container-high border border-dark-outline px-gutter-md py-gutter-xs text-taktak-cyan">Safe 2/3</span>
+    </header>
+
+    <main class="flex-1 px-gutter-lg pt-gutter-lg flex flex-col gap-gutter-xl">
+
+      <!-- Contract Emergency Pause Card -->
+      <section aria-labelledby="contract-title" class="rounded-xl bg-dark-surface-container-low border border-dark-outline p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-taktak-cyan" aria-hidden="true">shield</span>
+            <h2 id="contract-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Contrato TTC</h2>
+          </div>
+          <span id="mobile-contract-badge" data-design-text-token="label-sm" class="font-label text-label-sm rounded-full bg-dark-surface-container-high px-gutter-md py-gutter-xs text-success">ACTIVO</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm rounded-lg bg-dark-surface-container p-gutter-md">
+          <div class="flex flex-col">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Emitido hoy</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md tabular-nums text-dark-on-surface">3,420 TTC</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Bóveda</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md tabular-nums text-taktak-cyan">124,500 TTC</span>
+          </div>
+        </div>
+
+        <button id="mobile-pause-btn" type="button" onclick="toggleMobileContract()" class="w-full inline-flex items-center justify-center gap-gutter-xs rounded-full bg-dark-primary text-dark-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg transition-transform duration-state-change active:scale-95">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">pause_circle</span>
+          <span id="mobile-pause-label" data-design-text-token="label-lg">Pausar pagos</span>
+        </button>
+      </section>
+
+      <!-- Daily & Per-Report Caps -->
+      <section aria-labelledby="caps-title" class="rounded-xl bg-dark-surface-container-low border border-dark-outline p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 id="caps-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Topes de emisión</h2>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="mobile-daily-cap" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Tope diario (TTC)</label>
+            <input id="mobile-daily-cap" type="number" value="10000" class="w-full rounded-lg bg-dark-surface-container border border-dark-outline px-gutter-md py-gutter-sm font-body text-body-md tabular-nums text-dark-on-surface focus:border-taktak-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-taktak-cyan">
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="mobile-report-cap" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Máx. reporte</label>
+            <input id="mobile-report-cap" type="number" value="500" class="w-full rounded-lg bg-dark-surface-container border border-dark-outline px-gutter-md py-gutter-sm font-body text-body-md tabular-nums text-dark-on-surface focus:border-taktak-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-taktak-cyan">
+          </div>
+        </div>
+
+        <button type="button" onclick="showAdminToast(&#39;Topes actualizados en firma multisig&#39;)" class="w-full inline-flex items-center justify-center rounded-full bg-dark-surface-container-high border border-dark-outline text-dark-on-surface px-gutter-lg py-gutter-sm font-label text-label-lg transition-transform duration-state-change active:scale-95">
+          <span data-design-text-token="label-lg">Guardar topes</span>
+        </button>
+      </section>
+
+      <!-- Suspicious P2P Nodes -->
+      <section aria-labelledby="nodes-title" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 id="nodes-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Nodos sospechosos</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-warning">2 alertas</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <article class="node-alert rounded-xl bg-dark-surface-container-low border border-dark-outline p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">peer_8821x</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-warning">Reporte inflado: 9,400 u/2m</span>
+            </div>
+            <button type="button" onclick="resolveNode(this, &#39;Nodo peer_8821x bloqueado&#39;)" class="rounded-full bg-dark-surface border border-error px-gutter-md py-gutter-xs font-label text-label-sm text-dark-on-surface shrink-0">
+              <span data-design-text-token="label-sm">Bloquear</span>
+            </button>
+          </article>
+
+          <article class="node-alert rounded-xl bg-dark-surface-container-low border border-dark-outline p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">peer_4019k</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-warning">Firma duplicada PubSub</span>
+            </div>
+            <button type="button" onclick="resolveNode(this, &#39;Nodo peer_4019k bloqueado&#39;)" class="rounded-full bg-dark-surface border border-error px-gutter-md py-gutter-xs font-label text-label-sm text-dark-on-surface shrink-0">
+              <span data-design-text-token="label-sm">Bloquear</span>
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <!-- Content Moderation Queue -->
+      <section aria-labelledby="mod-title" class="flex flex-col gap-gutter-md">
+        <h2 id="mod-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Moderación</h2>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <article class="rounded-xl bg-dark-surface-container-low border border-dark-outline p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Clip #4921 · @user91</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Reportado por spam en comentarios</span>
+            </div>
+            <button type="button" onclick="resolveNode(this, &#39;Contenido #4921 ocultado&#39;)" class="rounded-full bg-dark-surface-container-high border border-dark-outline px-gutter-md py-gutter-xs font-label text-label-sm text-dark-on-surface shrink-0">
+              <span data-design-text-token="label-sm">Ocultar</span>
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <!-- API & QuantumCall Security Controls -->
+      <section aria-labelledby="api-sec-title" class="rounded-xl bg-dark-surface-container-low border border-dark-outline p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 id="api-sec-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">API y QuantumCall</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-taktak-cyan">Endurecido</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="rounded-lg bg-dark-surface-container p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">JWT estricto + PIN scrypt</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Sin fallback demo_user en /api/wallet/*</span>
+            </div>
+            <span class="material-symbols-outlined text-success shrink-0" aria-hidden="true">verified_user</span>
+          </div>
+
+          <div class="rounded-lg bg-dark-surface-container p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Sesiones QuantumCall</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Validación de caller y rate-limit activo</span>
+            </div>
+            <span class="material-symbols-outlined text-success shrink-0" aria-hidden="true">lock</span>
+          </div>
+
+          <div class="rounded-lg bg-dark-surface-container p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Firebase y S3</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Custom Claim admin + presign validado</span>
+            </div>
+            <button type="button" onclick="showAdminToast(&#39;Reglas Firebase y presign S3 verificados&#39;)" class="rounded-full bg-dark-surface-container-high border border-dark-outline px-gutter-md py-gutter-xs font-label text-label-sm text-dark-on-surface shrink-0">
+              <span data-design-text-token="label-sm">Auditar</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <div id="admin-toast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-40 rounded-full bg-dark-surface-container-high border border-taktak-cyan px-gutter-lg py-gutter-xs">
+        <span id="admin-toast-text" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Acción aplicada</span>
+      </div>
+
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav aria-label="Navegación principal" class="fixed bottom-0 inset-x-0 max-w-md mx-auto z-40 h-16 bg-dark-surface border-t border-dark-outline grid grid-cols-5 items-center px-gutter-sm">
+      <button type="button" class="flex flex-col items-center justify-center gap-gutter-xs text-dark-on-surface-variant hover:text-dark-on-surface">
+        <span class="material-symbols-outlined">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Inicio</span>
+      </button>
+      <button type="button" class="flex flex-col items-center justify-center gap-gutter-xs text-dark-on-surface-variant hover:text-dark-on-surface">
+        <span class="material-symbols-outlined">sports_esports</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Juegos</span>
+      </button>
+      <button type="button" class="flex flex-col items-center justify-center gap-gutter-xs text-dark-on-surface-variant hover:text-dark-on-surface">
+        <span class="material-symbols-outlined">account_balance_wallet</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Billetera</span>
+      </button>
+      <button type="button" class="flex flex-col items-center justify-center gap-gutter-xs text-dark-on-surface-variant hover:text-dark-on-surface">
+        <span class="material-symbols-outlined">chat</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Bandeja</span>
+      </button>
+      <button type="button" class="flex flex-col items-center justify-center gap-gutter-xs text-dark-on-surface" aria-current="page">
+        <span class="material-symbols-outlined text-taktak-cyan" style="font-variation-settings: &#39;FILL&#39; 1;">admin_panel_settings</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Admin</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <script>
+    let paused = false;
+
+    function showAdminToast(msg) {
+      const t = document.getElementById('admin-toast');
+      document.getElementById('admin-toast-text').textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2200);
+    }
+
+    function toggleMobileContract() {
+      paused = !paused;
+      const badge = document.getElementById('mobile-contract-badge');
+      const label = document.getElementById('mobile-pause-label');
+      badge.textContent = paused ? 'PAUSADO' : 'ACTIVO';
+      badge.classList.toggle('text-success', !paused);
+      badge.classList.toggle('text-error', paused);
+      label.textContent = paused ? 'Reanudar pagos' : 'Pausar pagos';
+      showAdminToast(paused ? 'Pagos del contrato pausados' : 'Pagos del contrato reanudados');
+    }
+
+    function resolveNode(btn, msg) {
+      const card = btn.closest('article');
+      if (card) card.classList.add('opacity-50');
+      btn.disabled = true;
+      showAdminToast(msg);
+    }
+  </script>
+
+
+</body></html>

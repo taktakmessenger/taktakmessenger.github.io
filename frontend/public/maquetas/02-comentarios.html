@@ -1,0 +1,203 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TakTak — Vista de Comentarios</title>
+  <script src="./tailwind.js"></script>
+  <script src="./config-02.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+
+  <div class="relative w-full max-w-md mx-auto min-h-[884px] bg-dark-surface overflow-hidden flex flex-col justify-end" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Background Dimmed Video Preview -->
+    <div class="absolute inset-0 z-0">
+      <img src="./avatar.svg" alt="Vídeo de @lunabeats" class="w-full h-full object-cover opacity-50">
+      <div class="absolute inset-0 bg-dark-scrim/60"></div>
+    </div>
+
+    <!-- Top Video Mini-Preview Bar -->
+    <header class="relative z-10 flex items-center justify-between px-gutter-lg pt-gutter-lg pb-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <img src="./avatar.svg" alt="Luna Beats" class="w-8 h-8 rounded-full object-cover border border-dark-on-surface">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">@lunabeats</span>
+      </div>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm rounded-full bg-dark-surface-container-high px-gutter-md py-gutter-xs text-taktak-cyan">Beat Runner · 14,800</span>
+    </header>
+
+    <!-- Comments Sheet Container (Expanded TikTok Comments Drawer) -->
+    <section aria-labelledby="comments-heading" class="relative z-20 flex-1 max-h-[689px] rounded-t-xl bg-dark-surface-container-low border-t border-dark-outline flex flex-col justify-between" data-stitch-vh="max-h-[689px]===max-h-[78vh]">
+      <!-- Sheet Handle & Title -->
+      <div class="px-gutter-lg pt-gutter-sm pb-gutter-md border-b border-dark-outline flex flex-col gap-gutter-sm">
+        <div class="w-10 h-1 rounded-full bg-dark-outline mx-auto"></div>
+        <div class="flex items-center justify-between">
+          <h1 id="comments-heading" data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface tabular-nums">2,418 comentarios</h1>
+          <button type="button" aria-label="Cerrar comentarios" class="inline-flex items-center justify-center w-8 h-8 rounded-full hover:bg-dark-surface-container-high text-dark-on-surface-variant">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Scrollable Comments Thread -->
+      <div id="comments-list" class="flex-1 overflow-y-auto px-gutter-lg py-gutter-md flex flex-col gap-gutter-lg">
+
+        <!-- Pinned Creator Comment -->
+        <article class="flex items-start gap-gutter-md">
+          <img src="./avatar.svg" alt="Luna Beats" class="w-9 h-9 rounded-full object-cover shrink-0">
+          <div class="flex-1 flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-taktak-cyan">@lunabeats</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm rounded-sm bg-dark-primary text-dark-on-primary px-gutter-xs">Creadora</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface text-pretty">
+              ¡Duelo abierto hoy en Beat Runner! Sube tu replay con #beatrunner para salir en el siguiente vídeo.
+            </p>
+            <div class="flex items-center gap-gutter-md text-dark-on-surface-variant">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">hace 2 h</span>
+              <button type="button" data-design-text-token="label-sm" class="font-label text-label-sm hover:text-dark-on-surface">Responder</button>
+            </div>
+          </div>
+          <button type="button" onclick="toggleCommentLike(this)" aria-label="Me gusta comentario" class="flex flex-col items-center gap-gutter-xs text-taktak-pink shrink-0">
+            <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">1.4K</span>
+          </button>
+        </article>
+
+        <!-- Comment 2 with Nested Reply -->
+        <article class="flex flex-col gap-gutter-md">
+          <div class="flex items-start gap-gutter-md">
+            <img src="./avatar.svg" alt="Mateo Dev" class="w-9 h-9 rounded-full object-cover shrink-0">
+            <div class="flex-1 flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">@mateodev</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface text-pretty">
+                Acabo de hacer 15,200 puntos en el nivel neón sin perder racha. ¡Va mi clip!
+              </p>
+              <div class="flex items-center gap-gutter-md text-dark-on-surface-variant">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">hace 48 min</span>
+                <button type="button" data-design-text-token="label-sm" class="font-label text-label-sm hover:text-dark-on-surface">Responder</button>
+              </div>
+            </div>
+            <button type="button" onclick="toggleCommentLike(this)" aria-label="Me gusta comentario" class="flex flex-col items-center gap-gutter-xs text-dark-on-surface-variant shrink-0">
+              <span class="material-symbols-outlined text-body-md">favorite</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">384</span>
+            </button>
+          </div>
+
+          <!-- Nested Reply -->
+          <div class="pl-12 flex items-start gap-gutter-sm">
+            <img src="./avatar.svg" alt="Luna Beats" class="w-6 h-6 rounded-full object-cover shrink-0">
+            <div class="flex-1 flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-taktak-cyan">@lunabeats · Creadora</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface text-pretty">
+                ¡Brutal! Ya lo estoy viendo en la pestaña Juegos.
+              </p>
+            </div>
+            <button type="button" onclick="toggleCommentLike(this)" aria-label="Me gusta respuesta" class="flex flex-col items-center gap-gutter-xs text-taktak-pink shrink-0">
+              <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">92</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Comment 3 -->
+        <article class="flex items-start gap-gutter-md">
+          <div class="w-9 h-9 rounded-full bg-dark-surface-container-high flex items-center justify-center text-taktak-cyan shrink-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">VR</span>
+          </div>
+          <div class="flex-1 flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">@valeriarojas</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface text-pretty">
+              ¿Qué filtro usaste para ese brillo cian en los bordes? Queda increíble.
+            </p>
+            <div class="flex items-center gap-gutter-md text-dark-on-surface-variant">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">hace 19 min</span>
+              <button type="button" data-design-text-token="label-sm" class="font-label text-label-sm hover:text-dark-on-surface">Responder</button>
+            </div>
+          </div>
+          <button type="button" onclick="toggleCommentLike(this)" aria-label="Me gusta comentario" class="flex flex-col items-center gap-gutter-xs text-dark-on-surface-variant shrink-0">
+            <span class="material-symbols-outlined text-body-md">favorite</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">47</span>
+          </button>
+        </article>
+      </div>
+
+      <!-- Quick Reaction Chips + Input Bar -->
+      <footer class="px-gutter-lg pt-gutter-sm pb-gutter-lg border-t border-dark-outline bg-dark-surface flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm overflow-x-auto">
+          <button type="button" onclick="appendQuickTag(&#39;¡Brutal!&#39;)" class="rounded-full bg-dark-surface-container px-gutter-md py-gutter-xs font-label text-label-sm text-dark-on-surface-variant hover:text-dark-on-surface shrink-0">
+            <span data-design-text-token="label-sm">¡Brutal!</span>
+          </button>
+          <button type="button" onclick="appendQuickTag(&#39;128 BPM&#39;)" class="rounded-full bg-dark-surface-container px-gutter-md py-gutter-xs font-label text-label-sm text-dark-on-surface-variant hover:text-dark-on-surface shrink-0">
+            <span data-design-text-token="label-sm">128 BPM</span>
+          </button>
+          <button type="button" onclick="appendQuickTag(&#39;#beatrunner&#39;)" class="rounded-full bg-dark-surface-container px-gutter-md py-gutter-xs font-label text-label-sm text-taktak-cyan shrink-0">
+            <span data-design-text-token="label-sm">#beatrunner</span>
+          </button>
+        </div>
+
+        <form onsubmit="submitComment(event)" class="flex items-center gap-gutter-sm">
+          <input id="comment-input" type="text" placeholder="Añadir comentario..." aria-label="Añadir comentario" class="flex-1 rounded-full bg-dark-surface-container border border-dark-outline px-gutter-md py-gutter-sm font-body text-body-sm text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-taktak-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-taktak-cyan">
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center rounded-full bg-dark-primary text-dark-on-primary px-gutter-lg py-gutter-sm font-label text-label-sm transition-transform duration-state-change active:scale-95">
+            <span data-design-text-token="label-sm">Enviar</span>
+          </button>
+        </form>
+      </footer>
+    </section>
+
+  </div>
+
+  <script data-stitch-original-script="212bd10b191d4ce6===../../images/avatar_creator_luna.jpg">
+    function toggleCommentLike(btn) {
+      const icon = btn.querySelector('.material-symbols-outlined');
+      const isLiked = btn.classList.contains('text-taktak-pink');
+      btn.classList.toggle('text-taktak-pink', !isLiked);
+      btn.classList.toggle('text-dark-on-surface-variant', isLiked);
+      icon.style.fontVariationSettings = isLiked ? "'FILL' 0" : "'FILL' 1";
+    }
+
+    function appendQuickTag(text) {
+      const input = document.getElementById('comment-input');
+      input.value = (input.value ? input.value + ' ' : '') + text;
+      input.focus();
+    }
+
+    function submitComment(e) {
+      e.preventDefault();
+      const input = document.getElementById('comment-input');
+      const val = input.value.trim();
+      if (!val) return;
+      const list = document.getElementById('comments-list');
+      const item = document.createElement('article');
+      item.className = 'flex items-start gap-gutter-md';
+      item.innerHTML = `
+        <img src="./avatar.svg" alt="Tú" class="w-9 h-9 rounded-full object-cover shrink-0" />
+        <div class="flex-1 flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">@taktak_user</span>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface text-pretty"></p>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Ahora</span>
+        </div>
+      `;
+      item.querySelector('p').textContent = val;
+      list.prepend(item);
+      input.value = '';
+    }
+  </script>
+
+
+</body></html>
