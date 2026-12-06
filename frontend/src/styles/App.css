@@ -4000,7 +4000,26 @@
 
   .reels,
   .reel {
-    height: calc(100dvh - 130px);
+    /* A sangre hasta el borde inferior: el vídeo pasa por detrás de la barra de
+       navegación, como en TikTok. Antes se le restaban 130 px fijos y quedaba
+       una franja de fondo de 60 px entre el vídeo y la barra. */
+    height: 100dvh;
+  }
+
+  /* El autor y las acciones suben por encima de la barra fija, que ahora flota
+     sobre el vídeo. */
+  .reel-overlay {
+    padding-bottom: calc(var(--tabbar-h) + 1.2rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* La barra se funde con el vídeo en vez de cortarlo con un borde duro. */
+  .tabbar {
+    background: linear-gradient(
+      to top,
+      rgba(8, 6, 16, 0.97) 55%,
+      rgba(8, 6, 16, 0.72)
+    );
+    border-top: none;
   }
 }
 
