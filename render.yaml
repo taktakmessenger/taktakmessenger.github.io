@@ -1,18 +1,18 @@
 services:
   - type: web
-    name: taktak-app
+    name: taktak-api
     runtime: node
     plan: free
-    buildCommand: npm install && npm run build:full
+    rootDir: server
+    buildCommand: npm ci --include=dev && npm run build
     startCommand: npm start
+    healthCheckPath: /health
     envVars:
       - key: NODE_ENV
         value: production
-      - key: NPM_CONFIG_PRODUCTION
-        value: false
-      - key: PORT
-        value: 10000
       - key: JWT_SECRET
         generateValue: true
       - key: MONGODB_URI
-        sync: false # User will need to provide this in Render dashboard
+        sync: false
+      - key: CLIENT_URL
+        value: https://taktakmessenger.github.io
