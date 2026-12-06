@@ -866,7 +866,7 @@
    Feed vertical (estilo TikTok) con ajuste por tarjeta.
    ------------------------------------------------------------------ */
 .reels {
-  height: calc(100dvh - var(--tabbar-h) - var(--home-header-h, 0px));
+  height: calc(100dvh - var(--tabbar-h));
   overflow-y: auto;
   scroll-snap-type: y mandatory;
   /* El desplazamiento es por tarjeta, no libre. */
@@ -966,7 +966,7 @@
 
 .reel {
   position: relative;
-  height: calc(100dvh - var(--tabbar-h) - var(--home-header-h, 0px));
+  height: calc(100dvh - var(--tabbar-h));
   scroll-snap-align: start;
   scroll-snap-stop: always;
   display: flex;
@@ -4007,9 +4007,10 @@
   .reels,
   .reel {
     /* A sangre hasta el borde inferior: el vídeo pasa por detrás de la barra de
-       navegación, como en TikTok. Antes se le restaban 130 px fijos y quedaba
-       una franja de fondo de 60 px entre el vídeo y la barra. */
-    height: 100dvh;
+       navegación, como en TikTok. Se descuenta solo la barra del feed, que ahora
+       ocupa espacio real; sin eso el reel arrancaba 40 px por debajo y se comía
+       el final del vídeo. */
+    height: calc(100dvh - var(--home-header-h, 0px));
   }
 
   /* El autor y las acciones suben por encima de la barra fija, que ahora flota
