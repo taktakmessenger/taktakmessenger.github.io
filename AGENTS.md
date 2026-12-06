@@ -2071,3 +2071,19 @@ Para recuperar una cuenta borrada por accidente, el alta sigue en el oplog
 se puede reinsertar el documento tal cual (mismo `_id` y hash de contraseña) y la
 sesión del teléfono vuelve a valer. Una copia de `.data/backups/` sirve igual si
 es anterior al borrado.
+
+## Android / PWA (junio 2026)
+
+- La app se entra **siempre por el feed** (`App.jsx` → `useState('feed')`); sin sesión
+  navega como invitada y las pestañas protegidas abren `AuthForm` en ese momento.
+- `frontend/public/manifest.webmanifest`: `id`, `display_override`, 3 iconos
+  (192, 512, 512 maskable) y 4 atajos (`/?ir=feed|upload|poker|messages`).
+  Los atajos los resuelve `App.jsx` en el estado inicial y limpia la URL.
+- `frontend/src/components/InstallApp.jsx`: barra de instalación. Usa
+  `beforeinstallprompt` en Android; en iOS muestra las instrucciones de Safari.
+  Descarte guardado 7 días en `localStorage['taktak:instalar-descartado']`.
+- Iconos generados desde `public/taktak-app-icon.png` con Pillow (192, 512, 1024,
+  maskable al 70 % sobre negro). No hay ImageMagick en el entorno.
+- Verificación móvil: Playwright en `frontend/node_modules` (Chromium ya instalado
+  en `~/.cache/ms-playwright`). Probar a 390x844 y 360x780 y comprobar
+  `document.documentElement.scrollWidth === innerWidth`.

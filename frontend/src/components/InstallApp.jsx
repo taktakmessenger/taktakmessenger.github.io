@@ -61,7 +61,7 @@ export default function InstallApp() {
         <span>
           {esIOS
             ? 'Compartir → Añadir a pantalla de inicio'
-            : 'Pantalla completa, sin barra del navegador'}
+            : 'Pantalla completa, sin navegador'}
         </span>
       </div>
       {!esIOS && (
