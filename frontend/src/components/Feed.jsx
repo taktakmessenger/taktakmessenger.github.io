@@ -8,6 +8,16 @@ import ReportDialog from './ReportDialog';
 import BlockDialog from './BlockDialog';
 import EditVideoDialog from './EditVideoDialog';
 import ConfirmDialog from './ConfirmDialog';
+import {
+  IconHeart,
+  IconComment,
+  IconGift,
+  IconEye,
+  IconShare,
+  IconVolume,
+  IconPlay,
+  IconPause,
+} from './icons';
 import { readSoundOn, writeSoundOn, isMuted, shouldPlay } from '../lib/sound';
 import { downloadVideo } from '../lib/download';
 import { attachVideoSource } from '../lib/video';
@@ -109,7 +119,7 @@ function VideoCard({ video, active, soundOn, onSoundBlocked, onLike, liked, onGi
           aria-pressed={userPaused}
           title={userPaused ? 'Reanudar' : 'Pausar'}
         >
-          <span aria-hidden="true">{userPaused ? '▶' : '❚❚'}</span>
+          {userPaused ? <IconPlay size={22} /> : <IconPause size={22} />}
         </button>
       )}
 
@@ -192,19 +202,19 @@ function VideoCard({ video, active, soundOn, onSoundBlocked, onLike, liked, onGi
             onClick={() => onLike(video)}
             aria-pressed={liked}
           >
-            <span aria-hidden="true">❤️</span>
+            <IconHeart size={26} filled={liked} />
             <small>{video.likes}</small>
           </button>
           <button type="button" className="reel-action" onClick={() => onComments(video)}>
-            <span aria-hidden="true">💬</span>
+            <IconComment size={26} />
             <small>{video.comments}</small>
           </button>
           <button type="button" className="reel-action" onClick={() => onGift(video)}>
-            <span aria-hidden="true">🎁</span>
+            <IconGift size={26} />
             <small>{video.gifts}</small>
           </button>
           <div className="reel-action" aria-hidden="true">
-            <span>👁</span>
+            <IconEye size={26} />
             <small>{video.views}</small>
           </div>
 
@@ -218,7 +228,7 @@ function VideoCard({ video, active, soundOn, onSoundBlocked, onLike, liked, onGi
             aria-label="Compartir vídeo"
             title="Compartir"
           >
-            <span aria-hidden="true">➦</span>
+            <IconShare size={26} />
             <small>Compartir</small>
           </button>
         </div>
@@ -522,12 +532,12 @@ export default function Feed({ onGiftRequest, onCall, onMessage, paused = false,
         aria-label={soundOn ? 'Silenciar vídeo' : 'Activar sonido'}
         title={soundOn ? 'Silenciar' : 'Activar sonido'}
       >
-        {soundOn ? '🔊' : '🔇'}
+        <IconVolume size={22} on={soundOn} />
       </button>
 
       {soundBlocked && !soundOn && (
         <button type="button" className="reel-sound-hint" onClick={toggleSound}>
-          🔇 Toca para activar el sonido
+          <IconVolume size={16} on={false} /> Toca para activar el sonido
         </button>
       )}
 

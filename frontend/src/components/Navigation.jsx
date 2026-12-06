@@ -2,21 +2,22 @@ import { useCallback, useEffect, useState } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { useSocket } from '../contexts/SocketContext';
 import PokerTakLogo from './PokerTakLogo';
+import { IconHome, IconGrid, IconUsers, IconPlus, IconMessage, IconUser } from './icons';
 import Fireworks, { useFireworks, celebrate } from './Fireworks';
 import api from '../api/client';
 import { pulseIcon } from '../lib/tapFx';
 
 const TABS = [
-  { id: 'feed', label: 'Inicio', icon: '🏠' },
-  { id: 'wall', label: 'Facetak', icon: '📰' },
+  { id: 'feed', label: 'Inicio', Icon: IconHome },
+  { id: 'wall', label: 'Facetak', Icon: IconGrid },
   // El nombre de la pestaña va en inglés a propósito: es la marca del producto
   // ("TAK Live Creator"), no una traducción de la interfaz.
-  { id: 'squads', label: 'TAK Live Creator', icon: '👥' },
-  { id: 'upload', label: 'Subir', icon: '＋', primary: true },
+  { id: 'squads', label: 'TAK Live Creator', Icon: IconUsers },
+  { id: 'upload', label: 'Subir', Icon: IconPlus, primary: true },
   // El juego de Tak, con su propio emblema (el queso con la semilla de mango).
   { id: 'poker', label: 'POKERTAK', poker: true },
-  { id: 'messages', label: 'TakTak Móvil', icon: '💬' },
-  { id: 'profile', label: 'Perfil', icon: '👤' },
+  { id: 'messages', label: 'TakTak Móvil', Icon: IconMessage },
+  { id: 'profile', label: 'Perfil', Icon: IconUser },
 ];
 
 // Cada sección tiene su propia pantalla. La barra lleva lo que se usa a diario y
@@ -61,7 +62,7 @@ export default function Navigation({ currentView, setCurrentView }) {
     // Al llegar un mensaje, además de refrescar el contador, el icono de TakTak
     // Móvil se retuerce: el aviso se "siente" sin abrir la conversación.
     const unsubscribe = subscribe('chat:notify', () => {
-      pulseIcon('💬');
+      pulseIcon('messages');
       refresh();
     });
     return () => {
@@ -98,11 +99,11 @@ export default function Navigation({ currentView, setCurrentView }) {
           onClick={tab.poker ? openPoker : () => setCurrentView(tab.id)}
           aria-current={currentView === tab.id ? 'page' : undefined}
         >
-          <span className="tabbar-icon" aria-hidden="true">
+          <span className="tabbar-icon" data-tak-icon={tab.id} aria-hidden="true">
             {tab.poker ? (
               <PokerTakLogo size={24} className="tabbar-poker-logo" playing={pokerPlaying} />
             ) : (
-              tab.icon
+              <tab.Icon size={24} />
             )}
           </span>
           <span className={`tabbar-label${tab.poker ? ' tabbar-label-poker' : ''}`}>

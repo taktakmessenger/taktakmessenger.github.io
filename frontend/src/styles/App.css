@@ -1165,6 +1165,20 @@
   box-shadow: 0 0 22px -6px var(--glow-pink);
 }
 
+/* Los iconos son SVG: heredan el color del botón y no dependen de la fuente de
+   emoji del sistema, que en escritorio dibujaba cuadros vacíos. */
+.reel-action svg,
+.reel-pause svg,
+.reel-sound svg {
+  display: block;
+}
+.reel-action.liked svg {
+  color: #ff2a85;
+}
+.reel-sound-hint svg {
+  vertical-align: -2px;
+}
+
 /* Etiquetas tocables: tocar una la silencia en el feed. */
 .reel-tags {
   display: flex;
@@ -4753,6 +4767,13 @@
 .tabbar-icon {
   font-size: 1.3rem;
   line-height: 1;
+}
+
+.tabbar-icon svg {
+  display: block;
+}
+.tabbar-btn.primary .tabbar-icon svg {
+  color: #04121b;
 }
 
 .tabbar-label {

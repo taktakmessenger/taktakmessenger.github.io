@@ -28,6 +28,13 @@ const ICON_FX = {
   '💰': 'tak-fx-coin',
   '👑': 'tak-fx-pop',
   '🏆': 'tak-fx-pop',
+  // Iconos SVG: se localizan por `data-tak-icon`, no por el texto del nodo.
+  feed: 'tak-fx-pop',
+  wall: 'tak-fx-flip',
+  squads: 'tak-fx-jiggle',
+  upload: 'tak-fx-pop',
+  messages: 'tak-fx-wiggle',
+  profile: 'tak-fx-nod',
 };
 
 const DEFAULT_FX = 'tak-fx-tap';
@@ -69,6 +76,8 @@ function findIconNode(btn) {
 // Todos los nodos de la página cuyo texto es ese icono (para animar el icono
 // aunque el evento venga de otra pantalla).
 function nodesForIcon(icon) {
+  const tagged = document.querySelectorAll(`[data-tak-icon="${icon}"]`);
+  if (tagged.length) return Array.from(tagged);
   const found = [];
   const all = document.querySelectorAll('span, i, b, em, button, a');
   for (const el of all) {
