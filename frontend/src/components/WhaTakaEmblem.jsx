@@ -28,7 +28,7 @@ export default function WhaTakaEmblem({ size = 28, title = 'TakTak Móvil' }) {
       <title>{title}</title>
       <defs>
         <linearGradient id={bg} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#b04bfb" />
+          <stop offset="0" stopColor="#8b5cf6" />
           <stop offset="1" stopColor="#5b2c6f" />
         </linearGradient>
         <linearGradient id={fruit} x1="0" y1="0" x2="1" y2="1">

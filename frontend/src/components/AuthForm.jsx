@@ -242,9 +242,9 @@ function BrandMark({ size = 64 }) {
     <svg viewBox="0 0 64 64" width={size} height={size} role="img" aria-label="TAK TAK">
       <defs>
         <linearGradient id="auth-brand-mark" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#ff2d8d" />
-          <stop offset="55%" stopColor="#b04bfb" />
-          <stop offset="100%" stopColor="#00f7d4" />
+          <stop offset="0%" stopColor="#ff2a85" />
+          <stop offset="55%" stopColor="#8b5cf6" />
+          <stop offset="100%" stopColor="#00f5d4" />
         </linearGradient>
       </defs>
       <g fill="url(#auth-brand-mark)">
