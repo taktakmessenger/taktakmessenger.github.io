@@ -31,7 +31,9 @@ body::after {
   pointer-events: none;
   border-radius: 50%;
   filter: blur(90px);
-  opacity: 0.55;
+  /* Suave: con 0.55 las auroras teñían de morado y verde toda la pantalla y
+     en las vistas con poco contenido se comían el negro del diseño. */
+  opacity: 0.22;
   animation: tak-aurora 26s ease-in-out infinite alternate;
 }
 
@@ -137,12 +139,12 @@ select:focus {
 }
 
 .tabbar-btn.active {
-  color: var(--text);
+  color: var(--accent);
 }
 
 .tabbar-btn.active .tabbar-icon {
   transform: translateY(-2px);
-  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 12px var(--glow-purple));
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 12px var(--glow-cyan));
 }
 
 .tabbar-icon {
@@ -160,7 +162,7 @@ select:focus {
   border-radius: 999px;
   transform: translateX(-50%);
   background: linear-gradient(90deg, var(--pink), var(--accent));
-  box-shadow: 0 0 12px 1px var(--glow-purple);
+  box-shadow: 0 0 12px 1px var(--glow-cyan);
 }
 
 .nav-badge {
