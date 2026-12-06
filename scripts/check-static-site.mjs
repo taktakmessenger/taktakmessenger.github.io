@@ -16,7 +16,6 @@ const PAGES = [
   'preview.html',
   'landing/index.html',
   'taktak-app/index.html',
-  'Taktak.brave/index.html',
 ];
 
 const JSON_FILES = ['package.json', 'manifest.json'];

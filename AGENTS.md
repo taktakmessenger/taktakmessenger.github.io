@@ -25,7 +25,6 @@ No hay aplicación React publicada: el producto son páginas HTML autocontenidas
 | `taktak-app/index.html` | `/taktak-app/` |
 | `preview.html` | `/preview.html` |
 | `landing/index.html` | `/landing/` |
-| `Taktak.brave/index.html` | `/Taktak.brave/` |
 
 `preview.html` es una copia de `taktak-app/index.html` con rutas relativas a la raíz.
 Si se edita una, hay que editar la otra.

@@ -12,13 +12,7 @@ Esta carpeta está lista para desplegar en Netlify sin tocar la app principal de
 1. Ve a https://app.netlify.com/drop
 2. Arrastra esta carpeta `landing/`
 3. Netlify te generará una URL pública
-4. En `Site settings` > `Domain management` añade `taktak.brave`
-5. En Unstoppable Domains configura DNS para que apunte al dominio generado por Netlify
-
-## DNS recomendado para `.brave`
-- Usa la opción de DNS de Unstoppable Domains
-- Apunta el dominio a la URL de Netlify
-- Espera la propagación (puede tardar unos minutos u horas)
+4. En `Site settings` > `Domain management` añade tu dominio propio y apunta el DNS a Netlify
 
 ## Pago y formulario
 - PayPal: https://paypal.me/eliecerdepablos/1

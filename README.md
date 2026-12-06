@@ -10,11 +10,10 @@ TakTak es una plataforma de vídeos cortos en formato vertical con minijuegos, u
 
 | Ruta | Qué es | ¿Se publica? |
 |---|---|---|
-| `index.html` | Landing de TakTak.brave (acortador + panel de anuncios) | Sí, en `/` |
+| `index.html` | Redirección a https://taktak.vip | Sí, en `/` |
 | `taktak-app/index.html` | App completa (feed, juegos, perfil, pagos) en un solo archivo | Sí, en `/taktak-app/` |
 | `preview.html` | Copia de `taktak-app/index.html` con rutas relativas a la raíz | Sí, en `/preview.html` |
 | `landing/` | Landing alternativa con `404.html` y `_redirects` | Sí, en `/landing/` |
-| `Taktak.brave/` | Variante de la landing de TakTak.brave | Sí, en `/Taktak.brave/` |
 | `manifest.json` | Manifest PWA (icono, colores, modo standalone) | Sí |
 | `server/` | API Express (MongoDB, pagos, minería, P2P) | No, se despliega aparte |
 | `android/` | Proyecto Capacitor/Android | No |
