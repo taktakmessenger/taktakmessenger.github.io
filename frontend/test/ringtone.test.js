@@ -42,6 +42,9 @@ function withFakeAudio() {
 
   const originalCtx = globalThis.AudioContext;
   const originalWebkit = globalThis.webkitAudioContext;
+  // `navigator` es global desde Node 21. En Node 20 (el del Dockerfile del
+  // frontend) no existe, así que se crea para poder colgarle `vibrate`.
+  const hadNavigator = 'navigator' in globalThis;
   const originalVibrate = globalThis.navigator?.vibrate;
   const originalSetInterval = globalThis.setInterval;
   const originalClearInterval = globalThis.clearInterval;
@@ -53,12 +56,17 @@ function withFakeAudio() {
   };
   globalThis.clearInterval = () => { recorder.timers -= 1; };
 
-  if (globalThis.navigator) {
-    globalThis.navigator.vibrate = (pattern) => {
-      recorder.vibrations.push(pattern);
-      return true;
-    };
+  if (!hadNavigator) {
+    Object.defineProperty(globalThis, 'navigator', {
+      value: {},
+      configurable: true,
+      writable: true,
+    });
   }
+  globalThis.navigator.vibrate = (pattern) => {
+    recorder.vibrations.push(pattern);
+    return true;
+  };
 
   return {
     recorder,
@@ -67,7 +75,8 @@ function withFakeAudio() {
       globalThis.webkitAudioContext = originalWebkit;
       globalThis.setInterval = originalSetInterval;
       globalThis.clearInterval = originalClearInterval;
-      if (globalThis.navigator) globalThis.navigator.vibrate = originalVibrate;
+      if (hadNavigator) globalThis.navigator.vibrate = originalVibrate;
+      else delete globalThis.navigator;
       delete globalThis.__ringRecorder;
     },
   };

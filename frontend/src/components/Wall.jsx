@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import api from '../api/client';
 import { useAuth } from '../contexts/AuthContext';
 import Marketak from './Marketak';
+import { IconBag } from './icons';
 
 function initials(person) {
   const name = person?.displayName || person?.username || '?';
@@ -438,7 +439,7 @@ export default function Wall({ onOpenProfile, onMessage, embedded = false }) {
           className={`wall-section-btn ${section === 'market' ? 'active' : ''}`}
           onClick={() => setSection('market')}
         >
-          🛍️ Marketak
+          <IconBag size={18} /> Marketak
         </button>
       </div>
 

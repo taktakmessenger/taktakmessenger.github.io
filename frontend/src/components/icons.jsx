@@ -1,0 +1,183 @@
+// Iconos de la interfaz.
+//
+// Van como SVG y no como emoji: el emoji lo dibuja cada sistema a su manera, así
+// que el mismo corazón salía distinto en Android, iOS y escritorio, y en los
+// equipos sin fuente de emoji aparecía un cuadro vacío. Un SVG hereda el color
+// del botón y mide siempre lo mismo.
+
+const BASE = {
+  viewBox: '0 0 24 24',
+  fill: 'none',
+  stroke: 'currentColor',
+  strokeWidth: 2,
+  strokeLinecap: 'round',
+  strokeLinejoin: 'round',
+  'aria-hidden': 'true',
+  focusable: 'false',
+};
+
+function Svg({ size = 24, children, ...rest }) {
+  return (
+    <svg {...BASE} width={size} height={size} {...rest}>
+      {children}
+    </svg>
+  );
+}
+
+export function IconHome(props) {
+  return (
+    <Svg {...props}>
+      <path d="M3 10.6 12 3.2l9 7.4" />
+      <path d="M5.6 9.4V20.8h12.8V9.4" />
+      <path d="M9.8 20.8v-5.9h4.4v5.9" />
+    </Svg>
+  );
+}
+
+export function IconGrid(props) {
+  return (
+    <Svg {...props}>
+      <rect x="3.2" y="3.2" width="7.2" height="7.2" rx="1.6" />
+      <rect x="13.6" y="3.2" width="7.2" height="7.2" rx="1.6" />
+      <rect x="3.2" y="13.6" width="7.2" height="7.2" rx="1.6" />
+      <rect x="13.6" y="13.6" width="7.2" height="7.2" rx="1.6" />
+    </Svg>
+  );
+}
+
+export function IconUsers(props) {
+  return (
+    <Svg {...props}>
+      <circle cx="9" cy="8" r="3.2" />
+      <path d="M2.6 20.2c0-3.7 2.9-5.6 6.4-5.6s6.4 1.9 6.4 5.6" />
+      <path d="M16.4 5.2a3 3 0 0 1 0 5.7" />
+      <path d="M18.2 14.9c2 .5 3.3 2 3.3 4.3" />
+    </Svg>
+  );
+}
+
+export function IconPlus(props) {
+  return (
+    <Svg {...props}>
+      <path d="M12 5.2v13.6M5.2 12h13.6" />
+    </Svg>
+  );
+}
+
+export function IconMessage(props) {
+  return (
+    <Svg {...props}>
+      <path d="M20.8 11.6a8.2 8.2 0 0 1-8.8 8.1 9.4 9.4 0 0 1-3.1-.5L4.2 20.6l1.4-4.2a7.9 7.9 0 0 1-1.4-4.8C4.2 7 7.7 3.4 12.5 3.4s8.3 3.6 8.3 8.2Z" />
+    </Svg>
+  );
+}
+
+export function IconUser(props) {
+  return (
+    <Svg {...props}>
+      <circle cx="12" cy="8.2" r="3.6" />
+      <path d="M4.6 20.6c0-3.9 3.4-6 7.4-6s7.4 2.1 7.4 6" />
+    </Svg>
+  );
+}
+
+export function IconHeart({ filled = false, ...props }) {
+  return (
+    <Svg {...props} fill={filled ? 'currentColor' : 'none'}>
+      <path d="M12 20.4S4.4 15.7 4.4 10.9A4.5 4.5 0 0 1 12 7.8a4.5 4.5 0 0 1 7.6 3.1c0 4.8-7.6 9.5-7.6 9.5Z" />
+    </Svg>
+  );
+}
+
+export function IconComment(props) {
+  return (
+    <Svg {...props}>
+      <path d="M20.6 11.8a7.8 7.8 0 0 1-8.4 7.8 8.9 8.9 0 0 1-3-.5L4 20.7l1.3-4.1a7.6 7.6 0 0 1-1.3-4.4c0-4.4 3.7-7.9 8.3-7.9s8.3 3.5 8.3 7.5Z" />
+    </Svg>
+  );
+}
+
+export function IconGift(props) {
+  return (
+    <Svg {...props}>
+      <rect x="3.4" y="7.8" width="17.2" height="4.2" rx="1.2" />
+      <path d="M5.2 12v8.6h13.6V12" />
+      <path d="M12 7.8v12.8" />
+      <path d="M12 7.8C10 7.8 7.9 7.2 7.9 5.4a2.3 2.3 0 0 1 4.1-1.3 2.3 2.3 0 0 1 4.1 1.3c0 1.8-2.1 2.4-4.1 2.4Z" />
+    </Svg>
+  );
+}
+
+export function IconEye(props) {
+  return (
+    <Svg {...props}>
+      <path d="M2.4 12S6 5.9 12 5.9 21.6 12 21.6 12 18 18.1 12 18.1 2.4 12 2.4 12Z" />
+      <circle cx="12" cy="12" r="2.9" />
+    </Svg>
+  );
+}
+
+export function IconShare(props) {
+  return (
+    <Svg {...props}>
+      <path d="M13.6 5.4 20.2 12l-6.6 6.6" />
+      <path d="M20.2 12H8.6A4.6 4.6 0 0 0 4 16.6v2.2" />
+    </Svg>
+  );
+}
+
+export function IconVolume({ on = true, ...props }) {
+  return (
+    <Svg {...props}>
+      <path d="M4 9.4h3.2L12 5.2v13.6l-4.8-4.2H4Z" />
+      {on ? (
+        <>
+          <path d="M15.6 9.2a4 4 0 0 1 0 5.6" />
+          <path d="M18.4 6.6a8 8 0 0 1 0 10.8" />
+        </>
+      ) : (
+        <>
+          <path d="m15.4 9.6 4.8 4.8" />
+          <path d="m20.2 9.6-4.8 4.8" />
+        </>
+      )}
+    </Svg>
+  );
+}
+
+export function IconPlay(props) {
+  return (
+    <Svg {...props} fill="currentColor" stroke="none">
+      <path d="M7.4 4.6v14.8L20.4 12Z" />
+    </Svg>
+  );
+}
+
+export function IconPause(props) {
+  return (
+    <Svg {...props} fill="currentColor" stroke="none">
+      <rect x="6.6" y="4.8" width="3.9" height="14.4" rx="1.1" />
+      <rect x="13.5" y="4.8" width="3.9" height="14.4" rx="1.1" />
+    </Svg>
+  );
+}
+
+export function IconBag(props) {
+  return (
+    <Svg {...props}>
+      <path d="M4.6 8.2h14.8l-1 12H5.6z" />
+      <path d="M8.6 8.2V6.4a3.4 3.4 0 0 1 6.8 0v1.8" />
+    </Svg>
+  );
+}
+
+export function IconEyeOff(props) {
+  return (
+    <Svg {...props}>
+      <path d="M3 3l18 18" />
+      <path d="M10.6 10.7a2 2 0 0 0 2.8 2.8" />
+      <path d="M6.3 6.6C4.3 8 2.9 9.8 2.2 12c1.5 3.6 5.2 6.1 9.8 6.1 1.6 0 3.1-.3 4.4-.9" />
+      <path d="M17.6 17.2c1.9-1.3 3.2-3 3.8-5.2-1.5-3.6-5.2-6.1-9.8-6.1-.9 0-1.7.1-2.5.3" />
+    </Svg>
+  );
+}

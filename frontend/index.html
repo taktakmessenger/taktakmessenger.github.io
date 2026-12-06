@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#07070d" />
+    <meta name="theme-color" content="#121214" />
     <meta
       name="description"
       content="TAK TAK: vídeos cortos, regalos, wallet TTC y TAK Creators."
@@ -11,7 +11,9 @@
     <title>TAK TAK</title>
 
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <link rel="apple-touch-icon" href="./favicon.svg" />
+    <link rel="apple-touch-icon" href="./taktak-app-icon.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="TAK TAK" />
@@ -19,11 +21,104 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Instrument+Sans:wght@400;500;600&family=Outfit:wght@500;600;700;800;900&display=swap"
       rel="stylesheet"
     />
+
+    <!-- Fondo oscuro y splash desde el primer pintado. Sin esto el navegador
+         enseña un lienzo blanco mientras baja el bundle (la "ventana blanca"
+         antes de la morada). Son las reglas mínimas: los colores de la marca y
+         la colocación del splash; el resto lo pone la hoja de estilos. -->
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #121214;
+      }
+      #boot-splash {
+        position: fixed;
+        inset: 0;
+        z-index: 999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8vh 24px 9vh;
+        text-align: center;
+        background: #121214;
+      }
+      /* Apertura: el logo entra creciendo y con doble halo (rosa y cian). */
+      @keyframes taktakLogoIn {
+        0% { transform: scale(0.8); opacity: 0; }
+        55% { transform: scale(1.08); opacity: 1; }
+        100% { transform: scale(1); opacity: 1; }
+      }
+      #boot-splash .splash-logo {
+        display: grid;
+        place-items: center;
+        width: 150px;
+        height: 150px;
+        border-radius: 36px;
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        background: #000;
+        overflow: hidden;
+        box-shadow: 0 0 60px rgba(255, 45, 141, 0.45), 0 0 35px rgba(0, 247, 212, 0.4);
+        animation: taktakLogoIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+      #boot-splash .splash-logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      #boot-splash .splash-word {
+        margin: 1rem 0 0;
+        font-family: 'Outfit', system-ui, sans-serif;
+        font-size: clamp(2rem, 8vw, 2.6rem);
+        font-weight: 800;
+        letter-spacing: -0.01em;
+        background: linear-gradient(135deg, #ff2d8d 0%, #b04bfb 50%, #00f7d4 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+        filter: drop-shadow(0 0 20px rgba(255, 45, 141, 0.45));
+      }
+      #boot-splash .splash-subtitle {
+        margin: 0.5rem auto 0;
+        max-width: 300px;
+        color: #9e9eb4;
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        font-size: 0.92rem;
+        line-height: 1.45;
+      }
+      #boot-splash .splash-photo img {
+        width: 240px;
+        height: 240px;
+        object-fit: contain;
+      }
+      #boot-splash .splash-tagline {
+        margin: 0;
+        color: #ff2d8d;
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        font-size: 1.05rem;
+        font-weight: 700;
+      }
+    </style>
   </head>
   <body>
+    <div id="boot-splash" aria-hidden="true">
+      <div class="splash-top">
+        <div class="splash-logo">
+          <img src="./taktak-app-icon.png" alt="TakTak" width="96" height="96" decoding="async" />
+        </div>
+        <h1 class="splash-word">TakTak</h1>
+        <p class="splash-subtitle">Vídeos cortos en vertical, minijuegos y creación con IA.</p>
+      </div>
+      <div class="splash-photo">
+        <img src="./pepa-inicio.png" alt="Un trozo de queso con la pepa dorada" width="240" height="240" decoding="async" />
+      </div>
+      <p class="splash-tagline">Somos la pepa del queso</p>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
