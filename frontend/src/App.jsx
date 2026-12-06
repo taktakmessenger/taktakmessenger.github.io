@@ -134,10 +134,11 @@ function GiftModal({ video, onClose, onSent, onBuyCoins }) {
 }
 
 function Shell() {
-  // La portada de acceso es la entrada de quien no tiene sesión. A quien ya la
-  // tiene se le deja en el feed: obligarle a pasar por el acceso sería un paso
-  // de más en cada arranque.
-  const [view, setView] = useState(() => (getToken() ? 'feed' : 'acceso'));
+  // Se entra siempre por el feed, con sesión o sin ella, como en TikTok: el
+  // vídeo es la primera pantalla y no una portada con el logo y la lista de
+  // funciones. Sin sesión se navega en modo invitado y las pestañas que piden
+  // cuenta abren el acceso en ese momento, que es donde tiene sentido pedirlo.
+  const [view, setView] = useState('feed');
   // El alta inicia sesión en el acto (el backend devuelve token al crear la
   // cuenta). Sin este pestillo, en cuanto `user` existe el formulario se
   // desmontaría y la pantalla de verificación del correo, que vive dentro del
