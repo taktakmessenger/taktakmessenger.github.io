@@ -18,6 +18,7 @@ import Wall from './components/Wall';
 import AccountHealth from './components/AccountHealth';
 import Verification from './components/Verification';
 import AuthForm from './components/AuthForm';
+import InstallApp from './components/InstallApp';
 import Messages from './components/Messages';
 import CallOverlay from './components/CallOverlay';
 import GroupCallOverlay from './components/GroupCallOverlay';
@@ -138,7 +139,17 @@ function Shell() {
   // vídeo es la primera pantalla y no una portada con el logo y la lista de
   // funciones. Sin sesión se navega en modo invitado y las pestañas que piden
   // cuenta abren el acceso en ese momento, que es donde tiene sentido pedirlo.
-  const [view, setView] = useState('feed');
+  // Los atajos del icono en Android llegan como `/?ir=poker` y similares: se
+  // abre esa pantalla de una vez y se limpia la URL para que al recargar no
+  // vuelva a saltar.
+  const [view, setView] = useState(() => {
+    const ir = new URLSearchParams(window.location.search).get('ir');
+    if (['feed', 'upload', 'poker', 'messages'].includes(ir)) {
+      window.history.replaceState({}, '', window.location.pathname);
+      return ir;
+    }
+    return 'feed';
+  });
   // El alta inicia sesión en el acto (el backend devuelve token al crear la
   // cuenta). Sin este pestillo, en cuanto `user` existe el formulario se
   // desmontaría y la pantalla de verificación del correo, que vive dentro del
@@ -436,6 +447,7 @@ function Shell() {
 
       {/* La barra inferior no se muestra en la portada: no hay a dónde ir
           todavía y las pestañas ofrecerían pantallas que piden sesión. */}
+      {view !== 'acceso' && <InstallApp />}
       {view !== 'acceso' && <Navigation currentView={view} setCurrentView={setView} />}
 
       {giftTarget && user && (

@@ -1,4 +1,5 @@
 {
+  "id": "/?source=manifest",
   "name": "TAK TAK: vídeos cortos, juegos y regalos",
   "short_name": "TAK TAK",
   "description": "Vídeos cortos en vertical, minijuegos, regalos, wallet TKC y TAK Creators.",
@@ -7,16 +8,21 @@
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait",
   "background_color": "#07070d",
   "theme_color": "#07070d",
   "categories": ["social", "entertainment"],
+  "prefer_related_applications": false,
   "icons": [
-    {
-      "src": "/taktak-app-icon.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    }
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Inicio", "short_name": "Inicio", "description": "Ver el feed de vídeos", "url": "/?ir=feed", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Subir vídeo", "short_name": "Subir", "description": "Grabar o subir un vídeo", "url": "/?ir=upload", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "POKERTAK", "short_name": "POKERTAK", "description": "Entrar a las mesas de póker", "url": "/?ir=poker", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Mensajes", "short_name": "Mensajes", "description": "Abrir la bandeja de entrada", "url": "/?ir=messages", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] }
   ]
 }
