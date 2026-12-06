@@ -11,7 +11,7 @@ import { pulseIcon } from '../lib/tapFx';
 // en el feed. Al subirlas juntas se libera un hueco abajo para la pestaña del
 // juego (POKERTAK) y las dos acciones quedan a la vista desde cualquier pantalla,
 // que es lo que son: acciones, no secciones.
-export default function AppTopBar({ currentView, onOpenActivity, onSearch }) {
+export default function AppTopBar({ currentView, onOpenActivity, onSearch, onOpen }) {
   const { user } = useAuth();
   const { subscribe } = useSocket();
   const [alerts, setAlerts] = useState(0);
@@ -39,7 +39,39 @@ export default function AppTopBar({ currentView, onOpenActivity, onSearch }) {
     };
   }, [user, subscribe, currentView]);
 
-  if (!user) return null;
+  // Facetak y Live Creator ya no caben en la barra inferior (cinco huecos), así
+  // que viven aquí. Son secciones, no acciones, pero se llega a ellas desde
+  // cualquier pantalla, que es lo importante.
+  const secciones = (
+    <>
+      <button
+        type="button"
+        className={`app-topbar-btn ${currentView === 'wall' ? 'active' : ''}`}
+        onClick={() => onOpen?.('wall')}
+        aria-label="Facetak"
+        title="Facetak"
+      >
+        <span aria-hidden="true">▦</span>
+      </button>
+      <button
+        type="button"
+        className={`app-topbar-btn ${currentView === 'squads' ? 'active' : ''}`}
+        onClick={() => onOpen?.('squads')}
+        aria-label="TAK Live Creator"
+        title="TAK Live Creator"
+      >
+        <span aria-hidden="true">◉</span>
+      </button>
+    </>
+  );
+
+  if (!user) {
+    return (
+      <div className="app-topbar app-topbar--right">
+        {secciones}
+      </div>
+    );
+  }
 
   // En el feed la barra va a la izquierda: arriba a la derecha vive el botón de
   // sonido del reel. En el resto de pantallas va a la derecha, que es donde no
@@ -48,6 +80,7 @@ export default function AppTopBar({ currentView, onOpenActivity, onSearch }) {
 
   return (
     <div className={`app-topbar ${side}`}>
+      {secciones}
       <button
         type="button"
         className={`app-topbar-btn ${currentView === 'activity' ? 'active' : ''}`}

@@ -2,21 +2,20 @@ import { useCallback, useEffect, useState } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { useSocket } from '../contexts/SocketContext';
 import PokerTakLogo from './PokerTakLogo';
-import { IconHome, IconGrid, IconUsers, IconPlus, IconMessage, IconUser } from './icons';
+import { IconHome, IconPlus, IconMessage, IconUser } from './icons';
 import Fireworks, { useFireworks, celebrate } from './Fireworks';
 import api from '../api/client';
 import { pulseIcon } from '../lib/tapFx';
 
+// Cinco huecos, como el diseño de referencia: Inicio, Juegos, crear, Bandeja y
+// Perfil. Facetak y TAK Live Creator salen de la barra y pasan a la barra
+// superior, para no perder el acceso a ninguna pantalla.
 const TABS = [
   { id: 'feed', label: 'Inicio', Icon: IconHome },
-  { id: 'wall', label: 'Facetak', Icon: IconGrid },
-  // El nombre de la pestaña va en inglés a propósito: es la marca del producto
-  // ("TAK Live Creator"), no una traducción de la interfaz.
-  { id: 'squads', label: 'TAK Live Creator', Icon: IconUsers },
-  { id: 'upload', label: 'Subir', Icon: IconPlus, primary: true },
   // El juego de Tak, con su propio emblema (el queso con la semilla de mango).
-  { id: 'poker', label: 'POKERTAK', poker: true },
-  { id: 'messages', label: 'TakTak Móvil', Icon: IconMessage },
+  { id: 'poker', label: 'Juegos', poker: true },
+  { id: 'upload', label: 'Subir', Icon: IconPlus, primary: true },
+  { id: 'messages', label: 'Bandeja', Icon: IconMessage },
   { id: 'profile', label: 'Perfil', Icon: IconUser },
 ];
 

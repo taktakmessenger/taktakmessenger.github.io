@@ -437,6 +437,7 @@ function Shell() {
       {TOPBAR_VIEWS.has(view) && (
         <AppTopBar
           currentView={view}
+          onOpen={setView}
           onOpenActivity={() => setView('activity')}
           onSearch={() => {
             setExploreQuery('');
