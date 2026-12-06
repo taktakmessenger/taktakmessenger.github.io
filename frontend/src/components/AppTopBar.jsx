@@ -65,12 +65,15 @@ export default function AppTopBar({ currentView, onOpenActivity, onSearch, onOpe
     </>
   );
 
+  // En el feed no caben: la barra superior flota sobre el vídeo y chocaría con
+  // el selector Para ti/Publicaciones. Ahí se llega a estas secciones desde
+  // cualquier otra pantalla.
+  const seccionesVisibles = currentView !== 'feed' ? secciones : null;
+
   if (!user) {
-    return (
-      <div className="app-topbar app-topbar--right">
-        {secciones}
-      </div>
-    );
+    return seccionesVisibles ? (
+      <div className="app-topbar app-topbar--right">{seccionesVisibles}</div>
+    ) : null;
   }
 
   // En el feed la barra va a la izquierda: arriba a la derecha vive el botón de
@@ -80,7 +83,7 @@ export default function AppTopBar({ currentView, onOpenActivity, onSearch, onOpe
 
   return (
     <div className={`app-topbar ${side}`}>
-      {secciones}
+      {seccionesVisibles}
       <button
         type="button"
         className={`app-topbar-btn ${currentView === 'activity' ? 'active' : ''}`}
