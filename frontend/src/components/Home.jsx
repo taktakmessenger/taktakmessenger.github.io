@@ -46,7 +46,7 @@ export default function Home(props) {
             className={`home-switch-btn ${!showingPosts ? 'active' : ''}`}
             onClick={() => setTab('videos')}
           >
-            Vídeos
+            Para ti
           </button>
           <button
             type="button"
