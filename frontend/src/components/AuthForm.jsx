@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import api from '../api/client';
+import { IconEye, IconEyeOff } from './icons';
 import { loadProviders } from '../lib/providers';
 import { validateRegistration, resendLabel, MIN_PASSWORD_LENGTH } from '../lib/authForm';
 
@@ -228,7 +229,7 @@ function PasswordField({ value, onChange, placeholder, autoComplete, disabled, n
         aria-label={visible ? 'Ocultar contraseña' : 'Mostrar contraseña'}
         title={visible ? 'Ocultar contraseña' : 'Mostrar contraseña'}
       >
-        {visible ? '🙈' : '👁️'}
+        {visible ? <IconEyeOff size={20} /> : <IconEye size={20} />}
       </button>
     </div>
   );

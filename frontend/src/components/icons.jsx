@@ -161,3 +161,23 @@ export function IconPause(props) {
     </Svg>
   );
 }
+
+export function IconBag(props) {
+  return (
+    <Svg {...props}>
+      <path d="M4.6 8.2h14.8l-1 12H5.6z" />
+      <path d="M8.6 8.2V6.4a3.4 3.4 0 0 1 6.8 0v1.8" />
+    </Svg>
+  );
+}
+
+export function IconEyeOff(props) {
+  return (
+    <Svg {...props}>
+      <path d="M3 3l18 18" />
+      <path d="M10.6 10.7a2 2 0 0 0 2.8 2.8" />
+      <path d="M6.3 6.6C4.3 8 2.9 9.8 2.2 12c1.5 3.6 5.2 6.1 9.8 6.1 1.6 0 3.1-.3 4.4-.9" />
+      <path d="M17.6 17.2c1.9-1.3 3.2-3 3.8-5.2-1.5-3.6-5.2-6.1-9.8-6.1-.9 0-1.7.1-2.5.3" />
+    </Svg>
+  );
+}
