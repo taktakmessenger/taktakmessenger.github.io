@@ -1154,6 +1154,11 @@
 .reel-action small {
   position: absolute;
   bottom: -1.15rem;
+  /* Sin esto el contador arranca en el borde izquierdo del disco: "Compartir"
+     se salía de la pantalla por la derecha en el móvil. */
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
   font-size: 0.7rem;
   font-weight: 600;
   color: rgba(255, 255, 255, 0.92);
