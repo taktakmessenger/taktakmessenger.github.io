@@ -62,12 +62,12 @@
 
 .nav-tab:hover {
   color: var(--text);
-  background: rgba(139, 92, 246, 0.12);
+  background: rgba(176, 75, 251, 0.12);
 }
 
 .nav-tab.active {
   color: #fff;
-  background: linear-gradient(135deg, rgba(255, 42, 133, 0.22), rgba(139, 92, 246, 0.28));
+  background: linear-gradient(135deg, rgba(255, 45, 141, 0.22), rgba(176, 75, 251, 0.28));
   border-color: var(--border-strong);
   box-shadow: 0 0 20px -6px var(--glow-purple);
 }
@@ -227,7 +227,7 @@
 .auth-tabs button.active {
   border-color: var(--accent, #00f5d4);
   color: var(--text, #fff);
-  background: rgba(0, 245, 212, 0.1);
+  background: rgba(0, 247, 212, 0.1);
 }
 
 .country-select {
@@ -240,8 +240,8 @@
 }
 
 .notice {
-  background: rgba(0, 245, 212, 0.1);
-  border: 1px solid rgba(0, 245, 212, 0.35);
+  background: rgba(0, 247, 212, 0.1);
+  border: 1px solid rgba(0, 247, 212, 0.35);
   border-radius: var(--radius-sm);
   padding: 0.6rem 0.8rem;
   font-size: 0.85rem;
@@ -257,7 +257,7 @@
   text-align: center;
   border: 1px dashed var(--border-strong);
   border-radius: var(--radius-sm);
-  background: rgba(139, 92, 246, 0.1);
+  background: rgba(176, 75, 251, 0.1);
   padding: 0.7rem 0.9rem;
 }
 
@@ -303,7 +303,7 @@
 .code-input:focus {
   border-color: var(--accent, #00f5d4);
   outline: none;
-  box-shadow: 0 0 0 3px rgba(0, 245, 212, 0.22);
+  box-shadow: 0 0 0 3px rgba(0, 247, 212, 0.22);
 }
 
 .code-input::placeholder {
@@ -811,8 +811,8 @@
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
-  border: 1px solid rgba(0, 245, 212, 0.35);
-  background: linear-gradient(135deg, rgba(0, 245, 212, 0.1), rgba(139, 92, 246, 0.1));
+  border: 1px solid rgba(0, 247, 212, 0.35);
+  background: linear-gradient(135deg, rgba(0, 247, 212, 0.1), rgba(176, 75, 251, 0.1));
   border-radius: var(--radius);
   padding: 1rem 1.1rem;
   margin: 1rem 0;
@@ -824,8 +824,8 @@
 
 /* Invita y gana: la tarjeta del programa de referidos en el monedero. */
 .referral-card {
-  border: 1px solid rgba(139, 92, 246, 0.35);
-  background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(0, 245, 212, 0.08));
+  border: 1px solid rgba(176, 75, 251, 0.35);
+  background: linear-gradient(135deg, rgba(176, 75, 251, 0.1), rgba(0, 247, 212, 0.08));
   border-radius: var(--radius);
   padding: 1rem 1.1rem;
   margin: 1rem 0;
@@ -1112,7 +1112,7 @@
   margin-top: 0.4rem;
   padding: 0.18rem 0.6rem;
   border-radius: 999px;
-  background: linear-gradient(135deg, rgba(255, 42, 133, 0.35), rgba(139, 92, 246, 0.4));
+  background: linear-gradient(135deg, rgba(255, 45, 141, 0.35), rgba(176, 75, 251, 0.4));
   border: 1px solid var(--border-strong);
   font-size: 0.75rem;
 }
@@ -1166,7 +1166,7 @@
 }
 
 .reel-action.liked {
-  background: rgba(255, 42, 133, 0.32);
+  background: rgba(255, 45, 141, 0.32);
   box-shadow: 0 0 22px -6px var(--glow-pink);
 }
 
@@ -1178,7 +1178,7 @@
   display: block;
 }
 .reel-action.liked svg {
-  color: #ff2a85;
+  color: #ff2d8d;
 }
 .reel-sound-hint svg {
   vertical-align: -2px;
@@ -1193,7 +1193,7 @@
 }
 
 .reel-tag {
-  background: rgba(139, 92, 246, 0.28);
+  background: rgba(176, 75, 251, 0.28);
   border: 1px solid var(--border-strong);
   border-radius: 999px;
   color: var(--accent);
@@ -1204,7 +1204,7 @@
 }
 
 .reel-tag:hover {
-  background: rgba(139, 92, 246, 0.55);
+  background: rgba(176, 75, 251, 0.55);
 }
 
 .reel-load {
@@ -1310,7 +1310,7 @@
 
 .gift-option.selected {
   border-color: var(--accent);
-  background: rgba(0, 245, 212, 0.14);
+  background: rgba(0, 247, 212, 0.14);
   box-shadow: 0 0 24px -8px var(--glow-cyan);
 }
 
@@ -1376,7 +1376,7 @@
 .inbox-search:focus {
   outline: none;
   border-color: var(--border-strong);
-  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.18);
+  box-shadow: 0 0 0 3px rgba(176, 75, 251, 0.18);
 }
 
 .start-chat {
@@ -1415,7 +1415,7 @@
 
 /* Un chat con mensajes sin leer se distingue de un vistazo, como en WhatsApp. */
 .conversation-item.unread {
-  background: linear-gradient(135deg, rgba(255, 42, 133, 0.14), rgba(139, 92, 246, 0.14));
+  background: linear-gradient(135deg, rgba(255, 45, 141, 0.14), rgba(176, 75, 251, 0.14));
   border-color: var(--border-strong);
 }
 
@@ -1522,7 +1522,7 @@
      pero en violeta. Va aquí y no en `.thread-body` para que también se vea
      detrás de la cabecera y el compositor, que son translúcidos. */
   background:
-    radial-gradient(rgba(139, 92, 246, 0.07) 1px, transparent 1px) 0 0 / 18px 18px,
+    radial-gradient(rgba(176, 75, 251, 0.07) 1px, transparent 1px) 0 0 / 18px 18px,
     linear-gradient(180deg, rgba(13, 10, 26, 0.92), rgba(7, 7, 13, 0.96));
   box-shadow: var(--shadow);
   overflow: hidden;
@@ -1942,7 +1942,7 @@
 .rich-poll-bar {
   position: absolute;
   inset: 0 auto 0 0;
-  background: rgba(0, 245, 212, 0.18);
+  background: rgba(0, 247, 212, 0.18);
   transition: width 0.2s ease;
 }
 
@@ -2129,7 +2129,7 @@
 .rich-form textarea:focus {
   outline: none;
   border-color: var(--turquoise);
-  box-shadow: 0 0 0 3px rgba(0, 245, 212, 0.22);
+  box-shadow: 0 0 0 3px rgba(0, 247, 212, 0.22);
 }
 
 .rich-option-row {
@@ -2354,7 +2354,7 @@
 
 .thread-composer > input[type='text']:focus {
   border-color: var(--turquoise);
-  box-shadow: 0 0 0 3px rgba(0, 245, 212, 0.22);
+  box-shadow: 0 0 0 3px rgba(0, 247, 212, 0.22);
 }
 
 /* El botón de enviar es turquesa y redondo, como el de WhatsApp. */
@@ -2476,7 +2476,7 @@
   justify-content: space-between;
   padding: 1.4rem;
   background:
-    radial-gradient(700px 520px at 50% 20%, rgba(139, 92, 246, 0.3), transparent 62%),
+    radial-gradient(700px 520px at 50% 20%, rgba(176, 75, 251, 0.3), transparent 62%),
     linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 60%, var(--bg) 100%);
 }
 
@@ -2891,7 +2891,7 @@
 }
 
 .voice-btn.end {
-  background: rgba(255, 42, 133, 0.2);
+  background: rgba(255, 45, 141, 0.2);
   border-color: var(--pink);
 }
 
@@ -2926,7 +2926,7 @@
   z-index: 95;
   display: flex;
   flex-direction: column;
-  background: linear-gradient(180deg, #18181b 0%, #150a24 55%, #1c1c20 100%);
+  background: linear-gradient(180deg, #0e0e17 0%, #150a24 55%, #181826 100%);
   animation: live-stage-in 0.22s ease-out;
 }
 
@@ -3037,7 +3037,7 @@
   border-radius: 999px;
   font-size: 0.66rem;
   font-weight: 700;
-  color: #18181b;
+  color: #0e0e17;
   background: var(--accent);
   white-space: nowrap;
 }
@@ -3169,7 +3169,7 @@
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: #18181b;
+  color: #0e0e17;
   background: linear-gradient(120deg, var(--accent), var(--accent-strong));
 }
 
@@ -3236,7 +3236,7 @@
 }
 
 .live-ctrl.end {
-  background: rgba(255, 42, 133, 0.2);
+  background: rgba(255, 45, 141, 0.2);
   border-color: var(--pink);
 }
 
@@ -3334,8 +3334,8 @@
 /* Aviso de Asistak, el asistente administrativo: se distingue del sistema
    normal para que se vea que viene de la moderación y no de un regalo. */
 .live-chat-asistak {
-  background: rgba(139, 92, 246, 0.32) !important;
-  border-left: 3px solid #ff2a85;
+  background: rgba(176, 75, 251, 0.32) !important;
+  border-left: 3px solid #ff2d8d;
   font-style: italic;
 }
 
@@ -3346,7 +3346,7 @@
   border-radius: 999px;
   font-size: 0.75rem;
   color: #fff;
-  background: rgba(255, 42, 133, 0.75);
+  background: rgba(255, 45, 141, 0.75);
   pointer-events: auto;
 }
 
@@ -3377,7 +3377,7 @@
   border-radius: 999px;
   border: none;
   font-weight: 700;
-  color: #18181b;
+  color: #0e0e17;
   background: linear-gradient(120deg, var(--accent), var(--accent-strong));
   cursor: pointer;
 }
@@ -3443,7 +3443,7 @@
 
 .live-gift-btn.selected {
   border-color: var(--accent);
-  background: rgba(0, 245, 212, 0.16);
+  background: rgba(0, 247, 212, 0.16);
   box-shadow: 0 0 20px -8px var(--glow-cyan);
 }
 
@@ -3475,7 +3475,7 @@
   border-radius: 999px;
   font-size: 0.85rem;
   color: #fff;
-  background: linear-gradient(120deg, rgba(255, 92, 138, 0.92), rgba(139, 92, 246, 0.92));
+  background: linear-gradient(120deg, rgba(255, 92, 138, 0.92), rgba(176, 75, 251, 0.92));
   box-shadow: 0 0 30px -6px var(--glow-purple);
   animation: live-gift-flash 2.6s ease-out forwards;
   pointer-events: none;
@@ -3798,7 +3798,7 @@
 }
 
 .share-rows button:hover {
-  background: rgba(139, 92, 246, 0.2);
+  background: rgba(176, 75, 251, 0.2);
 }
 
 .share-notice {
@@ -4785,7 +4785,12 @@
 }
 
 .tabbar-btn.active {
-  color: #fff;
+  color: var(--accent);
+}
+
+/* El icono activo se enciende como en la referencia (cian con halo). */
+.tabbar-btn.active .tabbar-icon {
+  filter: drop-shadow(0 0 8px var(--glow-cyan));
 }
 
 .tabbar-icon {
@@ -4827,14 +4832,14 @@
 .tabbar-btn.primary .tabbar-icon {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 30px;
-  border-radius: 10px;
-  color: #04121b;
+  width: 48px;
+  height: 32px;
+  border-radius: 11px;
+  color: #05050a;
   font-size: 1.15rem;
   font-weight: 900;
-  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
-  box-shadow: 0 0 20px -4px var(--glow-cyan);
+  background: var(--gradient-taktak);
+  box-shadow: 0 0 20px var(--glow-pink);
 }
 
 .tabbar-btn.primary.active .tabbar-icon {
@@ -4947,7 +4952,7 @@
 }
 
 .settings-link:hover:not(:disabled) {
-  background: rgba(139, 92, 246, 0.1);
+  background: rgba(176, 75, 251, 0.1);
 }
 
 .settings-link:active {
@@ -5014,7 +5019,7 @@
 .settings-toggle.on {
   color: var(--turquoise);
   border-color: var(--turquoise);
-  background: rgba(0, 245, 212, 0.1);
+  background: rgba(0, 247, 212, 0.1);
 }
 
 .settings-toggle:disabled {
@@ -5478,7 +5483,7 @@
    que se va a cobrar sin preguntar, y eso tiene que verse de un vistazo. */
 .method-card.is-default {
   border-color: var(--accent);
-  box-shadow: 0 0 0 1px rgba(0, 245, 212, 0.25), var(--shadow);
+  box-shadow: 0 0 0 1px rgba(0, 247, 212, 0.25), var(--shadow);
 }
 
 .method-icon {
@@ -5656,9 +5661,9 @@
   inset: -20%;
   pointer-events: none;
   background:
-    radial-gradient(620px 520px at 50% 22%, rgba(139, 92, 246, 0.3), transparent 62%),
-    radial-gradient(520px 460px at 86% 78%, rgba(255, 42, 133, 0.24), transparent 62%),
-    radial-gradient(560px 480px at 12% 86%, rgba(0, 245, 212, 0.18), transparent 62%);
+    radial-gradient(620px 520px at 50% 22%, rgba(176, 75, 251, 0.3), transparent 62%),
+    radial-gradient(520px 460px at 86% 78%, rgba(255, 45, 141, 0.24), transparent 62%),
+    radial-gradient(560px 480px at 12% 86%, rgba(0, 247, 212, 0.18), transparent 62%);
   filter: blur(6px);
 }
 
@@ -5827,7 +5832,7 @@
 
 .password-toggle:hover {
   opacity: 1;
-  background: rgba(139, 92, 246, 0.16);
+  background: rgba(176, 75, 251, 0.16);
 }
 
 /* ------------------------------------------------------------------
@@ -6050,7 +6055,7 @@
   color: #fff;
   font-weight: 700;
   font-size: 0.8rem;
-  box-shadow: 0 0 0 2px rgba(7, 7, 13, 0.9), 0 0 0 3.5px rgba(139, 92, 246, 0.55);
+  box-shadow: 0 0 0 2px rgba(7, 7, 13, 0.9), 0 0 0 3.5px rgba(176, 75, 251, 0.55);
 }
 
 .wall-avatar img {
@@ -6156,7 +6161,7 @@
 .wall-comment-form input:focus {
   outline: none;
   border-color: var(--turquoise);
-  box-shadow: 0 0 0 3px rgba(0, 245, 212, 0.2);
+  box-shadow: 0 0 0 3px rgba(0, 247, 212, 0.2);
 }
 
 .wall-comment-list {
@@ -6273,7 +6278,7 @@
 
 .market-chip.active {
   border-color: var(--turquoise);
-  background: rgba(0, 245, 212, 0.14);
+  background: rgba(0, 247, 212, 0.14);
   color: var(--turquoise);
 }
 
@@ -6845,7 +6850,7 @@
   padding: 0.35rem 0.75rem;
   border-radius: 999px;
   border: 1px solid var(--accent);
-  background: rgba(0, 245, 212, 0.08);
+  background: rgba(0, 247, 212, 0.08);
   color: var(--accent);
   font-size: 0.85rem;
   cursor: pointer;
@@ -7355,7 +7360,7 @@
   border-radius: 50%;
   object-fit: cover;
   display: block;
-  border: 2px solid var(--bg, #121214);
+  border: 2px solid var(--bg, #05050a);
 }
 
 .glenis-id {
@@ -7411,7 +7416,7 @@
 
 .admin-chat-msg.user {
   border-color: var(--turquoise);
-  background: rgba(0, 245, 212, 0.08);
+  background: rgba(0, 247, 212, 0.08);
 }
 
 .admin-chat-form {
@@ -7459,7 +7464,7 @@
   margin: 0 0 0.5rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  background: rgba(0, 245, 212, 0.07);
+  background: rgba(0, 247, 212, 0.07);
   color: var(--accent);
   font-size: 0.8rem;
 }
@@ -7492,7 +7497,7 @@
 
 .translate-btn:hover:not(:disabled) {
   color: var(--accent);
-  background: rgba(0, 245, 212, 0.1);
+  background: rgba(0, 247, 212, 0.1);
 }
 
 .translate-btn.active {
@@ -7513,7 +7518,7 @@
   padding: 0.4rem 0.6rem;
   border-left: 2px solid var(--accent);
   border-radius: 0 8px 8px 0;
-  background: rgba(0, 245, 212, 0.08);
+  background: rgba(0, 247, 212, 0.08);
   animation: translate-in 0.18s ease-out;
 }
 
@@ -7586,7 +7591,7 @@
   padding: 0.4rem 0.6rem;
   border-left: 2px solid var(--accent);
   border-radius: 0 8px 8px 0;
-  background: rgba(0, 245, 212, 0.08);
+  background: rgba(0, 247, 212, 0.08);
 }
 
 .voice-transcript-original {
@@ -8493,7 +8498,7 @@
   flex-direction: column;
   padding: 1rem;
   background:
-    radial-gradient(700px 520px at 50% 15%, rgba(139, 92, 246, 0.28), transparent 62%),
+    radial-gradient(700px 520px at 50% 15%, rgba(176, 75, 251, 0.28), transparent 62%),
     linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 60%, var(--bg) 100%);
 }
 
@@ -8644,7 +8649,7 @@
   padding: 0.25rem 0.6rem 0.25rem 0.25rem;
   border-radius: 999px;
   border: 1px solid var(--border-strong);
-  background: rgba(139, 92, 246, 0.15);
+  background: rgba(176, 75, 251, 0.15);
   color: #fff;
   font-size: 0.82rem;
   cursor: pointer;
@@ -8682,7 +8687,7 @@
 
 .groupcall-person.on {
   border-color: var(--primary);
-  background: rgba(139, 92, 246, 0.12);
+  background: rgba(176, 75, 251, 0.12);
 }
 
 .groupcall-person-name {
@@ -8747,7 +8752,7 @@
   padding: 0.55rem 0.7rem;
   border-radius: 0.6rem;
   border: 1px solid var(--pink);
-  background: rgba(255, 42, 133, 0.12);
+  background: rgba(255, 45, 141, 0.12);
   font-size: 0.85rem;
 }
 
@@ -9029,7 +9034,7 @@
   font-size: 0.8rem;
   font-weight: 800;
   color: #fff;
-  background: linear-gradient(135deg, #ff2a85, #8b5cf6);
+  background: linear-gradient(135deg, #ff2d8d, #8b5cf6);
   cursor: pointer;
 }
 

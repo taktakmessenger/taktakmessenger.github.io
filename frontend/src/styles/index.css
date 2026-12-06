@@ -1,38 +1,41 @@
 :root {
-  /* Paleta tomada de las maquetas (config-01.js): taktak-pink #FF2A85,
-     taktak-violet #8B5CF6, taktak-cyan #00F5D4 y la escala neutra oscura
-     del design system. Antes la app giraba en torno a un violeta #B04BFB que
-     no existe en el diseño. */
-  --bg: #121214;
-  --bg-2: #18181b;
-  --surface: rgba(32, 32, 36, 0.72);
-  --surface-solid: #1c1c20;
-  --surface-2: rgba(42, 42, 48, 0.62);
-  --border: rgba(63, 63, 70, 0.85);
-  --border-strong: rgba(255, 42, 133, 0.45);
-  --text: #f5f5f7;
-  --muted: #b4b4be;
+  /* Paleta del archivo de referencia de TakTak (portada/feed): el rosa
+     #FF2D8D, el violeta #B04BFB y el cian #00F7D4 del logo, con el
+     degradado de tres colores y los negros #05050A / #0E0E17 / #181826. */
+  --bg: #05050a;
+  --bg-2: #0e0e17;
+  --surface: rgba(14, 14, 23, 0.78);
+  --surface-solid: #181826;
+  --surface-2: rgba(24, 24, 38, 0.72);
+  --border: rgba(255, 45, 141, 0.22);
+  --border-strong: rgba(255, 45, 141, 0.45);
+  --text: #ffffff;
+  --muted: #9e9eb4;
 
-  --primary: #ff2a85;
-  --primary-hover: #e01e73;
-  --pink: #ff2a85;
-  --violet: #8b5cf6;
-  --accent: #00f5d4;
-  --accent-strong: #0fb8a6;
+  --primary: #ff2d8d;
+  --primary-hover: #ff529f;
+  --pink: #ff2d8d;
+  --violet: #b04bfb;
+  --accent: #00f7d4;
+  --accent-strong: #00d4b6;
+  --gold: #ffd600;
   --danger: #ef4444;
   --success: #22c55e;
   --warning: #f59e0b;
 
-  --turquoise: #00f5d4;
-  --turquoise-deep: #0fb8a6;
+  --turquoise: #00f7d4;
+  --turquoise-deep: #00d4b6;
 
-  --glow-pink: rgba(255, 42, 133, 0.45);
-  --glow-purple: rgba(139, 92, 246, 0.5);
-  --glow-cyan: rgba(0, 245, 212, 0.4);
+  --gradient-taktak: linear-gradient(135deg, #ff2d8d 0%, #b04bfb 50%, #00f7d4 100%);
+  --gradient-btn-cyan: linear-gradient(135deg, #00f7d4 0%, #00d4b6 100%);
+
+  --glow-pink: rgba(255, 45, 141, 0.45);
+  --glow-purple: rgba(176, 75, 251, 0.5);
+  --glow-cyan: rgba(0, 247, 212, 0.4);
 
   --radius: 16px;
   --radius-sm: 10px;
-  --shadow: 0 18px 50px -20px rgba(0, 0, 0, 0.85);
+  --shadow: 0 15px 40px rgba(0, 0, 0, 0.85);
   --tabbar-h: 72px;
 }
 
@@ -45,9 +48,9 @@ body {
   min-height: 100dvh;
   color: var(--text);
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* Mismo fondo que la referencia: halo violeta arriba y negro casi puro. */
   background:
-    radial-gradient(760px 420px at 50% -12%, rgba(255, 42, 133, 0.14), transparent 62%),
-    radial-gradient(620px 420px at 106% 104%, rgba(0, 245, 212, 0.05), transparent 60%),
+    radial-gradient(circle at 50% -6%, #160d26 0%, transparent 62%),
     var(--bg);
   background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
