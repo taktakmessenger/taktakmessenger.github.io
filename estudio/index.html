@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TakTak — Estudio TakTak</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'taktak-pink': '#FF2A85',
+        'taktak-violet': '#8B5CF6',
+        'taktak-cyan': '#00F5D4',
+        'success': '#22C55E',
+        'warning': '#F59E0B',
+        'error': '#EF4444',
+        'dark-primary': '#BA005C',
+        'dark-on-primary': '#FFFFFF',
+        'dark-secondary': '#00F5D4',
+        'dark-on-secondary': '#00201A',
+        'dark-background': '#121214',
+        'dark-on-background': '#F5F5F7',
+        'dark-surface': '#121214',
+        'dark-surface-container-low': '#18181B',
+        'dark-surface-container': '#202024',
+        'dark-surface-container-high': '#2A2A30',
+        'dark-on-surface': '#F5F5F7',
+        'dark-on-surface-variant': '#B4B4BE',
+        'dark-outline': '#3F3F46',
+        'dark-scrim': '#09090B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="relative w-full max-w-md mx-auto min-h-[884px] bg-dark-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="sticky top-0 z-30 bg-dark-surface border-b border-dark-outline px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../feed-home/FeedHome.html" aria-label="Volver al feed" class="w-9 h-9 rounded-full bg-dark-surface-container-high border border-dark-outline flex items-center justify-center text-dark-on-surface">
+          <span class="material-symbols-outlined text-title-md">arrow_back</span>
+        </a>
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Estudio TakTak</h1>
+      </div>
+      <span id="rec-badge" data-design-text-token="label-sm" class="font-label text-label-sm rounded-full bg-dark-surface-container-high border border-dark-outline px-gutter-md py-gutter-xs text-dark-on-surface-variant">LISTO</span>
+    </header>
+
+    <main class="flex-1 px-gutter-lg pt-gutter-lg pb-gutter-xl flex flex-col gap-gutter-lg">
+      <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="flex flex-col gap-gutter-md">
+        <div role="tablist" aria-label="Modo de creación" class="flex items-center gap-gutter-sm bg-dark-surface-container-low p-gutter-xs rounded-full border border-dark-outline">
+          <button type="button" role="tab" aria-selected="false" onclick="setStudioMode('camera', this)" class="studio-tab flex-1 inline-flex items-center justify-center gap-gutter-xs rounded-full py-gutter-xs px-gutter-md font-label text-label-sm text-dark-on-surface-variant">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">videocam</span><span data-design-text-token="label-sm">Cámara en vivo</span>
+          </button>
+          <button type="button" role="tab" aria-selected="true" onclick="setStudioMode('ai', this)" class="studio-tab flex-1 inline-flex items-center justify-center gap-gutter-xs rounded-full bg-dark-primary text-dark-on-primary py-gutter-xs px-gutter-md font-label text-label-sm">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">auto_awesome</span><span data-design-text-token="label-sm">Estudio IA</span>
+          </button>
+        </div>
+      </div>
+
+      <section id="panel-camera" class="hidden rounded-xl overflow-hidden border border-dark-outline bg-dark-surface-container-low flex flex-col">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDFudsgfw1wKfis_6ATrjkwxgV7cGQH6VEKCKSqzxc2GyM3E-dh43-k8VmsEpHCdzGTp2GqXhPSCOKbf-S-KViyUB2iwjTpeYL-DnloHzrwK2H18C8KNjb3MszC09wgQ36k4iFgNB2Xiikon4I6YwDzAOk_DaoI_ho3hev3YEvfJWtxtA46doAWFinqvdEm13VqnEAao9me8FAO-ibq_JQ70M7N_bb82lvqti6Rat--5okRm-NG1ei1zlCGZ5glfRA" alt="Vista previa de cámara del creador" class="w-full h-64 object-cover">
+        <div class="p-gutter-md bg-dark-surface-container flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <button type="button" onclick="selectDuration('15s', this)" class="dur-btn rounded-full bg-dark-primary text-dark-on-primary px-gutter-md py-gutter-xs font-label text-label-sm">15s</button>
+            <button type="button" onclick="selectDuration('60s', this)" class="dur-btn rounded-full bg-dark-surface-container-high text-dark-on-surface-variant px-gutter-md py-gutter-xs font-label text-label-sm">60s</button>
+            <button type="button" onclick="selectDuration('3m', this)" class="dur-btn rounded-full bg-dark-surface-container-high text-dark-on-surface-variant px-gutter-md py-gutter-xs font-label text-label-sm">3m</button>
+          </div>
+          <button type="button" onclick="toggleRecording()" class="inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface border border-taktak-pink px-gutter-md py-gutter-xs font-label text-label-sm text-taktak-pink">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">fiber_manual_record</span><span id="rec-label" data-design-text-token="label-sm">Grabar</span>
+          </button>
+        </div>
+      </section>
+
+      <section id="panel-ai" class="rounded-xl bg-dark-surface-container-low border border-dark-outline p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Estudio Creativo IA</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-taktak-cyan">Glenis IA</span>
+        </div>
+        <div role="tablist" aria-label="Tipo de contenido IA" class="grid grid-cols-3 gap-gutter-xs bg-dark-surface-container p-gutter-xs rounded-xl border border-dark-outline">
+          <button type="button" role="tab" aria-selected="true" onclick="setAiType('video', this)" class="ai-type-tab inline-flex items-center justify-center gap-gutter-xs rounded-lg bg-dark-primary text-dark-on-primary py-gutter-xs px-gutter-sm font-label text-label-sm"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">movie</span><span data-design-text-token="label-sm">Video IA</span></button>
+          <button type="button" role="tab" aria-selected="false" onclick="setAiType('photo', this)" class="ai-type-tab inline-flex items-center justify-center gap-gutter-xs rounded-lg py-gutter-xs px-gutter-sm font-label text-label-sm text-dark-on-surface-variant"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">image</span><span data-design-text-token="label-sm">Foto IA</span></button>
+          <button type="button" role="tab" aria-selected="false" onclick="setAiType('music', this)" class="ai-type-tab inline-flex items-center justify-center gap-gutter-xs rounded-lg py-gutter-xs px-gutter-sm font-label text-label-sm text-dark-on-surface-variant"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">music_note</span><span data-design-text-token="label-sm">Música IA</span></button>
+        </div>
+        <p id="ai-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Describe una escena y generaremos guion, voz y clip vertical automáticamente.</p>
+        <input id="ai-prompt" type="text" placeholder="Ej: Top 3 trucos para ganar en PokerTak" class="w-full rounded-lg bg-dark-surface-container border border-dark-outline px-gutter-md py-gutter-sm font-body text-body-md text-dark-on-surface focus:border-taktak-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-taktak-cyan">
+        <div id="ai-presets" class="flex flex-wrap items-center gap-gutter-xs">
+          <button type="button" onclick="selectPreset(this)" class="ai-preset rounded-full bg-dark-primary text-dark-on-primary px-gutter-md py-gutter-xs font-label text-label-sm">Vertical 15s</button>
+          <button type="button" onclick="selectPreset(this)" class="ai-preset rounded-full bg-dark-surface-container-high border border-dark-outline text-dark-on-surface px-gutter-md py-gutter-xs font-label text-label-sm">Neón Cyber</button>
+          <button type="button" onclick="selectPreset(this)" class="ai-preset rounded-full bg-dark-surface-container-high border border-dark-outline text-dark-on-surface px-gutter-md py-gutter-xs font-label text-label-sm">Con voz IA</button>
+        </div>
+        <button type="button" onclick="generateAIAsset()" class="w-full inline-flex items-center justify-center gap-gutter-xs rounded-full bg-dark-secondary text-dark-on-secondary py-gutter-sm px-gutter-lg font-label text-label-lg active:scale-95 transition-transform duration-state-change"><span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span><span id="ai-generate-label" data-design-text-token="label-lg">Generar video con IA</span></button>
+        <div id="ai-result-card" class="hidden rounded-lg bg-dark-surface-container border border-taktak-cyan/50 p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm min-w-0"><span id="ai-result-icon" class="material-symbols-outlined text-taktak-cyan shrink-0" aria-hidden="true">movie</span><div class="flex flex-col min-w-0"><span id="ai-result-title" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Clip IA listo</span><span id="ai-result-meta" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Formato vertical · HD</span></div></div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-success shrink-0">Listo</span>
+        </div>
+      </section>
+
+      <form onsubmit="publishVideo(event)" class="rounded-xl bg-dark-surface-container-low border border-dark-outline p-gutter-lg flex flex-col gap-gutter-md">
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs"><span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Descripción y hashtags</span><input id="video-caption" type="text" required placeholder="Ej: Nuevo reto en vivo #TakTakDance" class="w-full rounded-lg bg-dark-surface-container border border-dark-outline px-gutter-md py-gutter-sm font-body text-body-md text-dark-on-surface focus:border-taktak-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-taktak-cyan"></label>
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-xs rounded-full bg-dark-primary text-dark-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg active:scale-95 transition-transform duration-state-change"><span class="material-symbols-outlined text-title-md" aria-hidden="true">publish</span><span data-design-text-token="label-lg">Publicar en Para ti</span></button>
+      </form>
+      <p id="studio-feedback" data-design-text-token="body-sm" class="hidden font-body text-body-sm text-taktak-cyan text-center"></p>
+    </main>
+  </div>
+
+  <script>
+    let recording = false;
+    let activeAiType = 'video';
+    const aiConfig = {
+      video: { desc: 'Describe una escena y generaremos guion, voz y clip vertical automáticamente.', placeholder: 'Ej: Top 3 trucos para ganar en PokerTak', btn: 'Generar video con IA', presets: ['Vertical 15s', 'Neón Cyber', 'Con voz IA'], icon: 'movie', tag: '#aivideo' },
+      photo: { desc: 'Crea portadas, avatares o arte visual de estudio en alta resolución con IA.', placeholder: 'Ej: Retrato neón futurista en estudio TakTak', btn: 'Generar foto con IA', presets: ['Retrato 4K', 'Arte 3D', 'Neón Studio'], icon: 'image', tag: '#aifoto' },
+      music: { desc: 'Compón pistas originales, beats o intros musicales libres de derechos.', placeholder: 'Ej: Beat urbano rápido a 128 BPM con sintetizador', btn: 'Generar música con IA', presets: ['Reggaetón Neón', 'Trap 808', 'Synthwave 128 BPM'], icon: 'music_note', tag: '#aimusica' }
+    };
+
+    function setStudioMode(mode, btn) {
+      document.querySelectorAll('.studio-tab').forEach(b => {
+        const active = b === btn;
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+        b.classList.toggle('bg-dark-primary', active);
+        b.classList.toggle('text-dark-on-primary', active);
+        b.classList.toggle('text-dark-on-surface-variant', !active);
+      });
+      document.getElementById('panel-camera').classList.toggle('hidden', mode !== 'camera');
+      document.getElementById('panel-ai').classList.toggle('hidden', mode !== 'ai');
+    }
+
+    function setAiType(type, btn) {
+      activeAiType = type;
+      document.querySelectorAll('.ai-type-tab').forEach(b => {
+        const active = b === btn;
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+        b.classList.toggle('bg-dark-primary', active);
+        b.classList.toggle('text-dark-on-primary', active);
+        b.classList.toggle('text-dark-on-surface-variant', !active);
+      });
+      const cfg = aiConfig[type];
+      document.getElementById('ai-desc').textContent = cfg.desc;
+      document.getElementById('ai-prompt').placeholder = cfg.placeholder;
+      document.getElementById('ai-generate-label').textContent = cfg.btn;
+      const presetsEl = document.getElementById('ai-presets');
+      presetsEl.innerHTML = cfg.presets.map((p, i) =>
+        `<button type="button" onclick="selectPreset(this)" class="ai-preset rounded-full ${i === 0 ? 'bg-dark-primary text-dark-on-primary' : 'bg-dark-surface-container-high border border-dark-outline text-dark-on-surface'} px-gutter-md py-gutter-xs font-label text-label-sm">${p}</button>`
+      ).join('');
+      document.getElementById('ai-result-card').classList.add('hidden');
+    }
+
+    function selectPreset(btn) {
+      document.querySelectorAll('.ai-preset').forEach(b => {
+        const active = b === btn;
+        b.classList.toggle('bg-dark-primary', active);
+        b.classList.toggle('text-dark-on-primary', active);
+        b.classList.toggle('bg-dark-surface-container-high', !active);
+        b.classList.toggle('border', !active);
+        b.classList.toggle('border-dark-outline', !active);
+        b.classList.toggle('text-dark-on-surface', !active);
+      });
+    }
+
+    function selectDuration(dur, btn) {
+      document.querySelectorAll('.dur-btn').forEach(b => {
+        const active = b === btn;
+        b.classList.toggle('bg-dark-primary', active);
+        b.classList.toggle('text-dark-on-primary', active);
+        b.classList.toggle('bg-dark-surface-container-high', !active);
+        b.classList.toggle('text-dark-on-surface-variant', !active);
+      });
+    }
+
+    function toggleRecording() {
+      recording = !recording;
+      document.getElementById('rec-badge').textContent = recording ? 'GRABANDO' : 'LISTO';
+      document.getElementById('rec-badge').classList.toggle('text-taktak-pink', recording);
+      document.getElementById('rec-label').textContent = recording ? 'Detener' : 'Grabar';
+    }
+
+    function generateAIAsset() {
+      const cfg = aiConfig[activeAiType];
+      const p = document.getElementById('ai-prompt').value.trim() || cfg.placeholder.replace('Ej: ', '');
+      const activePreset = document.querySelector('.ai-preset.bg-dark-primary')?.textContent || cfg.presets[0];
+      document.getElementById('video-caption').value = `${p} ${cfg.tag} #TakTak`;
+      document.getElementById('ai-result-icon').textContent = cfg.icon;
+      document.getElementById('ai-result-title').textContent = activeAiType === 'video' ? 'Video IA generado' : activeAiType === 'photo' ? 'Foto IA generada' : 'Pista musical IA lista';
+      document.getElementById('ai-result-meta').textContent = `${activePreset} · Glenis IA`;
+      document.getElementById('ai-result-card').classList.remove('hidden');
+      const f = document.getElementById('studio-feedback');
+      f.textContent = `${document.getElementById('ai-result-title').textContent} y lista para publicar.`;
+      f.classList.remove('hidden');
+    }
+
+    function publishVideo(e) {
+      e.preventDefault();
+      const f = document.getElementById('studio-feedback');
+      f.textContent = 'Creación publicada en Para ti.';
+      f.classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
