@@ -6,6 +6,7 @@ import LiveChat from './LiveChat';
 import LiveGifts from './LiveGifts';
 import GiftIcon from './GiftIcon';
 import PokerTable from './PokerTable';
+import { IconMic, IconCamera, IconGift, IconHangup, IconEye } from './icons';
 
 // Ventana de una persona en el directo. Es un `<video>` que engancha su stream
 // cuando existe; si la cámara está apagada (o todavía no llegó), se pinta el
@@ -37,7 +38,11 @@ function LiveTile({ peer, stream, isHost, isSelf, local }) {
       <span className="live-tile-name">
         {isHost && <span className="live-tile-host-badge">Anfitrión</span>}
         {label}
-        {peer?.muted && <span className="live-tile-muted" aria-label="Silenciado">🔇</span>}
+        {peer?.muted && (
+          <span className="live-tile-muted" aria-label="Silenciado">
+            <IconMic size={13} muted />
+          </span>
+        )}
       </span>
     </div>
   );
@@ -177,7 +182,7 @@ export default function LiveStage() {
                 EN VIVO
               </span>
               <span className="live-viewers" title="Espectadores">
-                👁 {viewerCount}
+                <IconEye size={13} /> {viewerCount}
               </span>
               {spectate && <span className="live-role">Espectador</span>}
               <span className="voice-mode">
@@ -306,7 +311,7 @@ export default function LiveStage() {
             aria-pressed={muted}
             aria-label={muted ? 'Activar micrófono' : 'Silenciar micrófono'}
           >
-            {muted ? '🔇' : '🎤'}
+            <IconMic size={22} muted={muted} />
           </button>
         )}
         {/* La sala de juegos vive aquí, junto al micrófono. El icono son dos
@@ -332,7 +337,7 @@ export default function LiveStage() {
             aria-pressed={camOff}
             aria-label={camOff ? 'Encender cámara' : 'Apagar cámara'}
           >
-            {camOff ? '📷' : '🎥'}
+            <IconCamera size={22} off={camOff} />
           </button>
         )}
         <button
@@ -342,10 +347,10 @@ export default function LiveStage() {
           aria-pressed={giftsOpen}
           aria-label="Enviar un regalo"
         >
-          🎁
+          <IconGift size={22} />
         </button>
         <button type="button" className="live-ctrl end" onClick={leave} aria-label="Salir del directo">
-          📵
+          <IconHangup size={22} />
         </button>
       </footer>
     </div>

@@ -3175,7 +3175,10 @@
 }
 
 .live-tile-muted {
-  font-size: 0.72rem;
+  display: inline-flex;
+  align-items: center;
+  margin-left: 3px;
+  color: var(--rose, #ff5f8d);
 }
 
 /* Rejilla de invitados. `--live-cols` la fija el componente según cuántos

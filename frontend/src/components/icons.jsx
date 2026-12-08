@@ -198,3 +198,42 @@ export function IconCheck(props) {
     </Svg>
   );
 }
+
+export function IconMic({ muted = false, ...props }) {
+  return (
+    <Svg {...props}>
+      <rect x="9" y="2.6" width="6" height="11" rx="3" />
+      <path d="M5.5 11.2a6.5 6.5 0 0 0 13 0" />
+      <path d="M12 17.7V21" />
+      {muted && <path d="M3.4 3.4 20.6 20.6" />}
+    </Svg>
+  );
+}
+
+export function IconCamera({ off = false, ...props }) {
+  return (
+    <Svg {...props}>
+      <rect x="2.6" y="6.4" width="12.4" height="11.2" rx="2.6" />
+      <path d="M15 11.2l6.4-3.4v8.4L15 12.8" />
+      {off && <path d="M3.4 3.4 20.6 20.6" />}
+    </Svg>
+  );
+}
+
+export function IconHangup(props) {
+  return (
+    <Svg {...props}>
+      <path d="M2.8 10.4c2.6-2.4 5.6-3.6 9.2-3.6s6.6 1.2 9.2 3.6v3.1c0 .8-.7 1.4-1.5 1.2l-3.4-.8c-.6-.1-1-.6-1-1.2v-1.5a11.6 11.6 0 0 0-6.6 0v1.5c0 .6-.4 1.1-1 1.2l-3.4.8c-.8.2-1.5-.4-1.5-1.2Z" />
+    </Svg>
+  );
+}
+
+export function IconCoin(props) {
+  return (
+    <Svg {...props}>
+      <circle cx="12" cy="12" r="8.4" />
+      <path d="M14.6 9.2a3 3 0 0 0-5 2.1c0 3 5 1.6 5 4.6a3 3 0 0 1-5 2.1" />
+      <path d="M12 6.6v10.8" />
+    </Svg>
+  );
+}
