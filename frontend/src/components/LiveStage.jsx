@@ -191,9 +191,13 @@ export default function LiveStage() {
                 <span className="live-badge-dot" aria-hidden="true" />
                 EN VIVO
               </span>
-              <span className="live-viewers" title="Espectadores">
-                <IconEye size={13} /> {viewerCount}
-              </span>
+              {/* Al espectador no se le cuenta cuánta gente mira: con el
+                  distintivo de rol al lado no cabía en el móvil y se cortaba. */}
+              {!spectate && (
+                <span className="live-viewers" title="Espectadores">
+                  <IconEye size={13} /> {viewerCount}
+                </span>
+              )}
               {spectate && <span className="live-role">Espectador</span>}
               <span className="voice-mode">
                 {mode === 'sfu' ? 'grupo' : 'directo'}
