@@ -2109,6 +2109,10 @@ accesos (barra superior, índice del perfil, Actividad, `/?view=wall`) pasan por
 `goTo('wall')` en `App.jsx`, que pone `homeTab='posts'` y abre el feed. Antes existía
 además una vista `wall` suelta y el mismo muro se veía en dos sitios.
 
+La flecha de vuelta es **histórica**: `App.jsx` apila la sala anterior en
+`historyRef` y `goBack(fallback)` devuelve a ella. No hay destinos fijos, así que
+entrar a Administración desde el perfil y volver lleva al perfil, no a Ajustes.
+
 Todas las ventanas llevan flecha de vuelta (`button[aria-label="Volver"]`) en su
 cabecera: perfil, bandeja, Facetak embebido no (es una pestaña de Inicio), TAK Live
 Creator, Explorar, Billetera, Tienda, Actividad, Juegos, Verificación, Salud,
