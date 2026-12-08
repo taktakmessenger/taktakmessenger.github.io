@@ -4,6 +4,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { orderParticipants, guestColumns, stageColumns } from '../lib/liveGrid';
 import LiveChat from './LiveChat';
 import LiveGifts from './LiveGifts';
+import GiftIcon from './GiftIcon';
 import PokerTable from './PokerTable';
 
 // Ventana de una persona en el directo. Es un `<video>` que engancha su stream
@@ -275,7 +276,9 @@ export default function LiveStage() {
             key={flash.at}
             onAnimationEnd={() => setFlash(null)}
           >
-            <span className="live-gift-flash-icon" aria-hidden="true">🎁</span>
+            <span className="live-gift-flash-icon" aria-hidden="true">
+              <GiftIcon gift={{ iconUrl: flash.iconUrl }} size={30} />
+            </span>
             <span>
               <strong>@{flash.from}</strong> envió {flash.giftName}
             </span>

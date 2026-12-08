@@ -27,6 +27,7 @@ import ConnectionBanner from './components/ConnectionBanner';
 import VoiceRoomBar from './components/VoiceRoomBar';
 import VoiceRoomAudio from './components/VoiceRoomAudio';
 import LiveStage from './components/LiveStage';
+import GiftIcon from './components/GiftIcon';
 import Activity from './components/Activity';
 import Explore from './components/Explore';
 import BlockedUsers from './components/BlockedUsers';
@@ -113,7 +114,7 @@ function GiftModal({ video, onClose, onSent, onBuyCoins }) {
               disabled={tooExpensive(g.coinCost)}
               title={tooExpensive(g.coinCost) ? 'No te llegan las monedas' : undefined}
             >
-              <span aria-hidden="true">🎁</span>
+              <GiftIcon gift={g} size={34} />
               <strong>{g.name}</strong>
               <small>{g.coinCost} monedas</small>
             </button>
@@ -535,7 +536,9 @@ function Shell() {
           En WhaTaka no se dibuja: es una tarjeta anclada abajo y ahí choca con
           el compositor del chat y con el teclado del marcador. Ya se ofrece al
           entrar, sobre el feed, así que quien lo quiera activar lo ve igual. */}
-      {user && view !== 'messages' && (
+      {/* En el póker y en WhaTaka no se dibuja: la tarjeta flota abajo y tapaba
+          los botones de la mesa y el compositor del chat. */}
+      {user && view !== 'messages' && view !== 'poker' && (
         <NotificationPrompt user={user} onOpenSettings={() => setView('settings')} />
       )}
     </div>

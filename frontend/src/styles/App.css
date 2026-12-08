@@ -6783,7 +6783,9 @@
    informativo y no un control, no captura toques (pointer-events: none). */
 .connection-banner {
   position: fixed;
-  top: calc(env(safe-area-inset-top, 0px) + 10px);
+  /* Debajo de la cabecera: en 10px tapaba el título de la sala (POKERTAK,
+     Perfil…) y no se leía qué pantalla estabas viendo. */
+  top: calc(env(safe-area-inset-top, 0px) + 62px);
   left: 50%;
   transform: translateX(-50%);
   z-index: 70;
@@ -9164,4 +9166,61 @@
 .profile-section-btn:focus-visible {
   outline: 2px solid var(--turquoise);
   outline-offset: 2px;
+}
+
+/* Iconos de regalo: vienen del catálogo del servidor (/gifts/*.svg). */
+.gift-icon {
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
+}
+
+.gift-icon-fallback {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+/* Panel de regalos del directo: rejilla de cuatro, con scroll, para que los
+   catorce regalos del catálogo entren sin empujar el botón de enviar. */
+.live-gifts-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.live-gifts-head > strong {
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+  color: var(--text);
+}
+
+.live-gifts-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.45rem;
+  max-height: 38vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 2px;
+}
+
+.live-gift-btn {
+  min-width: 0;
+  gap: 0.25rem;
+  padding: 0.5rem 0.3rem;
+  border-radius: var(--radius-md);
+}
+
+.live-gift-btn strong {
+  font-size: 0.68rem;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.live-gift-btn small {
+  font-size: 0.66rem;
+  color: var(--turquoise);
+  font-weight: 700;
 }

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Cohete">
+  <defs>
+    <linearGradient id="rk" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E9F1FF"/><stop offset="1" stop-color="#9DB4D6"/>
+    </linearGradient>
+    <linearGradient id="fl" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD166"/><stop offset="1" stop-color="#FF2A85"/>
+    </linearGradient>
+  </defs>
+  <path d="M32 6c7 6 11 15 11 24l-4 9H25l-4-9c0-9 4-18 11-24Z" fill="url(#rk)"/>
+  <circle cx="32" cy="25" r="5" fill="#00F5D4"/>
+  <circle cx="32" cy="25" r="2.4" fill="#0B3B36"/>
+  <path d="M25 39l-7 6 2-11M39 39l7 6-2-11" fill="#FF2A85" opacity=".9"/>
+  <path d="M28 40c1 6 2.5 10 4 13 1.5-3 3-7 4-13H28Z" fill="url(#fl)"/>
+</svg>

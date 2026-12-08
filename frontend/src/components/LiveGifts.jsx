@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import api from '../api/client';
 import { useSocket } from '../contexts/SocketContext';
+import GiftIcon from './GiftIcon';
 
 // Botones de regalo del directo, al estilo de TikTok. El catálogo y el precio
 // vienen del servidor (nunca del cliente); aquí solo se eligen. El cobro va por
@@ -60,11 +61,14 @@ export default function LiveGifts({ room, recipientId, onSent }) {
 
   return (
     <div className="live-gifts" aria-label="Regalos del directo">
-      {coins != null && (
-        <p className="live-gifts-balance">
-          🪙 <strong>{coins}</strong>
-        </p>
-      )}
+      <div className="live-gifts-head">
+        <strong>Regalos</strong>
+        {coins != null && (
+          <span className="live-gifts-balance">
+            🪙 <strong>{coins}</strong>
+          </span>
+        )}
+      </div>
 
       {error && <p className="live-chat-error" role="alert">{error}</p>}
       {notice && <p className="live-gifts-notice" role="status">{notice}</p>}
@@ -79,7 +83,7 @@ export default function LiveGifts({ room, recipientId, onSent }) {
             disabled={tooExpensive(g.coinCost)}
             title={tooExpensive(g.coinCost) ? 'No te llegan las monedas' : `${g.name} · ${g.coinCost} monedas`}
           >
-            <span aria-hidden="true">🎁</span>
+            <GiftIcon gift={g} size={30} />
             <strong>{g.name}</strong>
             <small>{g.coinCost}</small>
           </button>

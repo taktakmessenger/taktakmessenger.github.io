@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Corona">
+  <defs>
+    <linearGradient id="cr" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFE58A"/><stop offset="1" stop-color="#E0A012"/>
+    </linearGradient>
+  </defs>
+  <path d="M12 24l8 10 12-16 12 16 8-10 3 26H9l3-26Z" fill="url(#cr)" stroke="#B57A0A" stroke-width="1.6" stroke-linejoin="round"/>
+  <circle cx="32" cy="16" r="3" fill="#FF2A85"/>
+  <circle cx="12" cy="23" r="2.4" fill="#00F5D4"/>
+  <circle cx="52" cy="23" r="2.4" fill="#00F5D4"/>
+  <path d="M14 44h36" stroke="#B57A0A" stroke-width="1.6" opacity=".6"/>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="León">
+  <defs>
+    <linearGradient id="mn" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFB347"/><stop offset="1" stop-color="#D97706"/>
+    </linearGradient>
+  </defs>
+  <circle cx="32" cy="32" r="21" fill="url(#mn)"/>
+  <path d="M32 12c4 2 6 5 6 9M50 24c1 4 0 7-2 10M14 24c-1 4 0 7 2 10" stroke="#B45309" stroke-width="2" opacity=".5"/>
+  <circle cx="32" cy="34" r="13" fill="#FFD9A0"/>
+  <circle cx="27" cy="31" r="2.1" fill="#4A2A05"/>
+  <circle cx="37" cy="31" r="2.1" fill="#4A2A05"/>
+  <path d="M32 36l-2.4 2.6h4.8L32 36Z" fill="#8B4A0B"/>
+  <path d="M32 39v2.4M32 41.4c-1.6 1.8-4 1.8-5.4.6M32 41.4c1.6 1.8 4 1.8 5.4.6" stroke="#8B4A0B" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+</svg>
