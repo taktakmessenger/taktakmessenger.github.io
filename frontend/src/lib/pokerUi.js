@@ -27,9 +27,13 @@ export function seatLayout(count) {
   for (let i = 0; i < seats; i += 1) {
     // Se empieza abajo (90°) y se avanza en el sentido del reloj.
     const angle = (90 + (360 / seats) * i) * (Math.PI / 180);
+    // El recuadro se centra en el punto, así que el borde queda a media anchura
+    // del asiento; con cuatro jugadores los dos laterales caían sobre el filo
+    // del tapete y la mitad del recuadro (el nombre y el REPARTIDOR) se salía de
+    // la pantalla. Se acota el centro a la franja donde el asiento entero cabe.
     positions.push({
-      x: 50 + rx * Math.cos(angle),
-      y: cy + ry * Math.sin(angle),
+      x: Math.min(87.5, Math.max(12.5, 50 + rx * Math.cos(angle))),
+      y: Math.min(88, Math.max(12, cy + ry * Math.sin(angle))),
     });
   }
   return positions;

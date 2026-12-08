@@ -2118,3 +2118,13 @@ cabecera: perfil, bandeja, Facetak embebido no (es una pestaña de Inicio), TAK 
 Creator, Explorar, Billetera, Tienda, Actividad, Juegos, Verificación, Salud,
 Bloqueados, Ajustes, Administración y Subir. El índice de secciones del perfil
 (`.profile-sections` en `Profile.jsx`) es la lista completa de pantallas.
+
+## Regalos: catálogo y diseño
+
+El catálogo vive en `backend/src/services/giftService.js` (`DEFAULT_GIFTS`) y se
+siembra al arrancar con `$setOnInsert`, así que añadir un regalo es añadir una
+entrada ahí y su SVG en `frontend/public/gifts/`. El precio lo manda el servidor.
+
+Los iconos son SVG propios en la paleta de la marca (cian, rosa, violeta, oro).
+`GiftIcon` pinta `iconUrl` y cae al emoji si el archivo falta, para que el panel
+nunca quede con huecos.
