@@ -8,7 +8,7 @@ import { IconCoin } from './icons';
 // vienen del servidor (nunca del cliente); aquí solo se eligen. El cobro va por
 // el endpoint del monedero y la animación por el socket, que es lo que ven los
 // demás espectadores.
-export default function LiveGifts({ room, recipientId, onSent }) {
+export default function LiveGifts({ room, recipientId, onSent, selfGift = false }) {
   const { emit } = useSocket();
   const [gifts, setGifts] = useState([]);
   const [coins, setCoins] = useState(null);
@@ -29,7 +29,9 @@ export default function LiveGifts({ room, recipientId, onSent }) {
   }, []);
 
   async function send() {
-    if (!selected || !recipientId) return;
+    // En tu propio directo el servidor rechaza el regalo; mejor no dejar que el
+    // botón parezca que va a hacer algo.
+    if (!selected || !recipientId || selfGift) return;
     const gift = gifts.find((g) => g._id === selected);
     setBusy(true);
     setError('');
@@ -71,6 +73,11 @@ export default function LiveGifts({ room, recipientId, onSent }) {
         )}
       </div>
 
+      {selfGift && (
+        <p className="live-gifts-note">
+          Estás en tu propio directo: los regalos te llegan de los demás.
+        </p>
+      )}
       {error && <p className="live-chat-error" role="alert">{error}</p>}
       {notice && <p className="live-gifts-notice" role="status">{notice}</p>}
 
@@ -95,7 +102,7 @@ export default function LiveGifts({ room, recipientId, onSent }) {
         type="button"
         className="btn-primary live-gifts-send"
         onClick={send}
-        disabled={busy || !selected}
+        disabled={busy || !selected || selfGift}
       >
         {busy ? 'Enviando…' : 'Enviar regalo'}
       </button>

@@ -9233,3 +9233,10 @@
   color: var(--turquoise);
   font-weight: 700;
 }
+
+.live-gifts-note {
+  margin: 0.35rem 0 0;
+  font-size: 0.76rem;
+  color: var(--muted);
+  text-align: center;
+}

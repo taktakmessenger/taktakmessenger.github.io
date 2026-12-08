@@ -309,7 +309,9 @@ export default function LiveStage() {
 
         {/* Botones de regalo. El cobro va por el monedero y la animación por el
             socket; el receptor es el anfitrión del directo. */}
-        {giftsOpen && <LiveGifts room={room.room} recipientId={hostId} />}
+        {giftsOpen && (
+          <LiveGifts room={room.room} recipientId={hostId} selfGift={hostIsSelf} />
+        )}
       </div>
 
       <footer className="live-stage-controls">
