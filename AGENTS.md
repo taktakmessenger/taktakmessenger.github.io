@@ -2128,3 +2128,18 @@ entrada ahí y su SVG en `frontend/public/gifts/`. El precio lo manda el servido
 Los iconos son SVG propios en la paleta de la marca (cian, rosa, violeta, oro).
 `GiftIcon` pinta `iconUrl` y cae al emoji si el archivo falta, para que el panel
 nunca quede con huecos.
+
+## Directo (TAK Live Creator)
+
+La sala es `LiveStage.jsx` y se abre desde un creator (`Squads.jsx`): "Entrar al
+directo" pide cámara y micro; "Ver como espectador" entra sin permisos. En Render
+el SFU está apagado (`SFU_ENABLED=false`, no hay UDP), así que el vídeo va en
+malla entre navegadores.
+
+Los controles y las herramientas de la cabecera son SVG (`components/icons.jsx`),
+no emoji: en equipos sin fuente de emoji salían cuadros vacíos. Si añades un
+botón ahí, usa un icono del mismo juego.
+
+Comprobación rápida de la sala sin cuentas reales: crear un creator público con
+`POST /api/squads` y entrar con dos sesiones (anfitrión y espectador) para ver
+los dos asientos y probar el envío de regalos.
