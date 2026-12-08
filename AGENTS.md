@@ -1558,6 +1558,24 @@ Esto no se detectó durante mucho tiempo porque los vídeos de prueba eran
 archivos falsos de un byte: sin un vídeo real, el reproductor fallaba igual con
 CSP y sin ella y la causa quedaba tapada.
 
+## POKERTAK: la mesa es una sala de caras
+
+La mesa reutiliza la sala de voz del creator (`useVoiceRoom`) y pinta la cara de
+cada jugador con `localStreamRef` (la tuya) y `remoteVideoStreamsRef` (las de los
+demás). Consecuencia práctica: **si la sala se abrió sin cámara, la mesa no
+tiene nada que enseñar**. Por eso:
+
+- `enableCamera()` (en `VoiceRoomContext`) pide la cámara si la sala se abrió
+  solo con micrófono, la añade al stream local y la publica: productor nuevo en
+  SFU y `addTrack` + oferta de renegociación en la malla. `toggleCamera()` no
+  sirve para esto, porque solo enciende una pista que ya existe.
+- La mesa llama a `enableCamera()` una vez al abrirse si la cámara estaba
+  apagada, y la cabecera lleva micro y cámara de 44 px con el estado en rojo.
+- La fase y el bote salieron de la cabecera: ya están en el tapete y en el pie,
+  y el hueco es justo el que necesitan los dos botones en un móvil de 390 px.
+- La mesa de prácticas no abre sala de voz ni pide permisos: no lleva estos
+  botones.
+
 ## Despliegue (Docker y Render)
 
 Las imagenes de `backend/` y `frontend/` construyen y arrancan. Trampas que ya
