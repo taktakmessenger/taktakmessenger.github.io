@@ -181,3 +181,20 @@ export function IconEyeOff(props) {
     </Svg>
   );
 }
+
+export function IconGear(props) {
+  return (
+    <Svg {...props}>
+      <circle cx="12" cy="12" r="3.2" />
+      <path d="M19.4 13.6a7.8 7.8 0 0 0 0-3.2l2-1.5-2-3.4-2.3 1a7.7 7.7 0 0 0-2.8-1.6L13.9 2h-3.8l-.4 2.9a7.7 7.7 0 0 0-2.8 1.6l-2.3-1-2 3.4 2 1.5a7.8 7.8 0 0 0 0 3.2l-2 1.5 2 3.4 2.3-1a7.7 7.7 0 0 0 2.8 1.6l.4 2.9h3.8l.4-2.9a7.7 7.7 0 0 0 2.8-1.6l2.3 1 2-3.4z" />
+    </Svg>
+  );
+}
+
+export function IconCheck(props) {
+  return (
+    <Svg {...props}>
+      <path d="M4.5 12.8 9.4 17.7 19.5 6.6" />
+    </Svg>
+  );
+}

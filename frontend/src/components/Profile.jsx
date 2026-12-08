@@ -6,6 +6,18 @@ import { exportVideo as downloadExport } from '../lib/download';
 import { formatCount } from '../lib/format';
 import EditVideoDialog from './EditVideoDialog';
 import ConfirmDialog from './ConfirmDialog';
+import {
+  IconBag,
+  IconCheck,
+  IconEye,
+  IconEyeOff,
+  IconGear,
+  IconGift,
+  IconGrid,
+  IconHeart,
+  IconUser,
+  IconUsers,
+} from './icons';
 
 // Rejilla de vídeos del perfil, como en TikTok: miniaturas verticales en tres
 // columnas. Al tocar una se abre el vídeo a pantalla completa, en el mismo
@@ -174,6 +186,22 @@ function ProfilePlayer({ videos, startId, onClose, onExport, onReprocess, onEdit
     </div>
   );
 }
+
+const SECTIONS = [
+  { view: 'wall', label: 'Facetak', Icon: IconGrid },
+  { view: 'squads', label: 'TAK Live Creator', Icon: IconUsers },
+  { view: 'explore', label: 'Explorar', Icon: IconEye },
+  { view: 'wallet', label: 'Billetera', Icon: IconBag },
+  { view: 'tienda', label: 'Tienda TTC', Icon: IconGift },
+  { view: 'activity', label: 'Actividad', Icon: IconHeart },
+  { view: 'messages', label: 'Bandeja', Icon: IconUser },
+  { view: 'poker', label: 'Juegos', Icon: IconCheck },
+  { view: 'verification', label: 'Verificación', Icon: IconCheck },
+  { view: 'health', label: 'Salud de la cuenta', Icon: IconHeart },
+  { view: 'blocked', label: 'Bloqueados', Icon: IconEyeOff },
+  { view: 'settings', label: 'Ajustes', Icon: IconGear },
+  { view: 'admin', label: 'Administración', Icon: IconGear },
+];
 
 export default function Profile({ onNavigate }) {
   const { user, setUser } = useAuth();
@@ -346,6 +374,22 @@ export default function Profile({ onNavigate }) {
           <span className="amount">{user.stats?.totalLikes ?? 0}</span>
         </div>
       </div>
+
+      <nav className="profile-sections" aria-label="Secciones de TakTak">
+        {SECTIONS.filter((s) => s.view !== 'admin' || user.role === 'admin').map(
+          ({ view, label, Icon }) => (
+            <button
+              key={view}
+              type="button"
+              className="profile-section-btn"
+              onClick={() => onNavigate?.(view)}
+            >
+              <Icon size={18} />
+              <span>{label}</span>
+            </button>
+          ),
+        )}
+      </nav>
 
       <form className="profile-form" onSubmit={save}>
         <h3>Editar perfil</h3>
