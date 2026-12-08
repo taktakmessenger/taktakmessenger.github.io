@@ -24,6 +24,7 @@ import GroupCallOverlay from './components/GroupCallOverlay';
 import Settings from './components/Settings';
 import NotificationPrompt from './components/NotificationPrompt';
 import ConnectionBanner from './components/ConnectionBanner';
+import ServerWakeGate from './components/ServerWakeGate';
 import VoiceRoomBar from './components/VoiceRoomBar';
 import VoiceRoomAudio from './components/VoiceRoomAudio';
 import LiveStage from './components/LiveStage';
@@ -459,6 +460,7 @@ function Shell() {
   }
 
   return (
+    <ServerWakeGate>
     <div className={`app ${view === 'feed' ? 'app-feed' : ''}`}>
       <main className="main-content">{renderView()}</main>
 
@@ -552,6 +554,7 @@ function Shell() {
         <NotificationPrompt user={user} onOpenSettings={() => setView('settings')} />
       )}
     </div>
+    </ServerWakeGate>
   );
 }
 

@@ -12,7 +12,7 @@ export const NOT_JSON_MESSAGE =
   'No se pudo conectar con el servicio de TAK TAK. Comprueba tu conexión e inténtalo de nuevo.';
 
 export const NO_RESPONSE_MESSAGE =
-  'No hay conexión con el servidor de TAK TAK. Comprueba tu red e inténtalo de nuevo.';
+  'No hay conexión con el servidor de TAK TAK. Comprueba tu red e inténtalo de nuevo. Si acabas de abrir la app, el servidor puede estar arrancando: espera un momento.';
 
 export function isJsonResponse(response) {
   const contentType = response?.headers?.['content-type'] || '';

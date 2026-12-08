@@ -9346,3 +9346,61 @@
 .wallet-pay-btn svg {
   vertical-align: -0.18em;
 }
+
+/* ------------------------------------------------------------------
+   Espera al arranque del servidor (plan gratuito de Render)
+   ------------------------------------------------------------------ */
+/* El servicio gratuito se duerme a los 15 min sin tráfico y tarda hasta un
+   minuto en volver. Esta pantalla ocupa la app solo mientras arranca, para que
+   el usuario no vea un error de red por algo que se arregla esperando. */
+.wake-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: var(--bg);
+}
+
+.wake-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  max-width: 20rem;
+  text-align: center;
+}
+
+.wake-spinner {
+  width: 34px;
+  height: 34px;
+  margin-bottom: 0.4rem;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent, #6d4aff);
+  border-radius: 50%;
+  animation: wake-spin 0.9s linear infinite;
+}
+
+@keyframes wake-spin {
+  to { transform: rotate(360deg); }
+}
+
+.wake-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.wake-text {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wake-spinner { animation-duration: 2.4s; }
+}
