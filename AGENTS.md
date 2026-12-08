@@ -92,6 +92,22 @@ docker exec taktak-mongo mongosh --quiet --eval 'rs.initiate({_id:"rs0",members:
 
 ## Reglas importantes
 
+- **Nada de emoji como icono de interfaz.** Todo icono sale de
+  `frontend/src/components/icons.jsx` (SVG con `stroke="currentColor"`). El
+  emoji lo dibuja cada sistema a su manera y en los equipos sin fuente de emoji
+  aparece un cuadro vacío: pasaba en la barra superior, en TAK Creators, en los
+  avisos de actividad, en el vestíbulo del póker y en el directo. El texto que
+  escribe la gente sí puede llevarlos.
+- **44 px de área táctil como mínimo.** La app se usa con el dedo en un móvil de
+  390 px. Los botones base (`.btn-primary`, `.btn-ghost`, …) llevan
+  `min-height: 44px` y los que solo tienen icono, `min-width: 44px`. Si algo se
+  tiene que ver pequeño (el "+" de seguir del reel mide 20 px), se agranda el
+  área con un `::after` en vez de agrandar el dibujo.
+- **Enlace compartible de un creator:** `/?creator=<slug>` abre TAK Creators y
+  entra directo en ese creator (el botón de compartir del directo lo genera).
+  Si añades otra pantalla enlazable, hazlo por `?view=` o `?<algo>=` en
+  `App.jsx`, que ya lee esos parámetros una sola vez al arrancar.
+
 - **Toda ruta nueva debe montarse en `app.js`.** Cuatro módulos completos
   (`feed`, `analytics`, `gifts`, `sounds`) vivieron meses con tests en verde y
   respondiendo 404, porque `app.js` no los registraba. Si añades un fichero a
