@@ -1558,6 +1558,16 @@ Esto no se detectó durante mucho tiempo porque los vídeos de prueba eran
 archivos falsos de un byte: sin un vídeo real, el reproductor fallaba igual con
 CSP y sin ella y la causa quedaba tapada.
 
+## Un icono sin importar deja la pantalla en blanco
+
+Vite no avisa de un identificador libre: `<IconCoin />` sin importar compila y el
+fallo aparece en el móvil al abrir esa pantalla ("IconCoin is not defined" y la
+pantalla entera en blanco, que es como se rompió la mesa de POKERTAK una vez).
+`npm test` incluye `test/icons-imported.test.js`, que recorre los componentes y
+comprueba que cada `<IconX>` está importado y que existe en `icons.jsx`. Antes de
+tocar iconos, ejecuta `node --test test/icons-imported.test.js` y, después de
+desplegar, abre la pantalla tocada: el build en verde no prueba nada.
+
 ## POKERTAK: la mesa es una sala de caras
 
 La mesa reutiliza la sala de voz del creator (`useVoiceRoom`) y pinta la cara de
