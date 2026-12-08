@@ -3096,8 +3096,8 @@
 }
 
 .live-stage-min {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   flex-shrink: 0;
   border-radius: 50%;
   border: 1px solid var(--border-strong);
@@ -3410,6 +3410,7 @@
 .live-chat-form input {
   flex: 1;
   min-width: 0;
+  min-height: 44px;
   padding: 0.55rem 0.8rem;
   border-radius: 999px;
   border: 1px solid var(--border-strong);
@@ -3424,6 +3425,7 @@
 }
 
 .live-chat-send {
+  min-height: 44px;
   padding: 0 0.9rem;
   border-radius: 999px;
   border: none;

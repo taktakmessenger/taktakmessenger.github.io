@@ -149,6 +149,12 @@ select:focus {
   transition: transform 0.12s ease, box-shadow 0.2s ease, background 0.2s ease, opacity 0.15s ease;
 }
 
+.btn-ghost {
+  /* Un botón que solo lleva una flecha mide lo que el icono: se le da el ancho
+     mínimo táctil para que se acierte con el dedo. */
+  min-width: 44px;
+}
+
 .btn-primary {
   color: #fff;
   background: linear-gradient(135deg, var(--pink), var(--primary));

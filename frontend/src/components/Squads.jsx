@@ -31,8 +31,11 @@ export default function Squads({ onBack, initialSlug }) {
   // la lista está cargada. Solo una vez, para no reabrirla si el usuario cierra.
   useEffect(() => {
     if (!initialSlug || active || !squads.length) return;
-    const target = squads.find((s) => s.slug === initialSlug);
-    if (target) setActive(target);
+    if (!squads.some((s) => s.slug === initialSlug)) return;
+    // Se abre igual que al pulsar la tarjeta: el detalle lo sirve el feed del
+    // creator, no la lista (`active` lleva `{ squad, members }`).
+    openFeed(initialSlug);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialSlug, squads, active]);
 
   async function create(e) {
