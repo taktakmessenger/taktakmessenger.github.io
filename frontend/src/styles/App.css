@@ -3022,6 +3022,19 @@
   align-items: center;
   gap: 0.4rem;
   margin-top: 0.15rem;
+  /* Sin esto la fila de estado (EN VIVO, espectadores, Espectador, modo) se
+     salía del chip y se dibujaba debajo de los botones de la cabecera. */
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* En móvil estrecho el modo ("directo"/"grupo") es lo que menos aporta: se
+   oculta para que quepan la insignia EN VIVO, los espectadores y el rol. */
+@media (max-width: 430px) {
+  .voice-mode {
+    display: none;
+  }
 }
 
 /* Cuántos espectadores están mirando. */
