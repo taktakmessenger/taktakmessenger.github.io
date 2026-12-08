@@ -12,7 +12,7 @@ import {
   ownSeat,
   actionLabel,
 } from '../lib/pokerUi';
-import { IconMic, IconCamera } from './icons';
+import { IconMic, IconCamera, IconCoin } from './icons';
 import PokerTakLogo from './PokerTakLogo';
 import AsistakLogo from './AsistakLogo';
 import LiveChat from './LiveChat';
