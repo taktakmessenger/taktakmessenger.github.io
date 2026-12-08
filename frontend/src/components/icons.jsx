@@ -310,6 +310,14 @@ export function IconPhone(props) {
   );
 }
 
+export function IconClip(props) {
+  return (
+    <Svg {...props}>
+      <path d="M16.4 7.6 9.8 14.2a2.6 2.6 0 0 0 3.7 3.7l6.9-6.9a4.6 4.6 0 0 0-6.5-6.5L6.3 11.1a6.6 6.6 0 0 0 9.3 9.3l5-5" />
+    </Svg>
+  );
+}
+
 export function IconGlobe(props) {
   return (
     <Svg {...props}>

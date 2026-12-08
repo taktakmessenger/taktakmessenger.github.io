@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import api from '../api/client';
 import { formatCoins } from '../lib/pokerUi';
+import { IconCoin } from './icons';
 
 // Torneos programados de POKERTAK, para quien llega a la mesa sin asiento.
 //
@@ -66,10 +67,15 @@ export default function TournamentPanel({ slug }) {
             <span className="ptak-tourney-when">{formatWhen(e.scheduledAt)}</span>
           </header>
           <p className="ptak-tourney-meta">
-            Entrada 🪙 {formatCoins(e.entryCost)} · {e.seatsTaken}/{e.maxPlayers} inscritos
+            Entrada <IconCoin size={13} /> {formatCoins(e.entryCost)} · {e.seatsTaken}/{e.maxPlayers} inscritos
           </p>
           <p className="ptak-tourney-prizes">
-            Premios: {(e.projectedPlaces || []).map((p) => `${p.place}º 🪙 ${formatCoins(p.amount)}`).join(' · ')}
+            Premios: {(e.projectedPlaces || []).map((p, i) => (
+              <span key={p.place} className="ptak-prize">
+                {i > 0 ? ' · ' : ''}
+                {p.place}º <IconCoin size={12} /> {formatCoins(p.amount)}
+              </span>
+            ))}
           </p>
           <button
             type="button"
@@ -77,7 +83,7 @@ export default function TournamentPanel({ slug }) {
             disabled={busyId === e.id || e.seatsFree <= 0}
             onClick={() => join(e.id)}
           >
-            {e.seatsFree <= 0 ? 'Torneo lleno' : `Inscribirme por 🪙 ${formatCoins(e.entryCost)}`}
+            {e.seatsFree <= 0 ? 'Torneo lleno' : <><IconCoin size={15} /> Inscribirme por {formatCoins(e.entryCost)}</>}
           </button>
         </article>
       ))}

@@ -116,7 +116,7 @@ function FacebookButton({ appId, onToken, disabled }) {
   if (!appId) return null;
   return (
     <button type="button" className="btn-provider" onClick={handleClick} disabled={disabled || !ready}>
-      <span aria-hidden="true">📘</span> Continuar con Facebook
+      Continuar con Facebook
     </button>
   );
 }

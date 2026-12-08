@@ -120,7 +120,7 @@ function Seat({ player, position, isTurn, isSelf, isWinner, face, isButton, seat
       </div>
       <div className="ptak-seat-info">
         <strong>{isSelf ? 'Tú' : `@${player.username}`}</strong>
-        <span className="ptak-seat-stack">🪙 {formatCoins(player.stack)}</span>
+        <span className="ptak-seat-stack"><IconCoin size={12} /> {formatCoins(player.stack)}</span>
         {player.bet > 0 && <span className="ptak-seat-bet">Apostado {formatCoins(player.bet)}</span>}
         {player.handLabel && <span className="ptak-seat-hand">{player.handLabel}</span>}
       </div>
@@ -392,7 +392,7 @@ export default function PokerTable({ slug, onClose, practice = false }) {
               encenderlas (o callarse) sin salir de la partida. El bote y la fase
               viven en el centro del tapete y en el pie, así que la cabecera se
               queda para lo que no está en ningún otro sitio. */}
-          {voiceRoomInfo && !practice && (
+          {!practice && (
             <>
               <button
                 type="button"
@@ -472,7 +472,7 @@ export default function PokerTable({ slug, onClose, practice = false }) {
               dato que todos miran, así que va donde se miran las cartas. */}
           {state && state.pot > 0 && (
             <span className="ptak-center-pot" aria-label={`Bote ${formatCoins(state.pot)}`}>
-              🪙 {formatCoins(state.pot)}
+              <IconCoin size={14} /> {formatCoins(state.pot)}
             </span>
           )}
           <div className="ptak-board">
@@ -691,7 +691,7 @@ function SitButtons({ emit, slug, state, busy, setBusy, setError }) {
         ))}
       </div>
       <div className="ptak-buyin-custom">
-        <label htmlFor="ptak-buyin-range">Entrada: 🪙 {formatCoins(amount)}</label>
+        <label htmlFor="ptak-buyin-range">Entrada: <IconCoin size={13} /> {formatCoins(amount)}</label>
         <input
           id="ptak-buyin-range"
           type="range"

@@ -9323,3 +9323,26 @@
   color: var(--muted);
   text-align: center;
 }
+
+/* ------------------------------------------------------------------
+   Iconos dentro de una línea de texto
+   ------------------------------------------------------------------ */
+/* Un icono SVG que acompaña a un texto (títulos, etiquetas, botones) se centra
+   con la línea en vez de quedar colgando de la línea base. Se usa en los sitios
+   donde antes había un emoji: los emoji cambian de forma según el sistema y en
+   algunos Android salían como cuadros vacíos. */
+.h-ico,
+.ptak-seat-stack,
+.ptak-center-pot,
+.ptak-prize {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.btn-primary svg,
+.btn-secondary svg,
+.btn-ghost svg,
+.wallet-pay-btn svg {
+  vertical-align: -0.18em;
+}

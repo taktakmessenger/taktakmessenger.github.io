@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import api from '../api/client';
 import { mediaErrorMessage } from '../lib/mediaErrors';
+import { IconCamera } from './icons';
 
 const FILTERS = [
   { id: 'none', label: 'Normal' },
@@ -392,7 +393,7 @@ function UploadForm({
             onStartCamera();
           }}
         >
-          🎥 Grabar con cámara
+          <IconCamera size={16} /> Grabar con cámara
         </button>
       </div>
 

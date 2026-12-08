@@ -373,8 +373,27 @@ export function VoiceRoomProvider({ children }) {
   // donde la cámara nunca se pidió, no había nada que activar y la mesa de
   // POKERTAK se quedaba sin caras. Aquí se pide la cámara y se publica.
   const enableCamera = useCallback(async () => {
-    const stream = localStreamRef.current;
-    if (!stream) return false;
+    let stream = localStreamRef.current;
+    // Sin sala abierta no hay stream que encender. La mesa de POKERTAK tiene que
+    // enseñar tu cara igual, así que se pide solo la cámara y se guarda como
+    // stream local: si luego se abre la sala, `join` pide el suyo con audio y
+    // este se descarta.
+    if (!stream) {
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } },
+        });
+      } catch {
+        setError('Sin cámara: revisa el permiso del navegador');
+        setTimeout(() => setError(''), 4000);
+        return false;
+      }
+      localStreamRef.current = stream;
+      camOffRef.current = false;
+      setCamOff(false);
+      setStreamTick((n) => n + 1);
+      return true;
+    }
     const current = stream.getVideoTracks()[0];
     if (current) {
       if (!current.enabled) {

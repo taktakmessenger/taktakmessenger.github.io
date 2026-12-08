@@ -88,11 +88,15 @@ export default function PokerLobby({ onBack }) {
                   </span>
                 </div>
                 <p className="ptak-tourney-meta">
-                  Entrada 🪙 {formatCoins(e.entryCost)} · {e.seatsTaken}/{e.maxPlayers} inscritos
+                  Entrada <IconCoin size={13} /> {formatCoins(e.entryCost)} · {e.seatsTaken}/{e.maxPlayers} inscritos
                 </p>
                 <p className="ptak-tourney-prizes">
-                  Premios: {(e.projectedPlaces || [])
-                    .map((p) => `${p.place}º 🪙 ${formatCoins(p.amount)}`).join(' · ')}
+                  Premios: {(e.projectedPlaces || []).map((p, i) => (
+                    <span key={p.place} className="ptak-prize">
+                      {i > 0 ? ' · ' : ''}
+                      {p.place}º <IconCoin size={12} /> {formatCoins(p.amount)}
+                    </span>
+                  ))}
                 </p>
               </li>
             ))}

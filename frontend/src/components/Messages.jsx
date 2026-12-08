@@ -16,6 +16,7 @@ import VoiceTranscript from './VoiceTranscript';
 import Dialer from './Dialer';
 import VoiceRecorder from './VoiceRecorder';
 import WhaTakaEmblem from './WhaTakaEmblem';
+import { IconCamera, IconPhone, IconMic, IconClip } from './icons';
 
 function initials(person) {
   const name = person?.displayName || person?.username || '?';
@@ -637,7 +638,7 @@ function Thread({ conversationId, onBack, onCall }) {
                 {showDay && <div className="day-sep"><span>{dayLabel(m.createdAt)}</span></div>}
                 <div className={`bubble-row ${mine ? 'mine' : 'theirs'}`}>
                   <div className="bubble call-bubble">
-                    <span aria-hidden="true">{m.call?.kind === 'video' ? '🎥' : '📞'}</span>
+                    <span aria-hidden="true">{m.call?.kind === 'video' ? <IconCamera size={18} /> : <IconPhone size={18} />}</span>
                     <span>{callLabel(m.call)}</span>
                     <small className="bubble-time">{clock(m.createdAt)}</small>
                   </div>
@@ -747,7 +748,11 @@ function Thread({ conversationId, onBack, onCall }) {
               <img src={attachment.url} alt="" className="preview-thumb" />
             ) : (
               <span className="preview-icon" aria-hidden="true">
-                {attachment.kind === 'video' ? '🎥' : attachment.kind === 'audio' ? '🎤' : '📎'}
+                {attachment.kind === 'video'
+                  ? <IconCamera size={20} />
+                  : attachment.kind === 'audio'
+                    ? <IconMic size={20} />
+                    : <IconClip size={20} />}
               </span>
             )}
             <span className="preview-name">{attachment.name}</span>

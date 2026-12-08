@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import api from '../api/client';
 import { useAuth } from '../contexts/AuthContext';
 import Marketak from './Marketak';
-import { IconBag } from './icons';
+import { IconBag, IconCamera } from './icons';
 
 function initials(person) {
   const name = person?.displayName || person?.username || '?';
@@ -127,7 +127,7 @@ function Composer({ onPublished }) {
           onClick={() => fileInputRef.current?.click()}
           disabled={uploading}
         >
-          {uploading ? 'Subiendo…' : '📷 Foto o vídeo'}
+          {uploading ? 'Subiendo…' : <><IconCamera size={16} /> Foto o vídeo</>}
         </button>
         <button type="submit" className="btn-primary" disabled={sending || uploading}>
           {sending ? 'Publicando…' : 'Publicar'}

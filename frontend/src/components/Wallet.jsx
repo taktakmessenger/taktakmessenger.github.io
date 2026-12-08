@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import api from '../api/client';
+import { IconCoin, IconGift } from './icons';
 
 // Los retiros son solo a billetera cripto (USDT). El servidor manda cuáles
 // están disponibles; hoy la única vía es `crypto`.
@@ -228,13 +229,13 @@ export default function Wallet({ onBack, onNavigate }) {
 
       <div className="wallet-actions">
         <button type="button" className="btn-primary" onClick={() => onNavigate?.('tienda')}>
-          🪙 Comprar monedas
+          <IconCoin size={16} /> Comprar monedas
         </button>
         <button type="button" className="btn-secondary" onClick={() => setShowGift(true)}>
-          🎁 Enviar regalo
+          <IconGift size={16} /> Enviar regalo
         </button>
         <button type="button" className="btn-secondary" onClick={() => setShowWithdraw(true)}>
-          💸 Retirar Diamantes
+          <IconCoin size={16} /> Retirar Diamantes
         </button>
       </div>
 
@@ -350,17 +351,9 @@ export default function Wallet({ onBack, onNavigate }) {
             {transactions.map((tx) => (
               <li key={tx._id} className={`transaction ${tx.type}`}>
                 <span>
-                  {tx.type === 'gift'
-                    ? '🎁'
-                    : tx.type === 'gift_bonus'
-                      ? '🎀'
-                      : tx.type === 'withdraw'
-                        ? '💸'
-                        : tx.type === 'purchase'
-                          ? '🪙'
-                          : tx.type === 'bonus'
-                            ? '✨'
-                            : '📘'}{' '}
+                  {tx.type === 'gift' || tx.type === 'gift_bonus'
+                    ? <IconGift size={14} />
+                    : <IconCoin size={14} />}{' '}
                   {tx.amount} TTC
                   {tx.type === 'withdraw' && (
                     <small className="tx-paid">

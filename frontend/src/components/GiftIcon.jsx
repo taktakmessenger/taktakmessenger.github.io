@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { IconGift } from './icons';
 
 // Icono de un regalo del catálogo. Si la imagen no está (catálogo antiguo sin
 // `iconUrl` o archivo que falta) cae al emoji, para que la fila de regalos
@@ -9,7 +10,7 @@ export default function GiftIcon({ gift, size = 32 }) {
   if (!gift?.iconUrl || failed) {
     return (
       <span className="gift-icon-fallback" aria-hidden="true">
-        🎁
+        <IconGift size={Math.round(size * 0.7)} />
       </span>
     );
   }

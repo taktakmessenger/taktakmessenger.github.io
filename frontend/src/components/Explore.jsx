@@ -3,6 +3,7 @@ import api from '../api/client';
 import { useAuth } from '../contexts/AuthContext';
 import { formatCount } from '../lib/format';
 import ReportDialog from './ReportDialog';
+import { IconSearch } from './icons';
 
 // Explorar: buscar personas, vídeos y etiquetas en una sola pantalla.
 //
@@ -230,7 +231,7 @@ export default function Explore({ onOpenProfile, onOpenVideo, onOpenTag, onBack,
         <button type="button" className="btn-ghost" onClick={onBack} aria-label="Volver">
           ←
         </button>
-        <h2>🔍 Explorar</h2>
+        <h2 className="h-ico"><IconSearch size={18} /> Explorar</h2>
       </div>
 
       <form className="explore-search" onSubmit={(e) => e.preventDefault()}>

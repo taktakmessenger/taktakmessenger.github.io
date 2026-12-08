@@ -11,6 +11,7 @@ import {
   relativeTime,
   canManageListing,
 } from '../lib/market';
+import { IconCamera } from './icons';
 
 function initials(person) {
   const name = person?.displayName || person?.username || '?';
@@ -345,7 +346,7 @@ function ListingComposer({ onClose, onCreated }) {
               onClick={() => fileInputRef.current?.click()}
               disabled={uploading || photos.length >= MAX_PHOTOS}
             >
-              {uploading ? 'Subiendo…' : `📷 Fotos (${photos.length}/8)`}
+              {uploading ? 'Subiendo…' : <><IconCamera size={16} /> Fotos ({photos.length}/8)</>}
             </button>
             <button type="submit" className="btn-primary" disabled={sending || uploading || !form.title.trim()}>
               {sending ? 'Publicando…' : 'Publicar anuncio'}

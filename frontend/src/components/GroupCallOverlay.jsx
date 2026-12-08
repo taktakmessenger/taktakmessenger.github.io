@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { useGroupCall } from '../contexts/GroupCallContext';
+import { IconCamera } from './icons';
 
 // Texto del estado, en lenguaje llano.
 const LABELS = {
@@ -202,7 +203,7 @@ export default function GroupCallOverlay() {
                     aria-pressed={camOff}
                     aria-label={camOff ? 'Encender cámara' : 'Apagar cámara'}
                   >
-                    {camOff ? '📷' : '🎥'}
+                    <IconCamera off={camOff} size={20} />
                   </button>
                 )}
                 <button

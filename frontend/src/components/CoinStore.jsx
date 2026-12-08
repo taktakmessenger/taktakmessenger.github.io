@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import api from '../api/client';
 import WalletPay from './WalletPay';
 import TakCoinMining from './TakCoinMining';
+import { IconCoin } from './icons';
 
 // Tienda de monedas.
 //
@@ -111,7 +112,7 @@ export default function CoinStore({ onBack, onPurchased }) {
             ←
           </button>
         )}
-        <h2>🪙 Comprar monedas</h2>
+        <h2 className="h-ico"><IconCoin size={18} /> Comprar monedas</h2>
       </div>
 
       {error && <p className="error" role="alert">{error}</p>}
@@ -160,7 +161,7 @@ export default function CoinStore({ onBack, onPurchased }) {
                       className="btn-primary wallet-pay-btn"
                       onClick={() => openPay(pkg.id, m.id)}
                     >
-                      🪙 Pagar con {m.asset} ({m.network})
+                      <IconCoin size={15} /> Pagar con {m.asset} ({m.network})
                     </button>
                   ))}
                 </div>

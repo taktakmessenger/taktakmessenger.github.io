@@ -1,5 +1,6 @@
 import { useVoiceRoom } from '../contexts/VoiceRoomContext';
 import { useAuth } from '../contexts/AuthContext';
+import { IconCamera } from './icons';
 
 /**
  * Panel flotante del directo, al estilo de la burbuja de llamada. Se muestra
@@ -75,7 +76,7 @@ export default function VoiceRoomBar() {
           aria-pressed={camOff}
           aria-label={camOff ? 'Encender cámara' : 'Apagar cámara'}
         >
-          {camOff ? '📷' : '🎥'}
+          <IconCamera off={camOff} size={20} />
         </button>
         <button
           type="button"

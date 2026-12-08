@@ -12,6 +12,7 @@ import {
   subscribeToPush,
   unsubscribeFromPush,
 } from '../services/push';
+import { IconSearch } from './icons';
 
 // Ajustes: lo que en TikTok vive dentro del perfil, no en la barra inferior.
 // Cada cosa en su pantalla, en vez de apilar todo en una sola columna.
@@ -368,7 +369,7 @@ export default function Settings({ onBack, onNavigate }) {
           <span aria-hidden="true">›</span>
         </button>
         <button type="button" className="settings-link" onClick={() => onNavigate('health')}>
-          <span>🔍 Salud de la cuenta</span>
+          <span className="h-ico"><IconSearch size={16} /> Salud de la cuenta</span>
           <span aria-hidden="true">›</span>
         </button>
         <button type="button" className="settings-link" onClick={() => onNavigate('blocked')}>
