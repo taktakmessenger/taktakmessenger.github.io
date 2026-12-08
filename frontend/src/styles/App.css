@@ -1505,13 +1505,17 @@
 .badge,
 .nav-badge {
   flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* Con icono al lado, una altura fija de 20 px partia el distintivo en dos
+     lineas (el icono arriba y el texto abajo). */
+  gap: 0.3rem;
   min-width: 20px;
-  height: 20px;
-  padding: 0 6px;
+  min-height: 22px;
+  padding: 0.15rem 0.55rem;
   border-radius: 999px;
-  display: grid;
-  place-items: center;
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   font-weight: 800;
   color: #fff;
   background: linear-gradient(135deg, var(--pink), var(--primary));
