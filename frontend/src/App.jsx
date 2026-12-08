@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { SocketProvider } from './contexts/SocketContext';
 import { CallProvider, useCall } from './contexts/CallContext';
@@ -181,13 +181,24 @@ function Shell() {
   // Facetak vive dentro de Inicio (pestana Publicaciones). Un solo destino:
   // abrir Facetak es abrir Inicio en esa pestana, no una pantalla aparte.
   const [homeTab, setHomeTab] = useState('videos');
+  // Pila de salas visitadas. La flecha de vuelta devuelve a la sala de la que
+  // se vino, no a una fija: sin esto, entrar a Administración desde el perfil y
+  // volver pasaba por Ajustes (una sala que el usuario no había abierto) antes
+  // de llegar al perfil.
+  const historyRef = useRef([]);
   const goTo = (next) => {
     if (next === 'wall') {
       setHomeTab('posts');
+      if (view !== 'feed') historyRef.current.push(view);
       setView('feed');
       return;
     }
+    if (next !== view) historyRef.current.push(view);
     setView(next);
+  };
+  const goBack = (fallback) => {
+    const prev = historyRef.current.pop();
+    setView(prev || fallback);
   };
   useEffect(() => {
     const t = setTimeout(() => setSplashMinDone(true), SPLASH_MIN_MS);
@@ -329,35 +340,41 @@ function Shell() {
 
     switch (view) {
       case 'upload':
-        return <Upload onUploaded={() => setView('feed')} onBack={() => setView('feed')} />;
+        return <Upload
+          onUploaded={() => {
+            historyRef.current = [];
+            setView('feed');
+          }}
+          onBack={() => goBack('feed')}
+        />;
       case 'wallet':
-        return <Wallet onBack={() => setView('settings')} onNavigate={goTo} />;
+        return <Wallet onBack={() => goBack('settings')} onNavigate={goTo} />;
       case 'tienda':
         return (
           <CoinStore
-            onBack={() => setView('wallet')}
+            onBack={() => goBack('wallet')}
             onPurchased={() => setView('wallet')}
           />
         );
       case 'profile':
-        return <Profile onNavigate={goTo} onBack={() => setView('feed')} />;
+        return <Profile onNavigate={goTo} onBack={() => goBack('feed')} />;
       case 'settings':
-        return <Settings onBack={() => setView('profile')} onNavigate={goTo} />;
+        return <Settings onBack={() => goBack('profile')} onNavigate={goTo} />;
       case 'squads':
-        return <Squads onBack={() => setView('feed')} />;
+        return <Squads onBack={() => goBack('feed')} />;
       case 'poker':
         // El juego de Tak, con su propia pantalla: el vestíbulo enseña las mesas
         // y los torneos, y desde ahí se entra a jugar.
-        return <PokerLobby onBack={() => setView('feed')} />;
+        return <PokerLobby onBack={() => goBack('feed')} />;
       case 'health':
-        return <AccountHealth onBack={() => setView('settings')} />;
+        return <AccountHealth onBack={() => goBack('settings')} />;
       case 'blocked':
-        return <BlockedUsers onBack={() => setView('settings')} />;
+        return <BlockedUsers onBack={() => goBack('settings')} />;
       case 'explore':
         return (
           <Explore
             initialQuery={exploreQuery}
-            onBack={() => setView('feed')}
+            onBack={() => goBack('feed')}
             onOpenProfile={(person) => {
               setProfileUsername(person?.username || null);
               setView('public-profile');
@@ -379,26 +396,26 @@ function Shell() {
         return (
           <PublicProfile
             username={profileUsername}
-            onBack={() => setView('explore')}
+            onBack={() => goBack('explore')}
             onMessage={messageCreator}
             onCall={callPeer}
           />
         );
       case 'verification':
-        return <Verification onBack={() => setView('settings')} />;
+        return <Verification onBack={() => goBack('settings')} />;
       case 'messages':
         return (
           <Messages
             onCall={callPeerFromChat}
             initialUser={chatTarget}
             onConsumeInitialUser={() => setChatTarget(null)}
-            onBack={() => setView('feed')}
+            onBack={() => goBack('feed')}
           />
         );
       case 'activity':
         return (
           <Activity
-            onBack={() => setView('feed')}
+            onBack={() => goBack('feed')}
             onOpenVideo={() => setView('feed')}
             onOpenProfile={() => setView('profile')}
             onOpenWall={() => goTo('wall')}
@@ -407,7 +424,7 @@ function Shell() {
         );
       case 'admin':
         return user?.role === 'admin' ? (
-          <AdminPanel onBack={() => setView('settings')} />
+          <AdminPanel onBack={() => goBack('settings')} />
         ) : (
           <div className="centered">No tienes acceso al panel de administración.</div>
         );
@@ -466,7 +483,7 @@ function Shell() {
           currentView={view}
           setCurrentView={(next) => {
             if (next === 'feed') setHomeTab('videos');
-            setView(next);
+            goTo(next);
           }}
         />
       )}
