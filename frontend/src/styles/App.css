@@ -3103,6 +3103,15 @@
   min-height: 0;
 }
 
+/* Solo en la sala no hay rejilla debajo, así que la ventana del anfitrión crece
+   hasta llenar el hueco: antes quedaba media pantalla en negro entre el vídeo y
+   el compositor. */
+.live-stage-body.solo .live-tile.host {
+  height: auto;
+  flex: 1;
+  aspect-ratio: auto;
+}
+
 .live-tile.host {
   /* Un punto más grande que las demás ventanas: ocupa el ancho entero y una
      franja alta de la pantalla, mientras que los invitados van en rejilla. La

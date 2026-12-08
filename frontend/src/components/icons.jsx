@@ -237,3 +237,21 @@ export function IconCoin(props) {
     </Svg>
   );
 }
+
+export function IconPanel(props) {
+  return (
+    <Svg {...props}>
+      <rect x="3" y="4" width="18" height="11" rx="2" />
+      <rect x="3" y="17.4" width="7.6" height="3.2" rx="1.2" />
+      <rect x="13.4" y="17.4" width="7.6" height="3.2" rx="1.2" />
+    </Svg>
+  );
+}
+
+export function IconChevronDown(props) {
+  return (
+    <Svg {...props}>
+      <path d="M6 9.6 12 15.4 18 9.6" />
+    </Svg>
+  );
+}

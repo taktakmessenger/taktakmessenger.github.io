@@ -6,7 +6,17 @@ import LiveChat from './LiveChat';
 import LiveGifts from './LiveGifts';
 import GiftIcon from './GiftIcon';
 import PokerTable from './PokerTable';
-import { IconMic, IconCamera, IconGift, IconHangup, IconEye } from './icons';
+import {
+  IconMic,
+  IconCamera,
+  IconGift,
+  IconHangup,
+  IconEye,
+  IconGrid,
+  IconPanel,
+  IconMessage,
+  IconChevronDown,
+} from './icons';
 
 // Ventana de una persona en el directo. Es un `<video>` que engancha su stream
 // cuando existe; si la cámara está apagada (o todavía no llegó), se pinta el
@@ -202,7 +212,7 @@ export default function LiveStage() {
             aria-label={layoutIsGrid ? 'Cambiar a diseño de panel' : 'Cambiar a diseño de rejilla'}
             title={layoutIsGrid ? 'Diseño: rejilla' : 'Diseño: panel'}
           >
-            {layoutIsGrid ? '▦' : '▤'}
+            {layoutIsGrid ? <IconPanel size={20} /> : <IconGrid size={20} />}
           </button>
           <button
             type="button"
@@ -211,7 +221,7 @@ export default function LiveStage() {
             aria-pressed={chatOpen}
             aria-label={chatOpen ? 'Ocultar comentarios' : 'Mostrar comentarios'}
           >
-            💬
+            <IconMessage size={20} />
           </button>
           <button
             type="button"
@@ -219,13 +229,17 @@ export default function LiveStage() {
             onClick={toggleStage}
             aria-label="Minimizar el directo"
           >
-            ⌄
+            <IconChevronDown size={20} />
           </button>
         </div>
       </header>
 
       <div className="live-stage-view">
-        <div className={`live-stage-body${layoutIsGrid ? ' grid-layout' : ''}`}>
+        <div
+          className={`live-stage-body${layoutIsGrid ? ' grid-layout' : ''}${
+            gridTiles.length === 0 && !layoutIsGrid ? ' solo' : ''
+          }`}
+        >
           {/* Diseño de panel: el anfitrión en su ventana grande arriba. */}
           {!layoutIsGrid &&
             (host ? (
