@@ -2101,3 +2101,16 @@ es anterior al borrado.
 - El sitio de GitHub Pages sigue en `main` (solo una redirección a taktak.vip).
   La app vive en la rama por defecto `mejoras-mensajeria-taktak`, que es la que
   despliega Render. Las dos ramas no comparten historial: no se pueden fusionar.
+
+## Navegación: una sola entrada por sala
+
+Facetak tiene una única pantalla: la pestaña **Publicaciones** de Inicio. Todos los
+accesos (barra superior, índice del perfil, Actividad, `/?view=wall`) pasan por
+`goTo('wall')` en `App.jsx`, que pone `homeTab='posts'` y abre el feed. Antes existía
+además una vista `wall` suelta y el mismo muro se veía en dos sitios.
+
+Todas las ventanas llevan flecha de vuelta (`button[aria-label="Volver"]`) en su
+cabecera: perfil, bandeja, Facetak embebido no (es una pestaña de Inicio), TAK Live
+Creator, Explorar, Billetera, Tienda, Actividad, Juegos, Verificación, Salud,
+Bloqueados, Ajustes, Administración y Subir. El índice de secciones del perfil
+(`.profile-sections` en `Profile.jsx`) es la lista completa de pantallas.
