@@ -133,6 +133,15 @@ export async function createSfuClient({
   return {
     device,
     producers,
+    // Publicar una pista que no existía al entrar (la cámara encendida desde la
+    // mesa de POKERTAK después de haber entrado solo con voz).
+    async publish(track) {
+      const options = { track };
+      if (track.kind === 'video') options.encodings = [{ maxBitrate: 900_000 }];
+      const producer = await sendTransport.produce(options);
+      producers.push(producer);
+      return producer;
+    },
     // Suscribirse al flujo de un participante. Idempotente: pedir dos veces el
     // mismo productor no duplica el consumidor.
     consume,

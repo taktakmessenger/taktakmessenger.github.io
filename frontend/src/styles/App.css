@@ -7914,6 +7914,33 @@
   min-width: 0;
 }
 
+/* Micro y cámara de la mesa. 44 px para el dedo, redondos como el resto de
+   controles de la cabecera, y apagados en rojo para que el estado se vea de un
+   vistazo (un micrófono abierto sin querer se nota). */
+.ptak-head-btn {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+  cursor: pointer;
+}
+
+.ptak-head-btn.off {
+  border-color: rgba(255, 99, 99, 0.7);
+  background: rgba(255, 60, 60, 0.22);
+  color: #ffb3b3;
+}
+
+.ptak-head-btn:active {
+  transform: scale(0.94);
+}
+
 .ptak-phase,
 .ptak-pot {
   padding: 4px 9px;

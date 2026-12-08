@@ -367,6 +367,61 @@ export function VoiceRoomProvider({ children }) {
     emit('voice:camera', { off: camOffRef.current });
   }, [emit]);
 
+  // Enciende la cámara aunque la sala se haya abierto sin vídeo. `toggleCamera`
+  // solo sabe apagar y encender una pista que ya existe; cuando se entró solo
+  // con micrófono (permiso de cámara denegado en ese momento) o desde un directo
+  // donde la cámara nunca se pidió, no había nada que activar y la mesa de
+  // POKERTAK se quedaba sin caras. Aquí se pide la cámara y se publica.
+  const enableCamera = useCallback(async () => {
+    const stream = localStreamRef.current;
+    if (!stream) return false;
+    const current = stream.getVideoTracks()[0];
+    if (current) {
+      if (!current.enabled) {
+        current.enabled = true;
+        camOffRef.current = false;
+        setCamOff(false);
+        emit('voice:camera', { off: false });
+      }
+      return true;
+    }
+    let track;
+    try {
+      const cam = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } },
+      });
+      track = cam.getVideoTracks()[0];
+      if (!track) return false;
+      stream.addTrack(track);
+    } catch {
+      setError('Sin cámara: revisa el permiso del navegador');
+      setTimeout(() => setError(''), 4000);
+      return false;
+    }
+    camOffRef.current = false;
+    setCamOff(false);
+    emit('voice:camera', { off: false });
+    setStreamTick((n) => n + 1);
+    // SFU: la pista se publica como un productor más.
+    sfuRef.current?.publish?.(track).catch(() => {});
+    // Malla: la pista nueva entra en cada conexión y se renegocia; sin la oferta
+    // los demás seguirían viendo el avatar aunque la cámara esté encendida.
+    for (const [peerId, pc] of pcsRef.current) {
+      try {
+        pc.addTrack(track, stream);
+        if (pc.signalingState === 'stable') {
+          const offer = await pc.createOffer();
+          await pc.setLocalDescription(offer);
+          emit('voice:offer', { to: peerId, sdp: pc.localDescription });
+        }
+      } catch {
+        // Un par que no acepta la renegociación no tumba la sala: el resto
+        // sigue viéndose.
+      }
+    }
+    return true;
+  }, [emit]);
+
   // Abrir o cerrar la vista a pantalla completa del directo. No toca la sala ni
   // el audio: solo cambia si se pinta la rejilla entera o la barra flotante.
   const toggleStage = useCallback(() => setStageOpen((open) => !open), []);
@@ -570,6 +625,7 @@ export function VoiceRoomProvider({ children }) {
       setBarHidden,
       toggleMute,
       toggleCamera,
+      enableCamera,
       toggleStage,
       remoteStreamsRef,
       remoteVideoStreamsRef,
@@ -598,6 +654,7 @@ export function VoiceRoomProvider({ children }) {
       setBarHidden,
       toggleMute,
       toggleCamera,
+      enableCamera,
       toggleStage,
     ]
   );

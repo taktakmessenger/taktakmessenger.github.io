@@ -10,9 +10,9 @@ import {
   legalActions,
   raisePresets,
   ownSeat,
-  phaseLabel,
   actionLabel,
 } from '../lib/pokerUi';
+import { IconMic, IconCamera } from './icons';
 import PokerTakLogo from './PokerTakLogo';
 import AsistakLogo from './AsistakLogo';
 import LiveChat from './LiveChat';
@@ -149,12 +149,16 @@ export default function PokerTable({ slug, onClose, practice = false }) {
     localStreamRef,
     remoteVideoStreamsRef,
     camOff,
+    muted,
     streamTick,
     active: voiceActive,
     join: joinVoice,
     stageOpen,
     setBarHidden,
     suppressStage,
+    toggleMute,
+    toggleCamera,
+    enableCamera,
   } = useVoiceRoom();
   const [state, setState] = useState(null);
   const [error, setError] = useState('');
@@ -233,6 +237,17 @@ export default function PokerTable({ slug, onClose, practice = false }) {
     if (!connected) return;
     joinVoice({ slug, name: slug, openStage: false });
   }, [connected, voiceActive, voiceRoomInfo?.slug, slug, joinVoice, practice]);
+
+  // La mesa es una sala de caras: al sentarse se enciende la cámara aunque se
+  // venga de un directo donde estaba apagada. Se intenta una sola vez por
+  // apertura, para no volver a encenderla si el jugador la apaga a propósito.
+  const camTriedRef = useRef(false);
+  useEffect(() => {
+    if (practice || camTriedRef.current) return;
+    if (!voiceActive || voiceRoomInfo?.slug !== slug) return;
+    camTriedRef.current = true;
+    if (camOff) enableCamera();
+  }, [practice, voiceActive, voiceRoomInfo?.slug, slug, camOff, enableCamera]);
 
   // La pantalla del directo (rejilla tipo TikTok) se cierra mientras la mesa
   // ocupa el móvil, y la barra flotante se esconde con ella. Solo hace falta
@@ -373,8 +388,34 @@ export default function PokerTable({ slug, onClose, practice = false }) {
             de móvil el nombre del eslogan y los botones sueltos no caben, así que
             el chat y el cerrar viven dentro del menú de tres puntos. */}
         <div className="ptak-head-status">
-          <span className="ptak-phase">{phaseLabel(state?.phase)}</span>
-          {state && <span className="ptak-pot">🪙 {formatCoins(state.pot)}</span>}
+          {/* Micro y cámara a mano: la mesa es una sala de caras y hay que poder
+              encenderlas (o callarse) sin salir de la partida. El bote y la fase
+              viven en el centro del tapete y en el pie, así que la cabecera se
+              queda para lo que no está en ningún otro sitio. */}
+          {voiceRoomInfo && (
+            <>
+              <button
+                type="button"
+                className={`ptak-head-btn${muted ? ' off' : ''}`}
+                onClick={toggleMute}
+                aria-pressed={!muted}
+                aria-label={muted ? 'Activar micrófono' : 'Silenciar micrófono'}
+                title={muted ? 'Activar micrófono' : 'Silenciar micrófono'}
+              >
+                <IconMic muted={muted} size={20} />
+              </button>
+              <button
+                type="button"
+                className={`ptak-head-btn${camOff ? ' off' : ''}`}
+                onClick={() => (camOff ? enableCamera() : toggleCamera())}
+                aria-pressed={!camOff}
+                aria-label={camOff ? 'Encender cámara' : 'Apagar cámara'}
+                title={camOff ? 'Encender cámara' : 'Apagar cámara'}
+              >
+                <IconCamera off={camOff} size={20} />
+              </button>
+            </>
+          )}
           <div className="ptak-menu-wrap" ref={menuBtnRef}>
             <button
               type="button"
