@@ -235,11 +235,7 @@ export default function LiveStage() {
       </header>
 
       <div className="live-stage-view">
-        <div
-          className={`live-stage-body${layoutIsGrid ? ' grid-layout' : ''}${
-            gridTiles.length === 0 && !layoutIsGrid ? ' solo' : ''
-          }`}
-        >
+        <div className={`live-stage-body${layoutIsGrid ? ' grid-layout' : ''}`}>
           {/* Diseño de panel: el anfitrión en su ventana grande arriba. */}
           {!layoutIsGrid &&
             (host ? (

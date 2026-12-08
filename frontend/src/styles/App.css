@@ -3084,6 +3084,9 @@
   min-height: 0;
   display: flex;
   flex-direction: column;
+  /* Centrado en vertical: con una sola persona la ventana quedaba pegada arriba
+     y media pantalla vacía debajo. Así el hueco se reparte arriba y abajo. */
+  justify-content: center;
   gap: 0.5rem;
   padding: 0 0.75rem;
   overflow-y: auto;
@@ -3101,15 +3104,6 @@
   place-items: center;
   aspect-ratio: 4 / 3;
   min-height: 0;
-}
-
-/* Solo en la sala no hay rejilla debajo, así que la ventana del anfitrión crece
-   hasta llenar el hueco: antes quedaba media pantalla en negro entre el vídeo y
-   el compositor. */
-.live-stage-body.solo .live-tile.host {
-  height: auto;
-  flex: 1;
-  aspect-ratio: auto;
 }
 
 .live-tile.host {
