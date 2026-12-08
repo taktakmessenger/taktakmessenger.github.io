@@ -142,6 +142,7 @@ function Shell() {
   // Los atajos del icono en Android llegan como `/?ir=poker` y similares: se
   // abre esa pantalla de una vez y se limpia la URL para que al recargar no
   // vuelva a saltar.
+  const [initialCreator, setInitialCreator] = useState(null);
   const [view, setView] = useState(() => {
     const ir = new URLSearchParams(window.location.search).get('ir');
     if (['feed', 'upload', 'poker', 'messages'].includes(ir)) {
@@ -235,6 +236,15 @@ function Shell() {
       setView('feed');
     }
     if (target === 'squads') setView('squads');
+    // Enlace compartido de un creator (`/?creator=<slug>`): abre la lista de
+    // creators y deja ese abierto, que es lo que promete el botón de compartir
+    // del directo. Si la persona no tiene sesión, el acceso se pide antes y el
+    // slug se conserva para cuando entre.
+    const creator = params.get('creator');
+    if (creator) {
+      setInitialCreator(creator);
+      setView('squads');
+    }
     // Aviso de torneo: abre la pestaña del juego, que es donde se juega.
     if (target === 'poker') setView('poker');
     // Vuelta desde la app de MetaMask (móvil): el enlace directo apunta a la
@@ -362,7 +372,7 @@ function Shell() {
       case 'settings':
         return <Settings onBack={() => goBack('profile')} onNavigate={goTo} />;
       case 'squads':
-        return <Squads onBack={() => goBack('feed')} />;
+        return <Squads onBack={() => goBack('feed')} initialSlug={initialCreator} />;
       case 'poker':
         // El juego de Tak, con su propia pantalla: el vestíbulo enseña las mesas
         // y los torneos, y desde ahí se entra a jugar.

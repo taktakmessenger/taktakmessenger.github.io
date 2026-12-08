@@ -76,7 +76,7 @@ function findIconNode(btn) {
 // Todos los nodos de la página cuyo texto es ese icono (para animar el icono
 // aunque el evento venga de otra pantalla).
 function nodesForIcon(icon) {
-  const tagged = document.querySelectorAll(`[data-tak-icon="${icon}"]`);
+  const tagged = document.querySelectorAll(`[data-tak-icon="${icon}"], [data-pulse="${icon}"]`);
   if (tagged.length) return Array.from(tagged);
   const found = [];
   const all = document.querySelectorAll('span, i, b, em, button, a');

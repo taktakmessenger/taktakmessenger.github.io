@@ -887,6 +887,14 @@
 /* Control de sonido, fijo arriba a la derecha, por encima del vídeo. Se
    separa del borde superior con el área segura para no quedar bajo la barra de
    estado ni el recorte redondeado del móvil. */
+.reel-sound::after,
+.reel-pause::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 999px;
+}
+
 .reel-sound {
   position: absolute;
   top: calc(0.9rem + env(safe-area-inset-top, 0px));
@@ -1028,6 +1036,15 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.reel-follow::after {
+  /* El circulo se ve de 20 px para no tapar la cara del autor, pero el area
+     tactil es de 44 px: con 20 px se fallaba el toque en el movil. */
+  content: '';
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
 }
 
 .reel-follow {
@@ -1355,8 +1372,8 @@
 }
 
 .btn-new-chat {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border-radius: 50%;
   display: grid;
@@ -1367,6 +1384,7 @@
 
 .inbox-search {
   width: 100%;
+  min-height: 44px;
   padding: 0.6rem 0.9rem;
   border: 1px solid var(--border);
   border-radius: 999px;
@@ -3222,11 +3240,24 @@
 
 /* Aviso cuando el anfitrión está solo: invita a compartir el enlace. */
 .live-stage-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
   margin: 0.4rem 0 0;
-  padding: 0 0.4rem;
+  padding: 0.55rem 0.7rem;
+  min-height: 44px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 14px;
+  background: transparent;
   font-size: 0.8rem;
   color: var(--muted);
   text-align: center;
+  cursor: pointer;
+}
+.live-stage-hint:hover {
+  color: var(--text);
+  border-color: var(--accent);
 }
 
 .live-stage-controls {
@@ -4334,6 +4365,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
+  min-height: 44px;
   padding: 0.55rem 0.75rem;
   border: none;
   border-radius: 999px;
@@ -6728,8 +6760,8 @@
   pointer-events: auto;
   display: grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   border-radius: 999px;
   border: 1px solid var(--border);
   background: rgba(7, 7, 13, 0.55);
@@ -6759,7 +6791,8 @@
 }
 
 .home-switch-btn {
-  padding: 0 0 4px;
+  min-height: 44px;
+  padding: 0 2px 4px;
   border: none;
   border-bottom: 2px solid transparent;
   border-radius: 0;
@@ -7944,6 +7977,7 @@
   background: rgba(255, 255, 255, 0.08);
   color: inherit;
   border-radius: 10px;
+  min-height: 44px;
   padding: 9px 14px;
   font-size: 14px;
   cursor: pointer;

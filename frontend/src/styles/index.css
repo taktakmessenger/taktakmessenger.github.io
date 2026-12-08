@@ -140,6 +140,9 @@ select:focus {
 .btn-link {
   border: none;
   border-radius: 999px;
+  /* 44 px de alto como mínimo: por debajo de eso el dedo falla el botón en el
+     móvil, que es donde se usa la app. */
+  min-height: 44px;
   padding: 0.62rem 1.2rem;
   font-weight: 700;
   letter-spacing: 0.01em;

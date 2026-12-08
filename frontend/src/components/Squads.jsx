@@ -4,7 +4,7 @@ import { useVoiceRoom } from '../contexts/VoiceRoomContext';
 
 // TAK Creators: la comunidad privada de un creador. Los creators públicos están
 // abiertos; los privados piden el código de invitación que comparte el dueño.
-export default function Squads({ onBack }) {
+export default function Squads({ onBack, initialSlug }) {
   const [squads, setSquads] = useState([]);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
@@ -26,6 +26,14 @@ export default function Squads({ onBack }) {
   useEffect(() => {
     load();
   }, [load]);
+
+  // Llegada desde un enlace compartido: se abre el creator del enlace en cuanto
+  // la lista está cargada. Solo una vez, para no reabrirla si el usuario cierra.
+  useEffect(() => {
+    if (!initialSlug || active || !squads.length) return;
+    const target = squads.find((s) => s.slug === initialSlug);
+    if (target) setActive(target);
+  }, [initialSlug, squads, active]);
 
   async function create(e) {
     e.preventDefault();

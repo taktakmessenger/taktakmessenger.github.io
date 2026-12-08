@@ -3,6 +3,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { useSocket } from '../contexts/SocketContext';
 import api from '../api/client';
 import { pulseIcon } from '../lib/tapFx';
+import { IconBell, IconSearch, IconBroadcast, IconWall } from './icons';
 
 // Barra superior de la app: la campana de avisos y la lupa de buscar, las dos
 // arriba y fuera de la barra inferior.
@@ -30,7 +31,7 @@ export default function AppTopBar({ currentView, onOpenActivity, onSearch, onOpe
       .catch(() => {});
     const unsubscribe = subscribe('notification:new', () => {
       // La campana se menea al llegar el aviso: se ve sin mirar el contador.
-      pulseIcon('🔔');
+      pulseIcon('bell');
       setAlerts((prev) => prev + 1);
     });
     return () => {
@@ -51,7 +52,7 @@ export default function AppTopBar({ currentView, onOpenActivity, onSearch, onOpe
         aria-label="Facetak"
         title="Facetak"
       >
-        <span aria-hidden="true">▦</span>
+        <IconWall size={20} />
       </button>
       <button
         type="button"
@@ -60,7 +61,7 @@ export default function AppTopBar({ currentView, onOpenActivity, onSearch, onOpe
         aria-label="TAK Live Creator"
         title="TAK Live Creator"
       >
-        <span aria-hidden="true">◉</span>
+        <IconBroadcast size={20} />
       </button>
     </>
   );
@@ -91,7 +92,7 @@ export default function AppTopBar({ currentView, onOpenActivity, onSearch, onOpe
         aria-label={alerts > 0 ? `Notificaciones, ${alerts} sin leer` : 'Notificaciones'}
         title="Notificaciones"
       >
-        <span aria-hidden="true">🔔</span>
+        <IconBell size={20} data-pulse="bell" />
         {alerts > 0 && <span className="nav-badge" aria-hidden="true">{alerts > 9 ? '9+' : alerts}</span>}
       </button>
       <button
@@ -101,7 +102,7 @@ export default function AppTopBar({ currentView, onOpenActivity, onSearch, onOpe
         aria-label="Buscar"
         title="Buscar"
       >
-        <span aria-hidden="true">🔎</span>
+        <IconSearch size={20} />
       </button>
     </div>
   );

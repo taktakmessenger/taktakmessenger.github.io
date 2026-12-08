@@ -255,3 +255,40 @@ export function IconChevronDown(props) {
     </Svg>
   );
 }
+
+export function IconBell(props) {
+  return (
+    <Svg {...props}>
+      <path d="M12 3.2a5.6 5.6 0 0 0-5.6 5.6c0 4.2-1.4 5.6-1.4 5.6h14s-1.4-1.4-1.4-5.6A5.6 5.6 0 0 0 12 3.2Z" />
+      <path d="M10 18.2a2.2 2.2 0 0 0 4 0" />
+    </Svg>
+  );
+}
+
+export function IconSearch(props) {
+  return (
+    <Svg {...props}>
+      <circle cx="10.8" cy="10.8" r="6.4" />
+      <path d="M15.6 15.6 20.4 20.4" />
+    </Svg>
+  );
+}
+
+export function IconBroadcast(props) {
+  return (
+    <Svg {...props}>
+      <circle cx="12" cy="12" r="2.4" />
+      <path d="M8.2 8.2a5.4 5.4 0 0 0 0 7.6M15.8 15.8a5.4 5.4 0 0 0 0-7.6" />
+      <path d="M5.6 5.6a9.1 9.1 0 0 0 0 12.8M18.4 18.4a9.1 9.1 0 0 0 0-12.8" />
+    </Svg>
+  );
+}
+
+export function IconWall(props) {
+  return (
+    <Svg {...props}>
+      <rect x="3.2" y="4.2" width="17.6" height="15.6" rx="2.4" />
+      <path d="M3.2 9.4h17.6M8.6 9.4v10.4" />
+    </Svg>
+  );
+}

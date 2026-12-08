@@ -16,6 +16,7 @@ import {
   IconPanel,
   IconMessage,
   IconChevronDown,
+  IconShare,
 } from './icons';
 
 // Ventana de una persona en el directo. Es un `<video>` que engancha su stream
@@ -96,10 +97,30 @@ export default function LiveStage() {
   } = useVoiceRoom();
   const { user } = useAuth();
 
+  // Compartir el directo: por la hoja del sistema si la hay (móvil) y si no,
+  // copiando el enlace. El aviso se apaga solo a los pocos segundos.
+  async function shareCreator() {
+    const url = `${window.location.origin}/?creator=${encodeURIComponent(room?.slug || '')}`;
+    const texto = `Entra al directo de ${room?.name || 'TakTak'}`;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: 'TakTak', text: texto, url });
+        return;
+      }
+      await navigator.clipboard.writeText(url);
+      setShareNotice('Enlace copiado. Pégalo donde quieras invitar.');
+    } catch (err) {
+      if (err?.name === 'AbortError') return;
+      setShareNotice('No se pudo copiar el enlace.');
+    }
+    setTimeout(() => setShareNotice(''), 4000);
+  }
+
   // Panel de comentarios abierto por defecto (es lo que se espera de un directo)
   // y regalos a un toque desde el botón 🎁.
   const [chatOpen, setChatOpen] = useState(true);
   const [giftsOpen, setGiftsOpen] = useState(false);
+  const [shareNotice, setShareNotice] = useState('');
   // El último regalo recibido, para la animación breve encima del vídeo.
   const [flash, setFlash] = useState(null);
   // Ventana activa del directo: el propio directo ("live") o la mesa de póker
@@ -279,11 +300,19 @@ export default function LiveStage() {
             </div>
           )}
 
+          {/* Antes esto era solo un texto que decía "comparte el enlace" sin dar
+              ninguna forma de hacerlo. Ahora es el botón que lo comparte y abre
+              el creator al abrirlo (`/?creator=<slug>`). */}
           {!layoutIsGrid && guestTotal === 0 && !spectate && (
-            <p className="live-stage-hint">
-              Comparte el enlace del creator para que entren invitados: caben hasta{' '}
-              {Number.isFinite(guestLimit) && guestLimit > 0 ? guestLimit : 15} contigo.
-            </p>
+            <button type="button" className="live-stage-hint" onClick={shareCreator}>
+              <IconShare size={16} />
+              <span>
+                {shareNotice ||
+                  `Comparte el enlace para que entren invitados: caben hasta ${
+                    Number.isFinite(guestLimit) && guestLimit > 0 ? guestLimit : 15
+                  } contigo.`}
+              </span>
+            </button>
           )}
         </div>
 
