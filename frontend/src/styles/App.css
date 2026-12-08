@@ -8271,8 +8271,11 @@
    jugadores. Va estrecho para no comerse el tapete. */
 .ptak-dealer {
   position: absolute;
-  left: 6px;
-  top: 4px;
+  /* El tapete es más ancho que la pantalla (el óvalo se sale a propósito), así
+     que `left: 6px` dejaba la ficha fuera del móvil y se cortaba el nombre. Se
+     ancla a 10px del borde visible, sea cual sea el ancho del tapete. */
+  left: calc((100% - 100vw) / -2 + 10px);
+  top: 8px;
   display: flex;
   flex-direction: column;
   align-items: center;
