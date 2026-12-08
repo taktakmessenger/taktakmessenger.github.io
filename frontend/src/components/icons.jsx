@@ -292,3 +292,30 @@ export function IconWall(props) {
     </Svg>
   );
 }
+
+export function IconLock(props) {
+  return (
+    <Svg {...props}>
+      <rect x="4.6" y="10.4" width="14.8" height="9.6" rx="2.4" />
+      <path d="M8.4 10.4V7.6a3.6 3.6 0 0 1 7.2 0v2.8" />
+    </Svg>
+  );
+}
+
+export function IconPhone(props) {
+  return (
+    <Svg {...props}>
+      <path d="M6.2 3.6h2.9l1.5 3.9-2 1.4a11.4 11.4 0 0 0 5.4 5.4l1.4-2 3.9 1.5v2.9a2.4 2.4 0 0 1-2.6 2.4A16.6 16.6 0 0 1 3.8 6.2 2.4 2.4 0 0 1 6.2 3.6Z" />
+    </Svg>
+  );
+}
+
+export function IconGlobe(props) {
+  return (
+    <Svg {...props}>
+      <circle cx="12" cy="12" r="8.4" />
+      <path d="M3.6 12h16.8" />
+      <path d="M12 3.6c2.2 2.4 3.3 5.2 3.3 8.4s-1.1 6-3.3 8.4c-2.2-2.4-3.3-5.2-3.3-8.4S9.8 6 12 3.6Z" />
+    </Svg>
+  );
+}

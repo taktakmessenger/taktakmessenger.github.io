@@ -362,7 +362,7 @@ export default function Profile({ onNavigate, onBack }) {
           onClick={() => onNavigate?.('settings')}
           aria-label="Configuración"
         >
-          ⚙️
+          <IconGear size={20} />
         </button>
       </div>
 

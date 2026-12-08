@@ -1,6 +1,15 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import api from '../api/client';
+import {
+  IconGift,
+  IconUser,
+  IconHeart,
+  IconComment,
+  IconPlay,
+  IconUsers,
+  IconBell,
+} from './icons';
 
 // Pantalla de actividad: regalos, seguidores, me gusta y comentarios.
 //
@@ -9,16 +18,18 @@ import api from '../api/client';
 // el perfil), porque un aviso que no lleva a ninguna parte obliga a buscarlo a
 // mano.
 
+// Iconos de cada tipo de aviso. Van en SVG como el resto de la interfaz: el
+// emoji lo dibuja cada sistema y en algunos equipos salía un cuadro vacío.
 const ICONS = {
-  gift: '🎁',
-  follow: '👤',
-  like: '❤️',
-  comment: '💬',
-  reply: '↩️',
-  post_like: '❤️',
-  post_comment: '💬',
-  tournament: '🃏',
-  referral: '🤝',
+  gift: IconGift,
+  follow: IconUser,
+  like: IconHeart,
+  comment: IconComment,
+  reply: IconComment,
+  post_like: IconHeart,
+  post_comment: IconComment,
+  tournament: IconPlay,
+  referral: IconUsers,
 };
 
 function textFor(n) {
@@ -195,7 +206,10 @@ export default function Activity({ onBack, onOpenVideo, onOpenProfile, onOpenWal
               disabled={!n.video?._id && !n.actor?._id}
             >
               <span className="activity-icon" aria-hidden="true">
-                {ICONS[n.type] || '🔔'}
+                {(() => {
+                  const Icon = ICONS[n.type] || IconBell;
+                  return <Icon size={18} />;
+                })()}
               </span>
               <span className="activity-body">
                 <span className="activity-text">{textFor(n)}</span>

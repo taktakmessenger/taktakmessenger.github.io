@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import api from '../api/client';
 import { useVoiceRoom } from '../contexts/VoiceRoomContext';
+import { useAuth } from '../contexts/AuthContext';
+import { IconUsers, IconPlus, IconLock, IconGlobe } from './icons';
 
 // TAK Creators: la comunidad privada de un creador. Los creators públicos están
 // abiertos; los privados piden el código de invitación que comparte el dueño.
@@ -13,6 +15,7 @@ export default function Squads({ onBack, initialSlug }) {
   const [joinCode, setJoinCode] = useState({});
   const [active, setActive] = useState(null);
   const { room: voiceRoomState, join: joinVoice, leave: leaveVoice } = useVoiceRoom();
+  const { user } = useAuth();
 
   const load = useCallback(async () => {
     try {
@@ -34,7 +37,13 @@ export default function Squads({ onBack, initialSlug }) {
     if (!squads.some((s) => s.slug === initialSlug)) return;
     // Se abre igual que al pulsar la tarjeta: el detalle lo sirve el feed del
     // creator, no la lista (`active` lleva `{ squad, members }`).
-    openFeed(initialSlug);
+    openFeed(initialSlug).then(() => {
+      // Quien llega por el enlace viene a ver el directo, no la lista: se baja
+      // hasta el detalle en cuanto carga.
+      requestAnimationFrame(() => {
+        document.querySelector('.squad-feed')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialSlug, squads, active]);
 
@@ -71,6 +80,13 @@ export default function Squads({ onBack, initialSlug }) {
     }
   }
 
+  // "Salir" solo tiene sentido si se pertenece: antes salía siempre y al
+  // pulsarlo en un creator ajeno daba error.
+  function esMiembro(squad) {
+    if (!user?._id) return false;
+    return (squad.members || []).some((m) => String(m.user?._id || m.user) === String(user._id));
+  }
+
   async function leave(slug) {
     setError('');
     setNotice('');
@@ -102,7 +118,9 @@ export default function Squads({ onBack, initialSlug }) {
             ←
           </button>
         )}
-        <h2>👥 TAK Creators</h2>
+        <h2>
+          <IconUsers size={22} /> TAK Creators
+        </h2>
       </div>
       <p className="muted">
         Tu comunidad privada: contenido exclusivo y sala de voz, sin depender de los
@@ -114,7 +132,7 @@ export default function Squads({ onBack, initialSlug }) {
 
       <div className="wallet-actions">
         <button type="button" className="btn-primary" onClick={() => setShowCreate((v) => !v)}>
-          ➕ Crear creator
+          <IconPlus size={18} /> Crear creator
         </button>
       </div>
 
@@ -155,7 +173,10 @@ export default function Squads({ onBack, initialSlug }) {
             <li key={squad._id} className="squad-card">
               <div className="squad-head">
                 <strong>{squad.name}</strong>
-                <span className="badge">{squad.visibility === 'private' ? '🔒 Privado' : '🌐 Público'}</span>
+                <span className="badge">
+                  {squad.visibility === 'private' ? <IconLock size={13} /> : <IconGlobe size={13} />}
+                  {squad.visibility === 'private' ? 'Privado' : 'Público'}
+                </span>
               </div>
               {squad.description && <p>{squad.description}</p>}
               <small>por @{squad.owner?.username} · sala {squad.voiceRoom}</small>
@@ -177,9 +198,11 @@ export default function Squads({ onBack, initialSlug }) {
                 <button type="button" className="btn-ghost" onClick={() => openFeed(squad.slug)}>
                   Ver contenido
                 </button>
-                <button type="button" className="btn-ghost" onClick={() => leave(squad.slug)}>
-                  Salir
-                </button>
+                {esMiembro(squad) && (
+                  <button type="button" className="btn-ghost" onClick={() => leave(squad.slug)}>
+                    Salir
+                  </button>
+                )}
               </div>
             </li>
           ))}
