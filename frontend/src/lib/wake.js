@@ -8,7 +8,10 @@
 // espera con paciencia a que conteste.
 
 export const SERVER_WAKING_MESSAGE =
-  'Iniciando el servidor de TAK TAK. La primera visita del día tarda hasta un minuto.';
+  'La primera visita del día tarda hasta un minuto. No cierres la app: entra sola en cuanto arranque.';
+
+export const SERVER_OFFLINE_MESSAGE =
+  'Estás sin conexión. Comprueba tu red e inténtalo de nuevo.';
 
 export const SERVER_DOWN_MESSAGE =
   'El servidor de TAK TAK no responde. Vuelve a intentarlo en un momento.';

@@ -1646,6 +1646,20 @@ proceso muere con el y jamas podria despertarlo. El worker vive en otro
 contenedor, sigue haciendo peticiones y es quien la despierta. Un worker
 gratuito no se duerme.
 
+### Arranque en frio: se espera, no se dice "no hay conexion"
+
+Sin keep-alive el servicio se duerme a los 15 minutos y la primera visita espera
+cerca de un minuto. Durante ese rato las peticiones no reciben respuesta, y la
+app lo contaba como "no hay conexion con el servidor: comprueba tu red", que
+manda al usuario a revisar su red por algo que se arregla esperando.
+
+`frontend/src/lib/wake.js` pregunta por `/health` (publico, sin cache) al
+arrancar. `ServerWakeGate` envuelve la app: si contesta, entra directa; si no,
+enseña "Iniciando el servidor" y reintenta cada 2,5 s hasta dos minutos, con
+estado aparte para "sin conexion" (cuando el propio movil esta offline). Las
+pruebas de `frontend/test/wake.test.js` levantan servidores de verdad que fallan
+las primeras peticiones: no hay dobles de `fetch` que digan nada del caso real.
+
 ### El limite de 750 horas decide la arquitectura
 
 El plan gratuito da 750 horas de instancia al mes por espacio de trabajo. Dos
