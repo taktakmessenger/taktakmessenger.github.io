@@ -392,7 +392,7 @@ export default function PokerTable({ slug, onClose, practice = false }) {
               encenderlas (o callarse) sin salir de la partida. El bote y la fase
               viven en el centro del tapete y en el pie, así que la cabecera se
               queda para lo que no está en ningún otro sitio. */}
-          {voiceRoomInfo && (
+          {voiceRoomInfo && !practice && (
             <>
               <button
                 type="button"
