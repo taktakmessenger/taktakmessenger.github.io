@@ -2087,3 +2087,17 @@ es anterior al borrado.
 - Verificación móvil: Playwright en `frontend/node_modules` (Chromium ya instalado
   en `~/.cache/ms-playwright`). Probar a 390x844 y 360x780 y comprobar
   `document.documentElement.scrollWidth === innerWidth`.
+
+## Dominio taktak.vip (Render)
+
+- DNS en Porkbun (nameservers `*.ns.porkbun.com`): `A @ → 216.24.57.1` y
+  `CNAME www → taktak-y7k2.onrender.com`. Render sirve a través de Cloudflare,
+  así que el `A` apunta a una IP de Cloudflare: es lo esperado, no un error.
+- Si tras cambiar el DNS aparece **Cloudflare error 1000 «DNS points to
+  prohibited IP»**, el problema está en Render, no en el DNS: su *custom
+  hostname* no está activo. Se arregla borrando y volviendo a crear el dominio
+  en el servicio (API v1: `DELETE` y `POST /v1/services/{id}/custom-domains`).
+  Al recrearlo, Render reemite el certificado (Google Trust Services) en ~1 min.
+- El sitio de GitHub Pages sigue en `main` (solo una redirección a taktak.vip).
+  La app vive en la rama por defecto `mejoras-mensajeria-taktak`, que es la que
+  despliega Render. Las dos ramas no comparten historial: no se pueden fusionar.
