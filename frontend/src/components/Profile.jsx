@@ -17,7 +17,6 @@ import {
   IconHeart,
   IconMessage,
   IconPlay,
-  IconUser,
   IconUsers,
 } from './icons';
 
@@ -205,7 +204,7 @@ const SECTIONS = [
   { view: 'admin', label: 'Administración', Icon: IconGear },
 ];
 
-export default function Profile({ onNavigate }) {
+export default function Profile({ onNavigate, onBack }) {
   const { user, setUser } = useAuth();
   const [videos, setVideos] = useState([]);
   const [form, setForm] = useState({ displayName: '', bio: '' });
@@ -350,6 +349,11 @@ export default function Profile({ onNavigate }) {
   return (
     <div className="profile">
       <div className="screen-head">
+        {onBack && (
+          <button type="button" className="btn-ghost" onClick={onBack} aria-label="Volver">
+            ←
+          </button>
+        )}
         <h2>@{user.username}</h2>
         <button
           type="button"

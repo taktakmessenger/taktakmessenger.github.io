@@ -1109,7 +1109,7 @@ function formatSize(bytes) {
   return `${(kb / 1024).toFixed(1)} MB`;
 }
 
-export default function Messages({ onCall, initialUser, onConsumeInitialUser, onOpenChat }) {
+export default function Messages({ onCall, initialUser, onConsumeInitialUser, onOpenChat, onBack }) {
   const [conversations, setConversations] = useState([]);
   const [openId, setOpenId] = useState(null);
   const [username, setUsername] = useState('');
@@ -1242,6 +1242,11 @@ export default function Messages({ onCall, initialUser, onConsumeInitialUser, on
     return (
       <div className="messages">
         <div className="messages-head">
+          {onBack && (
+            <button type="button" className="btn-ghost" onClick={onBack} aria-label="Volver">
+              ←
+            </button>
+          )}
           <h2 className="whataka-title">
             <WhaTakaEmblem size={26} />
             TakTak Móvil
@@ -1283,6 +1288,11 @@ export default function Messages({ onCall, initialUser, onConsumeInitialUser, on
   return (
     <div className="messages">
       <div className="messages-head">
+        {onBack && (
+          <button type="button" className="btn-ghost" onClick={onBack} aria-label="Volver">
+            ←
+          </button>
+        )}
         <h2 className="whataka-title">
           <WhaTakaEmblem size={26} />
           TakTak Móvil

@@ -4,7 +4,7 @@ import { useVoiceRoom } from '../contexts/VoiceRoomContext';
 
 // TAK Creators: la comunidad privada de un creador. Los creators públicos están
 // abiertos; los privados piden el código de invitación que comparte el dueño.
-export default function Squads() {
+export default function Squads({ onBack }) {
   const [squads, setSquads] = useState([]);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
@@ -85,7 +85,14 @@ export default function Squads() {
 
   return (
     <div className="squads">
-      <h2>👥 TAK Creators</h2>
+      <div className="screen-head">
+        {onBack && (
+          <button type="button" className="btn-ghost" onClick={onBack} aria-label="Volver">
+            ←
+          </button>
+        )}
+        <h2>👥 TAK Creators</h2>
+      </div>
       <p className="muted">
         Tu comunidad privada: contenido exclusivo y sala de voz, sin depender de los
         comentarios públicos.

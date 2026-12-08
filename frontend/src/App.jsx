@@ -14,7 +14,6 @@ import Wallet from './components/Wallet';
 import Profile from './components/Profile';
 import AdminPanel from './components/AdminPanel';
 import Squads from './components/Squads';
-import Wall from './components/Wall';
 import AccountHealth from './components/AccountHealth';
 import Verification from './components/Verification';
 import AuthForm from './components/AuthForm';
@@ -179,6 +178,17 @@ function Shell() {
   const SPLASH_MIN_MS = 5500;
   const [splashMinDone, setSplashMinDone] = useState(false);
   const [splashGone, setSplashGone] = useState(false);
+  // Facetak vive dentro de Inicio (pestana Publicaciones). Un solo destino:
+  // abrir Facetak es abrir Inicio en esa pestana, no una pantalla aparte.
+  const [homeTab, setHomeTab] = useState('videos');
+  const goTo = (next) => {
+    if (next === 'wall') {
+      setHomeTab('posts');
+      setView('feed');
+      return;
+    }
+    setView(next);
+  };
   useEffect(() => {
     const t = setTimeout(() => setSplashMinDone(true), SPLASH_MIN_MS);
     return () => clearTimeout(t);
@@ -208,7 +218,10 @@ function Shell() {
     const params = new URLSearchParams(window.location.search);
     const target = params.get('view');
     if (target === 'activity') setView('activity');
-    if (target === 'wall') setView('wall');
+    if (target === 'wall') {
+      setHomeTab('posts');
+      setView('feed');
+    }
     if (target === 'squads') setView('squads');
     // Aviso de torneo: abre la pestaña del juego, que es donde se juega.
     if (target === 'poker') setView('poker');
@@ -318,7 +331,7 @@ function Shell() {
       case 'upload':
         return <Upload onUploaded={() => setView('feed')} onBack={() => setView('feed')} />;
       case 'wallet':
-        return <Wallet onBack={() => setView('settings')} onNavigate={setView} />;
+        return <Wallet onBack={() => setView('settings')} onNavigate={goTo} />;
       case 'tienda':
         return (
           <CoinStore
@@ -327,19 +340,15 @@ function Shell() {
           />
         );
       case 'profile':
-        return <Profile onNavigate={setView} />;
+        return <Profile onNavigate={goTo} onBack={() => setView('feed')} />;
       case 'settings':
-        return <Settings onBack={() => setView('profile')} onNavigate={setView} />;
+        return <Settings onBack={() => setView('profile')} onNavigate={goTo} />;
       case 'squads':
-        return <Squads />;
+        return <Squads onBack={() => setView('feed')} />;
       case 'poker':
         // El juego de Tak, con su propia pantalla: el vestíbulo enseña las mesas
         // y los torneos, y desde ahí se entra a jugar.
         return <PokerLobby onBack={() => setView('feed')} />;
-      case 'wall':
-        // Facetak es de lectura pública, como el feed: un visitante puede verlo.
-        // Para publicar o comentar se le pide la sesión desde el propio Facetak.
-        return <Wall onOpenProfile={() => setView('profile')} onMessage={messageCreator} />;
       case 'health':
         return <AccountHealth onBack={() => setView('settings')} />;
       case 'blocked':
@@ -383,6 +392,7 @@ function Shell() {
             onCall={callPeerFromChat}
             initialUser={chatTarget}
             onConsumeInitialUser={() => setChatTarget(null)}
+            onBack={() => setView('feed')}
           />
         );
       case 'activity':
@@ -391,7 +401,7 @@ function Shell() {
             onBack={() => setView('feed')}
             onOpenVideo={() => setView('feed')}
             onOpenProfile={() => setView('profile')}
-            onOpenWall={() => setView('wall')}
+            onOpenWall={() => goTo('wall')}
             onOpenPoker={() => setView('poker')}
           />
         );
@@ -404,6 +414,8 @@ function Shell() {
       default:
         return (
           <Home
+            tab={homeTab}
+            onTabChange={setHomeTab}
             onGiftRequest={openGift}
             onCall={callPeer}
             onMessage={messageCreator}
@@ -436,8 +448,8 @@ function Shell() {
           portada tampoco se dibuja porque aún no hay sesión. */}
       {TOPBAR_VIEWS.has(view) && (
         <AppTopBar
-          currentView={view}
-          onOpen={setView}
+          currentView={view === 'feed' && homeTab === 'posts' ? 'wall' : view}
+          onOpen={goTo}
           onOpenActivity={() => setView('activity')}
           onSearch={() => {
             setExploreQuery('');
@@ -449,7 +461,15 @@ function Shell() {
       {/* La barra inferior no se muestra en la portada: no hay a dónde ir
           todavía y las pestañas ofrecerían pantallas que piden sesión. */}
       {view !== 'acceso' && <InstallApp />}
-      {view !== 'acceso' && <Navigation currentView={view} setCurrentView={setView} />}
+      {view !== 'acceso' && (
+        <Navigation
+          currentView={view}
+          setCurrentView={(next) => {
+            if (next === 'feed') setHomeTab('videos');
+            setView(next);
+          }}
+        />
+      )}
 
       {giftTarget && user && (
         <GiftModal

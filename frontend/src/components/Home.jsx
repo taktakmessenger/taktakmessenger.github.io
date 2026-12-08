@@ -14,8 +14,15 @@ import { shouldPauseFeed } from '../lib/sound';
 // El feed no se desmonta al pasar a Publicaciones: se oculta y se pausa. Así el
 // vídeo no se queda sonando por detrás y, al volver, cada uno está donde lo
 // dejó en vez de recargarse desde arriba.
-export default function Home(props) {
-  const [tab, setTab] = useState('videos');
+export default function Home({ tab: tabProp, onTabChange, ...props }) {
+  // La pestana puede venir de fuera (App) para que "Facetak" abra Inicio en
+  // Publicaciones; sin control externo, Home manda.
+  const [ownTab, setOwnTab] = useState('videos');
+  const tab = tabProp ?? ownTab;
+  const setTab = (next) => {
+    setOwnTab(next);
+    onTabChange?.(next);
+  };
   const showingPosts = tab === 'posts';
   // Durante una llamada el feed se pausa, como en TikTok: el vídeo de fondo
   // seguiría sonando y compitiendo con la voz de la llamada, y en el móvil los

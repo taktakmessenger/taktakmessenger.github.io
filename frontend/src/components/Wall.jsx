@@ -369,7 +369,7 @@ function PostCard({ post, currentUser, onOpenProfile }) {
 //
 // `embedded` es cuando se pinta dentro de Inicio, en la pestaña Publicaciones:
 // ahí manda el selector de Inicio y la cabecera grande sobra.
-export default function Wall({ onOpenProfile, onMessage, embedded = false }) {
+export default function Wall({ onOpenProfile, onMessage, embedded = false, onBack }) {
   const { user } = useAuth();
   const [section, setSection] = useState('posts');
   const [posts, setPosts] = useState([]);
@@ -415,6 +415,11 @@ export default function Wall({ onOpenProfile, onMessage, embedded = false }) {
     <div className={`wall ${embedded ? 'wall-embedded' : ''}`}>
       {!embedded && (
         <header className="wall-header">
+          {onBack && (
+            <button type="button" className="btn-ghost" onClick={onBack} aria-label="Volver">
+              ←
+            </button>
+          )}
           <h1>Facetak</h1>
           <p className="muted">Lo que comparte la comunidad TAK TAK</p>
         </header>
