@@ -2,7 +2,15 @@ import { useCallback, useEffect, useState } from 'react';
 import api from '../api/client';
 import { useVoiceRoom } from '../contexts/VoiceRoomContext';
 import { useAuth } from '../contexts/AuthContext';
-import { IconUsers, IconPlus, IconLock, IconGlobe } from './icons';
+import {
+  IconUsers,
+  IconPlus,
+  IconLock,
+  IconGlobe,
+  IconBroadcast,
+  IconCamera,
+  IconEye,
+} from './icons';
 
 // TAK Creators: la comunidad privada de un creador. Los creators públicos están
 // abiertos; los privados piden el código de invitación que comparte el dueño.
@@ -225,7 +233,9 @@ export default function Squads({ onBack, initialSlug }) {
 
           <div className="voice-room">
             <div className="voice-room-head">
-              <h4>📡 Directo</h4>
+              <h4>
+                <IconBroadcast size={16} /> Directo
+              </h4>
               {voiceRoomState?.slug === active.squad.slug ? (
                 <span className="voice-live">● En directo</span>
               ) : (
@@ -247,7 +257,7 @@ export default function Squads({ onBack, initialSlug }) {
                     joinVoice({ slug: active.squad.slug, name: active.squad.name })
                   }
                 >
-                  🎥 Entrar al directo
+                  <IconCamera size={18} /> Entrar al directo
                 </button>
                 {/* Espectador: ver y comentar sin encender cámara ni micrófono.
                     Es la forma de entrar de quien solo quiere mirar (y de quien
@@ -259,7 +269,7 @@ export default function Squads({ onBack, initialSlug }) {
                     joinVoice({ slug: active.squad.slug, name: active.squad.name, spectate: true })
                   }
                 >
-                  👀 Ver como espectador
+                  <IconEye size={18} /> Ver como espectador
                 </button>
               </div>
             )}

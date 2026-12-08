@@ -3,6 +3,7 @@ import api from '../api/client';
 import PokerTakLogo from './PokerTakLogo';
 import PokerTable from './PokerTable';
 import { formatCoins } from '../lib/pokerUi';
+import { IconCoin, IconPlay, IconGrid, IconUsers } from './icons';
 
 // Vestíbulo de POKERTAK: la pantalla propia del juego, sin tener que entrar por
 // un directo.
@@ -72,7 +73,9 @@ export default function PokerLobby({ onBack }) {
 
       {openEvents.length > 0 && (
         <section className="ptak-lobby-section" aria-label="Torneos programados">
-          <h3 className="ptak-lobby-h">🏆 Torneos</h3>
+          <h3 className="ptak-lobby-h">
+            <IconCoin size={18} /> Torneos
+          </h3>
           <ul className="ptak-lobby-list">
             {openEvents.map((e) => (
               <li key={e.id} className="ptak-lobby-card">
@@ -98,7 +101,9 @@ export default function PokerLobby({ onBack }) {
       )}
 
       <section className="ptak-lobby-section" aria-label="Mesa de prácticas">
-        <h3 className="ptak-lobby-h">🎓 Mesa de prácticas</h3>
+        <h3 className="ptak-lobby-h">
+          <IconPlay size={18} /> Mesa de prácticas
+        </h3>
         <ul className="ptak-lobby-list">
           <li className="ptak-lobby-card ptak-practice-card">
             <div className="ptak-lobby-card-head">
@@ -121,7 +126,9 @@ export default function PokerLobby({ onBack }) {
       </section>
 
       <section className="ptak-lobby-section" aria-label="Mesas abiertas">
-        <h3 className="ptak-lobby-h">♠️ Mesas abiertas</h3>
+        <h3 className="ptak-lobby-h">
+          <IconGrid size={18} /> Mesas abiertas
+        </h3>
         {loading ? (
           <p className="ptak-lobby-empty">Cargando mesas…</p>
         ) : tables.length === 0 ? (
@@ -138,7 +145,8 @@ export default function PokerLobby({ onBack }) {
                   {t.mine && <span className="ptak-lobby-mine">Tu mesa</span>}
                 </div>
                 <p className="ptak-lobby-owner">
-                  Anfitrión: @{t.owner?.username || '—'} · 👥 {t.members}
+                  Anfitrión: @{t.owner?.username || '—'} ·{' '}
+                  <IconUsers size={13} /> {t.members}
                 </p>
                 <button
                   type="button"
