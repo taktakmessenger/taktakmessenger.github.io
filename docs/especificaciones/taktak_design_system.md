@@ -1,15 +1,20 @@
 ---
-name: "TakTak"
-description: "Dark-first, high-energy vertical video and minigames design system inspired by TikTok with neon pink and cyan accents."
+name: "TakTak Neon Social"
+description: "Sistema de diseño oscuro de alto contraste para la plataforma TakTak de vídeos cortos, minijuegos, mensajería P2P y economía TTC."
 ---
 
 ## Overview
 
-TakTak is a short-form vertical video and integrated minigames platform built for fast, thumb-driven mobile discovery. The interface steps back behind full-bleed 9:16 video content, using a deep obsidian dark canvas, crisp translucent overlays, and high-voltage neon pink and cyan accents for social interactions, live badges, and creator actions.
+TakTak combina el ritmo inmediato de un feed vertical de vídeos cortos con minijuegos en vivo, mensajería cifrada P2P (TakTak P2P / QuantumCall) y recompensas para creadores en tokens TTC. La interfaz adopta un **modo oscuro profundo** (`#121214`) sobre el que destacan acentos neón fosforescentes en rosa (`#FF2A85`) y cian (`#00F5D4`), inspirados en el logotipo oficial de la marca. El resultado es energético, directo y legible en pantallas móviles de 390px.
 
 ## Colors
 
-TakTak uses a dark-first palette grounded in deep neutral surfaces so video frames pop without harsh halation, adopting the signature colors from the TakTak logo: vibrant Magenta (`#FF2A85` / `#BA005C` for AA-compliant primary CTAs), Electric Violet (`#8B5CF6`) as the gradient bridge, and Luminous Turquoise (`#00F5D4`) for minigames, live indicators, and dual-tone brand accents.
+La paleta se apoya en neutros oscuros escalonados para evitar el halo del negro puro (`#000000`) y reservar el brillo neón para acciones clave, estados activos y marcadores de identidad.
+
+- **Primary (`dark-primary`):** Magenta profundo (`#BA005C`) para botones de acción principal con texto blanco legible (WCAG AA).
+- **Secondary (`dark-secondary`):** Cian eléctrico (`#00F5D4`) para acciones secundarias, indicadores activos y saldo TTC.
+- **Brand accents:** `taktak-pink` (`#FF2A85`), `taktak-violet` (`#8B5CF6`) y `taktak-cyan` (`#00F5D4`) para detalles de marca, iconos activos y bordes de enfoque.
+- **Semantic:** `success`, `warning` y `error` comunican exclusivamente estados de red, partidas y transacciones.
 
 ```yaml
 colors:
@@ -19,21 +24,6 @@ colors:
   success: "#22C55E"
   warning: "#F59E0B"
   error: "#EF4444"
-  light:
-    primary: "#BA005C"
-    on-primary: "#FFFFFF"
-    secondary: "#006B5B"
-    on-secondary: "#FFFFFF"
-    background: "#FAFAFA"
-    on-background: "#18181B"
-    surface: "#FFFFFF"
-    surface-container-low: "#F4F4F5"
-    surface-container: "#E4E4E7"
-    surface-container-high: "#D4D4D8"
-    on-surface: "#18181B"
-    on-surface-variant: "#52525B"
-    outline: "#A1A1AA"
-    scrim: "#09090B"
   dark:
     primary: "#BA005C"
     on-primary: "#FFFFFF"
@@ -53,7 +43,7 @@ colors:
 
 ## Typography
 
-**Plus Jakarta Sans** drives display titles, creator handles, and navigation tabs with geometric energy. **Instrument Sans** handles captions, comments, and UI metadata for crisp legibility over video scrims at small mobile sizes. **Spline Sans Mono** formats tabular counters, timestamps, and game scores.
+Usamos **Plus Jakarta Sans** para titulares, navegación y etiquetas de acción; **Instrument Sans** para descripciones, chats y formularios; y **Spline Sans Mono** para códigos de creador (`TAK-XXXX`), hashes y métricas técnicas. Todos los valores numéricos de saldo, contadores y métricas usan `tabular-nums`.
 
 ```yaml
 typography:
@@ -106,16 +96,22 @@ typography:
     lineHeight: 18px
     letterSpacing: 0.1px
   label-sm:
-    fontFamily: "Spline Sans Mono"
+    fontFamily: "Plus Jakarta Sans"
     fontSize: 11px
     fontWeight: 600
     lineHeight: 14px
+    letterSpacing: 0.2px
+  mono-sm:
+    fontFamily: "Spline Sans Mono"
+    fontSize: 12px
+    fontWeight: 600
+    lineHeight: 16px
     letterSpacing: 0.2px
 ```
 
 ## Layout & Spacing
 
-TakTak is mobile-first (`390px` viewport) with edge-to-edge full-bleed media in the vertical feed and a 4px base spacing grid. Overlay controls sit within safe-area insets (`16px` horizontal padding, `64px` bottom navigation bar clearance) while keeping the center 60% of the viewport unobstructed for video playback.
+El sistema está optimizado para móvil (`390px` de ancho máximo centrado en `max-w-md`) con una barra de navegación inferior fija de `64px` (`h-16`) en pantallas destino. La escala de espaciado parte de un paso base de `4px` (`gutter-xs` a `section`), manteniendo `16px` (`gutter-lg`) como margen horizontal estándar de página.
 
 ```yaml
 spacing:
@@ -130,11 +126,11 @@ spacing:
 
 ## Elevation & Depth
 
-Hierarchy over full-bleed video relies on directional dark scrims (bottom and top edge gradients) and translucent surface-container sheets rather than drop shadows. Modals, comment drawers, and bottom navigation bars use solid `surface-container-low` or `surface` fills with subtle `outline` borders.
+La jerarquía visual se construye mediante **capas tonales** (`dark-surface` → `dark-surface-container-low` → `dark-surface-container` → `dark-surface-container-high`) combinadas con bordes sutiles de `1px` en `dark-outline`. Sobre vídeo o fotografía a sangre completa se aplica un degradado oscuro desde `dark-scrim` para garantizar el contraste del texto.
 
 ## Shapes
 
-Interactive pills, follow badges, and avatars use full circular radii (`9999px`). Drawers, video cards, and minigame banners use medium-to-large rounded corners (`12px`–`16px`) for a friendly, tactile mobile feel.
+Las tarjetas principales y contenedores de vídeo emplean esquinas amplias (`xl` = `24px` o `lg` = `16px`), los campos de formulario usan `md` (`12px`) o `DEFAULT` (`8px`), y los botones principales, chips e insignias de saldo adoptan formato píldora (`full` = `9999px`).
 
 ```yaml
 rounded:
@@ -148,7 +144,7 @@ rounded:
 
 ## Motion & Micro-interaction
 
-Interactions feel immediate and snappy: like bursts, tab switches, and mute toggles respond within `120ms`, while comment drawers and share sheets slide up smoothly with a decelerating curve. Audio disc thumbnails rotate continuously during active playback.
+Las transiciones son rápidas y precisas (`120ms` para cambios de estado y feedback táctil `active:scale-95`). Los paneles y cajones modales entran en `220ms` con desaceleración suave. Se animan únicamente `transform`, `opacity` y color, respetando `prefers-reduced-motion`.
 
 ```yaml
 motion:
@@ -157,18 +153,18 @@ motion:
     delay: 0ms
     timingFunction: ease-out
   surface-enter:
-    duration: 240ms
+    duration: 220ms
     delay: 0ms
     timingFunction: cubic-bezier(0.2, 0, 0, 1)
   surface-exit:
-    duration: 160ms
+    duration: 150ms
     delay: 0ms
     timingFunction: cubic-bezier(0.3, 0, 1, 1)
 ```
 
 ## Voice & Content Strategy
 
-Copy is energetic, concise, and in Spanish (matching the user's language). Navigation tabs and CTAs use short, scannable labels (*Para ti*, *Siguiendo*, *Juegos*, *Seguir*, *Comentar*). Engagement counts use compact tabular notation (`24.8K`, `1.2K`) and hashtags stay lowercase (`#gaming`, `#beatrunner`, `#trend`).
+Toda la interfaz se redacta en **español** cercano, directo y orientado a la acción. Los botones usan verbos concretos (*"Publicar en Para ti"*, *"Jugar mano"*, *"Retirar TTC"*), los titulares van en *sentence case* o *title case* limpio sin signos innecesarios, y los estados vacíos o de error indican siempre el siguiente paso posible.
 
 ## Components
 
@@ -176,8 +172,8 @@ Component implementations live as individual HTML sticker sheet files in
 `components/`. Each file contains the canonical, styled HTML components with
 `<!-- COMPONENT: name -->` comment markers. Read each file before use.
 
-- **Avatar** → `@components/avatar.html` — `avatar-image`, `avatar-editable`
 - **Button** → `@components/button.html` — `button-primary`, `button-icon`, `button-with-icon`
-- **Drawer** → `@components/drawer.html` — `drawer-left`
+- **Card** → `@components/card.html` — `card-elevated`, `card-action`, `card-interactive`, `card-interactive-2`
+- **Input Field** → `@components/input-field.html` — `input-field-text`, `input-field-icon`
 - **Tabs** → `@components/tabs.html` — `tabs-horizontal`, `tabs-with-icon`
 - **Typography** → `@components/typography.html` — `typography-display`, `typography-body`, `typography-label`

@@ -2254,3 +2254,21 @@ botón ahí, usa un icono del mismo juego.
 Comprobación rápida de la sala sin cuentas reales: crear un creator público con
 `POST /api/squads` y entrar con dos sesiones (anfitrión y espectador) para ver
 los dos asientos y probar el envío de regalos.
+
+## Maquetas de diseño (`/maquetas/`)
+
+Son HTML estático servido por el backend, `noindex`, y **no** son la app. Hay dos
+juegos: las 16 láminas antiguas en `frontend/public/maquetas/` y las 18 de Stitch
+en `frontend/public/maquetas/stitch/` (índice propio en `stitch/index.html`).
+
+Tres cosas que hay que respetar al tocar esa carpeta:
+
+- **CSP propia.** La de la app lleva `script-src-attr 'none'`, y estas láminas
+  usan `onclick="..."`: sin la excepción de `/maquetas/` en `backend/src/app.js`
+  se abren como una imagen fija, sin avisar. `security.test.js` lo vigila.
+- **Tailwind local.** Usan `../tailwind.js` (el build de navegador, 451 KB) en vez
+  de `cdn.tailwindcss.com`, que la CSP bloquea. El archivo se cachea una vez.
+- **Nada de imágenes externas.** Las fotos que traía el export de Stitch
+  (`lh3.googleusercontent.com`) ya devuelven 403; en `stitch/img/` hay
+  sustitutos locales. Si se añade una lámina nueva, se copia el patrón: Tailwind
+  local, `./img/...`, `<link rel="icon" href="../../favicon.svg">` y `noindex`.

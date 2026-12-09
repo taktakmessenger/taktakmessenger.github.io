@@ -1,0 +1,381 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TakTak — Campaña Creadores (/tiktok-campaign)</title>
+  <script src="../tailwind.js"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'taktak-pink': '#FF2A85',
+        'taktak-violet': '#8B5CF6',
+        'taktak-cyan': '#00F5D4',
+        'success': '#22C55E',
+        'warning': '#F59E0B',
+        'error': '#EF4444',
+        'dark-primary': '#BA005C',
+        'dark-on-primary': '#FFFFFF',
+        'dark-secondary': '#00F5D4',
+        'dark-on-secondary': '#00201A',
+        'dark-background': '#121214',
+        'dark-on-background': '#F5F5F7',
+        'dark-surface': '#121214',
+        'dark-surface-container-low': '#18181B',
+        'dark-surface-container': '#202024',
+        'dark-surface-container-high': '#2A2A30',
+        'dark-on-surface': '#F5F5F7',
+        'dark-on-surface-variant': '#B4B4BE',
+        'dark-outline': '#3F3F46',
+        'dark-scrim': '#09090B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-[1024px] bg-dark-surface flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Site Navigation -->
+    <header class="sticky top-0 z-30 bg-dark-surface border-b border-dark-outline">
+      <div class="max-w-6xl mx-auto px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <a href="#programa" class="flex items-center gap-gutter-sm shrink-0">
+          <img src="./img/foto-4.webp" alt="TakTak" class="w-8 h-8 rounded-md object-cover">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">TakTak Creadores</span>
+        </a>
+        <nav aria-label="Navegación de campaña" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#programa" class="font-label text-label-lg text-dark-on-surface hover:text-taktak-cyan">
+            <span data-design-text-token="label-lg">Programa</span>
+          </a>
+          <a href="#compensacion" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface">
+            <span data-design-text-token="label-lg">Compensación</span>
+          </a>
+          <a href="#generador" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface">
+            <span data-design-text-token="label-lg">Deep Link y Pagos</span>
+          </a>
+        </nav>
+        <div class="flex items-center gap-gutter-md shrink-0">
+          <a href="../auth-cover/AuthCover.html" class="rounded-full bg-dark-surface-container-high border border-dark-outline px-gutter-lg py-gutter-sm font-label text-label-lg text-dark-on-surface">
+            <span data-design-text-token="label-lg">Abrir App</span>
+          </a>
+          <a href="#generador" class="rounded-full bg-dark-primary text-dark-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg">
+            <span data-design-text-token="label-lg">Activar código</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-section py-section">
+      <!-- Hero Section -->
+      <section id="programa" class="max-w-6xl mx-auto w-full px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+          <div class="inline-flex items-center gap-gutter-xs self-start rounded-full bg-dark-surface-container-high border border-dark-outline px-gutter-md py-gutter-xs">
+            <span class="material-symbols-outlined text-taktak-cyan text-body-sm" aria-hidden="true">campaign</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-taktak-cyan">/tiktok-campaign</span>
+          </div>
+          <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-dark-on-surface text-balance">
+            Gana con tus vídeos en TikTok impulsando TakTak
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant max-w-prose text-pretty">
+            Activa tu código de creador, comparte tu enlace con atribución UTM y cobra pago base fijo más rendimiento por descargas y ventas verificadas.
+          </p>
+
+          <!-- Creator Code & Store Activation Card -->
+          <div class="rounded-xl bg-dark-surface-container-low border border-dark-outline p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Canjea tu código de creador</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-taktak-cyan">+500 TTC de bienvenida</span>
+            </div>
+            <form onsubmit="activateCode(event)" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm">
+              <input id="hero-code-input" type="text" value="TAK-LUNA26" placeholder="TAK-XXXX" aria-label="Código de creador" class="flex-1 rounded-full bg-dark-surface border border-dark-outline px-gutter-lg py-gutter-sm font-mono text-mono-sm text-dark-on-surface focus:border-taktak-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-taktak-cyan">
+              <button type="submit" class="rounded-full bg-dark-primary text-dark-on-primary px-gutter-xl py-gutter-sm font-label text-label-lg shrink-0">
+                <span data-design-text-token="label-lg">Aplicar código</span>
+              </button>
+            </form>
+            <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+              <button type="button" onclick="openStore(&#39;Google Play&#39;)" class="inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline px-gutter-lg py-gutter-sm font-label text-label-sm text-dark-on-surface">
+                <span class="material-symbols-outlined text-taktak-cyan text-body-md" aria-hidden="true">shop</span>
+                <span data-design-text-token="label-sm">Google Play (Android)</span>
+              </button>
+              <button type="button" onclick="openStore(&#39;App Store&#39;)" class="inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline px-gutter-lg py-gutter-sm font-label text-label-sm text-dark-on-surface">
+                <span class="material-symbols-outlined text-dark-on-surface text-body-md" aria-hidden="true">phone_iphone</span>
+                <span data-design-text-token="label-sm">App Store (iOS)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Featured Creator Campaign Preview -->
+        <div class="lg:col-span-5">
+          <article class="rounded-xl overflow-hidden border border-dark-outline bg-dark-surface-container-low flex flex-col">
+            <div class="relative">
+              <img src="./img/foto-5.webp" alt="Creadora destacada de la campaña TakTak en TikTok" class="w-full h-72 object-cover">
+              <div class="absolute inset-x-0 bottom-0 p-gutter-lg bg-gradient-to-t from-dark-scrim via-dark-scrim/80 to-transparent flex items-center gap-gutter-sm">
+                <img src="./img/foto-3.webp" alt="@lunabeats" class="w-10 h-10 rounded-full object-cover border border-taktak-cyan shrink-0">
+                <div class="flex flex-col">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">@lunabeats</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-taktak-cyan">Código: TAK-LUNA26</span>
+                </div>
+              </div>
+            </div>
+            <div class="p-gutter-lg grid grid-cols-3 gap-gutter-md bg-dark-surface-container">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Impresiones</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md tabular-nums text-dark-on-surface">50,000</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Installs</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md tabular-nums text-dark-on-surface">350</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Pago Mes</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md tabular-nums text-taktak-cyan">$580 USD</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Compensation Model -->
+      <section id="compensacion" class="max-w-6xl mx-auto w-full px-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface">Estructura de compensación</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">
+            Modelo mixto mensual con liquidación neta a 30 días y atribución verificada vía enlace UTM.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <div class="h-full rounded-xl bg-dark-surface-container-low border border-dark-outline p-gutter-lg flex flex-col gap-gutter-sm">
+            <span data-design-text-token="display-lg" class="font-display text-display-lg tabular-nums text-taktak-cyan">50%</span>
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Pago Base Fijo</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">
+              Ingreso garantizado al entregar 1 vídeo principal de 60s y 2 clips verticales de 15s en tu ventana acordada.
+            </p>
+          </div>
+          <div class="h-full rounded-xl bg-dark-surface-container-low border border-dark-outline p-gutter-lg flex flex-col gap-gutter-sm">
+            <span data-design-text-token="display-lg" class="font-display text-display-lg tabular-nums text-taktak-cyan">30%</span>
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Rendimiento CPI / CPM</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">
+              Pago directo por cada instalación atribuida ($0.50 CPI), cada 1,000 impresiones ($1.00 CPM) y comisión por ventas.
+            </p>
+          </div>
+          <div class="h-full rounded-xl bg-dark-surface-container-low border border-dark-outline p-gutter-lg flex flex-col gap-gutter-sm">
+            <span data-design-text-token="display-lg" class="font-display text-display-lg tabular-nums text-taktak-cyan">20%</span>
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Bono por Metas</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">
+              Recompensa adicional al superar los hitos mensuales de descargas y saldo de impulso para promocionar tus vídeos.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Deep Link Generator & Payout Estimator -->
+      <section id="generador" class="max-w-6xl mx-auto w-full px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+        <!-- UTM Deep Link Builder -->
+        <div class="lg:col-span-7 h-full rounded-xl bg-dark-surface-container-low border border-dark-outline p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface">Generador de Deep Link UTM</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">
+              Personaliza tu enlace de campaña para pegar en tu bio de TikTok y atribuir cada descarga.
+            </p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Creador</span>
+              <input id="utm-creator" type="text" value="lunabeats" oninput="updateUtm()" class="rounded-md bg-dark-surface border border-dark-outline px-gutter-md py-gutter-sm font-body text-body-sm text-dark-on-surface focus:border-taktak-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-taktak-cyan">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Código</span>
+              <input id="utm-code" type="text" value="TAK-LUNA26" oninput="updateUtm()" class="rounded-md bg-dark-surface border border-dark-outline px-gutter-md py-gutter-sm font-mono text-mono-sm text-dark-on-surface focus:border-taktak-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-taktak-cyan">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Campaña</span>
+              <input id="utm-campaign" type="text" value="lanzamiento_2026" oninput="updateUtm()" class="rounded-md bg-dark-surface border border-dark-outline px-gutter-md py-gutter-sm font-body text-body-sm text-dark-on-surface focus:border-taktak-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-taktak-cyan">
+            </label>
+          </div>
+          <div class="rounded-md bg-dark-surface border border-dark-outline p-gutter-md flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Tu enlace listo para copiar</span>
+            <p id="utm-preview" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-taktak-cyan break-all">
+              https://taktakmessenger.github.io/tiktok-campaign?utm_source=lunabeats&amp;utm_medium=tiktok&amp;utm_campaign=lanzamiento_2026&amp;creador_code=TAK-LUNA26
+            </p>
+          </div>
+          <div class="flex items-center justify-end">
+            <button type="button" onclick="copyUtm()" class="inline-flex items-center gap-gutter-xs rounded-full bg-dark-secondary text-dark-on-secondary px-gutter-xl py-gutter-sm font-label text-label-lg">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
+              <span data-design-text-token="label-lg">Copiar enlace UTM</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Payout Estimator -->
+        <div class="lg:col-span-5 h-full rounded-xl bg-dark-surface-container-low border border-dark-outline p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface">Calculadora de pagos</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">
+              Simula tu liquidación mensual con métricas reales.
+            </p>
+          </div>
+          <div class="grid grid-cols-3 gap-gutter-sm">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Impresiones</span>
+              <input id="calc-imp" type="number" min="0" value="50000" oninput="calcPayout()" class="rounded-md bg-dark-surface border border-dark-outline px-gutter-sm py-gutter-sm font-body text-body-sm tabular-nums text-dark-on-surface focus:border-taktak-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-taktak-cyan">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Installs</span>
+              <input id="calc-inst" type="number" min="0" value="350" oninput="calcPayout()" class="rounded-md bg-dark-surface border border-dark-outline px-gutter-sm py-gutter-sm font-body text-body-sm tabular-nums text-dark-on-surface focus:border-taktak-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-taktak-cyan">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Ventas</span>
+              <input id="calc-sales" type="number" min="0" value="20" oninput="calcPayout()" class="rounded-md bg-dark-surface border border-dark-outline px-gutter-sm py-gutter-sm font-body text-body-sm tabular-nums text-dark-on-surface focus:border-taktak-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-taktak-cyan">
+            </label>
+          </div>
+          <div class="rounded-lg bg-dark-surface-container border border-dark-outline p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Pago base fijo</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums text-dark-on-surface">$125 USD</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Rendimiento CPI + CPM</span>
+              <span id="calc-perf" data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums text-dark-on-surface">$225 USD</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Comisiones + Bono metas</span>
+              <span id="calc-comm" data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums text-dark-on-surface">$230 USD</span>
+            </div>
+            <div class="border-t border-dark-outline pt-gutter-sm flex items-center justify-between">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Total estimado</span>
+              <span id="calc-total" data-design-text-token="headline-md" class="font-headline text-headline-md tabular-nums text-taktak-cyan">$580 USD</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Toast -->
+    <div id="toast" class="hidden fixed top-20 right-6 z-50 rounded-full bg-dark-surface-container-high border border-taktak-cyan px-gutter-lg py-gutter-xs">
+      <span id="toast-text" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Listo</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-dark-outline bg-dark-surface-container-low">
+      <div class="max-w-6xl mx-auto px-gutter-xl py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">
+          TakTak · https://taktakmessenger.github.io/tiktok-campaign
+        </span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant">
+          growth@taktakmessenger.github.io
+        </span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2400);
+    }
+    function activateCode(e) {
+      e.preventDefault();
+      const code = (document.getElementById('hero-code-input').value || 'TAK-LUNA26').trim().toUpperCase();
+      document.getElementById('utm-code').value = code;
+      updateUtm();
+      showToast(`Código ${code} aplicado (+500 TTC al instalar)`);
+    }
+    function openStore(store) {
+      const code = (document.getElementById('hero-code-input').value || 'TAK-LUNA26').trim().toUpperCase();
+      showToast(`Abriendo ${store} con atribución ${code}`);
+    }
+    function updateUtm() {
+      const creator = encodeURIComponent((document.getElementById('utm-creator').value || 'lunabeats').trim());
+      const code = encodeURIComponent((document.getElementById('utm-code').value || 'TAK-LUNA26').trim().toUpperCase());
+      const camp = encodeURIComponent((document.getElementById('utm-campaign').value || 'lanzamiento_2026').trim());
+      document.getElementById('utm-preview').textContent =
+        `https://taktakmessenger.github.io/tiktok-campaign?utm_source=${creator}&utm_medium=tiktok&utm_campaign=${camp}&creador_code=${code}`;
+    }
+    function copyUtm() {
+      const url = document.getElementById('utm-preview').textContent.trim();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).catch(() => {});
+      }
+      showToast('Enlace UTM copiado al portapapeles');
+    }
+    function calcPayout() {
+      const imp = Math.max(0, Number(document.getElementById('calc-imp').value) || 0);
+      const inst = Math.max(0, Number(document.getElementById('calc-inst').value) || 0);
+      const sales = Math.max(0, Number(document.getElementById('calc-sales').value) || 0);
+      const base = 125;
+      const perf = Math.round(inst * 0.5 + (imp / 1000) * 1);
+      const bonus = inst >= 300 ? 30 : 0;
+      const comm = Math.round(sales * 10 + bonus);
+      const total = base + perf + comm;
+      document.getElementById('calc-perf').textContent = `$${perf.toLocaleString('en-US')} USD`;
+      document.getElementById('calc-comm').textContent = `$${comm.toLocaleString('en-US')} USD`;
+      document.getElementById('calc-total').textContent = `$${total.toLocaleString('en-US')} USD`;
+    }
+  </script>
+
+
+</body></html>
