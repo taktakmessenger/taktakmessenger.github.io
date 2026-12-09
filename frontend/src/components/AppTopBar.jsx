@@ -41,7 +41,9 @@ export default function AppTopBar({ currentView, onOpenActivity, onSearch, onOpe
     };
   }, [user, subscribe, currentView]);
 
-  if (!user) return null;
+  // La barra se pinta también sin sesión: la BILLETERA es la puerta de entrada
+  // a la tienda y a los regalos, y esconderla hacía que un visitante nuevo no
+  // supiera que existe. La campana sí es solo para quien tiene cuenta.
 
   // En el feed la barra va a la izquierda: arriba a la derecha vive el botón de
   // sonido del reel. En el resto de pantallas va a la derecha, que es donde no
@@ -50,17 +52,19 @@ export default function AppTopBar({ currentView, onOpenActivity, onSearch, onOpe
 
   return (
     <div className={`app-topbar ${side}`}>
-      <WalletButton onOpen={onOpen} />
-      <button
-        type="button"
-        className={`app-topbar-btn ${currentView === 'activity' ? 'active' : ''}`}
-        onClick={onOpenActivity}
-        aria-label={alerts > 0 ? `Notificaciones, ${alerts} sin leer` : 'Notificaciones'}
-        title="Notificaciones"
-      >
-        <IconBell size={20} data-pulse="bell" />
-        {alerts > 0 && <span className="nav-badge" aria-hidden="true">{alerts > 9 ? '9+' : alerts}</span>}
-      </button>
+      <WalletButton onOpen={onOpen} loginOnly={!user} />
+      {user && (
+        <button
+          type="button"
+          className={`app-topbar-btn ${currentView === 'activity' ? 'active' : ''}`}
+          onClick={onOpenActivity}
+          aria-label={alerts > 0 ? `Notificaciones, ${alerts} sin leer` : 'Notificaciones'}
+          title="Notificaciones"
+        >
+          <IconBell size={20} data-pulse="bell" />
+          {alerts > 0 && <span className="nav-badge" aria-hidden="true">{alerts > 9 ? '9+' : alerts}</span>}
+        </button>
+      )}
       <button
         type="button"
         className="app-topbar-btn"

@@ -17,7 +17,7 @@ import { IconWallet } from './icons';
 // lleva a la tienda, que es donde están los enlaces para abrir esta misma web
 // dentro de la app de la cartera y los de instalación. Sin ese desvío, el botón
 // solo podría decir "no hay cartera", que no resuelve nada.
-export default function WalletButton({ onOpen }) {
+export default function WalletButton({ onOpen, loginOnly = false }) {
   const [available, setAvailable] = useState(false);
   const [address, setAddress] = useState('');
   const [busy, setBusy] = useState(false);
@@ -48,6 +48,12 @@ export default function WalletButton({ onOpen }) {
 
   const onClick = useCallback(async () => {
     if (busy) return;
+    // Sin cuenta, el toque lleva a la tienda (que pide entrar): conectar la
+    // cartera antes de tener sesión abriría MetaMask para nada.
+    if (loginOnly) {
+      onOpen?.('tienda');
+      return;
+    }
     if (!available) {
       onOpen?.('tienda');
       return;
