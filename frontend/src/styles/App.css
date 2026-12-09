@@ -9481,3 +9481,12 @@
   top: 8px;
   right: 8px;
 }
+
+/* Aviso de POL insuficiente en el panel de minado: va debajo del saldo, en
+   pequeño, para que no tape el botón de cobrar pero se lea antes de pulsarlo. */
+.takcoin-gas-warning {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--warning, #ffb84d);
+  line-height: 1.35;
+}

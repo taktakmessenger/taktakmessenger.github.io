@@ -238,6 +238,52 @@ export async function ensureChain(chainId) {
   }
 }
 
+/// Comisión de red que hace falta tener en la cartera para poder cobrar.
+///
+/// Cobrar el minado es una transacción normal: la paga el usuario, no la app.
+/// Con el gas de Polygon (unos 100.000 de gas a 40 gwei) son ~0,004 POL, así
+/// que se pide 0,01 para que quede margen si el gas sube. En BSC el equivalente
+/// es mayor, y en las redes de pruebas el saldo se pide igual porque el grifo
+/// también es gratis.
+export const MIN_GAS = { 56: 0.0005, 97: 0.005, 137: 0.01, 80002: 0.01 };
+
+export function gasSymbol(chainId) {
+  return KNOWN_CHAINS[chainId]?.nativeCurrency?.symbol || 'POL';
+}
+
+/// Texto único para "te falta gas", que es el error más frecuente al cobrar y
+/// el que peor se entiende cuando lo suelta la cartera en inglés. Se usa tanto
+/// antes de firmar (saldo comprobado) como después (la cartera lo rechaza).
+export function gasShortfallMessage(chainId, balance) {
+  const symbol = gasSymbol(chainId);
+  const needed = MIN_GAS[chainId] ?? 0.01;
+  const has = balance == null ? null : Number(balance);
+  return (
+    `Te falta ${symbol} para la comisión de red: necesitas unos ${needed} ${symbol} ` +
+    `y tienes ${has != null && Number.isFinite(has) ? has.toFixed(4) : '0'} ${symbol}. ` +
+    `El TKC minado no se pierde: queda guardado y lo cobras cuando tengas ${symbol}. ` +
+    `Se consigue comprando ${symbol} en un exchange y retirándolo por la red ` +
+    `${KNOWN_CHAINS[chainId]?.chainName || 'Polygon'} a esta misma dirección.`
+  );
+}
+
+/// ¿El error de la cartera es "no hay saldo para pagar la comisión"?
+export function isGasError(err) {
+  const text = `${err?.code || ''} ${err?.message || ''} ${err?.error?.message || ''}`;
+  return /INSUFFICIENT_FUNDS|insufficient funds|insufficient balance for gas|not enough funds/i.test(text);
+}
+
+/// Saldo nativo (POL/BNB) de la cartera conectada, en texto.
+export async function getNativeBalance() {
+  const p = provider();
+  if (!p) return null;
+  const ethProvider = new BrowserProvider(p);
+  const accounts = await ethProvider.listAccounts();
+  if (!accounts?.length) return null;
+  const raw = await ethProvider.getBalance(accounts[0].address);
+  return formatUnits(raw, 18);
+}
+
 /// Saldo de TKC del usuario, ya formateado a texto.
 export async function getTokenBalance(contractAddress) {
   if (!contractAddress) return null;

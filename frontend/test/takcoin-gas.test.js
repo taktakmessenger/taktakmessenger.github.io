@@ -1,0 +1,35 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { gasSymbol, MIN_GAS, gasShortfallMessage, isGasError } from '../src/lib/takcoin.js';
+
+// El aviso de "te falta POL" es lo que ve el usuario cuando la cartera no puede
+// pagar la comisión de red al cobrar el minado. Se prueba el texto y la
+// detección del error de la cartera, que es lo que decide qué mensaje sale.
+test('gasSymbol y MIN_GAS por red', () => {
+  assert.equal(gasSymbol(137), 'POL');
+  assert.equal(gasSymbol(56), 'BNB');
+  assert.ok(MIN_GAS[137] > 0);
+  assert.ok(MIN_GAS[80002] > 0);
+});
+
+test('el aviso de gas dice cuánto falta, cuánto hay y que el minado no se pierde', () => {
+  const text = gasShortfallMessage(137, '0.0012');
+  assert.match(text, /0\.01 POL/);
+  assert.match(text, /0\.0012 POL/);
+  assert.match(text, /no se pierde/);
+  assert.match(text, /Polygon/);
+});
+
+test('sin saldo legible el aviso sigue explicando lo necesario', () => {
+  const text = gasShortfallMessage(137, null);
+  assert.match(text, /0\.01 POL/);
+  assert.match(text, /tienes 0 POL/);
+});
+
+test('se reconoce el error de comisión de la cartera y no otros', () => {
+  assert.equal(isGasError({ code: 'INSUFFICIENT_FUNDS', message: 'x' }), true);
+  assert.equal(isGasError(new Error('insufficient funds for gas * price + value')), true);
+  assert.equal(isGasError(new Error('insufficient balance for gas')), true);
+  assert.equal(isGasError(new Error('user rejected the request')), false);
+  assert.equal(isGasError(null), false);
+});

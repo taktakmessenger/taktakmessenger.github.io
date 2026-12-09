@@ -13,8 +13,13 @@ import {
   onWalletChange,
   ensureChain,
   getTokenBalance,
+  getNativeBalance,
   claimReward,
   watchToken,
+  MIN_GAS,
+  gasSymbol,
+  gasShortfallMessage,
+  isGasError,
 } from '../lib/takcoin';
 
 // Panel de minado de TakCoin (TKC).
@@ -31,7 +36,7 @@ const CHAIN_LABEL = { 56: 'BNB Smart Chain', 137: 'Polygon', 80002: 'Polygon Amo
 export default function TakCoinMining({ onMined }) {
   const [config, setConfig] = useState(null);
   const [state, setState] = useState({ loading: true, error: '', notice: '' });
-  const [wallet, setWallet] = useState({ address: '', balance: '' });
+  const [wallet, setWallet] = useState({ address: '', balance: '', gas: '' });
   const [busy, setBusy] = useState('');
   const [copied, setCopied] = useState('');
   // Carteras instaladas en ESTE navegador (detección EIP-6963). Vacío = no hay
@@ -58,16 +63,20 @@ export default function TakCoinMining({ onMined }) {
   const refreshWallet = useCallback(async () => {
     const address = await getConnectedAccount();
     if (!address) {
-      setWallet({ address: '', balance: '' });
+      setWallet({ address: '', balance: '', gas: '' });
       return;
     }
     let balance = '';
+    // El saldo nativo (POL) se lee aparte del de TKC: es el que paga la comisión
+    // de red al cobrar, y sin él el cobro falla dentro de la cartera con un
+    // error en inglés que no explica nada.
+    const gas = await getNativeBalance().catch(() => '');
     try {
       if (config?.contract) balance = await getTokenBalance(config.contract);
     } catch {
       // Un saldo ilegible (red equivocada, RPC caído) no debe borrar la conexión.
     }
-    setWallet({ address, balance });
+    setWallet({ address, balance, gas: gas ?? '' });
   }, [config]);
 
   // Al montar la pantalla (o al volver de MetaMask con `?view=tienda`), si el
@@ -105,7 +114,8 @@ export default function TakCoinMining({ onMined }) {
       const signer = await provider.getSigner();
       const address = await signer.getAddress();
       const balance = config?.contract ? await getTokenBalance(config.contract) : '';
-      setWallet({ address, balance });
+      const gas = await getNativeBalance().catch(() => '');
+      setWallet({ address, balance, gas: gas ?? '' });
     } catch (err) {
       setState((s) => ({ ...s, error: err.message }));
     } finally {
@@ -120,20 +130,40 @@ export default function TakCoinMining({ onMined }) {
       // Reafirma la red antes de firmar: si el usuario se cambió a otra red
       // entre conectar y cobrar, la transacción iría a la red equivocada.
       if (config?.chainId) await ensureChain(config.chainId);
+      // Antes de pedir el vale se mira si hay POL para la comisión: pedirlo y
+      // que la cartera lo rechace gasta un vale y deja al usuario sin saber qué
+      // hacer. Con el saldo en la mano se le dice lo que le falta.
+      const gas = await getNativeBalance().catch(() => null);
+      if (gas != null) {
+        setWallet((w) => ({ ...w, gas }));
+        const needed = MIN_GAS[config?.chainId] ?? 0.01;
+        if (Number(gas) < needed) {
+          setState((s) => ({ ...s, error: gasShortfallMessage(config?.chainId, gas) }));
+          return;
+        }
+      }
       const { data: voucher } = await api.post('/mining/voucher', { address: wallet.address });
       const { hash } = await claimReward(config.contract, voucher);
       // Se registra en el servidor solo después de que la transacción se
       // liquide: así el saldo de la app y el TKC de la wallet cuadran.
       await api.post('/mining/claimed', { coins: voucher.coins, videos: voucher.videos, txHash: hash });
       const balance = await getTokenBalance(config.contract);
-      setWallet((w) => ({ ...w, balance }));
+      const gasLeft = await getNativeBalance().catch(() => '');
+      setWallet((w) => ({ ...w, balance, gas: gasLeft ?? w.gas }));
       setState((s) => ({
         ...s,
         notice: `¡Cobrados ${voucher.coins} TKC! Ya puedes usarlos en regalos.`,
       }));
       onMined?.();
     } catch (err) {
-      setState((s) => ({ ...s, error: err.message }));
+      // Si la cartera rechaza el cobro por falta de POL se explica en castellano
+      // y con la cantidad, en vez de dejar el mensaje de ethers.
+      setState((s) => ({
+        ...s,
+        error: isGasError(err)
+          ? gasShortfallMessage(config?.chainId, wallet.gas || null)
+          : err.message,
+      }));
     } finally {
       setBusy('');
     }
@@ -177,6 +207,12 @@ export default function TakCoinMining({ onMined }) {
       </div>
     );
   }
+
+  // ¿Hay tan poco gas como para no poder cobrar? Se avisa antes de que el
+  // usuario lo intente, no después de que la cartera le conteste en inglés.
+  const needsGas = Boolean(
+    wallet.address && wallet.gas !== '' && Number(wallet.gas) < (MIN_GAS[config?.chainId] ?? 0.01),
+  );
 
   return (
     <div className="takcoin-mining">
@@ -268,6 +304,17 @@ export default function TakCoinMining({ onMined }) {
             </button>
           </div>
           <p>Saldo TKC: <strong>{wallet.balance || '0'}</strong></p>
+          <p>
+            {gasSymbol(config.chainId)} para la comisión:{' '}
+            <strong>{wallet.gas ? Number(wallet.gas).toFixed(4) : '—'}</strong>
+            {needsGas && (
+              <small className="takcoin-gas-warning">
+                Cobrar el minado es una transacción y la paga tu cartera. Con menos
+                de {MIN_GAS[config.chainId] ?? 0.01} {gasSymbol(config.chainId)} la
+                cartera no te deja firmar.
+              </small>
+            )}
+          </p>
           <div className="package-actions">
             <button type="button" className="btn-primary" onClick={claim} disabled={busy === 'claim'}>
               {busy === 'claim' ? 'Cobrando…' : '⛏️ Cobrar minado'}
