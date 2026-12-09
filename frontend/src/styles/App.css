@@ -9416,9 +9416,9 @@
   pointer-events: auto;
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
+  gap: 0.25rem;
   height: 44px;
-  padding: 0 0.7rem 0 0.55rem;
+  padding: 0 0.55rem 0 0.45rem;
   border-radius: 999px;
   border: 1px solid var(--border);
   background: rgba(7, 7, 13, 0.55);
@@ -9432,10 +9432,16 @@
 }
 
 .app-topbar-wallet-label {
-  font-size: 0.62rem;
+  font-size: 0.56rem;
   font-weight: 800;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   line-height: 1;
+}
+
+/* El punto solo aparece cuando hay cartera conectada: en el feed el hueco se
+   mide al píxel y un punto gris permanente no aporta nada. */
+.app-topbar-wallet:not(.connected) .app-topbar-wallet-dot {
+  display: none;
 }
 
 .app-topbar-wallet-dot {
@@ -9453,4 +9459,25 @@
 .app-topbar-wallet.connected .app-topbar-wallet-dot {
   background: #2fd67b;
   box-shadow: 0 0 6px rgba(47, 214, 123, 0.8);
+}
+
+/* Fuera del feed la barra va a la derecha, donde el título de la pantalla no
+   llega: la billetera se queda en icono para no empujar el grupo encima del
+   título, y el punto de "conectada" pasa a la esquina. En el feed sí cabe el
+   nombre completo. */
+.app-topbar--right .app-topbar-wallet {
+  width: 44px;
+  padding: 0;
+  justify-content: center;
+  gap: 0;
+}
+
+.app-topbar--right .app-topbar-wallet-label {
+  display: none;
+}
+
+.app-topbar--right .app-topbar-wallet-dot {
+  position: absolute;
+  top: 8px;
+  right: 8px;
 }

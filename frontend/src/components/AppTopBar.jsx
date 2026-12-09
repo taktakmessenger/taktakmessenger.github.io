@@ -3,16 +3,16 @@ import { useAuth } from '../contexts/AuthContext';
 import { useSocket } from '../contexts/SocketContext';
 import api from '../api/client';
 import { pulseIcon } from '../lib/tapFx';
-import { IconBell, IconSearch, IconBroadcast, IconWall } from './icons';
+import { IconBell, IconSearch } from './icons';
 import WalletButton from './WalletButton';
 
-// Barra superior de la app: la campana de avisos y la lupa de buscar, las dos
-// arriba y fuera de la barra inferior.
+// Barra superior de la app: la billetera, la campana de avisos y la lupa de
+// buscar, las tres arriba y fuera de la barra inferior.
 //
-// Estaban repartidas: la campana era una pestaña más abajo y la lupa solo vivía
-// en el feed. Al subirlas juntas se libera un hueco abajo para la pestaña del
-// juego (POKERTAK) y las dos acciones quedan a la vista desde cualquier pantalla,
-// que es lo que son: acciones, no secciones.
+// Facetak y TAK Live Creator estaban aquí y se han ido: con la billetera no
+// caben en 390 px y tapaban el título de la pantalla (se veía "Actividad" con
+// los botones encima). Las dos siguen en el menú del perfil, y Facetak además en
+// la pestaña "Publicaciones" del feed, que es de donde se entra siempre.
 export default function AppTopBar({ currentView, onOpenActivity, onSearch, onOpen }) {
   const { user } = useAuth();
   const { subscribe } = useSocket();
@@ -41,42 +41,7 @@ export default function AppTopBar({ currentView, onOpenActivity, onSearch, onOpe
     };
   }, [user, subscribe, currentView]);
 
-  // Facetak y Live Creator ya no caben en la barra inferior (cinco huecos), así
-  // que viven aquí. Son secciones, no acciones, pero se llega a ellas desde
-  // cualquier pantalla, que es lo importante.
-  const secciones = (
-    <>
-      <button
-        type="button"
-        className={`app-topbar-btn ${currentView === 'wall' ? 'active' : ''}`}
-        onClick={() => onOpen?.('wall')}
-        aria-label="Facetak"
-        title="Facetak"
-      >
-        <IconWall size={20} />
-      </button>
-      <button
-        type="button"
-        className={`app-topbar-btn ${currentView === 'squads' ? 'active' : ''}`}
-        onClick={() => onOpen?.('squads')}
-        aria-label="TAK Live Creator"
-        title="TAK Live Creator"
-      >
-        <IconBroadcast size={20} />
-      </button>
-    </>
-  );
-
-  // En el feed no caben: la barra superior flota sobre el vídeo y chocaría con
-  // el selector Para ti/Publicaciones. Ahí se llega a estas secciones desde
-  // cualquier otra pantalla.
-  const seccionesVisibles = currentView !== 'feed' ? secciones : null;
-
-  if (!user) {
-    return seccionesVisibles ? (
-      <div className="app-topbar app-topbar--right">{seccionesVisibles}</div>
-    ) : null;
-  }
+  if (!user) return null;
 
   // En el feed la barra va a la izquierda: arriba a la derecha vive el botón de
   // sonido del reel. En el resto de pantallas va a la derecha, que es donde no
@@ -85,7 +50,6 @@ export default function AppTopBar({ currentView, onOpenActivity, onSearch, onOpe
 
   return (
     <div className={`app-topbar ${side}`}>
-      {seccionesVisibles}
       <WalletButton onOpen={onOpen} />
       <button
         type="button"
