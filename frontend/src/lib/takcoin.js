@@ -260,9 +260,10 @@ export async function claimGasCost(chainId) {
   const p = provider();
   if (!p) return floor;
   try {
-    const ethProvider = new BrowserProvider(p);
-    const fee = await ethProvider.getFeeData();
-    const price = fee?.maxFeePerGas ?? fee?.gasPrice ?? 0n;
+    // Se pregunta el precio a la propia cartera en vez de usar `getFeeData()`:
+    // ethers consulta para Polygon un oráculo externo (gasstation) que la CSP
+    // de la app bloquea, y el error salía en consola en cada carga del panel.
+    const price = BigInt(await p.request({ method: 'eth_gasPrice' }));
     if (!price) return floor;
     const cost = Number(formatUnits(price * CLAIM_GAS_UNITS, 18));
     return Math.max(floor, Number(cost.toFixed(5)));
