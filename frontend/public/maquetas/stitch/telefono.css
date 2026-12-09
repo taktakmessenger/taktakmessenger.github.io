@@ -1,0 +1,63 @@
+/* Ajustes para abrir las maquetas en un teléfono.
+   Las pantallas de escritorio (panel de administración, campaña y web) se
+   diseñaron a 1280 px y sin esto se salían de la pantalla. */
+
+img, video, svg, canvas { max-width: 100%; }
+
+/* Barra inferior de cinco huecos: cabe incluso en 320 px. */
+@media (max-width: 380px) {
+  nav.fixed.bottom-0 { padding-left: 0; padding-right: 0; }
+  nav.fixed.bottom-0 > * { min-width: 0; }
+  nav.fixed.bottom-0 span { font-size: 9px; line-height: 1.1; }
+}
+
+@media (max-width: 640px) {
+  /* Encabezados de escritorio: se parten en dos líneas en vez de salirse. */
+  body.web-desktop header > div,
+  body.campana header > div {
+    flex-wrap: wrap;
+    row-gap: 10px;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  /* Los accesos secundarios del encabezado no caben en un teléfono. */
+  .solo-escritorio { display: none !important; }
+
+  /* Cada vídeo en revisión: el texto arriba y los botones debajo. */
+  body.panel-admin .mod-item { flex-wrap: wrap; }
+  body.panel-admin .mod-item > div:last-child { width: 100%; justify-content: flex-end; }
+}
+
+/* Panel de administración: la barra lateral pasa a ser una tira horizontal
+   arriba y el buscador ocupa su propia línea. */
+@media (max-width: 900px) {
+  body.panel-admin > div { flex-direction: column; }
+
+  body.panel-admin aside {
+    width: 100%;
+    min-height: 0 !important;
+    height: auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 10px 12px;
+    border-right: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+  }
+  body.panel-admin aside > div:first-child { flex-direction: column; align-items: stretch; gap: 10px; }
+  body.panel-admin aside > div:first-child > div { flex-direction: row; align-items: baseline; gap: 8px; }
+  body.panel-admin aside nav { flex-direction: row; overflow-x: auto; }
+  body.panel-admin aside nav button { white-space: nowrap; }
+  body.panel-admin aside > div:last-child { display: none; }
+
+  body.panel-admin header { flex-wrap: wrap; row-gap: 8px; padding: 10px 12px; }
+  body.panel-admin header > div { flex-wrap: wrap; row-gap: 6px; }
+  body.panel-admin header form { flex: 1 1 100%; }
+  body.panel-admin header form input { width: 100% !important; min-width: 0; }
+  body.panel-admin header h1 { font-size: 22px; }
+  body.panel-admin header .font-mono { white-space: normal; overflow-wrap: anywhere; }
+
+  /* Las cuatro cifras del resumen caben de dos en dos. */
+  body.panel-admin main [class*="sm:grid-cols-2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

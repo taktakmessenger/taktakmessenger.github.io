@@ -2272,3 +2272,10 @@ Tres cosas que hay que respetar al tocar esa carpeta:
   (`lh3.googleusercontent.com`) ya devuelven 403; en `stitch/img/` hay
   sustitutos locales. Si se añade una lámina nueva, se copia el patrón: Tailwind
   local, `./img/...`, `<link rel="icon" href="../../favicon.svg">` y `noindex`.
+
+En un teléfono las tres láminas de escritorio (panel de administración, campaña y
+web) no cabían: se salían entre 70 y 600 px. `stitch/telefono.css` las adapta
+—barra lateral convertida en tira arriba, encabezados que se parten en dos
+líneas, accesos secundarios ocultos (`.solo-escritorio`) y barra inferior que
+cabe en 320 px— sin tocar la vista de escritorio, porque todo va en consultas
+de ancho.
