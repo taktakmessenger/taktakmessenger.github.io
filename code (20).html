@@ -1,0 +1,187 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TakTak — Portada y Acceso</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'taktak-pink': '#FF2A85',
+        'taktak-violet': '#8B5CF6',
+        'taktak-cyan': '#00F5D4',
+        'success': '#22C55E',
+        'warning': '#F59E0B',
+        'error': '#EF4444',
+        'dark-primary': '#BA005C',
+        'dark-on-primary': '#FFFFFF',
+        'dark-secondary': '#00F5D4',
+        'dark-on-secondary': '#00201A',
+        'dark-background': '#121214',
+        'dark-on-background': '#F5F5F7',
+        'dark-surface': '#121214',
+        'dark-surface-container-low': '#18181B',
+        'dark-surface-container': '#202024',
+        'dark-surface-container-high': '#2A2A30',
+        'dark-on-surface': '#F5F5F7',
+        'dark-on-surface-variant': '#B4B4BE',
+        'dark-outline': '#3F3F46',
+        'dark-scrim': '#09090B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="relative w-full max-w-md mx-auto min-h-[884px] bg-dark-surface flex flex-col justify-between px-gutter-xl py-section" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Brand Hero -->
+    <header class="flex flex-col items-center text-center gap-gutter-md pt-gutter-lg">
+      <div class="w-28 h-28 rounded-xl overflow-hidden border border-dark-outline bg-dark-surface-container-low flex items-center justify-center">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCDjkjic2c07NvlYRbj56_MAYkhEBnWUvBxYexhl_BtgnbpqHxGVu7U2t5WbX1SM3gt8zcA9a9CfaAmtBAX3Rgv-l_bI92-YRfjyOlsA17fhWdhTqkaTx3Vj0GHNA-f_CmxE5BubYGWAWJ57iWeB4GWcMw8BRB-hi8SPYqvILE-ZWBjL501C0z-FDOaM9dEji96R2V9HfqgXae9tQS4nkHRkMly1LHYQJpw1CBRZTccSMS_sCi0JRYBAQ" alt="Logotipo oficial de TakTak" class="w-full h-full object-cover">
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-dark-on-surface text-balance">
+          Vídeos cortos, juegos y TTC
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+          Crea contenido con IA, compite en vivo y conecta por QuantumCall P2P.
+        </p>
+      </div>
+    </header>
+
+    <!-- Auth Actions -->
+    <main class="flex flex-col gap-gutter-md w-full">
+      <button data-component-id="button-google" data-component-type="button" data-component-variant="google" type="button" onclick="handleAuth(&#39;Google&#39;)" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-dark-on-surface text-dark-surface px-gutter-lg py-gutter-md font-label text-label-lg transition-transform duration-state-change active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-taktak-cyan">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_circle</span>
+        <span data-design-text-token="label-lg">Continuar con Google</span>
+      </button>
+
+      <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="togglePhoneForm()" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-dark-secondary text-dark-on-secondary px-gutter-lg py-gutter-md font-label text-label-lg transition-transform duration-state-change active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-taktak-pink">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">smartphone</span>
+        <span data-design-text-token="label-lg">Entrar con Teléfono / SMS</span>
+      </button>
+
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="handleAuth(&#39;Demo&#39;)" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-dark-primary text-dark-on-primary px-gutter-lg py-gutter-md font-label text-label-lg transition-transform duration-state-change active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-taktak-cyan">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
+        <span data-design-text-token="label-lg">Explorar en modo Demo</span>
+      </button>
+
+      <!-- Optional Phone + Creator Code Form -->
+      <form id="phone-auth-form" onsubmit="submitPhoneAuth(event)" class="hidden rounded-xl bg-dark-surface-container-low border border-dark-outline p-gutter-lg flex flex-col gap-gutter-md">
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Número de teléfono</span>
+          <input type="tel" inputmode="numeric" required placeholder="+34 600 123 456" class="w-full rounded-lg bg-dark-surface-container border border-dark-outline px-gutter-md py-gutter-sm font-body text-body-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-taktak-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-taktak-cyan">
+        </label>
+        <button type="submit" class="w-full rounded-full bg-dark-primary text-dark-on-primary py-gutter-sm px-gutter-lg font-label text-label-lg">
+          <span data-design-text-token="label-lg">Enviar código SMS</span>
+        </button>
+      </form>
+
+      <!-- Creator Referral Code -->
+      <div class="rounded-xl bg-dark-surface-container-low border border-dark-outline p-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Código de creador o referido</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-taktak-cyan">+50 TTC bono</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <input id="referral-code" type="text" value="TAK-LUNA26" aria-label="Código de creador" class="flex-1 rounded-lg bg-dark-surface-container border border-dark-outline px-gutter-md py-gutter-sm font-mono text-mono-sm text-dark-on-surface focus:border-taktak-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-taktak-cyan">
+          <button type="button" onclick="applyReferral()" class="rounded-full bg-dark-surface-container-high border border-dark-outline px-gutter-md py-gutter-sm font-label text-label-sm text-dark-on-surface shrink-0">
+            <span data-design-text-token="label-sm">Aplicar</span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center flex flex-col gap-gutter-xs">
+      <p id="auth-feedback" data-design-text-token="body-sm" class="font-body text-body-sm text-taktak-cyan hidden"></p>
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">
+        taktakmessenger.github.io · Red social P2P y juegos
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    function showAuthFeedback(msg) {
+      const el = document.getElementById('auth-feedback');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+    function handleAuth(provider) {
+      showAuthFeedback(`Sesión iniciada con ${provider}. Redirigiendo a Para ti...`);
+    }
+    function togglePhoneForm() {
+      document.getElementById('phone-auth-form').classList.toggle('hidden');
+    }
+    function submitPhoneAuth(e) {
+      e.preventDefault();
+      showAuthFeedback('Código SMS verificado. Bienvenido a TakTak.');
+    }
+    function applyReferral() {
+      const code = document.getElementById('referral-code').value.trim() || 'TAK-LUNA26';
+      showAuthFeedback(`Código ${code} activado: +50 TTC acreditados.`);
+    }
+  </script>
+
+
+</body></html>

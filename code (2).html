@@ -1,0 +1,370 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TakTak — Feed Para Ti</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'taktak-pink': '#FF2A85',
+        'taktak-violet': '#8B5CF6',
+        'taktak-cyan': '#00F5D4',
+        'success': '#22C55E',
+        'warning': '#F59E0B',
+        'error': '#EF4444',
+        'dark-primary': '#BA005C',
+        'dark-on-primary': '#FFFFFF',
+        'dark-secondary': '#00F5D4',
+        'dark-on-secondary': '#00201A',
+        'dark-background': '#121214',
+        'dark-on-background': '#F5F5F7',
+        'dark-surface': '#121214',
+        'dark-surface-container-low': '#18181B',
+        'dark-surface-container': '#202024',
+        'dark-surface-container-high': '#2A2A30',
+        'dark-on-surface': '#F5F5F7',
+        'dark-on-surface-variant': '#B4B4BE',
+        'dark-outline': '#3F3F46',
+        'dark-scrim': '#09090B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="relative w-full max-w-md mx-auto min-h-[884px] bg-dark-surface flex flex-col pb-16" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 bg-dark-surface border-b border-dark-outline px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-xs">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCDjkjic2c07NvlYRbj56_MAYkhEBnWUvBxYexhl_BtgnbpqHxGVu7U2t5WbX1SM3gt8zcA9a9CfaAmtBAX3Rgv-l_bI92-YRfjyOlsA17fhWdhTqkaTx3Vj0GHNA-f_CmxE5BubYGWAWJ57iWeB4GWcMw8BRB-hi8SPYqvILE-ZWBjL501C0z-FDOaM9dEji96R2V9HfqgXae9tQS4nkHRkMly1LHYQJpw1CBRZTccSMS_sCi0JRYBAQ" alt="TakTak" class="w-6 h-6 rounded-sm object-cover">
+        <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">TakTak</span>
+      </div>
+      <div class="flex items-center gap-gutter-md" role="tablist" aria-label="Modo de feed">
+        <button type="button" onclick="setFeedFilter(&#39;siguiendo&#39;, this)" class="feed-filter-tab font-label text-label-lg text-dark-on-surface-variant pb-gutter-xs" role="tab" aria-selected="false">
+          <span data-design-text-token="label-lg">Siguiendo</span>
+        </button>
+        <button type="button" onclick="setFeedFilter(&#39;parati&#39;, this)" class="feed-filter-tab font-label text-label-lg text-dark-on-surface border-b-2 border-taktak-cyan pb-gutter-xs" role="tab" aria-selected="true">
+          <span data-design-text-token="label-lg">Para ti</span>
+        </button>
+      </div>
+      <div class="flex items-center gap-gutter-xs shrink-0">
+        <a href="../live-panel/LivePanel.html" aria-label="Entrar al Live de 10 personas" class="inline-flex items-center gap-gutter-xs rounded-full bg-dark-primary text-dark-on-primary px-gutter-sm py-gutter-xs">
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">live_tv</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Live</span>
+        </a>
+        <span class="inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline px-gutter-sm py-gutter-xs">
+          <span class="material-symbols-outlined text-taktak-cyan text-body-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">toll</span>
+          <span id="header-ttc" data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-dark-on-surface">4,850</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Feed Content -->
+    <main class="flex-1 flex flex-col gap-gutter-md p-gutter-lg">
+      <!-- Hashtag Filter Bar -->
+      <div class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs">
+        <a href="../ai-battle-arena/AiBattleArena.html" class="inline-flex items-center gap-gutter-xs rounded-full bg-dark-secondary text-dark-on-secondary px-gutter-md py-gutter-xs font-label text-label-sm shrink-0">
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">bolt</span>
+          <span data-design-text-token="label-sm">Duelos IA</span>
+        </a>
+        <button type="button" onclick="filterTag(&#39;#TakTakDance&#39;)" class="rounded-full bg-dark-primary text-dark-on-primary px-gutter-md py-gutter-xs font-label text-label-sm shrink-0">
+          <span data-design-text-token="label-sm">#TakTakDance</span>
+        </button>
+        <button type="button" onclick="filterTag(&#39;#gaming&#39;)" class="rounded-full bg-dark-surface-container-high border border-dark-outline px-gutter-md py-gutter-xs font-label text-label-sm text-dark-on-surface shrink-0">
+          <span data-design-text-token="label-sm">#gaming</span>
+        </button>
+        <button type="button" onclick="filterTag(&#39;#aivideo&#39;)" class="rounded-full bg-dark-surface-container-high border border-dark-outline px-gutter-md py-gutter-xs font-label text-label-sm text-dark-on-surface shrink-0">
+          <span data-design-text-token="label-sm">#aivideo</span>
+        </button>
+        <button type="button" onclick="filterTag(&#39;#pokertak&#39;)" class="rounded-full bg-dark-surface-container-high border border-dark-outline px-gutter-md py-gutter-xs font-label text-label-sm text-dark-on-surface shrink-0">
+          <span data-design-text-token="label-sm">#pokertak</span>
+        </button>
+      </div>
+
+      <!-- Active Video Slide -->
+      <article id="video-card" class="relative rounded-xl overflow-hidden border border-dark-outline bg-dark-surface-container-low flex flex-col">
+        <div class="relative">
+          <img id="post-media" src="https://lh3.googleusercontent.com/aida/ALJJyrDt6PC-qe3A3XGY0_TIv1URluGPcqh-S31Q5I3s_S4esXkrF2rC1_K7BDxkcJeAX7UUca_RgWxcPX3SOxKMEGIXYvpVajrQ9glVkGIBtghAj9NiVNgntqw2mYMTKV1mAWYSrNU1x7oce8vu_okFicMdMobJ7yhE5CBodxLq-oXa_oHt6xPBQqo0vqp6kc66ARDpqfaevaX78kUA8mA7VFk752fu2buU0jviHsJyP8KvQ6pFmFhVrLetL99hbA" alt="Coreografía neón en vivo desde el estudio TakTak" class="w-full h-96 object-cover">
+          <div class="absolute inset-x-0 bottom-0 p-gutter-lg bg-gradient-to-t from-dark-scrim via-dark-scrim/80 to-transparent flex items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm flex-1">
+              <div class="flex items-center gap-gutter-sm">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDjy6lZHCqh4-sW23DXT6u6do8hf67wotMeMl5nK22vWseeASrN72P6g3hFxdPNUXW9uJZ_1NyDBYgq17opThAR5LEJGmN4qtQrE9vLR53mNiGkgTpm_-mRS298z6s_GEPYt_894VCABHuBGNspgiDiMx0HlPD5fBMaawZp4uSUFsqc34qXlvEFfLi1MxTRhpAvdtjlfbypVdTxt6ZYSX2ISlTlZm-sBo9espuke1ZSahhskCaGl7v3nHJe3Nk" alt="@lunabeats" class="w-9 h-9 rounded-full object-cover border border-taktak-cyan shrink-0">
+                <span id="post-author" data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">@lunabeats</span>
+                <button type="button" id="follow-btn" onclick="toggleFollow()" class="rounded-full bg-dark-primary text-dark-on-primary px-gutter-md py-gutter-xs font-label text-label-sm">
+                  <span data-design-text-token="label-sm">Seguir</span>
+                </button>
+              </div>
+              <p id="post-caption" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface text-pretty">
+                Coreografía neón en vivo desde el estudio TakTak · #TakTakDance
+              </p>
+              <div class="flex items-center gap-gutter-xs text-taktak-cyan">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">music_note</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Sonido original — Luna Beats</span>
+              </div>
+            </div>
+
+            <!-- Right Action Rail -->
+            <div class="flex flex-col items-center gap-gutter-md shrink-0 bg-dark-scrim/80 rounded-xl px-gutter-sm py-gutter-md">
+              <button type="button" onclick="toggleLike()" class="flex flex-col items-center gap-gutter-xs" aria-label="Me gusta">
+                <span id="like-icon" class="material-symbols-outlined text-dark-on-surface">favorite</span>
+                <span id="like-count" data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-dark-on-surface">1,240</span>
+              </button>
+              <button type="button" onclick="openModal(&#39;comments-drawer&#39;)" class="flex flex-col items-center gap-gutter-xs" aria-label="Comentarios">
+                <span class="material-symbols-outlined text-dark-on-surface">chat_bubble</span>
+                <span id="comment-count" data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-dark-on-surface">2</span>
+              </button>
+              <a href="../gifts-store/GiftsStore.html" class="flex flex-col items-center gap-gutter-xs" aria-label="Enviar regalo TTC">
+                <span class="material-symbols-outlined text-taktak-cyan">redeem</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">Regalo</span>
+              </a>
+              <button type="button" onclick="showToast(&#39;Enlace copiado para compartir&#39;)" class="flex flex-col items-center gap-gutter-xs" aria-label="Compartir vídeo">
+                <span class="material-symbols-outlined text-dark-on-surface">share</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">Enviar</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Video Switcher Controls -->
+        <div class="p-gutter-md bg-dark-surface-container flex items-center justify-between gap-gutter-sm">
+          <button type="button" onclick="switchPost(-1)" class="inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline px-gutter-md py-gutter-xs font-label text-label-sm text-dark-on-surface">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">arrow_upward</span>
+            <span data-design-text-token="label-sm">Anterior</span>
+          </button>
+          <span id="post-counter" data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-dark-on-surface-variant">Vídeo 1 de 2</span>
+          <button type="button" onclick="switchPost(1)" class="inline-flex items-center gap-gutter-xs rounded-full bg-dark-primary text-dark-on-primary px-gutter-md py-gutter-xs font-label text-label-sm">
+            <span data-design-text-token="label-sm">Siguiente</span>
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">arrow_downward</span>
+          </button>
+        </div>
+      </article>
+    </main>
+
+    <!-- Comments Drawer -->
+    <div id="comments-drawer" class="hidden fixed inset-0 z-50 flex items-end justify-center bg-dark-scrim/80">
+      <div class="w-full max-w-md rounded-t-xl bg-dark-surface-container border-t border-dark-outline p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Comentarios</h2>
+          <button type="button" onclick="closeModal(&#39;comments-drawer&#39;)" aria-label="Cerrar comentarios" class="w-8 h-8 rounded-full bg-dark-surface-container-high flex items-center justify-center text-dark-on-surface">
+            <span class="material-symbols-outlined text-body-md">close</span>
+          </button>
+        </div>
+        <div id="comments-list" class="flex flex-col gap-gutter-sm max-h-48 overflow-y-auto">
+          <div class="rounded-lg bg-dark-surface p-gutter-sm flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-taktak-cyan">@mateopro</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Brutal esa transición al final!</span>
+          </div>
+          <div class="rounded-lg bg-dark-surface p-gutter-sm flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-taktak-cyan">@sofia_v</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Te mandé una Rosa TTC</span>
+          </div>
+        </div>
+        <form onsubmit="addComment(event)" class="flex items-center gap-gutter-sm">
+          <input id="comment-input" type="text" required placeholder="Añade un comentario..." class="flex-1 rounded-full bg-dark-surface border border-dark-outline px-gutter-md py-gutter-sm font-body text-body-sm text-dark-on-surface focus:border-taktak-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-taktak-cyan">
+          <button type="submit" class="rounded-full bg-dark-primary text-dark-on-primary px-gutter-md py-gutter-sm font-label text-label-sm">
+            <span data-design-text-token="label-sm">Enviar</span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Gifts Drawer -->
+    <div id="gifts-drawer" class="hidden fixed inset-0 z-50 flex items-end justify-center bg-dark-scrim/80">
+      <div class="w-full max-w-md rounded-t-xl bg-dark-surface-container border-t border-dark-outline p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Enviar Regalo TTC</h2>
+          <button type="button" onclick="closeModal(&#39;gifts-drawer&#39;)" aria-label="Cerrar regalos" class="w-8 h-8 rounded-full bg-dark-surface-container-high flex items-center justify-center text-dark-on-surface">
+            <span class="material-symbols-outlined text-body-md">close</span>
+          </button>
+        </div>
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <button type="button" onclick="sendGift(&#39;Rosa Neón&#39;, 10)" class="rounded-xl bg-dark-surface-container-low border border-dark-outline p-gutter-md flex flex-col items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-taktak-pink" aria-hidden="true">local_florist</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">Rosa</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-taktak-cyan tabular-nums">10 TTC</span>
+          </button>
+          <button type="button" onclick="sendGift(&#39;Corona VIP&#39;, 50)" class="rounded-xl bg-dark-surface-container-low border border-dark-outline p-gutter-md flex flex-col items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-warning" aria-hidden="true">workspace_premium</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">Corona</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-taktak-cyan tabular-nums">50 TTC</span>
+          </button>
+          <button type="button" onclick="sendGift(&#39;Cohete TakTak&#39;, 200)" class="rounded-xl bg-dark-surface-container-low border border-dark-outline p-gutter-md flex flex-col items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-taktak-cyan" aria-hidden="true">rocket_launch</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">Cohete</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-taktak-cyan tabular-nums">200 TTC</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 rounded-full bg-dark-surface-container-high border border-taktak-cyan px-gutter-lg py-gutter-xs">
+      <span id="toast-text" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Listo</span>
+    </div>
+
+    <!-- Shared Bottom Navigation -->
+    <nav aria-label="Navegación principal" class="fixed bottom-0 inset-x-0 max-w-md mx-auto z-40 h-16 bg-dark-surface border-t border-dark-outline grid grid-cols-5 items-center px-gutter-sm">
+      <a href="../feed-home/FeedHome.html" class="flex flex-col items-center justify-center gap-gutter-xs text-dark-on-surface">
+        <span class="material-symbols-outlined text-taktak-cyan" style="font-variation-settings: &#39;FILL&#39; 1;">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Inicio</span>
+      </a>
+      <a href="../games-hub/GamesHub.html" class="flex flex-col items-center justify-center gap-gutter-xs text-dark-on-surface-variant">
+        <span class="material-symbols-outlined">sports_esports</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Juegos</span>
+      </a>
+      <div class="flex items-center justify-center">
+        <a href="../create-studio/CreateStudio.html" aria-label="Crear vídeo" class="relative inline-flex items-center justify-center w-12 h-8">
+          <span class="absolute left-0 w-10 h-8 rounded-md bg-taktak-cyan"></span>
+          <span class="absolute right-0 w-10 h-8 rounded-md bg-taktak-pink"></span>
+          <span class="relative z-10 w-10 h-8 rounded-md bg-dark-on-surface text-dark-surface flex items-center justify-center">
+            <span class="material-symbols-outlined">add</span>
+          </span>
+        </a>
+      </div>
+      <a href="../inbox-quantumcall/InboxQuantumCall.html" class="flex flex-col items-center justify-center gap-gutter-xs text-dark-on-surface-variant">
+        <span class="material-symbols-outlined">chat</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Bandeja</span>
+      </a>
+      <a href="../wallet-profile/WalletProfile.html" class="flex flex-col items-center justify-center gap-gutter-xs text-dark-on-surface-variant">
+        <span class="material-symbols-outlined">account_balance_wallet</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Billetera</span>
+      </a>
+    </nav>
+  </div>
+
+  <script data-stitch-original-script="55cc0d929980962c===../../images/video_street_dance.jpg|||50823a90f66a42e0===../../images/video_neon_gamer.jpg">
+    let ttc = 4850;
+    let idx = 0;
+    const posts = [
+      { author: '@lunabeats', media: 'https://lh3.googleusercontent.com/aida/ALJJyrDt6PC-qe3A3XGY0_TIv1URluGPcqh-S31Q5I3s_S4esXkrF2rC1_K7BDxkcJeAX7UUca_RgWxcPX3SOxKMEGIXYvpVajrQ9glVkGIBtghAj9NiVNgntqw2mYMTKV1mAWYSrNU1x7oce8vu_okFicMdMobJ7yhE5CBodxLq-oXa_oHt6xPBQqo0vqp6kc66ARDpqfaevaX78kUA8mA7VFk752fu2buU0jviHsJyP8KvQ6pFmFhVrLetL99hbA', caption: 'Coreografía neón en vivo desde el estudio TakTak · #TakTakDance', likes: 1240, liked: false, following: false },
+      { author: '@mateopro', media: 'https://lh3.googleusercontent.com/aida/ALJJyrBNfgljNf5XreS6_KXTQ5Em8Pduki073MPhz3R3vBga8AGPX__eYTqPZUmtqYcGa2wkUo5O76elC0scSKKZXS9odkfXzsWfGR83PtWy7pDR5t5C607hOceSkvw101YVM6TG7j-QBfT3M3BbVI6qV_8UqjfCUVfj2jhhztdywVhI8Zm59sSaaVc3Co-ymPECJDE90CA9bnwYdA9EFyPwDCoGPoAle9WN1Zb-OG65VNiO6NOUilmbmODqug', caption: 'Récord nocturno en Beat Runner · ¿Quién supera 4,900 pts? #gaming', likes: 892, liked: false, following: true }
+    ];
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2000);
+    }
+    function switchPost(dir) {
+      idx = (idx + dir + posts.length) % posts.length;
+      const p = posts[idx];
+      document.getElementById('post-media').src = p.media;
+      document.getElementById('post-author').textContent = p.author;
+      document.getElementById('post-caption').textContent = p.caption;
+      document.getElementById('like-count').textContent = p.likes.toLocaleString('en-US');
+      document.getElementById('post-counter').textContent = `Vídeo ${idx + 1} de ${posts.length}`;
+    }
+    function toggleLike() {
+      const p = posts[idx];
+      p.liked = !p.liked;
+      p.likes += p.liked ? 1 : -1;
+      document.getElementById('like-count').textContent = p.likes.toLocaleString('en-US');
+      const icon = document.getElementById('like-icon');
+      icon.classList.toggle('text-taktak-pink', p.liked);
+      icon.style.fontVariationSettings = p.liked ? "'FILL' 1" : "'FILL' 0";
+    }
+    function toggleFollow() {
+      const p = posts[idx];
+      p.following = !p.following;
+      const btn = document.getElementById('follow-btn').querySelector('span');
+      btn.textContent = p.following ? 'Siguiendo' : 'Seguir';
+      showToast(p.following ? `Siguiendo a ${p.author}` : `Dejaste de seguir a ${p.author}`);
+    }
+    function filterTag(tag) { showToast(`Filtrando por ${tag}`); }
+    function setFeedFilter(mode, btn) {
+      document.querySelectorAll('.feed-filter-tab').forEach(b => {
+        const active = b === btn;
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+        b.classList.toggle('text-dark-on-surface', active);
+        b.classList.toggle('border-b-2', active);
+        b.classList.toggle('border-taktak-cyan', active);
+        b.classList.toggle('text-dark-on-surface-variant', !active);
+      });
+      showToast(mode === 'siguiendo' ? 'Mostrando Siguiendo' : 'Mostrando Para ti');
+    }
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+    function addComment(e) {
+      e.preventDefault();
+      const input = document.getElementById('comment-input');
+      const val = input.value.trim();
+      if (!val) return;
+      const item = document.createElement('div');
+      item.className = 'rounded-lg bg-dark-surface p-gutter-sm flex flex-col gap-gutter-xs';
+      item.innerHTML = '<span class="font-label text-label-sm text-taktak-cyan">@lunabeats</span><span class="font-body text-body-sm text-dark-on-surface"></span>';
+      item.querySelectorAll('span')[1].textContent = val;
+      document.getElementById('comments-list').appendChild(item);
+      document.getElementById('comment-count').textContent = document.getElementById('comments-list').children.length;
+      input.value = '';
+    }
+    function sendGift(name, cost) {
+      ttc -= cost;
+      document.getElementById('header-ttc').textContent = ttc.toLocaleString('en-US');
+      closeModal('gifts-drawer');
+      showToast(`Enviaste ${name} (-${cost} TTC)`);
+    }
+  </script>
+
+
+</body></html>
