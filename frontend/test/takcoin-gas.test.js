@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { gasSymbol, MIN_GAS, gasShortfallMessage, isGasError } from '../src/lib/takcoin.js';
+import { gasSymbol, MIN_GAS, gasAmountText, gasShortfallMessage, isGasError } from '../src/lib/takcoin.js';
 
 // El aviso de "te falta POL" es lo que ve el usuario cuando la cartera no puede
 // pagar la comisión de red al cobrar el minado. Se prueba el texto y la
@@ -24,6 +24,13 @@ test('el aviso usa lo que cuesta ahora el cobro, no un mínimo fijo', () => {
   const text = gasShortfallMessage(137, '0.0012', 0.033);
   assert.match(text, /0\.033 POL/);
   assert.match(text, /0\.0012 POL/);
+});
+
+test('la cifra de gas se escribe corta pero sin perder las milésimas', () => {
+  assert.equal(gasAmountText(0.04125), '0.041');
+  assert.equal(gasAmountText(0.01), '0.01');
+  assert.equal(gasAmountText(0.0005), '0.0005');
+  assert.equal(gasAmountText(null), '0');
 });
 
 test('sin saldo legible el aviso sigue explicando lo necesario', () => {

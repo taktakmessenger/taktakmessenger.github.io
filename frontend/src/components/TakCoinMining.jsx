@@ -19,6 +19,7 @@ import {
   MIN_GAS,
   claimGasCost,
   gasSymbol,
+  gasAmountText,
   gasShortfallMessage,
   isGasError,
 } from '../lib/takcoin';
@@ -323,12 +324,12 @@ export default function TakCoinMining({ onMined }) {
             <strong>{wallet.gas ? Number(wallet.gas).toFixed(4) : '—'}</strong>
             <small className="takcoin-gas-needed">
               {' '}
-              (hacen falta ~{Number(gasNeeded).toFixed(3)})
+              (hacen falta ~{gasAmountText(gasNeeded)})
             </small>
             {needsGas && (
               <small className="takcoin-gas-warning">
                 Cobrar el minado es una transacción y la paga tu cartera. Con menos
-                de {Number(gasNeeded).toFixed(3)} {gasSymbol(config.chainId)} la
+                de {gasAmountText(gasNeeded)} {gasSymbol(config.chainId)} la
                 cartera no te deja firmar.
               </small>
             )}

@@ -272,6 +272,14 @@ export async function claimGasCost(chainId) {
   }
 }
 
+/// Cifra de gas legible y corta: 0,041 en vez de 0,04125, pero sin quedarse en
+/// 0,00 cuando lo que hace falta es una milésima.
+export function gasAmountText(value) {
+  const n = Number(value);
+  if (!Number.isFinite(n) || n <= 0) return '0';
+  return String(Number(n.toFixed(n >= 0.01 ? 3 : 5)));
+}
+
 export function gasSymbol(chainId) {
   return KNOWN_CHAINS[chainId]?.nativeCurrency?.symbol || 'POL';
 }
@@ -284,7 +292,7 @@ export function gasShortfallMessage(chainId, balance, neededAmount) {
   const needed = Number(neededAmount) > 0 ? Number(neededAmount) : MIN_GAS[chainId] ?? 0.01;
   const has = balance == null ? null : Number(balance);
   return (
-    `Te falta ${symbol} para la comisión de red: necesitas unos ${needed} ${symbol} ` +
+    `Te falta ${symbol} para la comisión de red: necesitas unos ${gasAmountText(needed)} ${symbol} ` +
     `y tienes ${has != null && Number.isFinite(has) ? has.toFixed(4) : '0'} ${symbol}. ` +
     `El TKC minado no se pierde: queda guardado y lo cobras cuando tengas ${symbol}. ` +
     `Se consigue comprando ${symbol} en un exchange y retirándolo por la red ` +
