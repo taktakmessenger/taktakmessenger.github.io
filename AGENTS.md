@@ -1646,6 +1646,38 @@ proceso muere con el y jamas podria despertarlo. El worker vive en otro
 contenedor, sigue haciendo peticiones y es quien la despierta. Un worker
 gratuito no se duerme.
 
+### Cobrar el minado necesita POL, y se dice antes de intentarlo
+
+Los TKC viven en Polygon (chainId 137) y el cobro es una transaccion normal: la
+comision la paga la cartera del usuario. Sin POL, MetaMask/Trust rechaza la
+firma con "insufficient funds for gas", que no dice cuanto falta ni que el
+minado sigue pendiente.
+
+`claimGasCost` (en `frontend/src/lib/takcoin.js`) calcula lo que cuesta el cobro
+en ese momento: `eth_gasPrice` de la propia cartera x 150.000 de gas, con
+`MIN_GAS[chainId]` como suelo. No se usa `getFeeData()` porque para Polygon
+consulta gasstation.polygon.technology, que la CSP bloquea (dejaba un error en
+consola en cada carga). Con el precio en la mano el panel enseña el saldo de
+POL, avisa si no llega y **no** pide el vale ni abre la cartera: el vale se
+gasta igual y el usuario se queda sin saber que hacer.
+
+El precio del gas de Polygon baila entre 30 y 300 gwei el mismo dia: a 275 gwei
+un cobro son ~0,041 POL; a 40 gwei, ~0,006. Por eso el numero se calcula, no se
+fija. Si se quiere que el usuario no necesite POL nunca, la salida es un relé
+(el backend manda la transaccion y paga el gas): el vale firmado ya lo permite.
+
+### La BILLETERA vive en la barra superior
+
+El boton esta en `AppTopBar` (`WalletButton`): en el feed con el nombre a la
+vista, en Explorar y Actividad en icono, porque ahi la barra va a la derecha y
+no cabe sin echarse encima del titulo. Conecta con `connectWallet` y lleva a la
+tienda, que es donde estan el saldo, el minado y los enlaces de las carteras de
+movil. El punto verde es que hay cuenta conectada (`eth_accounts`, sin pedir
+permiso otra vez).
+
+Facetak y TAK Live Creator salieron de la barra para hacerle sitio: siguen en el
+menu del perfil, y Facetak tambien en la pestaña "Publicaciones" del feed.
+
 ### Arranque en frio: se espera, no se dice "no hay conexion"
 
 Sin keep-alive el servicio se duerme a los 15 minutos y la primera visita espera
