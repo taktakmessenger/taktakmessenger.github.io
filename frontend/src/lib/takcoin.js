@@ -247,6 +247,30 @@ export async function ensureChain(chainId) {
 /// también es gratis.
 export const MIN_GAS = { 56: 0.0005, 97: 0.005, 137: 0.01, 80002: 0.01 };
 
+// Gas que se reserva para un cobro, con margen: el claim real gasta ~100.000 y
+// el resto cubre el margen de seguridad del contrato y una subida del precio.
+export const CLAIM_GAS_UNITS = 150000n;
+
+/// Lo que cuesta ahora mismo un cobro en moneda nativa. El precio del gas de
+/// Polygon se mueve mucho (de 30 a 300 gwei el mismo día), así que un mínimo
+/// fijo se queda corto: se calcula con el precio del momento y se usa el mayor
+/// entre ese cálculo y el mínimo de la red.
+export async function claimGasCost(chainId) {
+  const floor = MIN_GAS[chainId] ?? 0.01;
+  const p = provider();
+  if (!p) return floor;
+  try {
+    const ethProvider = new BrowserProvider(p);
+    const fee = await ethProvider.getFeeData();
+    const price = fee?.maxFeePerGas ?? fee?.gasPrice ?? 0n;
+    if (!price) return floor;
+    const cost = Number(formatUnits(price * CLAIM_GAS_UNITS, 18));
+    return Math.max(floor, Number(cost.toFixed(5)));
+  } catch {
+    return floor;
+  }
+}
+
 export function gasSymbol(chainId) {
   return KNOWN_CHAINS[chainId]?.nativeCurrency?.symbol || 'POL';
 }
@@ -254,9 +278,9 @@ export function gasSymbol(chainId) {
 /// Texto único para "te falta gas", que es el error más frecuente al cobrar y
 /// el que peor se entiende cuando lo suelta la cartera en inglés. Se usa tanto
 /// antes de firmar (saldo comprobado) como después (la cartera lo rechaza).
-export function gasShortfallMessage(chainId, balance) {
+export function gasShortfallMessage(chainId, balance, neededAmount) {
   const symbol = gasSymbol(chainId);
-  const needed = MIN_GAS[chainId] ?? 0.01;
+  const needed = Number(neededAmount) > 0 ? Number(neededAmount) : MIN_GAS[chainId] ?? 0.01;
   const has = balance == null ? null : Number(balance);
   return (
     `Te falta ${symbol} para la comisión de red: necesitas unos ${needed} ${symbol} ` +

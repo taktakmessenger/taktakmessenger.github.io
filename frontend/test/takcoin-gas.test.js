@@ -20,6 +20,12 @@ test('el aviso de gas dice cuánto falta, cuánto hay y que el minado no se pier
   assert.match(text, /Polygon/);
 });
 
+test('el aviso usa lo que cuesta ahora el cobro, no un mínimo fijo', () => {
+  const text = gasShortfallMessage(137, '0.0012', 0.033);
+  assert.match(text, /0\.033 POL/);
+  assert.match(text, /0\.0012 POL/);
+});
+
 test('sin saldo legible el aviso sigue explicando lo necesario', () => {
   const text = gasShortfallMessage(137, null);
   assert.match(text, /0\.01 POL/);

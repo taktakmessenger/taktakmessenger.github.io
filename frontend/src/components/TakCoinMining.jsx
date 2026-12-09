@@ -17,6 +17,7 @@ import {
   claimReward,
   watchToken,
   MIN_GAS,
+  claimGasCost,
   gasSymbol,
   gasShortfallMessage,
   isGasError,
@@ -38,6 +39,9 @@ export default function TakCoinMining({ onMined }) {
   const [config, setConfig] = useState(null);
   const [state, setState] = useState({ loading: true, error: '', notice: '' });
   const [wallet, setWallet] = useState({ address: '', balance: '', gas: '' });
+  // Lo que cuesta ahora mismo el cobro en POL. Cambia con el precio del gas,
+  // así que se recalcula al conectar y antes de firmar.
+  const [gasNeeded, setGasNeeded] = useState(MIN_GAS[137]);
   const [busy, setBusy] = useState('');
   const [copied, setCopied] = useState('');
   // Carteras instaladas en ESTE navegador (detección EIP-6963). Vacío = no hay
@@ -72,6 +76,7 @@ export default function TakCoinMining({ onMined }) {
     // de red al cobrar, y sin él el cobro falla dentro de la cartera con un
     // error en inglés que no explica nada.
     const gas = await getNativeBalance().catch(() => '');
+    if (config?.chainId) setGasNeeded(await claimGasCost(config.chainId));
     try {
       if (config?.contract) balance = await getTokenBalance(config.contract);
     } catch {
@@ -116,6 +121,7 @@ export default function TakCoinMining({ onMined }) {
       const address = await signer.getAddress();
       const balance = config?.contract ? await getTokenBalance(config.contract) : '';
       const gas = await getNativeBalance().catch(() => '');
+      if (config?.chainId) setGasNeeded(await claimGasCost(config.chainId));
       setWallet({ address, balance, gas: gas ?? '' });
     } catch (err) {
       setState((s) => ({ ...s, error: err.message }));
@@ -137,9 +143,10 @@ export default function TakCoinMining({ onMined }) {
       const gas = await getNativeBalance().catch(() => null);
       if (gas != null) {
         setWallet((w) => ({ ...w, gas }));
-        const needed = MIN_GAS[config?.chainId] ?? 0.01;
+        const needed = await claimGasCost(config?.chainId);
+        setGasNeeded(needed);
         if (Number(gas) < needed) {
-          setState((s) => ({ ...s, error: gasShortfallMessage(config?.chainId, gas) }));
+          setState((s) => ({ ...s, error: gasShortfallMessage(config?.chainId, gas, needed) }));
           return;
         }
       }
@@ -162,7 +169,7 @@ export default function TakCoinMining({ onMined }) {
       setState((s) => ({
         ...s,
         error: isGasError(err)
-          ? gasShortfallMessage(config?.chainId, wallet.gas || null)
+          ? gasShortfallMessage(config?.chainId, wallet.gas || null, gasNeeded)
           : err.message,
       }));
     } finally {
@@ -211,9 +218,7 @@ export default function TakCoinMining({ onMined }) {
 
   // ¿Hay tan poco gas como para no poder cobrar? Se avisa antes de que el
   // usuario lo intente, no después de que la cartera le conteste en inglés.
-  const needsGas = Boolean(
-    wallet.address && wallet.gas !== '' && Number(wallet.gas) < (MIN_GAS[config?.chainId] ?? 0.01),
-  );
+  const needsGas = Boolean(wallet.address && wallet.gas !== '' && Number(wallet.gas) < gasNeeded);
 
   return (
     <div className="takcoin-mining">
@@ -316,10 +321,14 @@ export default function TakCoinMining({ onMined }) {
           <p>
             {gasSymbol(config.chainId)} para la comisión:{' '}
             <strong>{wallet.gas ? Number(wallet.gas).toFixed(4) : '—'}</strong>
+            <small className="takcoin-gas-needed">
+              {' '}
+              (hacen falta ~{Number(gasNeeded).toFixed(3)})
+            </small>
             {needsGas && (
               <small className="takcoin-gas-warning">
                 Cobrar el minado es una transacción y la paga tu cartera. Con menos
-                de {MIN_GAS[config.chainId] ?? 0.01} {gasSymbol(config.chainId)} la
+                de {Number(gasNeeded).toFixed(3)} {gasSymbol(config.chainId)} la
                 cartera no te deja firmar.
               </small>
             )}

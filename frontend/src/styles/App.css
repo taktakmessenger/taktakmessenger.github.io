@@ -9500,3 +9500,7 @@
   justify-content: center;
   gap: 0.45rem;
 }
+
+.takcoin-gas-needed {
+  color: var(--muted, #8b8b9b);
+}
