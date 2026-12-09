@@ -141,6 +141,29 @@ function createApp() {
       },
     })
   );
+  // Las maquetas de diseño (`/maquetas/`) son HTML estático con manejadores en
+  // línea (`onclick="..."`) y la CSP de la app los bloquea a propósito con
+  // `script-src-attr 'none'`. Sin ellos las maquetas son láminas mudas: las
+  // pestañas no cambian, los paneles no se abren y los formularios no hacen
+  // nada. Se les da una CSP propia, atada a esa ruta, y la app se queda igual
+  // de cerrada: solo se afloja dentro de `/maquetas/`, que es material de
+  // diseño estático y `noindex`, no una pantalla del producto.
+  const mockupsCsp = [
+    "default-src 'self'",
+    "script-src 'self' 'unsafe-inline'",
+    "style-src 'self' https: 'unsafe-inline'",
+    "img-src 'self' data: blob: https:",
+    "font-src 'self' https: data:",
+    "media-src 'self' blob: data:",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "frame-ancestors 'self'",
+  ].join('; ');
+  app.use((req, res, next) => {
+    if (req.path.startsWith('/maquetas/')) res.setHeader('Content-Security-Policy', mockupsCsp);
+    next();
+  });
+
   app.use(cors({ origin: env.corsOrigin }));
   app.use(compression());
   if (env.nodeEnv !== 'test') {

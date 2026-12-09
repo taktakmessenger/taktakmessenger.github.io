@@ -540,6 +540,26 @@ test('la CSP permite el host del bucket de medios cuando está configurado', () 
   assert.deepEqual(createApp.storageOriginList('no-es-una-url'), []);
 });
 
+// Las maquetas de diseño usan manejadores en línea (`onclick="..."`). Con la
+// CSP de la app (`script-src-attr 'none'`) no respondían: se abrían como una
+// lámina fija. Su ruta lleva una CSP propia y la del resto de la app no cambia.
+test('las maquetas de diseño pueden usar sus manejadores en línea', async () => {
+  const mockup = await app().get('/maquetas/01-feed.html');
+  const csp = mockup.headers['content-security-policy'];
+  assert.ok(csp, 'la maqueta debe llevar CSP propia');
+  const script = csp.split(';').find((d) => d.trim().startsWith('script-src '));
+  assert.match(script, /'unsafe-inline'/, 'sin unsafe-inline los botones no responden');
+
+  const home = await app().get('/health');
+  const appCsp = home.headers['content-security-policy'];
+  assert.match(appCsp, /script-src-attr 'none'/, 'la app sigue sin manejadores en línea');
+  assert.doesNotMatch(
+    appCsp.split(';').find((d) => d.trim().startsWith('script-src ')),
+    /unsafe-inline/,
+    'la app no hereda el permiso de las maquetas'
+  );
+});
+
 test('la CSP no afloja unsafe-eval ni object-src', async () => {
   const res = await app().get('/health');
   const csp = res.headers['content-security-policy'];
