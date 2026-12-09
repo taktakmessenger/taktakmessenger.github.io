@@ -1666,6 +1666,27 @@ un cobro son ~0,041 POL; a 40 gwei, ~0,006. Por eso el numero se calcula, no se
 fija. Si se quiere que el usuario no necesite POL nunca, la salida es un relé
 (el backend manda la transaccion y paga el gas): el vale firmado ya lo permite.
 
+### Barra inferior: dos filas y pestañas emergentes
+
+La barra tiene diez botones en dos filas de cinco:
+
+  Inicio  Juegos  Subir  Bandeja  Perfil        (destinos, pantalla completa)
+  Explorar  Avisos  Tienda  Facetak  Live       (pestañas emergentes)
+
+La primera fila cambia de vista como siempre. La segunda abre un `.app-sheet`
+encima de la pantalla actual: el feed sigue montado detrás y al cerrar (X o la
+flecha de vuelta de la propia pantalla) se vuelve donde se estaba, sin recargar
+ni perder el vídeo. `App` guarda el panel abierto en `sheet` y reutiliza las
+pantallas que ya existen; lo que abre otra sección cierra el panel antes de
+navegar para no apilar capas. Las que piden cuenta (Avisos, Tienda, Live) abren
+el acceso en vez de un panel vacío.
+
+`--tabbar-h` (index.css) es la altura real de las dos filas: 124 px. El feed y
+el relleno de las pantallas la usan para no quedar tapados, así que si cambian
+las filas hay que volver a medirla. El overlay del reel suma además la cola de
+las etiquetas (1,15 rem por debajo del disco) o "Compartir" desaparece detrás
+de la barra.
+
 ### La BILLETERA vive en la barra superior
 
 El boton esta en `AppTopBar` (`WalletButton`): en el feed con el nombre a la
