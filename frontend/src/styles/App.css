@@ -4072,7 +4072,10 @@
   /* El autor y las acciones suben por encima de la barra fija, que ahora flota
      sobre el vídeo. */
   .reel-overlay {
-    padding-bottom: calc(var(--tabbar-h) + 1.2rem + env(safe-area-inset-bottom, 0px));
+    /* El contador de cada acción ("Compartir") cuelga 1,15 rem por debajo del
+       disco, así que el hueco de la barra tiene que contar también esa cola: con
+       solo la barra, la última etiqueta quedaba debajo de las dos filas. */
+    padding-bottom: calc(var(--tabbar-h) + 2.6rem + env(safe-area-inset-bottom, 0px));
   }
 
   /* La barra se funde con el vídeo en vez de cortarlo con un borde duro. */

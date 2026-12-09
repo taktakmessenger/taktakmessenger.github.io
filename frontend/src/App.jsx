@@ -600,7 +600,6 @@ function Shell() {
         >
           <div className="app-sheet-head">
             <span className="app-sheet-grip" aria-hidden="true" />
-            <span className="app-sheet-title">{SHEET_LABELS[sheet]}</span>
             <button
               type="button"
               className="app-sheet-close"
