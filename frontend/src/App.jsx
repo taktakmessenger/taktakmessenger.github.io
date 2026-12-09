@@ -9,6 +9,7 @@ import AppTopBar from './components/AppTopBar';
 import PokerLobby from './components/PokerLobby';
 import Splash from './components/Splash';
 import Home from './components/Home';
+import Wall from './components/Wall';
 import Upload from './components/Upload';
 import Wallet from './components/Wallet';
 import Profile from './components/Profile';
@@ -38,6 +39,16 @@ import api from './api/client';
 import { getToken } from './lib/session';
 import { syncPushSubscription } from './services/push.js';
 import './styles/App.css';
+
+// Título de cada pestaña emergente de la barra inferior. Se usa para el rótulo
+// del panel y para el lector de pantalla.
+const SHEET_LABELS = {
+  explore: 'Explorar',
+  activity: 'Avisos',
+  tienda: 'Tienda',
+  wall: 'Facetak',
+  squads: 'Live',
+};
 import './styles/premium.css';
 
 // Sending a gift straight from the feed, priced by the server catalogue so the
@@ -189,6 +200,21 @@ function Shell() {
   // volver pasaba por Ajustes (una sala que el usuario no había abierto) antes
   // de llegar al perfil.
   const historyRef = useRef([]);
+  // Pestaña emergente de la segunda fila de la barra. Se abre encima de la
+  // pantalla actual y al cerrarla se vuelve exactamente donde se estaba: el
+  // feed no se recarga ni pierde el vídeo.
+  const [sheet, setSheet] = useState(null);
+  const SHEET_AUTH = ['activity', 'tienda', 'squads'];
+  const openSheet = (id) => {
+    // Las pestañas que necesitan cuenta piden entrar en vez de abrirse vacías.
+    if (SHEET_AUTH.includes(id) && !user) {
+      setAuthOpen(true);
+      return;
+    }
+    setSheet(id);
+  };
+  const closeSheet = () => setSheet(null);
+
   const goTo = (next) => {
     if (next === 'wall') {
       setHomeTab('posts');
@@ -459,6 +485,81 @@ function Shell() {
     }
   }
 
+  // Las pestañas emergentes reutilizan las pantallas que ya existen. La flecha
+  // de vuelta de esas pantallas cierra el panel (onBack) y lo que abre otra
+  // sección lo cierra antes de navegar, para no dejar dos capas abiertas.
+  function renderSheet() {
+    switch (sheet) {
+      case 'explore':
+        return (
+          <Explore
+            initialQuery={exploreQuery}
+            onBack={closeSheet}
+            onOpenProfile={(person) => {
+              setSheet(null);
+              setProfileUsername(person?.username || null);
+              setView('public-profile');
+            }}
+            onOpenVideo={(video) => {
+              setSheet(null);
+              setFocusVideoId(video.id || video._id);
+              setView('feed');
+            }}
+            onOpenTag={(tag) => setExploreQuery(tag)}
+          />
+        );
+      case 'activity':
+        return (
+          <Activity
+            onBack={closeSheet}
+            onOpenVideo={() => {
+              setSheet(null);
+              setView('feed');
+            }}
+            onOpenProfile={() => {
+              setSheet(null);
+              setView('profile');
+            }}
+            onOpenWall={() => {
+              setSheet(null);
+              setHomeTab('posts');
+              setView('feed');
+            }}
+            onOpenPoker={() => {
+              setSheet(null);
+              setView('poker');
+            }}
+          />
+        );
+      case 'tienda':
+        return (
+          <CoinStore
+            onBack={closeSheet}
+            onPurchased={() => {
+              setSheet(null);
+              setView('wallet');
+            }}
+          />
+        );
+      case 'wall':
+        return (
+          <Wall
+            onBack={closeSheet}
+            onOpenProfile={(person) => {
+              setSheet(null);
+              setProfileUsername(person?.username || null);
+              setView('public-profile');
+            }}
+            onMessage={messageCreator}
+          />
+        );
+      case 'squads':
+        return <Squads onBack={closeSheet} initialSlug={initialCreator} />;
+      default:
+        return null;
+    }
+  }
+
   return (
     <ServerWakeGate>
     <div className={`app ${view === 'feed' ? 'app-feed' : ''}`}>
@@ -488,11 +589,40 @@ function Shell() {
         />
       )}
 
+      {/* La pestaña emergente de la segunda fila. Va por encima del contenido y
+          por debajo de la barra, para poder cambiar de sección sin cerrarla. */}
+      {sheet && (
+        <section
+          className="app-sheet"
+          role="dialog"
+          aria-modal="true"
+          aria-label={SHEET_LABELS[sheet] || 'Panel'}
+        >
+          <div className="app-sheet-head">
+            <span className="app-sheet-grip" aria-hidden="true" />
+            <span className="app-sheet-title">{SHEET_LABELS[sheet]}</span>
+            <button
+              type="button"
+              className="app-sheet-close"
+              onClick={closeSheet}
+              aria-label="Cerrar"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
+          </div>
+          <div className="app-sheet-body">{renderSheet()}</div>
+        </section>
+      )}
+
       {/* La barra inferior no se muestra en la portada: no hay a dónde ir
           todavía y las pestañas ofrecerían pantallas que piden sesión. */}
       {view !== 'acceso' && <InstallApp />}
       {view !== 'acceso' && (
         <Navigation
+          sheet={sheet}
+          onOpenSheet={openSheet}
           currentView={view}
           setCurrentView={(next) => {
             if (next === 'feed') setHomeTab('videos');

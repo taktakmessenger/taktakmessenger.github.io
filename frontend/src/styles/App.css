@@ -4801,16 +4801,53 @@
   right: 0;
   bottom: 0;
   z-index: 40;
+  /* Dos filas de cinco botones: la de destinos (Inicio, Juegos, Subir, Bandeja,
+     Perfil) y la de pestañas emergentes (Explorar, Avisos, Tienda, Facetak,
+     Live). La segunda fila se abre encima de la pantalla actual. */
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0.3rem 0.4rem calc(0.35rem + env(safe-area-inset-bottom, 0px));
+  background: rgba(10, 7, 20, 0.92);
+  border-top: 1px solid var(--border);
+  backdrop-filter: blur(18px) saturate(160%);
+}
+
+.tabbar-row {
   display: flex;
   align-items: stretch;
   justify-content: space-around;
   gap: 0.15rem;
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 0.45rem 0.5rem calc(0.45rem + env(safe-area-inset-bottom, 0px));
-  background: rgba(10, 7, 20, 0.92);
-  border-top: 1px solid var(--border);
-  backdrop-filter: blur(18px) saturate(160%);
+}
+
+/* La fila de pestañas emergentes va más apretada y separada por una línea fina:
+   se lee como "accesos", no como las cinco secciones de siempre. */
+.tabbar-row-sheet {
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  padding-top: 0.12rem;
+}
+
+.tabbar-btn-sheet {
+  min-height: 44px;
+  gap: 0.05rem;
+  padding: 0.15rem 0.1rem;
+}
+
+.tabbar-btn-sheet .tabbar-label {
+  font-size: 0.53rem;
+  font-weight: 600;
+  letter-spacing: 0.1px;
+}
+
+/* Encendida mientras su panel emergente está abierto. */
+.tabbar-btn-sheet.active {
+  color: var(--accent);
+}
+
+.tabbar-btn-sheet.active .tabbar-icon {
+  filter: drop-shadow(0 0 8px var(--glow-cyan));
 }
 
 .tabbar-btn {
@@ -9503,4 +9540,100 @@
 
 .takcoin-gas-needed {
   color: var(--muted, #8b8b9b);
+}
+
+/* ------------------------------------------------------------------
+   Pestaña emergente (segunda fila de la barra inferior)
+   ------------------------------------------------------------------ */
+.app-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  /* Se para justo encima de la barra: así se puede cambiar de sección sin
+     cerrar el panel, que es lo que hace útil tener las dos filas. */
+  bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px));
+  z-index: 35;
+  display: flex;
+  flex-direction: column;
+  max-width: 960px;
+  margin: 0 auto;
+  background: var(--bg);
+  border-radius: 18px 18px 0 0;
+  box-shadow: 0 -20px 44px -24px rgba(0, 0, 0, 0.9);
+  animation: app-sheet-in 0.18s ease-out;
+}
+
+@keyframes app-sheet-in {
+  from {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.app-sheet-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0.35rem 0.6rem 0.2rem;
+  border-bottom: 1px solid var(--border);
+}
+
+/* La rayita de agarre: dice "esto se cierra" sin ocupar sitio. */
+.app-sheet-grip {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 38px;
+  height: 4px;
+  margin-left: -19px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.app-sheet-title {
+  margin-top: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: var(--text);
+  text-transform: uppercase;
+}
+
+.app-sheet-close {
+  position: absolute;
+  right: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+}
+
+.app-sheet-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Dentro del panel no hace falta el hueco de la barra: el panel ya termina
+   encima de ella, y ese relleno dejaba una franja vacía al final. */
+.app-sheet-body .explore,
+.app-sheet-body .activity,
+.app-sheet-body .store,
+.app-sheet-body .wall {
+  padding-bottom: 1rem;
 }
