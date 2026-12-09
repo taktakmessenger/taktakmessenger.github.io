@@ -21,6 +21,7 @@ import {
   gasShortfallMessage,
   isGasError,
 } from '../lib/takcoin';
+import { IconClip, IconCheck, IconCoin, IconWallet } from './icons';
 
 // Panel de minado de TakCoin (TKC).
 //
@@ -243,7 +244,7 @@ export default function TakCoinMining({ onMined }) {
                     {w.icon ? (
                       <img src={w.icon} alt="" width="18" height="18" />
                     ) : (
-                      '👛'
+                      <IconWallet size={18} />
                     )}{' '}
                     {busy === 'connect' ? 'Conectando…' : w.name}
                   </button>
@@ -296,11 +297,19 @@ export default function TakCoinMining({ onMined }) {
             <code className="takcoin-address-value">{wallet.address}</code>
             <button
               type="button"
-              className="btn-ghost"
+              className="btn-ghost btn-icon"
               onClick={copyAddress}
               aria-label="Copiar dirección de la cartera"
             >
-              {copied === 'addr' ? '✅ Copiada' : '📋 Copiar'}
+              {copied === 'addr' ? (
+                <>
+                  <IconCheck size={14} /> Copiada
+                </>
+              ) : (
+                <>
+                  <IconClip size={14} /> Copiar
+                </>
+              )}
             </button>
           </div>
           <p>Saldo TKC: <strong>{wallet.balance || '0'}</strong></p>
@@ -316,8 +325,14 @@ export default function TakCoinMining({ onMined }) {
             )}
           </p>
           <div className="package-actions">
-            <button type="button" className="btn-primary" onClick={claim} disabled={busy === 'claim'}>
-              {busy === 'claim' ? 'Cobrando…' : '⛏️ Cobrar minado'}
+            <button type="button" className="btn-primary btn-icon" onClick={claim} disabled={busy === 'claim'}>
+              {busy === 'claim' ? (
+                'Cobrando…'
+              ) : (
+                <>
+                  <IconCoin size={16} /> Cobrar minado
+                </>
+              )}
             </button>
             <button type="button" className="btn-ghost" onClick={addToken} disabled={busy === 'watch'}>
               Añadir TKC a la cartera
@@ -334,11 +349,19 @@ export default function TakCoinMining({ onMined }) {
               <code className="takcoin-address-value">{config.contract}</code>
               <button
                 type="button"
-                className="btn-ghost"
+                className="btn-ghost btn-icon"
                 onClick={copyContract}
                 aria-label="Copiar dirección del contrato"
               >
-                {copied === 'contract' ? '✅ Copiado' : '📋 Copiar'}
+                {copied === 'contract' ? (
+                <>
+                  <IconCheck size={14} /> Copiado
+                </>
+              ) : (
+                <>
+                  <IconClip size={14} /> Copiar
+                </>
+              )}
               </button>
             </div>
           </div>

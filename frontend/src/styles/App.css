@@ -9490,3 +9490,13 @@
   color: var(--warning, #ffb84d);
   line-height: 1.35;
 }
+
+/* Botón con icono delante del texto: el icono y la palabra tienen que quedar
+   centrados en la misma línea, no uno encima del otro. */
+.btn-primary.btn-icon,
+.btn-ghost.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+}
