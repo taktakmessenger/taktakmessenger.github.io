@@ -4,6 +4,7 @@ import { useSocket } from '../contexts/SocketContext';
 import api from '../api/client';
 import { pulseIcon } from '../lib/tapFx';
 import { IconBell, IconSearch, IconBroadcast, IconWall } from './icons';
+import WalletButton from './WalletButton';
 
 // Barra superior de la app: la campana de avisos y la lupa de buscar, las dos
 // arriba y fuera de la barra inferior.
@@ -85,6 +86,7 @@ export default function AppTopBar({ currentView, onOpenActivity, onSearch, onOpe
   return (
     <div className={`app-topbar ${side}`}>
       {seccionesVisibles}
+      <WalletButton onOpen={onOpen} />
       <button
         type="button"
         className={`app-topbar-btn ${currentView === 'activity' ? 'active' : ''}`}

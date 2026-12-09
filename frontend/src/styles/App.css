@@ -9404,3 +9404,53 @@
 @media (prefers-reduced-motion: reduce) {
   .wake-spinner { animation-duration: 2.4s; }
 }
+
+/* ------------------------------------------------------------------
+   BILLETERA en la barra superior
+   ------------------------------------------------------------------ */
+/* Misma altura que los botones redondos de al lado, pero con el nombre a la
+   vista: es una acción que se busca por su nombre ("conectar la billetera"),
+   no un icono que haya que adivinar. El punto dice si ya hay cartera conectada. */
+.app-topbar-wallet {
+  position: relative;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  height: 44px;
+  padding: 0 0.7rem 0 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(7, 7, 13, 0.55);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  cursor: pointer;
+}
+
+.app-topbar-wallet:active {
+  transform: scale(0.97);
+}
+
+.app-topbar-wallet-label {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+
+.app-topbar-wallet-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--muted, #8b8b9b);
+}
+
+.app-topbar-wallet.connected {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.app-topbar-wallet.connected .app-topbar-wallet-dot {
+  background: #2fd67b;
+  box-shadow: 0 0 6px rgba(47, 214, 123, 0.8);
+}

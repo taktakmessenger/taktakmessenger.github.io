@@ -162,6 +162,16 @@ export function IconPause(props) {
   );
 }
 
+export function IconWallet(props) {
+  return (
+    <Svg {...props}>
+      <path d="M4.2 8.4a2.4 2.4 0 0 1 2.4-2.4h9.8a2 2 0 0 1 2 2v1.2" />
+      <rect x="3.4" y="8.4" width="17.2" height="11.2" rx="2.6" />
+      <path d="M14.6 13h3.4a1.2 1.2 0 0 1 1.2 1.2v0.6a1.2 1.2 0 0 1-1.2 1.2h-3.4a1.5 1.5 0 0 1 0-3Z" />
+    </Svg>
+  );
+}
+
 export function IconBag(props) {
   return (
     <Svg {...props}>
