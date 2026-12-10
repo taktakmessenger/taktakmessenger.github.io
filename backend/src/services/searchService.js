@@ -85,9 +85,13 @@ async function searchVideos(query, { limit = PAGE_SIZE, viewerId = null, canView
     .limit(limit)
     .populate('creator', 'username profile.displayName profile.avatar');
 
-  // Un vídeo propio se puede encontrar aunque no pase el filtro de adultos,
-  // pero eso ya lo cubre `canViewAdult`; aquí solo se descartan los rechazados.
-  return videos.map((video) => ({
+  return videos.map(mapVideo);
+}
+
+// Forma pública de un vídeo en los resultados. La comparten la búsqueda y las
+// tendencias: si cambia un campo, cambia en las dos.
+function mapVideo(video) {
+  return {
     id: video._id,
     title: video.title,
     description: video.description || null,
@@ -107,7 +111,7 @@ async function searchVideos(query, { limit = PAGE_SIZE, viewerId = null, canView
         }
       : null,
     createdAt: video.createdAt,
-  }));
+  };
 }
 
 // Etiquetas que coinciden con lo escrito, con cuántos vídeos tiene cada una.
@@ -146,4 +150,52 @@ async function search(query, { viewerId = null, canViewAdult = false } = {}) {
   return { query: clean, users, videos, tags };
 }
 
-module.exports = { search, searchUsers, searchVideos, searchTags, PAGE_SIZE };
+// Etiquetas más usadas de toda la plataforma, no solo las que coinciden con una
+// consulta. Es lo que se enseña en Explorar antes de escribir nada.
+async function trendingTags({ limit = 8 } = {}) {
+  const tags = await Video.aggregate([
+    { $match: { moderationStatus: 'approved' } },
+    { $unwind: '$tags' },
+    { $group: { _id: '$tags', count: { $sum: 1 } } },
+    { $sort: { count: -1, _id: 1 } },
+    { $limit: limit },
+  ]);
+
+  return tags.map((t) => ({ tag: t._id, count: t.count }));
+}
+
+// Vídeos que mejor están funcionando. Mismo orden que usa la búsqueda (likes,
+// vistas, fecha) para que "destacado" signifique lo mismo en las dos pantallas.
+async function trendingVideos({ limit = 6, canViewAdult = false } = {}) {
+  const filter = { moderationStatus: 'approved' };
+  if (!canViewAdult) filter.isNSFW = { $ne: true };
+
+  const videos = await Video.find(filter)
+    .sort({ likes: -1, views: -1, createdAt: -1 })
+    .limit(limit)
+    .populate('creator', 'username profile.displayName profile.avatar');
+
+  return videos.map(mapVideo);
+}
+
+// Lo que se ve en Explorar antes de escribir. Sin esto la pantalla arranca
+// vacía y parece que no hay nada que buscar.
+async function trending({ limitTags = 8, limitVideos = 6, canViewAdult = false } = {}) {
+  const [tags, videos] = await Promise.all([
+    trendingTags({ limit: limitTags }),
+    trendingVideos({ limit: limitVideos, canViewAdult }),
+  ]);
+
+  return { tags, videos };
+}
+
+module.exports = {
+  search,
+  searchUsers,
+  searchVideos,
+  searchTags,
+  trending,
+  trendingTags,
+  trendingVideos,
+  PAGE_SIZE,
+};

@@ -41,4 +41,16 @@ router.get(
   })
 );
 
+// Lo que se enseña en Explorar antes de escribir: etiquetas con más clips y
+// vídeos destacados. Público, como el resto del descubrimiento.
+router.get(
+  '/trending',
+  optionalAuth,
+  asyncHandler(async (req, res) => {
+    const canViewAdult = await feedService.canViewAdultContent(req.user?.userId);
+    const results = await searchService.trending({ canViewAdult });
+    res.json(results);
+  })
+);
+
 module.exports = router;

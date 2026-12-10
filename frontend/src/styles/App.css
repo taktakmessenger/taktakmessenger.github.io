@@ -7122,6 +7122,12 @@
   outline: none;
 }
 
+/* Chromium dibuja su propia ✖ de borrado en los campos de búsqueda; con la
+   nuestra salían dos seguidas. */
+.explore-search input::-webkit-search-cancel-button {
+  display: none;
+}
+
 .explore-tabs {
   display: flex;
   gap: 0.4rem;
@@ -7153,9 +7159,185 @@
   color: #fff;
 }
 
-.explore-empty {
-  padding: 2rem 0.5rem;
-  text-align: center;
+/* Puertas y grupos de la pantalla de búsqueda. Los estilos siguen el lenguaje
+   de las maquetas: tarjetas con borde, esquinas de 16 px y el turquesa solo en
+   lo que se puede tocar. */
+.explore-tab-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 0.55rem;
+}
+
+.explore-tab-label {
+  padding-left: 0.3rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.explore-start {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.explore-start-block h3 {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin: 0 0 0.5rem;
+}
+
+.explore-doors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.6rem;
+}
+
+.explore-door {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  padding: 0.85rem 0.9rem;
+  text-align: left;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface-2);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.explore-door:hover,
+.explore-door:focus-visible {
+  border-color: var(--accent);
+}
+
+.explore-door:active {
+  transform: scale(0.98);
+}
+
+.explore-door-icon {
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+
+.explore-door-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.explore-door-hint {
+  font-size: 0.78rem;
+  line-height: 1.3;
+  color: var(--muted);
+}
+
+.explore-trends {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+
+.explore-trends li + li {
+  border-top: 1px solid var(--border);
+}
+
+.explore-trend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.explore-trend:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.explore-trend-tag {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.explore-trend-count {
+  flex: none;
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.explore-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.explore-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--surface-2);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.explore-card:active {
+  transform: scale(0.99);
+}
+
+.explore-card-thumb {
+  display: block;
+  aspect-ratio: 3 / 4;
+  background: #000;
+}
+
+.explore-card-thumb img,
+.explore-card-thumb video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.explore-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 0.45rem 0.6rem;
+  font-size: 0.75rem;
+}
+
+.explore-card-user {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.explore-card-likes {
+  flex: none;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
 }
 
 .explore-section {

@@ -328,6 +328,25 @@ export function IconClip(props) {
   );
 }
 
+export function IconVideo(props) {
+  return (
+    <Svg {...props}>
+      <rect x="3.2" y="5.6" width="12.4" height="12.8" rx="2.6" />
+      <path d="M15.6 10.4l5.2-2.8v8.8l-5.2-2.8z" />
+    </Svg>
+  );
+}
+
+export function IconMusic(props) {
+  return (
+    <Svg {...props}>
+      <path d="M9.4 18.2V6.2l9.2-2v11.4" />
+      <circle cx="6.8" cy="18.2" r="2.6" />
+      <circle cx="16" cy="15.6" r="2.6" />
+    </Svg>
+  );
+}
+
 export function IconGlobe(props) {
   return (
     <Svg {...props}>

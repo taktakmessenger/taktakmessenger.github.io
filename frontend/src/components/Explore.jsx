@@ -3,7 +3,7 @@ import api from '../api/client';
 import { useAuth } from '../contexts/AuthContext';
 import { formatCount } from '../lib/format';
 import ReportDialog from './ReportDialog';
-import { IconSearch } from './icons';
+import { IconGlobe, IconMusic, IconSearch, IconUser, IconVideo } from './icons';
 
 // Explorar: buscar personas, vídeos y etiquetas en una sola pantalla.
 //
@@ -94,6 +94,26 @@ function UserResult({ user, onOpen, onReport }) {
   );
 }
 
+// Una tarjeta del muro de destacados: miniatura, autor y likes. Es la versión
+// compacta de VideoResult para la rejilla de dos columnas.
+function VideoCard({ video, onOpen }) {
+  return (
+    <button type="button" className="explore-card" onClick={() => onOpen(video)}>
+      <span className="explore-card-thumb">
+        {video.thumbnailUrl ? (
+          <img src={video.thumbnailUrl} alt="" loading="lazy" />
+        ) : (
+          <video src={video.videoUrl} muted playsInline preload="metadata" />
+        )}
+      </span>
+      <span className="explore-card-foot">
+        <span className="explore-card-user">@{video.creator?.username || 'taktak'}</span>
+        <span className="explore-card-likes">❤ {formatCount(video.likes)}</span>
+      </span>
+    </button>
+  );
+}
+
 export default function Explore({ onOpenProfile, onOpenVideo, onOpenTag, onBack, initialQuery = '' }) {
   const { user } = useAuth();
   const [query, setQuery] = useState(initialQuery);
@@ -111,11 +131,36 @@ export default function Explore({ onOpenProfile, onOpenVideo, onOpenTag, onBack,
   // Id del resultado que se está trayendo, para bloquear su botón mientras dura.
   const [importing, setImporting] = useState('');
   const [notice, setNotice] = useState('');
+  // Lo que se enseña antes de escribir: etiquetas con más clips y vídeos
+  // destacados. Se pide una vez al abrir la pantalla.
+  const [trending, setTrending] = useState({ tags: [], videos: [] });
   const inputRef = useRef(null);
   // Cada búsqueda lleva su número. Solo se pinta la respuesta de la última
   // lanzada: sin esto, teclear rápido hace que una respuesta lenta de "ca"
   // llegue después de la de "casa" y la pise.
   const seqRef = useRef(0);
+
+  // La lupa de la barra abre esta pantalla para escribir, así que el campo se
+  // lleva el foco solo: pedir un toque más para empezar a buscar sobra.
+  useEffect(() => {
+    inputRef.current?.focus();
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    api
+      .get('/search/trending')
+      .then(({ data }) => {
+        if (cancelled || !data) return;
+        setTrending({ tags: data.tags || [], videos: data.videos || [] });
+      })
+      .catch(() => {
+        // Sin tendencias la pantalla sigue sirviendo: se escribe y se busca.
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   // Al pulsar una etiqueta desde la propia pantalla de Explorar, la vista no se
   // remonta y el `useState` inicial no se vuelve a leer. Este efecto sí recoge el
@@ -157,6 +202,13 @@ export default function Explore({ onOpenProfile, onOpenVideo, onOpenTag, onBack,
 
     return () => clearTimeout(timer);
   }, [query]);
+
+  // Tocar una puerta deja elegida esa pestaña y lleva el cursor al campo: la
+  // puerta dice qué se puede buscar, no busca sola.
+  function elegirPuerta(id) {
+    setTab(id);
+    inputRef.current?.focus();
+  }
 
   const total = results.users.length + results.videos.length + results.tags.length;
   const showUsers = tab === 'all' || tab === 'users';
@@ -240,7 +292,7 @@ export default function Explore({ onOpenProfile, onOpenVideo, onOpenTag, onBack,
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Busca personas, vídeos, #etiquetas o música"
+          placeholder="Personas, vídeos, etiquetas o música"
           aria-label="Buscar en TAK TAK y en internet"
           autoComplete="off"
         />
@@ -259,28 +311,55 @@ export default function Explore({ onOpenProfile, onOpenVideo, onOpenTag, onBack,
         )}
       </form>
 
+      {/* Dos grupos y no una tira única: lo que hay dentro de TAK TAK y lo que
+          se trae de internet son búsquedas distintas, y mezclarlas en la misma
+          fila hacía que "Vídeos" y "De internet" parecieran lo mismo. */}
       {query.trim() && (
-        <div className="explore-tabs" role="tablist" aria-label="Tipo de resultado">
-          {[
-            { id: 'all', label: 'Todo' },
-            { id: 'users', label: `Personas${results.users.length ? ` (${results.users.length})` : ''}` },
-            { id: 'videos', label: `Vídeos${results.videos.length ? ` (${results.videos.length})` : ''}` },
-            { id: 'tags', label: 'Etiquetas' },
-            { id: 'music', label: '🎵 Música' },
-            { id: 'external', label: '🎬 De internet' },
-          ].map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              role="tab"
-              aria-selected={tab === t.id}
-              className={`explore-tab ${tab === t.id ? 'active' : ''}`}
-              onClick={() => setTab(t.id)}
-            >
-              {t.label}
-            </button>
-          ))}
-        </div>
+        <>
+          <div className="explore-tab-group">
+            <span className="explore-tab-label">En TAK TAK</span>
+            <div className="explore-tabs" role="tablist" aria-label="Resultados dentro de TAK TAK">
+              {[
+                { id: 'all', label: 'Todo' },
+                { id: 'users', label: `Personas${results.users.length ? ` (${results.users.length})` : ''}` },
+                { id: 'videos', label: `Vídeos${results.videos.length ? ` (${results.videos.length})` : ''}` },
+                { id: 'tags', label: 'Etiquetas' },
+              ].map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={tab === t.id}
+                  className={`explore-tab ${tab === t.id ? 'active' : ''}`}
+                  onClick={() => setTab(t.id)}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="explore-tab-group">
+            <span className="explore-tab-label">De internet</span>
+            <div className="explore-tabs" role="tablist" aria-label="Resultados de internet">
+              {[
+                { id: 'music', label: 'Música' },
+                { id: 'external', label: 'Vídeos web' },
+              ].map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={tab === t.id}
+                  className={`explore-tab ${tab === t.id ? 'active' : ''}`}
+                  onClick={() => setTab(t.id)}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        </>
       )}
 
       {error && (
@@ -289,12 +368,91 @@ export default function Explore({ onOpenProfile, onOpenVideo, onOpenTag, onBack,
         </p>
       )}
 
+      {/* Antes de escribir: las puertas (qué se puede buscar) y lo que está
+          pasando. Sin esto la pantalla arrancaba vacía y no decía que también
+          se puede buscar música y vídeo fuera de TAK TAK. */}
       {!query.trim() && (
-        <div className="explore-empty">
-          <p className="muted">
-            Escribe un nombre, un @usuario o una etiqueta. Encuentra a quien quieras
-            y vuelve a los vídeos que te gustaron.
-          </p>
+        <div className="explore-start">
+          <section className="explore-start-block">
+            <h3>Busca en TAK TAK</h3>
+            <div className="explore-doors">
+              {[
+                { id: 'users', Glyph: IconUser, title: 'Personas', hint: '@usuario o nombre' },
+                { id: 'videos', Glyph: IconVideo, title: 'Vídeos de usuarios', hint: 'título, descripción o etiqueta' },
+                { id: 'tags', Glyph: null, title: 'Etiquetas', hint: 'baile, viajes, cocina…' },
+              ].map(({ id, Glyph, title, hint }) => (
+                <button
+                  key={id}
+                  type="button"
+                  className="explore-door"
+                  onClick={() => elegirPuerta(id)}
+                >
+                  <span className="explore-door-icon" aria-hidden="true">
+                    {Glyph ? <Glyph size={18} /> : '#'}
+                  </span>
+                  <span className="explore-door-title">{title}</span>
+                  <span className="explore-door-hint">{hint}</span>
+                </button>
+              ))}
+            </div>
+          </section>
+
+          <section className="explore-start-block">
+            <h3>Busca en internet</h3>
+            <div className="explore-doors">
+              {[
+                { id: 'music', Glyph: IconMusic, title: 'Música', hint: 'pistas libres para tus vídeos' },
+                { id: 'external', Glyph: IconGlobe, title: 'Vídeos web', hint: 'licencia libre, se publican en tu perfil' },
+              ].map(({ id, Glyph, title, hint }) => (
+                <button
+                  key={id}
+                  type="button"
+                  className="explore-door"
+                  onClick={() => elegirPuerta(id)}
+                >
+                  <span className="explore-door-icon" aria-hidden="true">
+                    <Glyph size={18} />
+                  </span>
+                  <span className="explore-door-title">{title}</span>
+                  <span className="explore-door-hint">{hint}</span>
+                </button>
+              ))}
+            </div>
+          </section>
+
+          {trending.tags.length > 0 && (
+            <section className="explore-section">
+              <h3>Tendencias hoy</h3>
+              <ul className="explore-trends">
+                {trending.tags.map((t) => (
+                  <li key={t.tag}>
+                    <button
+                      type="button"
+                      className="explore-trend"
+                      onClick={() => {
+                        setQuery(t.tag);
+                        inputRef.current?.focus();
+                      }}
+                    >
+                      <span className="explore-trend-tag">#{t.tag}</span>
+                      <span className="explore-trend-count">{formatCount(t.count)} clips</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {trending.videos.length > 0 && (
+            <section className="explore-section">
+              <h3>Clips destacados</h3>
+              <div className="explore-grid">
+                {trending.videos.map((v) => (
+                  <VideoCard key={v.id} video={v} onOpen={(video) => onOpenVideo?.(video)} />
+                ))}
+              </div>
+            </section>
+          )}
         </div>
       )}
 
@@ -359,7 +517,7 @@ export default function Explore({ onOpenProfile, onOpenVideo, onOpenTag, onBack,
 
       {tab === 'music' && (
         <section className="explore-section">
-          <h3>🎵 Música de internet</h3>
+          <h3>Música de internet</h3>
           <p className="muted">
             Pistas con licencia libre (Creative Commons). Al usar una, se copia a TAK TAK y
             queda en tu música para ponérsela a tus vídeos o fotos.
@@ -401,7 +559,7 @@ export default function Explore({ onOpenProfile, onOpenVideo, onOpenTag, onBack,
 
       {tab === 'external' && (
         <section className="explore-section">
-          <h3>🎬 Vídeos de internet</h3>
+          <h3>Vídeos de internet</h3>
           <p className="muted">
             Vídeos con licencia libre de Wikimedia Commons. Al publicar uno, se copia a TAK TAK
             y aparece en tu perfil.
