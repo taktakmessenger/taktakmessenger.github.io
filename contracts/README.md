@@ -52,9 +52,10 @@ relé: si la clave del oráculo se filtra, el daño máximo por transacción es 
 tope, y nadie puede vaciar el fondo a base de cobros seguidos. El backend debe
 usar los mismos valores (`MINING_MAX_REWARD_WEI`, `MINING_CLAIM_COOLDOWN`).
 
-En Polygon (137) hay desplegada una versión **sin minado** en
-`0x4DD6765637b039BeBCCda609c98529a43F7108f8`. No sirve para pagar recompensas:
-hay que desplegar esta versión y apuntar `MINING_CONTRACT` a la nueva dirección.
+Despliegue vivo en Polygon (137): `0x3961922dA67Cd8eDf0065E687035Ee933611bEe5`
+(2026-12-10). El anterior, `0x4DD6765637b039BeBCCda609c98529a43F7108f8`, es una
+versión vieja: declara 100 M TKC de suministro pero tiene 0 en la caja, así que
+ningún cobro puede pagarse. No se usa.
 
 ## Prueba
 
