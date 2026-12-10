@@ -2306,3 +2306,34 @@ web) no cabían: se salían entre 70 y 600 px. `stitch/telefono.css` las adapta
 líneas, accesos secundarios ocultos (`.solo-escritorio`) y barra inferior que
 cabe en 320 px— sin tocar la vista de escritorio, porque todo va en consultas
 de ancho.
+
+## Distribución del dinero (dónde sale cada euro)
+
+Cuatro repartos distintos conviven en la app y es fácil confundirlos. Todos se
+leen de `backend/src/config/env.js`; ninguno está escrito a mano en la UI.
+
+| Qué | Reparto | Dónde |
+| --- | --- | --- |
+| Compra de monedas | 40% admin · 60% bóveda | `vaultService.split` |
+| Regalo | 60% creador · 40% plataforma | `walletService.sendGift` |
+| Póker (mano) | 1% del bote a la casa | `pokerService` + `POKER_RAKE` |
+| Torneo | 10% casa · 40/30/20 a los tres primeros | `games/poker/prize.js` |
+| Referidos | 10% de lo comprado, en monedas de regalo | `referralService` |
+| Minado TKC | 5 TKC/vídeo, tope 100 TKC y 20 vídeos al día | `miningService` |
+
+Trampas que ya están resueltas y no conviene deshacer:
+
+- **Las monedas pagadas se gastan antes que el bono** (`debitSpendable`). Hay un
+  test que lo fija: quien paga recibe Diamantes retirables, no monedas de regalo.
+- **El bono nunca se convierte en Diamantes.** Regalar con bono devuelve bono al
+  creador; si se pagara en Diamantes, crear cuentas sería fabricar dinero.
+- **El 40% del regalo son monedas, no dólares.** El dinero real se parte al
+  comprar (40/60). Por eso el margen real de la plataforma sobre una venta es
+  45–57%, no el 40% que enseña el panel: la bóveda se queda con la diferencia
+  entre el 60% del importe y los Diamantes que se retiran a 0,01 USD.
+- **Ningún paquete puede venderse por debajo de `TTC_USD_RATE`**, o comprar y
+  retirar daría beneficio. Se comprueba al arrancar (`assertPackagesCoverPayout`).
+- **Las mesas de POKERTAK viven en memoria.** La entrada se cobra al sentarse y
+  las fichas solo existen en el proceso: un reinicio o un despliegue con la mesa
+  abierta se lleva las fichas y la comisión acumulada. Es el riesgo abierto más
+  caro de la app.
