@@ -291,7 +291,7 @@ function TermsCheck({ accepted, onChange, onOpen }) {
   );
 }
 
-export default function AuthForm({ onDone, onGuest, initialView = 'welcome' }) {
+export default function AuthForm({ onDone, onGuest, onBack, initialView = 'welcome' }) {
   const {
     login,
     register,
@@ -742,7 +742,13 @@ export default function AuthForm({ onDone, onGuest, initialView = 'welcome' }) {
 
   return (
     <div className="auth-card">
-      <button type="button" className="btn-link auth-back" onClick={() => reset('welcome')}>
+      {/* Con `onBack` la vuelta va a la portada de la app, que es la que ahora
+          lleva las formas de entrar; sin él, a la bienvenida de este formulario. */}
+      <button
+        type="button"
+        className="btn-link auth-back"
+        onClick={() => (onBack ? onBack() : reset('welcome'))}
+      >
         ← Volver
       </button>
 

@@ -147,10 +147,11 @@ function GiftModal({ video, onClose, onSent, onBuyCoins }) {
 }
 
 function Shell() {
-  // Se entra siempre por el feed, con sesión o sin ella, como en TikTok: el
-  // vídeo es la primera pantalla y no una portada con el logo y la lista de
-  // funciones. Sin sesión se navega en modo invitado y las pestañas que piden
-  // cuenta abren el acceso en ese momento, que es donde tiene sentido pedirlo.
+  // Con sesión se entra directo al feed, como en TikTok: el vídeo es la primera
+  // pantalla. Sin sesión la portada hace de entrada (correo o teléfono, alta,
+  // recuperación y modo invitado) y no se retira hasta que el usuario elige;
+  // ya dentro, las pestañas que piden cuenta abren el acceso en ese momento,
+  // que es donde tiene sentido pedirlo.
   // Los atajos del icono en Android llegan como `/?ir=poker` y similares: se
   // abre esa pantalla de una vez y se limpia la URL para que al recargar no
   // vuelva a saltar.
@@ -168,6 +169,9 @@ function Shell() {
   // desmontaría y la pantalla de verificación del correo, que vive dentro del
   // formulario, no llegaría a verse nunca. Se baja al terminar el flujo.
   const [authOpen, setAuthOpen] = useState(false);
+  // Vista con la que abre el acceso cuando se entra desde la portada: correo o
+  // teléfono, alta, alta con teléfono o recuperación de contraseña.
+  const [authInitial, setAuthInitial] = useState('login');
   const [giftTarget, setGiftTarget] = useState(null);
   // Usuario con el que se quiere abrir un chat desde el feed. Se pasa a
   // Mensajes para que abra el hilo directamente en vez de dejar al usuario
@@ -232,10 +236,31 @@ function Shell() {
     const prev = historyRef.current.pop();
     setView(prev || fallback);
   };
+  // Con sesión la portada es solo la pantalla de carga y se retira sola. Sin
+  // sesión es la entrada de la app, así que se queda hasta que el usuario
+  // elija: entrar, crear cuenta o explorar como invitado.
   useEffect(() => {
+    if (loading || !user) return undefined;
     const t = setTimeout(() => setSplashMinDone(true), SPLASH_MIN_MS);
     return () => clearTimeout(t);
-  }, []);
+  }, [loading, user]);
+
+  // Lo que se toca en la portada: 'enter' con sesión, y sin ella las vías de
+  // entrada. El invitado entra al feed; el resto abre el formulario ya en su
+  // pantalla, sin pasar por la de bienvenida.
+  const enterFromPortada = (kind) => {
+    if (kind === 'enter') {
+      setSplashMinDone(true);
+      return;
+    }
+    setSplashGone(true);
+    if (kind === 'guest') {
+      setView('feed');
+      return;
+    }
+    setAuthInitial(kind);
+    setView('acceso');
+  };
   const splashVisible = !splashGone;
   const splashFading = splashMinDone && !loading;
   useEffect(() => {
@@ -372,7 +397,11 @@ function Shell() {
     if (view === 'acceso') {
       return (
         <AuthForm
-          initialView="welcome"
+          initialView={authInitial}
+          onBack={() => {
+            setView('feed');
+            setSplashGone(false);
+          }}
           onDone={() => setView('feed')}
           onGuest={() => setView('feed')}
         />
@@ -573,7 +602,7 @@ function Shell() {
           dibujo que se ve al instante es el de index.html, que se retira aquí al
           montar, así que nunca se solapan dos. */}
       {splashVisible && (
-        <Splash fading={splashFading} onEnter={() => setSplashMinDone(true)} />
+        <Splash fading={splashFading} hasSession={!!user} onEnter={enterFromPortada} />
       )}
 
       {/* La barra superior (campana + lupa) vive fuera de las vistas: son

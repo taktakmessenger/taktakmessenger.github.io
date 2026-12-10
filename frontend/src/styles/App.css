@@ -4040,6 +4040,105 @@
   transform: scale(0.97);
 }
 
+/* Sin sesión la portada es la entrada, no solo la marca: el bloque de arriba se
+   encoge para que quepan las vías de acceso sin scroll en un móvil corriente. */
+.splash--landing {
+  overflow-y: auto;
+  gap: 1.25rem;
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 2rem);
+}
+
+.splash--landing .splash-logo {
+  width: min(38vw, 132px);
+  border-radius: 1.15rem;
+}
+
+.splash--landing .splash-avatar {
+  width: 72px;
+  height: 72px;
+}
+
+.splash--landing .splash-title {
+  font-size: clamp(1.65rem, 7.5vw, 2.1rem);
+}
+
+.splash--landing .splash-subtitle {
+  font-size: 0.9rem;
+}
+
+/* Móviles bajos (640 px o menos de alto): la marca se encoge otro paso para que
+   las formas de entrar quepan sin scroll. */
+@media (max-height: 700px) {
+  .splash--landing {
+    gap: 0.9rem;
+  }
+
+  .splash--landing .splash-logo {
+    width: min(32vw, 104px);
+  }
+
+  .splash--landing .splash-avatar {
+    width: 60px;
+    height: 60px;
+  }
+
+  .splash--landing .splash-title {
+    font-size: 1.5rem;
+  }
+
+  .splash--landing .splash-subtitle {
+    font-size: 0.85rem;
+  }
+}
+
+.splash-access {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  width: 100%;
+  max-width: 26rem;
+  animation: splash-rise 0.75s 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.splash-access-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem;
+}
+
+.splash-cta--ghost {
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--text);
+  font-size: 0.95rem;
+  box-shadow: none;
+}
+
+.splash-cta--ghost:hover {
+  background: var(--surface-2);
+}
+
+.splash-access-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem 1.1rem;
+}
+
+.splash-link {
+  padding: 0.35rem 0.2rem;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
 @keyframes splash-rise {
   from {
     opacity: 0;

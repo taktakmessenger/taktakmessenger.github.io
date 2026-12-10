@@ -79,8 +79,14 @@ async function dump(page, label) {
 async function gotoApp(page) {
   await page.goto(APP, { waitUntil: 'domcontentloaded', timeout: 30000 });
 
-  // Sin sesión, la app abre en la portada de acceso. El feed es la vista de
-  // invitado, así que hay que entrar por "Explorar sin cuenta".
+  // Sin sesión, la app abre en la portada de entrada. El feed es la vista de
+  // invitado, así que hay que entrar por "Explorar sin cuenta". La portada la
+  // pinta React, así que primero se espera a que exista (o al feed, si la
+  // sesión ya venía guardada).
+  await page.waitForFunction(
+    () => document.querySelector('.splash-access') || document.querySelector('video.reel-video'),
+    { timeout: 30000 }
+  ).catch(() => {});
   const guest = await page.$('xpath/.//button[contains(., "Explorar sin cuenta")]');
   if (guest) {
     await guest.click();
