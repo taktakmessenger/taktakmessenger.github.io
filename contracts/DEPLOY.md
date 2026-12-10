@@ -131,7 +131,11 @@ npm run check-deploy
 ```
 
 La dirección del oráculo no hay que buscarla a mano: `GET /api/mining/config`
-la devuelve en `signer`. Si tienes la clave privada a mano puedes pasar
+la devuelve en `signer`, o se deriva de la clave sin enseñarla:
+
+```bash
+REPORT_SIGNER_KEY=0x... npm run oracle-address
+``` Si tienes la clave privada a mano puedes pasar
 `REPORT_SIGNER_KEY` y el script deriva la dirección él mismo; con
 `REPORT_SIGNER_ADDRESS` se comprueba lo mismo sin mover el secreto.
 

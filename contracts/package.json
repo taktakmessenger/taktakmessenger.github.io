@@ -8,7 +8,8 @@
     "deploy": "node scripts/deploy.js",
     "test": "node test/e2e.test.js",
     "preflight": "node scripts/preflight.js",
-    "check-deploy": "node scripts/check-deploy.js"
+    "check-deploy": "node scripts/check-deploy.js",
+    "oracle-address": "node scripts/oracle-address.js"
   },
   "dependencies": {
     "ethers": "^6.13.4"
