@@ -37,6 +37,11 @@ const translateRoutes = require('./routes/translate');
 const pokerRoutes = require('./routes/poker');
 const mediaRoutes = require('./routes/media');
 const miningRoutes = require('./routes/mining');
+const apiKeyRoutes = require('./routes/apiKeys');
+const publicApiRoutes = require('./routes/publicApi');
+const embedRoutes = require('./routes/embed');
+const adsRoutes = require('./routes/ads');
+const adRedirectRoutes = require('./routes/adRedirect');
 const { notFound, errorHandler } = require('./middleware/errorHandler');
 
 // Orígenes externos que hay que permitir en la CSP: el host público del bucket
@@ -235,6 +240,15 @@ function createApp() {
   app.use('/api/translate', translateRoutes);
   app.use('/api/poker', pokerRoutes);
   app.use('/api/mining', miningRoutes);
+  app.use('/api/api-keys', apiKeyRoutes);
+  app.use('/api/public', publicApiRoutes);
+  app.use('/api/ads', adsRoutes);
+  // Enlace del banner: fuera de /api porque lo abre el navegador del visitante.
+  app.use('/r', adRedirectRoutes);
+
+  // Widget embebible en webs de terceros. Va antes que el estático para que
+  // sus cabeceras (frame-ancestors) no las pise el middleware de la app.
+  app.use('/embed', embedRoutes);
 
   // Medios del bucket servidos desde el propio dominio. Va fuera de `/api` y
   // antes del estático para que el proxy tenga prioridad; resuelve el bloqueo

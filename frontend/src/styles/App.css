@@ -5259,6 +5259,31 @@
   margin-top: 0.25rem;
 }
 
+/* Clave de API recién creada. Se enseña una sola vez, así que el bloque tiene
+   que leerse bien y copiarse sin seleccionar a mano. */
+.api-key-secret,
+.api-key-snippet {
+  display: block;
+  margin: 0.4rem 0 0.6rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--accent);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  word-break: break-all;
+  white-space: pre-wrap;
+}
+
+.api-key-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.8rem;
+}
+
 .settings-hint {
   margin: 0 0 0.6rem;
   color: var(--muted);
@@ -10087,4 +10112,124 @@
 .app-sheet-body .store,
 .app-sheet-body .wall {
   padding-bottom: 1rem;
+}
+
+/* Banner publicitario del feed ------------------------------------------- */
+/* Flota bajo la barra superior, a la izquierda, para no tapar los botones
+   laterales del vídeo. Fondo oscuro translúcido con borde violeta: se lee
+   sobre cualquier fotograma sin parecer parte del vídeo. */
+.ad-banner {
+  position: absolute;
+  top: calc(3.7rem + env(safe-area-inset-top, 0px));
+  left: 0.75rem;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: min(20rem, calc(100% - 5.5rem));
+  padding: 0.5rem 0.65rem 0.5rem 0.5rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: rgba(12, 10, 22, 0.82);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 12px 30px -18px rgba(0, 0, 0, 0.9);
+  animation: ad-banner-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes ad-banner-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ad-banner-media {
+  flex: 0 0 auto;
+  width: 3.1rem;
+  height: 4.4rem;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  background: #000;
+}
+
+.ad-banner-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+  padding-right: 0.9rem;
+}
+
+.ad-banner-tag {
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.ad-banner-name {
+  font-size: 0.9rem;
+  line-height: 1.15;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ad-banner-claim {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.25;
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ad-banner-cta {
+  align-self: flex-start;
+  margin-top: 0.25rem;
+  padding: 0.3rem 0.7rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ad-banner-cta:hover {
+  background: var(--primary-hover);
+}
+
+.ad-banner-cta.is-static {
+  background: transparent;
+  color: var(--pink);
+  padding-left: 0;
+  cursor: default;
+}
+
+.ad-banner-close {
+  position: absolute;
+  top: 0.1rem;
+  right: 0.15rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ad-banner-close:hover {
+  color: var(--text);
 }

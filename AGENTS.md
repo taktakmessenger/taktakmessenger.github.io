@@ -2352,3 +2352,46 @@ Trampas que ya están resueltas y no conviene deshacer:
   cifra en `/api/mining/config`; si divergen, la app miente al usuario. Se
   cambian `MAINTENANCE_BPS` (despliegue) y `MINING_MAINTENANCE_BPS` (backend)
   juntos.
+
+## Anuncios embebibles (`/embed`, `/api/public`)
+
+Una web de terceros puede poner TAK TAK dentro de su página para que sus
+visitantes creen un vídeo publicitario sin cuenta. Piezas:
+
+- `ApiKey` (hash SHA-256, prefijo visible, `allowedOrigins`, `dailyQuota`).
+  El secreto se enseña **una sola vez**; la lista solo devuelve el prefijo.
+- `AdVideo` aparte de `Video`: un anuncio no tiene likes, comentarios ni entra
+  en el feed. Si se publica en TAK TAK se crea un `Video` y se guarda su id.
+- `adVideoService` compone el MP4 (720×1280, 10 s) con ffmpeg y `drawtext`
+  desde ficheros de texto, y sube el resultado a R2 o a `/uploads`.
+- `routes/embed.js` sirve el widget con `frame-ancestors` propio: la CSP global
+  prohíbe enmarcar la app, y el widget **sí** tiene que poder ir en otro dominio.
+
+Decisiones que no conviene deshacer:
+
+- **La cuota se cobra al crear el vídeo, no en cada petición.** El widget
+  consulta el estado cada 2 s; si el sondeo contara, la cuota se agotaría sola.
+- **Un render a la vez** (cadena de promesas en `adVideoService.enqueue`): dos
+  ffmpeg en el plan de 512 MB matan la instancia.
+- **En `drawtext`, `y` usa `h`/`w`, no `ih`/`iw`.** La expresión de `drawtext`
+  no conoce `ih` y falla con "Undefined constant"; el error sale como "Could
+  not open encoder", que despista.
+- **Con foto de fondo las capas van con alfa.** Opacas, el dibujo tapa la
+  imagen y el vídeo sale idéntico al de fondo liso (mismo tamaño de archivo).
+- **Sin ffmpeg el endpoint responde 503 antes de gastar cuota**, para no cobrar
+  un vídeo que no se va a crear.
+- **El widget llama a la API desde su propio iframe**, así que el `Origin` que
+  llega es el nuestro, no el de la web anfitriona. `assertOrigin` deja pasar ese
+  caso: los dominios permitidos se aplican de verdad en `frame-ancestors`
+  (navegador) y en las llamadas directas, no en el `fetch` del iframe.
+- **helmet pone `Cross-Origin-Resource-Policy: same-origin`** y eso impide
+  cargar `/embed/widget.js` desde otra web (`ERR_BLOCKED_BY_RESPONSE`). Las
+  rutas de `embed` la sobrescriben a `cross-origin`.
+- **El banner se cobra por registro, no por impresión ni clic.** 0,05 € por
+  cuenta creada (`env.ads.pricePerSignupCents`). El enlace `GET /r/:id` deja la
+  cookie `tt_ad` y el alta la lee: si se cobrara por clic, un bot haría la
+  factura sin dar un solo usuario.
+- **La atribución es idempotente por usuario** (`AdVideo.attributedUsers`): un
+  reintento del alta o un registro repetido no puede facturar dos veces.
+- **El programa de referidos paga el 20 % de lo comprado** (`REFERRAL_PERCENT`),
+  en monedas de regalo. Es el incentivo de crecimiento; el banner es el canal.

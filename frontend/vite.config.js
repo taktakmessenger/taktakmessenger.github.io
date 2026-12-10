@@ -31,6 +31,12 @@ export default defineConfig({
         changeOrigin: true,
         ws: true,
       },
+      // Enlace del banner publicitario: cuenta el clic, deja la cookie de
+      // atribución y redirige a la web del anunciante.
+      '/r': {
+        target: process.env.VITE_API_PROXY || 'http://localhost:4000',
+        changeOrigin: true,
+      },
       // Uploaded originals and HLS renditions are served by the backend. Without
       // this rule the dev server answers /uploads/* with index.html, so every
       // freshly uploaded video fails to play (production nginx already proxies

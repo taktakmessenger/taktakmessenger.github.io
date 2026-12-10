@@ -376,6 +376,10 @@ export default function Settings({ onBack, onNavigate }) {
           <span>🚫 Cuentas bloqueadas</span>
           <span aria-hidden="true">›</span>
         </button>
+        <button type="button" className="settings-link" onClick={() => onNavigate('apikeys')}>
+          <span>🔑 Anuncios para tu web (API)</span>
+          <span aria-hidden="true">›</span>
+        </button>
         {user?.role === 'admin' && (
           <button type="button" className="settings-link" onClick={() => onNavigate('admin')}>
             <span>🛠️ Panel de administración</span>

@@ -22,8 +22,22 @@ const mailService = require('../services/mailService');
 const googleService = require('../services/googleService');
 const facebookService = require('../services/facebookService');
 const referralService = require('../services/referralService');
+const adVideoService = require('../services/adVideoService');
 
 const router = express.Router();
+
+// Registro llegado desde el banner publicitario: se apunta al anuncio que dejó
+// la cookie (y se factura al anunciante). Best-effort, igual que los referidos:
+// un fallo de facturación no puede impedir que alguien se registre.
+async function attributeAdSignup(req, userId) {
+  try {
+    const adId = adVideoService.adIdFromRequest(req);
+    if (adId) await adVideoService.attributeSignup(adId, userId);
+  } catch (err) {
+    console.error('[ads] no se pudo atribuir el registro:', err.message);
+  }
+}
+
 
 // In tests the limiters are replaced by this no-op, so a suite that issues
 // hundreds of requests is not throttled into failing.
@@ -147,6 +161,7 @@ router.post(
     // Quién lo invitó, si el alta trae un código. Es best-effort y va después de
     // crear la cuenta: un código inválido no puede tumbar el registro.
     await referralService.attachReferrer({ userId: user._id, code: req.body.ref });
+    await attributeAdSignup(req, user._id);
 
     // Verification mail is best-effort: a mail outage must not fail the
     // registration, or the user is left with an account they cannot use and no
@@ -381,6 +396,7 @@ router.post(
         ref: req.body.ref,
       });
       await referralService.attachReferrer({ userId: user._id, code: req.body.ref });
+      await attributeAdSignup(req, user._id);
       return res.status(201).json({
         ...session(user),
         created: true,
@@ -509,7 +525,10 @@ router.post(
 
       // Quién lo invitó, si el alta trae código. Best-effort: no puede tumbar la
       // creación de la cuenta.
-      if (user) await referralService.attachReferrer({ userId: user._id, code: req.body.ref });
+      if (user) {
+        await referralService.attachReferrer({ userId: user._id, code: req.body.ref });
+        await attributeAdSignup(req, user._id);
+      }
     } else if (!user.phoneVerified) {
       user.phoneVerified = true;
       await user.save();
@@ -697,6 +716,7 @@ router.post(
       // Cuenta recién creada: es el único momento en que vale apuntar al
       // invitador. Enlazar una cuenta que ya existía no es un alta y no cuenta.
       await referralService.attachReferrer({ userId: user._id, code: req.body.ref });
+      await attributeAdSignup(req, user._id);
     }
 
     res.json(session(user));

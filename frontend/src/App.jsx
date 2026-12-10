@@ -33,6 +33,7 @@ import GiftIcon from './components/GiftIcon';
 import Activity from './components/Activity';
 import Explore from './components/Explore';
 import BlockedUsers from './components/BlockedUsers';
+import ApiKeys from './components/ApiKeys';
 import PublicProfile from './components/PublicProfile';
 import CoinStore from './components/CoinStore';
 import api from './api/client';
@@ -270,7 +271,7 @@ function Shell() {
   }, [splashFading]);
 
   // Anything other than the feed needs a session.
-  const needsAuth = ['upload', 'wallet', 'profile', 'admin', 'squads', 'health', 'messages', 'verification', 'settings', 'activity', 'tienda', 'poker'].includes(view);
+  const needsAuth = ['upload', 'wallet', 'profile', 'admin', 'squads', 'health', 'messages', 'verification', 'settings', 'activity', 'tienda', 'poker', 'apikeys'].includes(view);
   // Pedir una vista protegida sin sesión abre el formulario y lo deja abierto
   // hasta que el flujo termina. Sin levantarlo aquí, el alta que acaba de crear
   // la sesión cerraría el formulario en el acto y se perdería la pantalla de
@@ -440,6 +441,8 @@ function Shell() {
         return <AccountHealth onBack={() => goBack('settings')} />;
       case 'blocked':
         return <BlockedUsers onBack={() => goBack('settings')} />;
+      case 'apikeys':
+        return <ApiKeys onBack={() => goBack('settings')} />;
       case 'explore':
         return (
           <Explore

@@ -459,6 +459,7 @@ module.exports = {
   RENDITIONS,
   brandText,
   watermarkFilter,
+  resolveBrandFont,
   CLEAN_METADATA_OPTIONS,
   TRANSCODE_MEMORY_OPTIONS,
 };

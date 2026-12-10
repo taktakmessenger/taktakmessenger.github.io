@@ -314,6 +314,97 @@ npm test    # despliegue real en ganache, vale firmado, anti-replay, caducidad y
 | GET | `/api/admin/videos` | 🛡️ | Cola de moderación |
 | PATCH | `/api/admin/videos/:id/moderate` | 🛡️ | Aprobar / rechazar |
 | POST | `/api/admin/users/:id/credit` | 🛡️ | Ajustar saldo |
+| GET | `/api/api-keys` | ✅ | Claves de API del usuario (solo prefijo) |
+| POST | `/api/api-keys` | ✅ | Crear clave (devuelve el secreto una vez) |
+| DELETE | `/api/api-keys/:id` | ✅ | Revocar clave |
+| GET | `/api/api-keys/ads` | ✅ | Anuncios creados con esas claves |
+| GET | `/api/public/me` | 🔑 | Uso y cuota de la clave |
+| POST | `/api/public/ads` | 🔑 | Crear vídeo publicitario (202) |
+| GET | `/api/public/ads/:id` | 🔑 | Estado del vídeo |
+| GET | `/api/public/ads` | 🔑 | Últimos vídeos de la clave |
+| GET | `/embed/frame` | 🔑 | Página del widget (va en iframe) |
+| GET | `/embed/widget.js` | — | Cargador que se pega en la web del cliente |
+| GET | `/api/ads/banner` | — | Banner publicitario del feed (uno al azar) |
+| POST | `/api/ads/:id/click` | — | Clic en el banner (suma 1 y devuelve la web) |
+| GET | `/r/:id` | — | Enlace del banner: cookie de atribución + redirección |
+| PATCH | `/api/admin/ads/:id/publish` | 🛡️ | Publicar / retirar un anuncio del banner |
+| GET | `/api/admin/ads` | 🛡️ | Anuncios con impresiones, clics y facturación |
+
+### Anuncios en la web del cliente (clave de API + widget)
+
+Un negocio que vende desde su propia página puede poner TAK TAK dentro de ella
+sin que sus visitantes tengan cuenta: genera una clave en Ajustes → *Anuncios
+para tu web*, y pega el widget.
+
+```html
+<div id="taktak-anuncio"></div>
+<script src="https://taktak.vip/embed/widget.js"
+        data-key="tkt_live_…"
+        data-target="#taktak-anuncio"></script>
+```
+
+El visitante rellena nombre del negocio, frase, botón y (opcional) una foto; el
+servidor compone un MP4 vertical 720×1280 de 10 s con ffmpeg y lo devuelve.
+
+Cómo está protegido:
+
+- La clave se guarda como hash SHA-256 y solo se enseña al crearla.
+- `allowedOrigins` limita desde qué dominios se puede usar. Con esa lista se
+  calcula `frame-ancestors`, que es lo que aplica el navegador: la app sigue sin
+  poder enmarcarse y solo el widget se abre, y solo en los dominios del dueño.
+  En llamadas directas a la API además se comprueba el `Origin`.
+- Cuota diaria de vídeos por clave (`dailyQuota`, 20 por defecto). Se cobra solo
+  al crear el vídeo: el sondeo del estado no consume.
+- Un render a la vez: el plan gratuito de Render tiene 512 MB y dos ffmpeg en
+  paralelo lo tumban.
+
+API directa (servidor a servidor), sin widget:
+
+```bash
+curl -X POST https://taktak.vip/api/public/ads \
+  -H "x-api-key: tkt_live_…" -H "content-type: application/json" \
+  -d '{"business":{"name":"Panadería Sol","claim":"Pan caliente","cta":"Pide ya"},"style":"violeta"}'
+# 202 {"ad":{"id":"…","status":"queued"}}
+curl https://taktak.vip/api/public/ads/<id> -H "x-api-key: tkt_live_…"
+```
+
+### Banner publicitario en el feed (y qué se cobra)
+
+Los anuncios que crean los negocios no se quedan solo en su web: un
+administrador los publica y aparecen como banner flotante en el feed de TAK TAK,
+encima de los reels y por debajo de la barra superior. El usuario puede cerrarlo,
+y no vuelve a salirle en 12 horas.
+
+El banner lleva el sello *Publicidad* porque un anuncio sin etiquetar es un
+engaño, no publicidad.
+
+Cómo se cobra, y por qué así:
+
+- **Por usuario registrado, no por impresión ni por clic.** 0,05 € por cada
+  cuenta que se crea después de tocar el banner (`AD_PRICE_PER_SIGNUP_CENTS`,
+  por defecto `5`). Un clic que no acaba en cuenta no le sirve al anunciante, así
+  que cobrarlo sería vender humo; y con CPM habría que pagar por gente que ya
+  estaba registrada.
+- **El techo del precio es el margen del usuario, no el mercado.** Con un ticket
+  medio de ~7 $ y el 20 % del programa de referidos, 0,05 € por registro deja
+  margen de sobra. Por encima de ~0,50 € habría que justificarlo con datos de
+  retención.
+- **Atribución con cookie de 30 días** (`AD_ATTRIBUTION_DAYS`): `GET /r/:id`
+  cuenta el clic, deja `tt_ad=<id>` y redirige a la web del anunciante. Si esa
+  persona se registra después, el alta apunta el registro al anuncio y lo
+  factura. Es idempotente por usuario: nadie se cobra dos veces.
+- **Solo se cobra lo que se publicó.** Un anuncio retirado deja de acumular
+  registros y clics.
+
+Lo que ve el anunciante en Ajustes → *Anuncios para tu web*: registros
+conseguidos y euros facturados, para que sepa a qué está pagando.
+
+### Programa de referidos: 20 %
+
+Quien invita cobra el 20 % de lo que su invitado compra (`REFERRAL_PERCENT`, por
+defecto `0.2`), en monedas de regalo: gastables dentro de la app, no
+canjeables. Se paga sobre dinero real cobrado, no sobre monedas entregadas, así
+que el premio sale del margen y no crea deuda.
 
 ## Mejoras sobre el prototipo
 

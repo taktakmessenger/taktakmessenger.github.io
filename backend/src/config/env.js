@@ -342,7 +342,7 @@ function resolveCrypto() {
 // configuración, no una decisión: un 1 o más pagaría al invitador tanto o más de
 // lo que el invitado compró, y el programa perdería dinero en cada venta.
 function resolveReferralPercent() {
-  const raw = process.env.REFERRAL_PERCENT ?? 0.1;
+  const raw = process.env.REFERRAL_PERCENT ?? 0.2;
   const percent = Number(raw);
   if (!Number.isFinite(percent) || percent < 0 || percent >= 1) {
     throw new Error('REFERRAL_PERCENT must be a fraction between 0 and 1');
@@ -547,6 +547,22 @@ const env = {
     // ambiguas bastan de sobra: el código no es un secreto (se comparte), solo
     // tiene que ser único y fácil de leer por teléfono.
     codeLength: Number(process.env.REFERRAL_CODE_LENGTH ?? 8),
+  },
+
+  ads: {
+    // Lo que paga el anunciante por cada usuario que se registra después de
+    // tocar su banner, en céntimos. 5 = 0,05 €.
+    //
+    // Por qué 5 y no más: el techo razonable es un porcentaje del margen que
+    // deja un usuario (LTV), no del CPM. Con un ticket medio de compra de unos
+    // 7 $ y un 20 % de programa de referidos, 0,05 € por registro deja margen
+    // de sobra para pagar también ese 20 %; por encima de ~0,50 € habría que
+    // justificarlo con datos de retención. Es configurable porque el precio se
+    // ajusta con datos, no con opiniones.
+    pricePerSignupCents: Number(process.env.AD_PRICE_PER_SIGNUP_CENTS ?? 5),
+    // Días que vive la cookie que atribuye el registro al anuncio. Un clic sin
+    // registro en este plazo no se cobra.
+    attributionDays: Number(process.env.AD_ATTRIBUTION_DAYS ?? 30),
   },
 
   withdrawals: {

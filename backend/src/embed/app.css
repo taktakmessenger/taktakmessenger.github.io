@@ -1,0 +1,155 @@
+/* Página del widget embebible. Vive en un iframe dentro de la web del cliente,
+   así que el estilo es independiente del de la app: nada de variables globales
+   ni de Tailwind, para que un cambio de tema no rompa los widgets ya pegados. */
+:root {
+  --tt-bg: #121214;
+  --tt-surface: #1c1c22;
+  --tt-border: #35353d;
+  --tt-text: #f5f5f7;
+  --tt-muted: #a7a7b4;
+  --tt-primary: #b04bfb;
+  --tt-primary-hover: #9b35f0;
+  --tt-danger: #ef4444;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 16px;
+  background: var(--tt-bg);
+  color: var(--tt-text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+}
+
+.tt-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.tt-brand {
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  font-size: 15px;
+  background: linear-gradient(120deg, #c084fc, #8b5cf6 50%, #00f5d4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tt-tag {
+  color: var(--tt-muted);
+  font-size: 11px;
+}
+
+.tt-field {
+  display: block;
+  margin-bottom: 10px;
+}
+
+.tt-field span {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--tt-muted);
+  font-size: 12px;
+}
+
+.tt-input,
+.tt-select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--tt-border);
+  background: var(--tt-surface);
+  color: var(--tt-text);
+  font-size: 14px;
+}
+
+.tt-input:focus,
+.tt-select:focus {
+  outline: 2px solid var(--tt-primary);
+  outline-offset: 1px;
+}
+
+.tt-row {
+  display: flex;
+  gap: 8px;
+}
+
+.tt-row > .tt-field {
+  flex: 1;
+}
+
+.tt-button {
+  width: 100%;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--tt-primary);
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.tt-button:hover {
+  background: var(--tt-primary-hover);
+}
+
+.tt-button[disabled] {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.tt-status {
+  margin-top: 12px;
+  min-height: 18px;
+  font-size: 13px;
+  color: var(--tt-muted);
+}
+
+.tt-status.tt-error {
+  color: var(--tt-danger);
+}
+
+.tt-video {
+  width: 100%;
+  max-width: 360px;
+  margin: 12px auto 0;
+  display: block;
+  border-radius: 14px;
+  background: #000;
+}
+
+.tt-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.tt-link {
+  flex: 1;
+  text-align: center;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid var(--tt-border);
+  color: var(--tt-text);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.tt-link.tt-primary {
+  background: var(--tt-primary);
+  border-color: var(--tt-primary);
+}
+
+.tt-hidden {
+  display: none;
+}

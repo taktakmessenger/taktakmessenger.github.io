@@ -13,6 +13,7 @@ const safetyService = require('../services/safetyService');
 const manualPaymentService = require('../services/manualPaymentService');
 const vaultService = require('../services/vaultService');
 const asistakService = require('../services/asistakService');
+const adVideoService = require('../services/adVideoService');
 const pokerEventService = require('../services/pokerEventService');
 const adminAssistant = require('../services/adminAssistant');
 const assistantThreadService = require('../services/assistantThreadService');
@@ -403,6 +404,34 @@ router.patch(
       req.user.userId
     );
     res.json(result);
+  })
+);
+
+/* ------------------------------------------------------------------ */
+/* Anuncios: publicar en el banner de la app                           */
+/* ------------------------------------------------------------------ */
+//
+// El anuncio lo paga el cliente con su clave de API, pero enseñarlo a los
+// usuarios de TAK TAK es otra cosa: lo publica un administrador y así pasa por
+// moderación. Despublicar lo saca del banner sin borrar el vídeo.
+
+router.get(
+  '/ads',
+  [query('limit').optional().isInt({ min: 1, max: 100 })],
+  validate,
+  asyncHandler(async (req, res) => {
+    const ads = await adVideoService.listForAdmin(Number(req.query.limit) || 50);
+    res.json({ ads });
+  })
+);
+
+router.patch(
+  '/ads/:id/publish',
+  [param('id').isMongoId(), body('published').isBoolean().toBoolean()],
+  validate,
+  asyncHandler(async (req, res) => {
+    const ad = await adVideoService.setPublished(req.params.id, req.body.published);
+    res.json({ ad });
   })
 );
 

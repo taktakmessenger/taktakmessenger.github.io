@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import api from '../api/client';
 import { useAuth } from '../contexts/AuthContext';
+import AdBanner from './AdBanner';
 import Comments from './Comments';
 import CreatorSheet from './CreatorSheet';
 import ShareSheet from './ShareSheet';
@@ -524,6 +525,8 @@ export default function Feed({ onGiftRequest, onCall, onMessage, paused = false,
 
   return (
     <div className="reels-wrap">
+      <AdBanner />
+
       <button
         type="button"
         className={`reel-sound ${soundOn ? 'on' : 'off'}`}

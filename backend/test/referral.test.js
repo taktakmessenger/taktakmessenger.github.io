@@ -92,7 +92,7 @@ test('nadie puede invitarse a sí mismo', async () => {
   assert.equal(stored.referral.referredBy, null);
 });
 
-test('una compra del invitado paga el 10% al invitador, en monedas de regalo', async () => {
+test('una compra del invitado paga el porcentaje acordado al invitador, en monedas de regalo', async () => {
   const original = env.paymentWebhookSecret;
   env.paymentWebhookSecret = 'test-secret';
   try {
@@ -117,9 +117,11 @@ test('una compra del invitado paga el 10% al invitador, en monedas de regalo', a
     const res = await purchase(agent, buyer, { externalId: 'evt_ref_1' });
     assert.equal(res.status, 200);
 
-    // El premio es el 10% de lo pagado, truncado a céntimos: 6,99 $ -> 0,69.
-    const expected = Math.floor(Math.round(starter.priceUsd * 100) * 0.1) / 100;
-    assert.equal(expected, 0.69); // 10% de 6,99 $, sin fracciones de moneda
+    // El premio es un porcentaje de lo pagado, truncado a céntimos.
+    const expected =
+      Math.floor(Math.round(starter.priceUsd * 100) * env.referral.percent) / 100;
+    // Con el 20% por defecto, 6,99 $ -> 1,39 $ (se trunca, no se redondea).
+    assert.equal(expected, 1.39);
 
     const inviterAfter = await User.findById(inviter.user.id).select('wallet referral');
     // El premio entra como regalo: gastable, no retirable.
@@ -188,7 +190,10 @@ test('un webhook reenviado no paga el premio dos veces', async () => {
 
     const inviterAfter = await User.findById(inviter.user.id).select('wallet');
     const starter = env.coinPackages.find((p) => p.id === 'starter');
-    assert.equal(inviterAfter.wallet.bonusC, Math.floor(Math.round(starter.priceUsd * 100) * 0.1) / 100);
+    assert.equal(
+      inviterAfter.wallet.bonusC,
+      Math.floor(Math.round(starter.priceUsd * 100) * env.referral.percent) / 100
+    );
   } finally {
     env.paymentWebhookSecret = original;
   }
