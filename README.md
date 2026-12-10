@@ -230,7 +230,7 @@ cd backend
 TEST_MONGODB_URI=mongodb://localhost:27017/taktak_test npm test
 ```
 
-Cobertura actual: **833 tests de backend** y **278 de frontend**. Incluye
+Cobertura actual: **833 tests de backend** y **279 de frontend**. Incluye
 autenticación, videos, wallet (con un test de regresión de doble gasto con
 peticiones concurrentes), squads, póker (escrow tras reinicio), minado, compras
 y moderación.

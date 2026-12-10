@@ -57,3 +57,15 @@ test('la cuota de mantenimiento se explica solo cuando existe', async () => {
   assert.match(maintenanceShareText(1000), /mantenimiento de TAK TAK/);
   assert.match(maintenanceShareText(250), /2\.5 %/);
 });
+
+// El contrato de Polygon que quedó desplegado antes del minado no tiene
+// `claimMiningReward`. Sin este aviso, el usuario firmaba y la cartera devolvía
+// un error de ethers que no explica nada.
+test('detecta un contrato que no sabe pagar el minado', async () => {
+  const { contractSupportsMining } = await import('../src/lib/takcoin.js');
+  assert.equal(contractSupportsMining('0x6080604052a9059cbb66666aa9'), false);
+  assert.equal(contractSupportsMining('0x'), false);
+  assert.equal(contractSupportsMining(undefined), false);
+  assert.equal(contractSupportsMining('0x60806040528496893c66666aa9'), true);
+  assert.equal(contractSupportsMining('0x60806040528496893C'), true);
+});

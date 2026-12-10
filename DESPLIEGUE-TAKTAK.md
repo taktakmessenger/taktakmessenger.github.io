@@ -11,7 +11,7 @@ real:
 - Assets con hash: `immutable`. `index.html` y `sw.js`: revalidan cada visita.
 - Keep-alive: 200 contra una URL HTTPS pública, y sigue insistiendo si la app
   no responde.
-- Pruebas: backend 833/833, frontend 278/278 y contratos en ganache, en verde.
+- Pruebas: backend 833/833, frontend 279/279 y contratos en ganache, en verde.
 
 ## Por qué no he podido subirlo yo
 

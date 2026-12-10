@@ -334,6 +334,12 @@ export async function getTokenBalance(contractAddress) {
 /// código mintiera, no pagaría sin una firma válida.
 export async function claimReward(contractAddress, voucher) {
   const ethProvider = new BrowserProvider(provider());
+  const code = await ethProvider.getCode(contractAddress);
+  if (!contractSupportsMining(code)) {
+    throw new Error(
+      'El contrato de TKC configurado es anterior al minado y no puede pagar. No se ha firmado nada: avisa al equipo para que despliegue la versión nueva.'
+    );
+  }
   const signer = await ethProvider.getSigner();
   const token = new Contract(contractAddress, TAKCOIN_ABI, signer);
   const u = voucher.units;
@@ -372,6 +378,16 @@ export function maintenanceShareText(bps) {
   const percent = value / 100;
   const shown = Number.isInteger(percent) ? String(percent) : percent.toFixed(2).replace(/0$/, '');
   return `${shown} % de cada cobro se queda en el mantenimiento de TAK TAK; el resto llega a tu cartera.`;
+}
+
+/// Selector de `claimMiningReward(...)`. Si el contrato configurado no lo lleva
+/// en su bytecode es la versión anterior al minado: cobraría con un error
+/// opaco de ethers, así que se avisa antes de firmar nada.
+const CLAIM_SELECTOR = '8496893c';
+
+export function contractSupportsMining(bytecode) {
+  if (typeof bytecode !== 'string') return false;
+  return bytecode.toLowerCase().includes(CLAIM_SELECTOR);
 }
 
 export { parseUnits, formatUnits };
