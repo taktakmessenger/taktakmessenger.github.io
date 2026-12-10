@@ -7,7 +7,8 @@
     "compile": "node scripts/compile.js",
     "deploy": "node scripts/deploy.js",
     "verify-reward": "node scripts/verify-reward.js",
-    "test": "node test/e2e.test.js"
+    "test": "node test/e2e.test.js",
+    "preflight": "node scripts/preflight.js"
   },
   "dependencies": {
     "ethers": "^6.13.4"

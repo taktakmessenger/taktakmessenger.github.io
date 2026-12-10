@@ -20,7 +20,7 @@ function main() {
       // firma de 8 parámetros más el reparto de la cuota ya no cabe en la pila.
       viaIR: true,
       optimizer: { enabled: true, runs: 200 },
-      outputSelection: { '*': { '*': ['abi', 'evm.bytecode.object'] } },
+      outputSelection: { '*': { '*': ['abi', 'evm.bytecode.object', 'evm.deployedBytecode.object'] } },
     },
   };
 
@@ -36,12 +36,22 @@ function main() {
   }
 
   const contract = output.contracts['TakCoin.sol'].TakCoin;
-  const artifact = { contractName: 'TakCoin', abi: contract.abi, bytecode: contract.evm.bytecode.object };
+  // La versión y los ajustes van en el artifact: sin ellos no se puede
+  // comprobar que el bytecode desplegado sale de este fuente.
+  const artifact = {
+    contractName: 'TakCoin',
+    solcVersion: solc.version(),
+    optimizer: { enabled: true, runs: 200 },
+    viaIR: true,
+    abi: contract.abi,
+    bytecode: contract.evm.bytecode.object,
+    deployedBytecode: contract.evm.deployedBytecode.object,
+  };
 
   fs.mkdirSync(OUT_DIR, { recursive: true });
   fs.writeFileSync(OUT, JSON.stringify(artifact, null, 2));
   console.log(`Artifact escrito en ${path.relative(process.cwd(), OUT)}`);
-  console.log(`ABI: ${artifact.abi.length} entradas · bytecode: ${artifact.bytecode.length / 2} bytes`);
+  console.log(`solc ${artifact.solcVersion} · ABI ${artifact.abi.length} entradas · ${artifact.bytecode.length / 2} bytes`);
 }
 
 main();
