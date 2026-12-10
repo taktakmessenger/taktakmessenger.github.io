@@ -568,11 +568,13 @@ function Shell() {
     <div className={`app ${view === 'feed' ? 'app-feed' : ''}`}>
       <main className="main-content">{renderView()}</main>
 
-      {/* La pantalla de bienvenida va por encima de todo hasta que termina su
-          tiempo mínimo y la sesión está lista. Es un solo splash (el morado con
-          el queso): el dibujo que se ve al instante es el de index.html, que se
-          retira aquí al montar, así que nunca se solapan dos. */}
-      {splashVisible && <Splash fading={splashFading} />}
+      {/* La portada va por encima de todo hasta que termina su tiempo mínimo y
+          la sesión está lista; el botón de entrada la adelanta sin esperar. El
+          dibujo que se ve al instante es el de index.html, que se retira aquí al
+          montar, así que nunca se solapan dos. */}
+      {splashVisible && (
+        <Splash fading={splashFading} onEnter={() => setSplashMinDone(true)} />
+      )}
 
       {/* La barra superior (campana + lupa) vive fuera de las vistas: son
           acciones, no secciones. Pero solo se pinta en la pantalla principal
