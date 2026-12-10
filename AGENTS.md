@@ -79,8 +79,10 @@ docker exec taktak-mongo mongosh --quiet --eval 'rs.initiate({_id:"rs0",members:
   el violeta (`--primary` `#b04bfb`) y el turquesa (`--turquoise` `#00f7d4`).
   El turquesa se usa en lo que hay que leer de un vistazo (precios, ticks de
   leído, estados activos, títulos de sección); el violeta, en superficies y
-  cabeceras. No introduzcas un tercer color de marca: el rosa (`--pink`) queda
-  solo para el "me gusta" y los corazones.
+  cabeceras. No introduzcas un tercer color de marca: el violeta claro
+  (`--pink` `#c084fc`) es solo la variante luminosa del violeta para degradados,
+  el "me gusta" y los corazones. Nada de rojo de marca (se parecía a TikTok):
+  el rojo queda reservado a `--danger` para errores y acciones destructivas.
 - **Cada sección imita a su referente sin perder la paleta.** Feed≈TikTok
   (avatar circular con "+", acciones en discos sin caja, disco de audio
   girando), Facetak≈Facebook (barra de acciones con icono+etiqueta y
@@ -2236,7 +2238,7 @@ El catálogo vive en `backend/src/services/giftService.js` (`DEFAULT_GIFTS`) y s
 siembra al arrancar con `$setOnInsert`, así que añadir un regalo es añadir una
 entrada ahí y su SVG en `frontend/public/gifts/`. El precio lo manda el servidor.
 
-Los iconos son SVG propios en la paleta de la marca (cian, rosa, violeta, oro).
+Los iconos son SVG propios en la paleta de la marca (cian, violeta y oro).
 `GiftIcon` pinta `iconUrl` y cae al emoji si el archivo falta, para que el panel
 nunca quede con huecos.
 

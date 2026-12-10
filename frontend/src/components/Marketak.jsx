@@ -380,7 +380,7 @@ export default function Marketak({ onMessage }) {
       if (category) params.category = category;
       if (query.trim()) params.q = query.trim();
       const { data } = await api.get('/listings', { params });
-      setListings(data.listings);
+      setListings(data.listings || []);
       setCursor(data.nextCursor);
     } catch (err) {
       setError(err.message);

@@ -43,8 +43,8 @@ export default function CoinStore({ onBack, onPurchased }) {
         api.get('/payments/packages'),
         api.get('/payments/config'),
       ]);
-      setPackages(pkgRes.data.packages);
-      setProviders(configRes.data.providers);
+      setPackages(pkgRes.data.packages || []);
+      setProviders(configRes.data.providers || []);
       const all = configRes.data.manualMethods || [];
       setWallets(all.filter(isWallet));
     } catch (err) {

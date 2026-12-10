@@ -65,15 +65,15 @@ export default function AdminPanel({ onBack }) {
           api.get('/admin/vault'),
         ]);
       setStats(statsRes.data);
-      setPending(videosRes.data.videos);
-      setAgeQueue(ageRes.data.users);
-      setClaims(claimsRes.data.videos);
-      setSources(sourcesRes.data.sources);
-      setReports(reportsRes.data.reports);
-      setManualOrders(manualRes.data.orders);
-      setWithdrawals(withdrawalsRes.data.withdrawals);
+      setPending(videosRes.data.videos || []);
+      setAgeQueue(ageRes.data.users || []);
+      setClaims(claimsRes.data.videos || []);
+      setSources(sourcesRes.data.sources || []);
+      setReports(reportsRes.data.reports || []);
+      setManualOrders(manualRes.data.orders || []);
+      setWithdrawals(withdrawalsRes.data.withdrawals || []);
       setSalesSummary(summaryRes.data);
-      setAdminWallet(walletRes.data.wallet);
+      setAdminWallet(walletRes.data.wallet || null);
       setVault(vaultRes.data);
       setConvertRate(walletRes.data.rate || 1);
     } catch (err) {

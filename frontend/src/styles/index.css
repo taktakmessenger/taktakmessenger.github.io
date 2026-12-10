@@ -1,9 +1,9 @@
 :root {
   /* Tokens exactos del design system de TakTak (tailwind.config del archivo de
-     referencia): rosa #FF2A85, violeta #8B5CF6, cian #00F5D4 y la escala
-     neutra oscura. El color de los botones es dark-primary #BA005C, distinto
-     del rosa de acento. */
-  --pink: #ff2a85;
+     referencia): violeta claro #C084FC, violeta #8B5CF6, cian #00F5D4 y la
+     escala neutra oscura. El color de los botones es dark-primary #B04BFB,
+     distinto del violeta claro de acento. */
+  --pink: #c084fc;
   --violet: #8b5cf6;
   --accent: #00f5d4;
   --accent-strong: #00d4b6;
@@ -12,8 +12,8 @@
   --warning: #f59e0b;
   --danger: #ef4444;
 
-  --primary: #ba005c;
-  --primary-hover: #9c004d;
+  --primary: #b04bfb;
+  --primary-hover: #9b35f0;
   --on-primary: #ffffff;
   --on-accent: #00201a;
 
@@ -24,7 +24,7 @@
   --surface-2: #202024;
   --surface-3: #2a2a30;
   --border: #3f3f46;
-  --border-strong: rgba(255, 42, 133, 0.45);
+  --border-strong: rgba(192, 132, 252, 0.45);
   --text: #f5f5f7;
   --muted: #b4b4be;
   --scrim: #09090b;
@@ -49,9 +49,9 @@
   --fs-label-sm: 11px;
 
   --gradient-btn-cyan: linear-gradient(135deg, #00f5d4 0%, #00d4b6 100%);
-  --gradient-taktak: linear-gradient(135deg, #ff2a85 0%, #8b5cf6 50%, #00f5d4 100%);
+  --gradient-taktak: linear-gradient(135deg, #c084fc 0%, #8b5cf6 50%, #00f5d4 100%);
 
-  --glow-pink: rgba(255, 42, 133, 0.45);
+  --glow-pink: rgba(192, 132, 252, 0.45);
   --glow-purple: rgba(139, 92, 246, 0.5);
   --glow-cyan: rgba(0, 245, 212, 0.4);
 

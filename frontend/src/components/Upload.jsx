@@ -49,7 +49,7 @@ export default function Upload({ onUploaded, onBack }) {
   useEffect(() => {
     api
       .get('/videos/news-sources')
-      .then(({ data }) => setSources(data.sources))
+      .then(({ data }) => setSources(data.sources || []))
       .catch(() => setSources([]));
   }, []);
 

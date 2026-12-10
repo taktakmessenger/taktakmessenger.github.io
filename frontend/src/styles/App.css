@@ -67,7 +67,7 @@
 
 .nav-tab.active {
   color: #fff;
-  background: linear-gradient(135deg, rgba(255, 42, 133, 0.22), rgba(139, 92, 246, 0.28));
+  background: linear-gradient(135deg, rgba(192, 132, 252, 0.22), rgba(139, 92, 246, 0.28));
   border-color: var(--border-strong);
   box-shadow: 0 0 20px -6px var(--glow-purple);
 }
@@ -1129,7 +1129,7 @@
   margin-top: 0.4rem;
   padding: 0.18rem 0.6rem;
   border-radius: 999px;
-  background: linear-gradient(135deg, rgba(255, 42, 133, 0.35), rgba(139, 92, 246, 0.4));
+  background: linear-gradient(135deg, rgba(192, 132, 252, 0.35), rgba(139, 92, 246, 0.4));
   border: 1px solid var(--border-strong);
   font-size: 0.75rem;
 }
@@ -1183,7 +1183,7 @@
 }
 
 .reel-action.liked {
-  background: rgba(255, 42, 133, 0.32);
+  background: rgba(192, 132, 252, 0.32);
   box-shadow: 0 0 22px -6px var(--glow-pink);
 }
 
@@ -1195,7 +1195,7 @@
   display: block;
 }
 .reel-action.liked svg {
-  color: #ff2a85;
+  color: #c084fc;
 }
 .reel-sound-hint svg {
   vertical-align: -2px;
@@ -1434,7 +1434,7 @@
 
 /* Un chat con mensajes sin leer se distingue de un vistazo, como en WhatsApp. */
 .conversation-item.unread {
-  background: linear-gradient(135deg, rgba(255, 42, 133, 0.14), rgba(139, 92, 246, 0.14));
+  background: linear-gradient(135deg, rgba(192, 132, 252, 0.14), rgba(139, 92, 246, 0.14));
   border-color: var(--border-strong);
 }
 
@@ -2914,7 +2914,7 @@
 }
 
 .voice-btn.end {
-  background: rgba(255, 42, 133, 0.2);
+  background: rgba(192, 132, 252, 0.2);
   border-color: var(--pink);
 }
 
@@ -3216,7 +3216,7 @@
   display: inline-flex;
   align-items: center;
   margin-left: 3px;
-  color: var(--rose, #ff5f8d);
+  color: var(--rose, #c084fc);
 }
 
 /* Rejilla de invitados. `--live-cols` la fija el componente según cuántos
@@ -3291,7 +3291,7 @@
 }
 
 .live-ctrl.end {
-  background: rgba(255, 42, 133, 0.2);
+  background: rgba(192, 132, 252, 0.2);
   border-color: var(--pink);
 }
 
@@ -3390,7 +3390,7 @@
    normal para que se vea que viene de la moderación y no de un regalo. */
 .live-chat-asistak {
   background: rgba(139, 92, 246, 0.32) !important;
-  border-left: 3px solid #ff2a85;
+  border-left: 3px solid #c084fc;
   font-style: italic;
 }
 
@@ -3401,7 +3401,7 @@
   border-radius: 999px;
   font-size: 0.75rem;
   color: #fff;
-  background: rgba(255, 42, 133, 0.75);
+  background: rgba(192, 132, 252, 0.75);
   pointer-events: auto;
 }
 
@@ -3943,7 +3943,7 @@
   font-size: clamp(2rem, 8vw, 2.6rem);
   font-weight: 800;
   letter-spacing: -0.01em;
-  color: #e5398d;
+  color: #c084fc;
   animation: splash-rise 0.75s 0.12s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
@@ -3971,7 +3971,7 @@
 
 .splash-tagline {
   margin: 0;
-  color: #e5398d;
+  color: #c084fc;
   font-size: 1.05rem;
   font-weight: 700;
   animation: splash-rise 0.75s 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -5155,14 +5155,17 @@
 .notif-prompt {
   position: fixed;
   left: 50%;
-  bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+  /* Por encima de la barra, no dentro: con 72px la tarjeta se montaba sobre la
+     fila de destinos y sus botones ("Activar", "Ahora no") se comían el toque
+     de Inicio, Juegos, Subir y Perfil, que parecían muertos. */
+  bottom: calc(var(--tabbar-h) + 0.6rem + env(safe-area-inset-bottom, 0px));
   transform: translateX(-50%);
   z-index: 60;
   width: min(92vw, 420px);
   padding: 0.7rem 0.85rem;
   border-radius: 14px;
   background: rgba(18, 12, 28, 0.96);
-  border: 1px solid var(--accent, #e6007a);
+  border: 1px solid var(--accent, #00f5d4);
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
   backdrop-filter: blur(12px);
   /* Es un aviso flotante, no un modal: no debe robar el toque a lo que queda
@@ -5785,7 +5788,7 @@
   pointer-events: none;
   background:
     radial-gradient(620px 520px at 50% 22%, rgba(139, 92, 246, 0.3), transparent 62%),
-    radial-gradient(520px 460px at 86% 78%, rgba(255, 42, 133, 0.24), transparent 62%),
+    radial-gradient(520px 460px at 86% 78%, rgba(192, 132, 252, 0.24), transparent 62%),
     radial-gradient(560px 480px at 12% 86%, rgba(0, 245, 212, 0.18), transparent 62%);
   filter: blur(6px);
 }
@@ -6759,7 +6762,7 @@
   display: inline-flex;
   width: 1.25rem;
   height: 1.25rem;
-  color: var(--pink, #ff2a85);
+  color: var(--pink, #c084fc);
 }
 
 .home-brand-mark svg {
@@ -6893,7 +6896,7 @@
   padding: 0.5rem 0.9rem;
   border-radius: 999px;
   background: rgba(18, 12, 28, 0.96);
-  border: 1px solid var(--accent, #e6007a);
+  border: 1px solid var(--accent, #00f5d4);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
   backdrop-filter: blur(12px);
   color: #fff;
@@ -6906,7 +6909,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--accent, #e6007a);
+  background: var(--accent, #00f5d4);
   animation: connection-pulse 1.2s ease-in-out infinite;
 }
 
@@ -8949,7 +8952,7 @@
   padding: 0.55rem 0.7rem;
   border-radius: 0.6rem;
   border: 1px solid var(--pink);
-  background: rgba(255, 42, 133, 0.12);
+  background: rgba(192, 132, 252, 0.12);
   font-size: 0.85rem;
 }
 
@@ -9234,7 +9237,7 @@
   font-size: 0.8rem;
   font-weight: 800;
   color: #fff;
-  background: linear-gradient(135deg, #ff2a85, #8b5cf6);
+  background: linear-gradient(135deg, #c084fc, #8b5cf6);
   cursor: pointer;
 }
 

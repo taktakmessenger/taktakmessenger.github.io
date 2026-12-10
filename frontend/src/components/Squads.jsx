@@ -28,7 +28,7 @@ export default function Squads({ onBack, initialSlug }) {
   const load = useCallback(async () => {
     try {
       const { data } = await api.get('/squads');
-      setSquads(data.squads);
+      setSquads(data.squads || []);
     } catch (err) {
       setError(err.message);
     }

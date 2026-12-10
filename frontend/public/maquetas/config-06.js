@@ -5,13 +5,13 @@ globalThis.tailwind.config = {
   theme: {
     extend: {
       colors: {
-        'taktak-pink': '#FF2A85',
+        'taktak-pink': '#C084FC',
         'taktak-violet': '#8B5CF6',
         'taktak-cyan': '#00F5D4',
         'success': '#22C55E',
         'warning': '#F59E0B',
         'error': '#EF4444',
-        'light-primary': '#BA005C',
+        'light-primary': '#B04BFB',
         'light-on-primary': '#FFFFFF',
         'light-secondary': '#006B5B',
         'light-on-secondary': '#FFFFFF',
@@ -25,7 +25,7 @@ globalThis.tailwind.config = {
         'light-on-surface-variant': '#52525B',
         'light-outline': '#A1A1AA',
         'light-scrim': '#09090B',
-        'dark-primary': '#BA005C',
+        'dark-primary': '#B04BFB',
         'dark-on-primary': '#FFFFFF',
         'dark-secondary': '#00F5D4',
         'dark-on-secondary': '#00201A',

@@ -1135,7 +1135,7 @@ export default function Messages({ onCall, initialUser, onConsumeInitialUser, on
   function loadInbox() {
     return api
       .get('/messages/conversations')
-      .then(({ data }) => setConversations(data.conversations))
+      .then(({ data }) => setConversations(data.conversations || []))
       .catch((err) => setError(err.message));
   }
 

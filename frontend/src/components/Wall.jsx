@@ -149,7 +149,7 @@ function PostComments({ postId, currentUser, onCountChange }) {
     setLoading(true);
     try {
       const { data } = await api.get(`/posts/${postId}/comments`);
-      setComments(data.comments);
+      setComments(data.comments || []);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -383,7 +383,7 @@ export default function Wall({ onOpenProfile, onMessage, embedded = false, onBac
     setError('');
     try {
       const { data } = await api.get('/posts');
-      setPosts(data.posts);
+      setPosts(data.posts || []);
       setCursor(data.nextCursor);
     } catch (err) {
       setError(err.message);
@@ -402,7 +402,7 @@ export default function Wall({ onOpenProfile, onMessage, embedded = false, onBac
     setError('');
     try {
       const { data } = await api.get(`/posts?cursor=${encodeURIComponent(cursor)}`);
-      setPosts((prev) => [...prev, ...data.posts]);
+      setPosts((prev) => [...prev, ...(data.posts || [])]);
       setCursor(data.nextCursor);
     } catch (err) {
       setError(err.message);

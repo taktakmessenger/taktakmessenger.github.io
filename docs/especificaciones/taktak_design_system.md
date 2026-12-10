@@ -5,27 +5,27 @@ description: "Sistema de diseño oscuro de alto contraste para la plataforma Tak
 
 ## Overview
 
-TakTak combina el ritmo inmediato de un feed vertical de vídeos cortos con minijuegos en vivo, mensajería cifrada P2P (TakTak P2P / QuantumCall) y recompensas para creadores en tokens TTC. La interfaz adopta un **modo oscuro profundo** (`#121214`) sobre el que destacan acentos neón fosforescentes en rosa (`#FF2A85`) y cian (`#00F5D4`), inspirados en el logotipo oficial de la marca. El resultado es energético, directo y legible en pantallas móviles de 390px.
+TakTak combina el ritmo inmediato de un feed vertical de vídeos cortos con minijuegos en vivo, mensajería cifrada P2P (TakTak P2P / QuantumCall) y recompensas para creadores en tokens TTC. La interfaz adopta un **modo oscuro profundo** (`#121214`) sobre el que destacan acentos neón fosforescentes en violeta (`#C084FC`) y cian (`#00F5D4`), inspirados en el logotipo oficial de la marca. El resultado es energético, directo y legible en pantallas móviles de 390px.
 
 ## Colors
 
 La paleta se apoya en neutros oscuros escalonados para evitar el halo del negro puro (`#000000`) y reservar el brillo neón para acciones clave, estados activos y marcadores de identidad.
 
-- **Primary (`dark-primary`):** Magenta profundo (`#BA005C`) para botones de acción principal con texto blanco legible (WCAG AA).
+- **Primary (`dark-primary`):** Violeta profundo (`#B04BFB`) para botones de acción principal con texto blanco legible (WCAG AA).
 - **Secondary (`dark-secondary`):** Cian eléctrico (`#00F5D4`) para acciones secundarias, indicadores activos y saldo TTC.
-- **Brand accents:** `taktak-pink` (`#FF2A85`), `taktak-violet` (`#8B5CF6`) y `taktak-cyan` (`#00F5D4`) para detalles de marca, iconos activos y bordes de enfoque.
+- **Brand accents:** `taktak-pink` (`#C084FC`, violeta claro), `taktak-violet` (`#8B5CF6`) y `taktak-cyan` (`#00F5D4`) para detalles de marca, iconos activos y bordes de enfoque.
 - **Semantic:** `success`, `warning` y `error` comunican exclusivamente estados de red, partidas y transacciones.
 
 ```yaml
 colors:
-  taktak-pink: "#FF2A85"
+  taktak-pink: "#C084FC"
   taktak-violet: "#8B5CF6"
   taktak-cyan: "#00F5D4"
   success: "#22C55E"
   warning: "#F59E0B"
   error: "#EF4444"
   dark:
-    primary: "#BA005C"
+    primary: "#B04BFB"
     on-primary: "#FFFFFF"
     secondary: "#00F5D4"
     on-secondary: "#00201A"
