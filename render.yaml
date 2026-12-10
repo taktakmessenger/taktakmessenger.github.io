@@ -173,7 +173,7 @@ services:
       # puede acuñar. Sin ella el minado queda apagado (503) y no promete pagos
       # que no puede firmar.
       - key: MINING_CONTRACT
-        value: '0x4DD6765637b039BeBCCda609c98529a43F7108f8'
+        value: '0x3961922dA67Cd8eDf0065E687035Ee933611bEe5'
       - key: CHAIN_ID
         value: '137'
       - key: RPC_URL
