@@ -216,6 +216,9 @@ function Shell() {
   const closeSheet = () => setSheet(null);
 
   const goTo = (next) => {
+    // Cambiar de sección cierra la pestaña emergente: si no, su icono se queda
+    // encendido sobre una pantalla que ya no es la suya.
+    setSheet(null);
     if (next === 'wall') {
       setHomeTab('posts');
       if (view !== 'feed') historyRef.current.push(view);
