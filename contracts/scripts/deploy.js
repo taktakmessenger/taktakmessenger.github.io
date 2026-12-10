@@ -5,7 +5,10 @@
 //   DEPLOYER_KEY            clave privada que paga el gas (necesita POL/BNB)
 //   REPORT_SIGNER_ADDRESS   dirección pública del oráculo (la clave vive en el relé)
 //   TREASURY_ADDRESS        dónde cae la cuota de mantenimiento (por defecto, el deployer)
-//   MAINTENANCE_BPS         cuota de mantenimiento en puntos básicos (por defecto 0)
+//   MAINTENANCE_BPS         cuota de mantenimiento en puntos básicos (por defecto
+//                           1000 = 10 %, el mismo valor que MINING_MAINTENANCE_BPS
+//                           del backend: si no coinciden, la app enseña una
+//                           cuota que el contrato no cobra)
 //   INITIAL_SUPPLY          opcional, por defecto 10000000 (10M TKC)
 //   HALVING_SECONDS         opcional, por defecto 31536000 (365 días)
 //   REWARD_FACTOR           opcional, por defecto 1e15 (0,001 TKC por punto)
@@ -43,7 +46,7 @@ async function main() {
   const initialSupply = ethers.parseUnits(String(process.env.INITIAL_SUPPLY || '10000000'), 18);
   const halvingSeconds = BigInt(process.env.HALVING_SECONDS || '31536000');
   const rewardFactor = BigInt(process.env.REWARD_FACTOR || '1000000000000000'); // 1e15
-  const maintenanceBps = BigInt(process.env.MAINTENANCE_BPS || '0');
+  const maintenanceBps = BigInt(process.env.MAINTENANCE_BPS || '1000');
   const maxRewardPerClaim = ethers.parseUnits(String(process.env.MAX_REWARD_PER_CLAIM || '20'), 18);
   const claimCooldown = BigInt(process.env.CLAIM_COOLDOWN || '900');
 

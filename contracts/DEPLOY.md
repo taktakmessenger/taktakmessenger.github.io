@@ -45,16 +45,52 @@ Los que se usan por defecto (comprobados y respondiendo):
 Hace falta la **dirección pública del oráculo** (el backend firma los vales con su
 clave privada; el contrato solo guarda la dirección pública).
 
+Antes de gastar gas, el simulacro: compila el fuente, despliega en seco contra la
+red real y dice cuánto cuesta, sin firmar nada ni necesitar claves.
+
 ```bash
 cd contracts
 npm install
 npm run compile
 
 RPC_URL=https://polygon-amoy-bor-rpc.publicnode.com \
+REPORT_SIGNER_ADDRESS=0x...direccion_del_oraculo... \
+TREASURY_ADDRESS=0x...tu_tesoreria... \
+npm run preflight
+```
+
+Imprime los **ocho argumentos del constructor en orden** (los mismos que hay que
+pegar en Remix o en "deploy contract" de MetaMask) y avisa si la tesorería o el
+deployer repiten la dirección del oráculo. Si algo sale en rojo, no despliegues.
+
+Después, el despliegue de verdad:
+
+```bash
+RPC_URL=https://polygon-amoy-bor-rpc.publicnode.com \
 DEPLOYER_KEY=0x...tu_clave_privada... \
 REPORT_SIGNER_ADDRESS=0x...direccion_del_oraculo... \
+TREASURY_ADDRESS=0x...tu_tesoreria... \
+CONFIRM_DEPLOY=yes \
 npm run deploy
 ```
+
+Si prefieres firmar desde MetaMask (Remix → Deploy & Run → Injected Provider),
+pega los argumentos en el mismo orden que imprime el preflight:
+
+| # | Argumento | Valor por defecto |
+|---|-----------|-------------------|
+| 1 | `_reportSigner` | dirección del oráculo |
+| 2 | `_initialSupply` | `10000000000000000000000000` (10 M TKC, 18 decimales) |
+| 3 | `_halvingInterval` | `31536000` (365 días) |
+| 4 | `_rewardFactor` | `1000000000000000` (0,001 TKC por punto) |
+| 5 | `_treasury` | tu tesorería |
+| 6 | `_maintenanceBps` | `1000` (10 %, igual que `MINING_MAINTENANCE_BPS`) |
+| 7 | `_maxRewardPerClaim` | `20000000000000000000` (20 TKC) |
+| 8 | `_claimCooldown` | `900` (15 min) |
+
+Un argumento en la posición equivocada compila y despliega igual, pero el
+contrato hace otra cosa: por eso los imprime el preflight en vez de fiarse de la
+memoria.
 
 Al terminar, imprime la dirección del contrato y la guarda en
 `deployments/<chainId>.json`. **Esa dirección es `MINING_CONTRACT`.**
@@ -82,7 +118,36 @@ Sin `MINING_CONTRACT` y `REPORT_SIGNER_KEY` el minado queda apagado y
 
 ## 5. Comprobar
 
+El despliegue no está listo porque la transacción salga bien. Hay que comprobar
+que el contrato es la versión actual, que la oferta está en el fondo y que la
+clave del oráculo del servidor es la que el contrato reconoce (si no coincide,
+todos los cobros se rechazan y el usuario paga el gas para nada):
+
+```bash
+RPC_URL=https://polygon-amoy-bor-rpc.publicnode.com \
+MINING_CONTRACT=0x... \
+REPORT_SIGNER_KEY=0x...la_privada_del_oraculo... \
+npm run check-deploy
+```
+
+Sale en rojo si falta alguna función (`treasury`, `maintenanceBps`,
+`maxRewardPerClaim`, `claimCooldown`), si `totalSupply` no cuadra con el saldo del
+contrato, si la cuota o la espera no coinciden con el backend o si la clave firma
+con otra dirección.
+
 - `GET /api/mining/config` debe responder `"configured": true`.
 - En la app: tienda → panel de minado → conectar cartera → ver vídeos → cobrar.
 - El explorador de bloques de la red (p. ej. https://amoy.polygonscan.com) muestra la
   transacción y el contrato.
+
+## 6. Estado del despliegue de pruebas (Amoy)
+
+`0x4DD6765637b039BeBCCda609c98529a43F7108f8` (2026-11-14) es una **versión
+anterior** del contrato: no tiene `treasury()`, `maintenanceBps()`,
+`maxRewardPerClaim()` ni `claimCooldown()`, y sus 100 M TKC de `totalSupply` no
+están en ninguna wallet (el contrato tiene saldo 0). Sirve para ver que la
+máquina funciona, no para lanzar. `npm run check-deploy` lo marca en rojo a
+propósito.
+
+Para el lanzamiento: despliega la versión actual con los pasos 3 y 5 y apunta
+`MINING_CONTRACT` al contrato nuevo.

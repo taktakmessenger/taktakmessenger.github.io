@@ -57,10 +57,19 @@ async function main() {
     ? ethers.getAddress(process.env.DEPLOYER_ADDRESS)
     : null;
 
+  // Direcciones repetidas: no revierten, pero dejan una sola clave al mando de
+  // todo. Se avisa ahora, no después de desplegar.
+  if (treasury === reportSigner) {
+    console.log('  AVISO tesorería == oráculo: una sola dirección cobra la cuota y firma los vales');
+  }
+  if (deployer && deployer === reportSigner) {
+    console.log('  AVISO deployer == oráculo: separa las claves, el oráculo no debería pagar gas de despliegue');
+  }
+
   const initialSupply = ethers.parseUnits(String(process.env.INITIAL_SUPPLY || '10000000'), 18);
   const halvingSeconds = BigInt(process.env.HALVING_SECONDS || '31536000');
   const rewardFactor = BigInt(process.env.REWARD_FACTOR || '1000000000000000');
-  const maintenanceBps = BigInt(process.env.MAINTENANCE_BPS || '0');
+  const maintenanceBps = BigInt(process.env.MAINTENANCE_BPS || '1000');
   const maxRewardPerClaim = ethers.parseUnits(String(process.env.MAX_REWARD_PER_CLAIM || '20'), 18);
   const claimCooldown = BigInt(process.env.CLAIM_COOLDOWN || '900');
 
@@ -130,6 +139,21 @@ async function main() {
     if (otros === 0) ok(`el despliegue simulado coincide salvo ${huecos} bytes inmutables`);
     else bad(`${otros} bytes distintos que no son inmutables: el artifact no es este contrato`);
   }
+
+  // Los argumentos, en orden, para desplegar desde MetaMask o Remix sin
+  // equivocarse de posición: un cambio de orden despliega un contrato que
+  // compila pero hace otra cosa.
+  console.log('\nArgumentos del constructor, en orden:');
+  [
+    ['_reportSigner', reportSigner],
+    ['_initialSupply', initialSupply.toString()],
+    ['_halvingInterval', halvingSeconds.toString()],
+    ['_rewardFactor', rewardFactor.toString()],
+    ['_treasury', treasury],
+    ['_maintenanceBps', maintenanceBps.toString()],
+    ['_maxRewardPerClaim', maxRewardPerClaim.toString()],
+    ['_claimCooldown', claimCooldown.toString()],
+  ].forEach(([name, value], i) => console.log(`  ${i + 1}. ${name} = ${value}`));
 
   console.log('\n4. Coste real');
   const gasEstimate = await provider.estimateGas({ ...deployTx, from });

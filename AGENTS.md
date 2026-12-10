@@ -2395,3 +2395,11 @@ Decisiones que no conviene deshacer:
   reintento del alta o un registro repetido no puede facturar dos veces.
 - **El programa de referidos paga el 20 % de lo comprado** (`REFERRAL_PERCENT`),
   en monedas de regalo. Es el incentivo de crecimiento; el banner es el canal.
+- **Un despliegue no está listo porque la transacción salga bien.** El fallo caro
+  es que la clave del oráculo del servidor no sea la que el contrato reconoce:
+  todos los cobros se rechazan y el usuario paga el gas para nada. Por eso
+  `npm run check-deploy` compara clave ↔ `reportSigner()` on-chain, y
+  `preflight` imprime los 8 argumentos del constructor en orden (uno fuera de
+  sitio compila igual y hace otra cosa).
+- **`MAINTENANCE_BPS` por defecto 1000**, igual que `MINING_MAINTENANCE_BPS`: si
+  el contrato cobra 0 y la app anuncia 10 %, la pantalla miente.
