@@ -1088,24 +1088,28 @@ Por eso la estrategia es tapar con la marca propia, no borrar.
 
 ## Navegación y pantallas
 
-- La barra inferior (`.tabbar`, `Navigation.jsx`) tiene siete botones —la campana
-  de **Notificaciones** y seis pestañas: Inicio, Facetak, TAK Live Creator, Subir,
-  WhaTaka, Perfil— y **cada sección es su propia pantalla**. TAK TAK es una sola
-  aplicación con tres secciones grandes, cada una inspirada en una app conocida:
-  el feed vertical (como TikTok), el chat WhaTaka (como WhatsApp) y Facetak (como
-  Facebook). El resto de accesos (Ajustes, Monedero, Verificación, Salud de la
-  cuenta) van dentro del perfil, que es donde TikTok los esconde.
+- La barra inferior (`.tabbar`, `Navigation.jsx`) tiene **dos filas de cinco**.
+  Arriba, las pestañas de siempre: Inicio, Juegos, Subir, Bandeja y Perfil. Abajo,
+  cinco paneles emergentes: Explorar, Avisos, Tienda, Facetak y Live. Cada
+  sección es su propia pantalla. TAK TAK es una sola aplicación con tres
+  secciones grandes, cada una inspirada en una app conocida: el feed vertical
+  (como TikTok), el chat WhaTaka (como WhatsApp) y Facetak (como Facebook). El
+  resto de accesos (Ajustes, Monedero, Verificación, Salud de la cuenta) van
+  dentro del perfil, que es donde TikTok los esconde.
+- **La barra superior (`.app-topbar`) solo lleva la billetera.** La lupa y la
+  campana se quitaron a petición del producto: ya eran "Explorar" y "Avisos" en
+  la barra de abajo, y dos copias del mismo acceso hacían dudar de cuál tocar.
+  No las devuelvas arriba. El contador de avisos sin leer vive ahora en el botón
+  "Avisos" (`.nav-badge`), que lo relee al cambiar de pantalla o de panel porque
+  abrir Avisos los marca leídos.
 - **Explorar tiene dos grupos de pestañas**, no una tira única: «En TAK TAK»
   (Todo, Personas, Vídeos, Etiquetas) y «De internet» (Música, Vídeos web). Sin
   escribir nada enseña cinco puertas y las tendencias del día, que salen de
   `GET /api/search/trending` (etiquetas más usadas + vídeos con más likes). El
   campo se lleva el foco al abrir: la lupa existe para escribir.
-- **No hay pestaña "Explorar"**: se entra por la **lupa 🔎 de la barra superior
-  de Inicio** (`.home-topbar .home-search`), pegada al selector
-  Vídeos/Publicaciones. Busca lo mismo que muestra el selector, así que comparten
-  renglón; la lupa abre `Explorar` con el buscador. Al quitarla de la barra, las
-  etiquetas largas que pidió el producto ("Notificaciones", "TAK Live Creator")
-  pasaron a caber sin desbordar el ancho del móvil.
+- **No hay pestaña "Explorar" en la fila de arriba**: se entra por el botón
+  **Explorar** de la segunda fila de la barra inferior. También llegan ahí las
+  etiquetas del feed (`onOpenTag`), que abren el buscador ya con la consulta.
 - **No añadas más botones a la barra.** Con estos siete, las etiquetas largas
   ocupan dos líneas en pantallas de 320–360px: `.tabbar-label` usa
   `font-size: 0.55rem`, `line-height: 1.05`, `text-align: center` y

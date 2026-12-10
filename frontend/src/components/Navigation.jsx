@@ -42,13 +42,16 @@ const SHEET_TABS = [
 ];
 
 // Cada sección tiene su propia pantalla. La barra lleva lo que se usa a diario y
-// el resto vive dentro del perfil, que es como lo hace TikTok. La campana de
-// avisos ya no está aquí: subió a la barra superior, junto a la lupa, para dejar
-// hueco a la pestaña del juego.
+// el resto vive dentro del perfil, que es como lo hace TikTok. La lupa y la
+// campana de la barra superior se han ido: ya estaban aquí como "Explorar" y
+// "Avisos", y dos copias del mismo acceso solo hacían dudar de cuál tocar.
 export default function Navigation({ currentView, setCurrentView, sheet, onOpenSheet }) {
   const { user } = useAuth();
   const { subscribe } = useSocket();
   const [unread, setUnread] = useState(0);
+  // Avisos sin leer. El número vivía en la campana de arriba; al quitarla, el
+  // contador se muda al botón "Avisos" para no perder el aviso.
+  const [alerts, setAlerts] = useState(0);
   // Fuegos artificiales del botón POKERTAK: al tocar la pestaña que abre el
   // juego, las cartas del emblema se levantan y estallan los fuegos. La capa se
   // pinta por encima de todo y se apaga sola.
@@ -91,6 +94,33 @@ export default function Navigation({ currentView, setCurrentView, sheet, onOpenS
       unsubscribe();
     };
   }, [user, subscribe, currentView]);
+
+  // Se relee al cambiar de pantalla o de panel: abrir "Avisos" los marca leídos
+  // en el servidor y al volver el contador tiene que reflejarlo.
+  useEffect(() => {
+    if (!user) {
+      setAlerts(0);
+      return undefined;
+    }
+
+    let active = true;
+    api
+      .get('/notifications/unread-count')
+      .then(({ data }) => {
+        if (active) setAlerts(Number(data?.unread) || 0);
+      })
+      .catch(() => {});
+
+    const unsubscribe = subscribe('notification:new', () => {
+      pulseIcon('activity');
+      setAlerts((prev) => prev + 1);
+    });
+
+    return () => {
+      active = false;
+      unsubscribe();
+    };
+  }, [user, subscribe, currentView, sheet]);
 
   // Tocar el botón POKERTAK (el de la barra inferior) abre el juego y, de paso,
   // celebra la entrada: las cartas del emblema se levantan y salen fuegos desde
@@ -149,10 +179,15 @@ export default function Navigation({ currentView, setCurrentView, sheet, onOpenS
             onClick={() => onOpenSheet?.(tab.id)}
             aria-pressed={sheet === tab.id}
           >
-            <span className="tabbar-icon" aria-hidden="true">
+            <span className="tabbar-icon" data-tak-icon={tab.id} aria-hidden="true">
               <tab.Icon size={19} />
             </span>
             <span className="tabbar-label">{tab.label}</span>
+            {tab.id === 'activity' && alerts > 0 && (
+              <span className="nav-badge" aria-label={`${alerts} avisos sin leer`}>
+                {alerts > 9 ? '9+' : alerts}
+              </span>
+            )}
           </button>
         ))}
       </div>

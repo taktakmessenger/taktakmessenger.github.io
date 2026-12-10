@@ -605,21 +605,16 @@ function Shell() {
         <Splash fading={splashFading} hasSession={!!user} onEnter={enterFromPortada} />
       )}
 
-      {/* La barra superior (campana + lupa) vive fuera de las vistas: son
-          acciones, no secciones. Pero solo se pinta en la pantalla principal
-          (y en las que ella misma abre), no en cada pestaña: al montarse fija
-          en la esquina, tapaba los botones propios de otras pantallas (por
-          ejemplo el "＋" de TakTak Móvil) y bloqueaba la operación. En la
-          portada tampoco se dibuja porque aún no hay sesión. */}
+      {/* La barra superior vive fuera de las vistas: lleva la billetera, que es
+          una acción y no una sección. Solo se pinta en la pantalla principal (y
+          en las que ella misma abre), no en cada pestaña: al montarse fija en
+          la esquina, tapaba los botones propios de otras pantallas (por ejemplo
+          el "＋" de TakTak Móvil) y bloqueaba la operación. En la portada
+          tampoco se dibuja porque aún no hay sesión. */}
       {TOPBAR_VIEWS.has(view) && (
         <AppTopBar
           currentView={view === 'feed' && homeTab === 'posts' ? 'wall' : view}
           onOpen={goTo}
-          onOpenActivity={() => setView('activity')}
-          onSearch={() => {
-            setExploreQuery('');
-            setView('explore');
-          }}
         />
       )}
 
@@ -721,7 +716,7 @@ function Shell() {
   );
 }
 
-// Pantallas donde se pinta la barra superior (campana + lupa). Se limita a la
+// Pantallas donde se pinta la barra superior (la billetera). Se limita a la
 // portada y a las pantallas que se abren desde ella, para que no se cuele fija
 // encima de otras pestañas y bloquee sus botones.
 const TOPBAR_VIEWS = new Set(['feed', 'explore', 'activity']);

@@ -34,8 +34,8 @@ export default function Home({ tab: tabProp, onTabChange, ...props }) {
   return (
     <div className="home">
       {/* Barra del feed: marca a la izquierda y el selector a la derecha, igual
-          que en el diseño de referencia. La lupa sigue en la barra superior de
-          la app, junto a la campana. */}
+          que en el diseño de referencia. Buscar y los avisos no están aquí: son
+          los botones "Explorar" y "Avisos" de la barra de abajo. */}
       <header className="home-topbar">
         <div className="home-brand">
           <span className="home-brand-mark" aria-hidden="true">

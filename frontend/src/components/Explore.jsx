@@ -140,7 +140,7 @@ export default function Explore({ onOpenProfile, onOpenVideo, onOpenTag, onBack,
   // llegue después de la de "casa" y la pise.
   const seqRef = useRef(0);
 
-  // La lupa de la barra abre esta pantalla para escribir, así que el campo se
+  // Se entra desde el botón "Explorar" para escribir, así que el campo se
   // lleva el foco solo: pedir un toque más para empezar a buscar sobra.
   useEffect(() => {
     inputRef.current?.focus();
