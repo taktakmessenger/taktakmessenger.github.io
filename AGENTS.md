@@ -53,6 +53,10 @@ docker exec taktak-mongo mongosh --quiet --eval 'rs.initiate({_id:"rs0",members:
 - Arrancar un proceso con `nohup ... &` dentro de un script que luego termina
   deja el pipe de salida abierto y la terminal se queda colgada. Lanza el script
   con `setsid ... < /dev/null > log 2>&1 &` o usa `scripts/dev-up.sh`.
+- **El token de GitHub de la sesión puede ser de solo lectura.** Si `git push`
+  devuelve 403 (`Resource not accessible by personal access token`) y crear una
+  rama por API también, no es la rama protegida: es el alcance del token. Para
+  desplegar hace falta un PAT con *Contents: read and write*.
 
 ## Convenciones
 
@@ -1091,6 +1095,11 @@ Por eso la estrategia es tapar con la marca propia, no borrar.
   el feed vertical (como TikTok), el chat WhaTaka (como WhatsApp) y Facetak (como
   Facebook). El resto de accesos (Ajustes, Monedero, Verificación, Salud de la
   cuenta) van dentro del perfil, que es donde TikTok los esconde.
+- **Explorar tiene dos grupos de pestañas**, no una tira única: «En TAK TAK»
+  (Todo, Personas, Vídeos, Etiquetas) y «De internet» (Música, Vídeos web). Sin
+  escribir nada enseña cinco puertas y las tendencias del día, que salen de
+  `GET /api/search/trending` (etiquetas más usadas + vídeos con más likes). El
+  campo se lleva el foco al abrir: la lupa existe para escribir.
 - **No hay pestaña "Explorar"**: se entra por la **lupa 🔎 de la barra superior
   de Inicio** (`.home-topbar .home-search`), pegada al selector
   Vídeos/Publicaciones. Busca lo mismo que muestra el selector, así que comparten
