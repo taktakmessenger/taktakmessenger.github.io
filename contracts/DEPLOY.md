@@ -126,9 +126,14 @@ todos los cobros se rechazan y el usuario paga el gas para nada):
 ```bash
 RPC_URL=https://polygon-amoy-bor-rpc.publicnode.com \
 MINING_CONTRACT=0x... \
-REPORT_SIGNER_KEY=0x...la_privada_del_oraculo... \
+REPORT_SIGNER_ADDRESS=0x...la_que_dice_/api/mining/config... \
 npm run check-deploy
 ```
+
+La dirección del oráculo no hay que buscarla a mano: `GET /api/mining/config`
+la devuelve en `signer`. Si tienes la clave privada a mano puedes pasar
+`REPORT_SIGNER_KEY` y el script deriva la dirección él mismo; con
+`REPORT_SIGNER_ADDRESS` se comprueba lo mismo sin mover el secreto.
 
 Sale en rojo si falta alguna función (`treasury`, `maintenanceBps`,
 `maxRewardPerClaim`, `claimCooldown`), si `totalSupply` no cuadra con el saldo del

@@ -83,6 +83,11 @@ function publicConfig() {
     dailyMiningCap: mining.dailyMiningCap,
     dailyVideoCap: mining.dailyVideoCap,
     minWatchSeconds: mining.minWatchSeconds,
+    // Dirección pública del oráculo. Es la que el contrato tiene que tener en
+    // `reportSigner()`; si no coincide, todos los cobros se rechazan y el
+    // usuario paga gas para nada. Publicarla permite comprobarlo sin sacar la
+    // clave privada del servidor.
+    signer: mining.configured ? voucher.signerAddress(mining.reportSignerKey) : null,
     // Reparto del cobro: el contrato paga `1 - maintenanceBps/10000` al usuario y
     // el resto a la tesorería. Va en la configuración pública para que la
     // interfaz lo diga ANTES de que el usuario firme.

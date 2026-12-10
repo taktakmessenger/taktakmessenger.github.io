@@ -49,6 +49,9 @@ test('GET /api/mining/config dice que está configurado', async () => {
   assert.equal(res.body.configured, true);
   assert.equal(res.body.chainId, 80002);
   assert.equal(res.body.rewardPerVideo, 5);
+  // La dirección del oráculo es pública: es lo que se compara con el
+  // `reportSigner()` del contrato antes de fiarse del despliegue.
+  assert.equal(res.body.signer, ORACLE);
 });
 
 test('POST /api/mining/voucher firma un vale por los vídeos vistos', async () => {
