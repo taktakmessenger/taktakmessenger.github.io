@@ -34,7 +34,9 @@ function LiveTile({ peer, stream, isHost, isSelf, local }) {
           className="live-video"
           autoPlay
           playsInline
-          muted={local}
+          // Siempre en silencio: la voz la reproduce `VoiceRoomAudio`, que está
+          // montado en App. Dejar sonar la ventana duplicaba el audio del par.
+          muted
           // La ventana propia se refleja para verse como en un espejo, que es
           // como uno se espera ver en una cámara frontal.
           style={local ? { transform: 'scaleX(-1)' } : undefined}

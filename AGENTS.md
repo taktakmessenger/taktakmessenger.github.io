@@ -1600,6 +1600,18 @@ tiene nada que enseñar**. Por eso:
   y el hueco es justo el que necesitan los dos botones en un móvil de 390 px.
 - La mesa de prácticas no abre sala de voz ni pide permisos: no lleva estos
   botones.
+- **Tira de cámaras (`PokerFaces`, `.ptak-faces`)**: encima del tapete, una fila
+  con la cara de cada persona de la sala (tú primero, luego los sentados por
+  orden de asiento y al final quien mira sin asiento). Es la "PokerFace" de la
+  maqueta nueva y la forma de verse sin dejar de mirar las cartas. Se desplaza
+  en horizontal; no se pinta en la mesa de prácticas.
+- **Ningún `<video>` de la mesa ni de la rejilla del directo lleva sonido.** La
+  voz la reproduce `VoiceRoomAudio` (un `<audio>` por par, montado en `App`). Si
+  la ventana también sonara, el par se oiría dos veces con un desfase de milisegundos:
+  se probó con dos navegadores y salían dos pistas de audio para la misma persona.
+- Los errores de la sala (`Creator no encontrado`, `El directo está lleno`, `Sin
+  cámara: entras solo con voz`) se pintan en la mesa: antes se perdían y el
+  jugador veía los asientos sin cara sin saber por qué.
 
 ## Despliegue (Docker y Render)
 

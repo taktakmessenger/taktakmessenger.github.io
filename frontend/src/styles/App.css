@@ -8272,6 +8272,90 @@
   overflow: hidden;
 }
 
+/* Tira de cámaras de la mesa (PokerFace). Va pegada bajo la cabecera y se
+   desplaza en horizontal: nueve caras no caben de ancho en un móvil. */
+.ptak-faces {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 6px;
+  padding: 6px 10px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  background: rgba(0, 0, 0, 0.24);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  scrollbar-width: none;
+}
+
+.ptak-faces::-webkit-scrollbar {
+  display: none;
+}
+
+.ptak-tile {
+  position: relative;
+  flex: 0 0 auto;
+  width: 64px;
+  height: 78px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: linear-gradient(160deg, #1d5c46, #0c3628);
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+}
+
+/* Tu cara, marcada: es la que buscas primero al abrir la mesa. */
+.ptak-tile.self {
+  border-color: rgba(255, 217, 74, 0.85);
+  box-shadow: 0 0 10px rgba(255, 217, 74, 0.25);
+}
+
+.ptak-tile-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ptak-tile-initial {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: #eafff6;
+}
+
+.ptak-tile-name {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  padding: 1px 5px;
+  font-size: 0.55rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #f4f7f5;
+  background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.75) 55%);
+}
+
+.ptak-tile-mic {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  color: #06110d;
+  background: rgba(120, 240, 190, 0.9);
+}
+
+.ptak-tile-mic.off {
+  color: #fff;
+  background: rgba(220, 60, 60, 0.92);
+}
+
 .ptak-head {
   display: flex;
   align-items: center;

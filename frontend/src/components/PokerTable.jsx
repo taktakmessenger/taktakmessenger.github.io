@@ -35,6 +35,49 @@ function PlayingCard({ label, hidden }) {
   );
 }
 
+// Tira de cámaras de la mesa. Es la "PokerFace" de la maqueta nueva: una fila
+// con la cara de cada persona que está en la sala, para verlas y oírlas sin
+// dejar de mirar las cartas. Se desplaza en horizontal porque en un móvil de
+// 390 px no caben nueve caras a la vez.
+function PokerFaces({ tiles }) {
+  return (
+    <div className="ptak-faces" aria-label="Cámaras de la mesa">
+      {tiles.map((t) => (
+        <div
+          key={t.id}
+          className={`ptak-tile${t.isSelf ? ' self' : ''}${t.cameraOff || !t.stream ? ' off' : ''}`}
+        >
+          {t.stream && !t.cameraOff ? (
+            <video
+              className="ptak-tile-video"
+              autoPlay
+              playsInline
+              // El sonido de los demás lo pone `VoiceRoomAudio`, montado en App.
+              // Si este vídeo también lo reprodujera, la voz se oiría dos veces.
+              muted
+              style={t.isSelf ? { transform: 'scaleX(-1)' } : undefined}
+              ref={(el) => {
+                if (el && el.srcObject !== t.stream) el.srcObject = t.stream || null;
+              }}
+            />
+          ) : (
+            <span className="ptak-tile-initial" aria-hidden="true">
+              {(t.name?.[0] || '?').toUpperCase()}
+            </span>
+          )}
+          <span className="ptak-tile-name">{t.isSelf ? 'Tú' : `@${t.name}`}</span>
+          <span
+            className={`ptak-tile-mic${t.muted ? ' off' : ''}`}
+            aria-label={t.muted ? 'Micrófono apagado' : 'Micrófono encendido'}
+          >
+            <IconMic muted={t.muted} size={11} />
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 // Un asiento de la mesa. Enseña la cara del jugador (póker face), su nombre, la
 // pila y las cartas; se resalta cuando es el turno y cuando acaba de ganar.
 //
@@ -102,7 +145,9 @@ function Seat({ player, position, isTurn, isSelf, isWinner, face, isButton, seat
             className="ptak-face-video"
             autoPlay
             playsInline
-            muted={isSelf}
+            // Siempre en silencio: la voz de cada jugador la reproduce
+            // `VoiceRoomAudio`. Reproducirla también aquí la duplicaba.
+            muted
             style={isSelf ? { transform: 'scaleX(-1)' } : undefined}
             ref={(el) => {
               if (el && el.srcObject !== face.stream) el.srcObject = face.stream || null;
@@ -159,6 +204,8 @@ export default function PokerTable({ slug, onClose, practice = false }) {
     toggleMute,
     toggleCamera,
     enableCamera,
+    error: voiceError,
+    connecting: voiceConnecting,
   } = useVoiceRoom();
   const [state, setState] = useState(null);
   const [error, setError] = useState('');
@@ -358,6 +405,38 @@ export default function PokerTable({ slug, onClose, practice = false }) {
     return map;
   }, [selfId, peers, camOff, streamTick, localStreamRef, remoteVideoStreamsRef]);
 
+  // Orden de las caras en la tira: primero tú, después los sentados en el orden
+  // de la mesa y al final quien esté en la sala sin asiento (mirando).
+  const tiles = useMemo(() => {
+    const seatOrder = new Map();
+    (state?.seats || []).forEach((s, i) => {
+      if (s && !s.empty) seatOrder.set(String(s.userId), i);
+    });
+    const list = [{
+      id: selfId,
+      name: user?.username || 'Tú',
+      stream: localStreamRef.current,
+      cameraOff: camOff,
+      muted,
+      isSelf: true,
+    }];
+    const others = peers
+      .filter((p) => String(p.id) !== selfId)
+      .sort((a, b) => (seatOrder.get(String(a.id)) ?? 99) - (seatOrder.get(String(b.id)) ?? 99));
+    for (const p of others) {
+      const id = String(p.id);
+      list.push({
+        id,
+        name: p.username,
+        stream: remoteVideoStreamsRef.current.get(id) || null,
+        cameraOff: p.cameraOff,
+        muted: p.muted,
+        isSelf: false,
+      });
+    }
+    return list;
+  }, [selfId, user?.username, camOff, muted, peers, state?.seats, streamTick, localStreamRef, remoteVideoStreamsRef]);
+
   function send(action, amount) {
     setBusy(true);
     setError('');
@@ -431,6 +510,11 @@ export default function PokerTable({ slug, onClose, practice = false }) {
         </div>
       </header>
 
+      {/* Las caras, encima del tapete: la mesa es una sala de voz y hay que
+          verse sin dejar de mirar las cartas. En la mesa de prácticas no hay
+          sala, así que no se pinta. */}
+      {!practice && (voiceActive || voiceConnecting) && <PokerFaces tiles={tiles} />}
+
       {/* El menú se dibuja en un portal colgado de <body>, fuera de la mesa y de
           la cabecera. Así ningún contenedor con `overflow: hidden` puede
           recortarlo (era lo que lo dejaba por detrás del tapete) ni ninguna capa
@@ -460,6 +544,7 @@ export default function PokerTable({ slug, onClose, practice = false }) {
       )}
 
       {error && <p className="ptak-error" role="alert">{error}</p>}
+      {voiceError && <p className="ptak-error" role="status">{voiceError}</p>}
 
       <div className="ptak-felt" ref={feltRef}>
         {/* Centro de la mesa: el logo, el nombre, el eslogan, el repartidor y las
