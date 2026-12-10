@@ -152,7 +152,10 @@ El TakCoin que hay hoy en Polygon es la versión **anterior al minado**: tiene l
 existe en su bytecode). Por eso hay que desplegar el contrato nuevo; no se puede
 "actualizar" el viejo.
 
-1. Prepara una cartera con POL para el gas (un despliegue cuesta céntimos).
+1. Prepara una cartera con POL para el gas. Medido en Polygon con el precio de
+   hoy: **1.072.348 de gas ≈ 0,42 POL** (céntimos). La MetaMask del creador
+   (`0xb8AE...54fc`) tiene 139,46 POL, así que le sobra para desplegar y para
+   los vales de prueba.
 2. Genera la clave del oráculo (la que firma los vales) y **no la subas al repo**:
 
    ```bash
