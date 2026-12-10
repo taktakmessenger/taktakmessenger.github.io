@@ -308,9 +308,11 @@ test('el modo es de la sala: el primero decide y el segundo se adapta', async ()
       a.emit('voice:join', { slug: squad.slug });
       const joinedA = await nextEvent(a, 'voice:joined');
 
-      // El SFU no siempre está disponible (worker no descargado). Si lo está,
-      // el primero debe haber entrado por SFU y traer las capacidades del router.
-      if (sfu.isAvailable()) {
+      // El SFU no siempre está disponible: el módulo puede estar instalado y el
+      // worker no arrancar (binario sin compilar, sin puertos UDP). Se pregunta
+      // por el worker de verdad, no por la bandera, o el test miente en verde.
+      const sfuReady = await sfu.ensureStarted();
+      if (sfuReady) {
         assert.equal(joinedA.mode, 'sfu');
         assert.ok(joinedA.routerRtpCapabilities?.codecs?.length > 0, 'debe traer los códecs del router');
       } else {
@@ -329,8 +331,10 @@ test('el modo es de la sala: el primero decide y el segundo se adapta', async ()
 });
 
 test('la señalización del SFU crea transporte, publica y suscribe al otro', async () => {
-  if (!sfu.isAvailable()) {
-    // Sin SFU el test no aplica; se deja constancia en vez de fingir un verde.
+  if (!(await sfu.ensureStarted())) {
+    // Sin worker no hay SFU que probar; se deja constancia en vez de fingir un
+    // verde. `isAvailable()` no sirve aquí: dice que el módulo está cargado,
+    // no que el worker arranque.
     assert.ok(true, 'SFU no disponible en este entorno');
     return;
   }

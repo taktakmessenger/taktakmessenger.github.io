@@ -65,6 +65,14 @@ function userScore(user, needle) {
   return score + (user.profile?.followers?.length || 0);
 }
 
+// Filtro de contenido para adultos, compartido por las consultas que agregan
+// etiquetas y por las que devuelven vídeos. Sin él, la etiqueta de un vídeo
+// reservado a adultos se colaba en la lista pública de tendencias (y con ella
+// el tema, aunque el vídeo no se viera).
+function adultFilter(canViewAdult) {
+  return canViewAdult ? {} : { isNSFW: { $ne: true } };
+}
+
 // Consulta de vídeos: título, descripción o etiqueta. Solo lo que se puede ver:
 // la moderación y el contenido para adultos se respetan igual que en el feed.
 async function searchVideos(query, { limit = PAGE_SIZE, viewerId = null, canViewAdult = false } = {}) {
@@ -117,12 +125,12 @@ function mapVideo(video) {
 // Etiquetas que coinciden con lo escrito, con cuántos vídeos tiene cada una.
 // Sirve para ofrecer "buscar por #etiqueta" sin que el usuario tenga que saberse
 // las que existen.
-async function searchTags(query, { limit = 8 } = {}) {
+async function searchTags(query, { limit = 8, canViewAdult = false } = {}) {
   const pattern = buildAccentInsensitiveRegex(query);
   if (!pattern) return [];
 
   const tags = await Video.aggregate([
-    { $match: { moderationStatus: 'approved', tags: pattern } },
+    { $match: { moderationStatus: 'approved', tags: pattern, ...adultFilter(canViewAdult) } },
     { $unwind: '$tags' },
     { $match: { tags: pattern } },
     { $group: { _id: '$tags', count: { $sum: 1 } } },
@@ -144,7 +152,7 @@ async function search(query, { viewerId = null, canViewAdult = false } = {}) {
   const [users, videos, tags] = await Promise.all([
     searchUsers(clean),
     searchVideos(clean, { viewerId, canViewAdult }),
-    searchTags(clean),
+    searchTags(clean, { canViewAdult }),
   ]);
 
   return { query: clean, users, videos, tags };
@@ -152,9 +160,9 @@ async function search(query, { viewerId = null, canViewAdult = false } = {}) {
 
 // Etiquetas más usadas de toda la plataforma, no solo las que coinciden con una
 // consulta. Es lo que se enseña en Explorar antes de escribir nada.
-async function trendingTags({ limit = 8 } = {}) {
+async function trendingTags({ limit = 8, canViewAdult = false } = {}) {
   const tags = await Video.aggregate([
-    { $match: { moderationStatus: 'approved' } },
+    { $match: { moderationStatus: 'approved', ...adultFilter(canViewAdult) } },
     { $unwind: '$tags' },
     { $group: { _id: '$tags', count: { $sum: 1 } } },
     { $sort: { count: -1, _id: 1 } },
@@ -182,7 +190,7 @@ async function trendingVideos({ limit = 6, canViewAdult = false } = {}) {
 // vacía y parece que no hay nada que buscar.
 async function trending({ limitTags = 8, limitVideos = 6, canViewAdult = false } = {}) {
   const [tags, videos] = await Promise.all([
-    trendingTags({ limit: limitTags }),
+    trendingTags({ limit: limitTags, canViewAdult }),
     trendingVideos({ limit: limitVideos, canViewAdult }),
   ]);
 
