@@ -2333,7 +2333,19 @@ Trampas que ya están resueltas y no conviene deshacer:
   entre el 60% del importe y los Diamantes que se retiran a 0,01 USD.
 - **Ningún paquete puede venderse por debajo de `TTC_USD_RATE`**, o comprar y
   retirar daría beneficio. Se comprueba al arrancar (`assertPackagesCoverPayout`).
-- **Las mesas de POKERTAK viven en memoria.** La entrada se cobra al sentarse y
-  las fichas solo existen en el proceso: un reinicio o un despliegue con la mesa
-  abierta se lleva las fichas y la comisión acumulada. Es el riesgo abierto más
-  caro de la app.
+- **Las mesas de POKERTAK se guardan en `PokerEscrow`.** La entrada se cobra al
+  sentarse, así que las fichas son dinero: cada `sitDown`, `standUp`, `showdown`
+  y `closeTable` escribe una foto de la mesa, y al arrancar
+  `pokerEscrow.recoverOrphanTables()` devuelve lo que quedó en el tapete. Si
+  añades un movimiento de fichas, persiste después: sin foto, el reinicio
+  devuelve la pila de antes de la mano.
+- **`platform` es ingreso y `platform_transfer` es una salida.** El corte de los
+  regalos se apunta como `platform` (monedas) y el traspaso a la app madre como
+  `platform_transfer` (dólares). Cuando compartían tipo, sacar dinero restaba del
+  "ingreso" del panel. `getPlatformEarnings` devuelve el desglose por fuente y
+  por moneda; no vuelvas a sumarlo todo en un número.
+- **La cuota de mantenimiento del minado se enseña antes de firmar.** El contrato
+  la cobra (`maintenanceBps`, inmutable, 0–2000) y el backend publica la misma
+  cifra en `/api/mining/config`; si divergen, la app miente al usuario. Se
+  cambian `MAINTENANCE_BPS` (despliegue) y `MINING_MAINTENANCE_BPS` (backend)
+  juntos.
