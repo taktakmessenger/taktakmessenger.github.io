@@ -66,6 +66,17 @@ test('detecta un contrato que no sabe pagar el minado', async () => {
   assert.equal(contractSupportsMining('0x6080604052a9059cbb66666aa9'), false);
   assert.equal(contractSupportsMining('0x'), false);
   assert.equal(contractSupportsMining(undefined), false);
-  assert.equal(contractSupportsMining('0x60806040528496893c66666aa9'), true);
-  assert.equal(contractSupportsMining('0x60806040528496893C'), true);
+  assert.equal(contractSupportsMining('0x60806040520adca5d366666aa9'), true);
+  assert.equal(contractSupportsMining('0x60806040520ADCA5D3'), true);
+});
+
+// El selector se escribía a mano y no coincidía con la firma de la ABI: el
+// contrato nuevo se habría tomado por viejo y nadie habría podido cobrar.
+test('el selector buscado es el de la firma real de claimMiningReward', async () => {
+  const { id } = await import('ethers');
+  const { TAKCOIN_ABI, contractSupportsMining } = await import('../src/lib/takcoin.js');
+  const signature = TAKCOIN_ABI.find((entry) => entry.startsWith('function claimMiningReward('));
+  const selector = id(signature.replace('function ', '')).slice(2, 10);
+  assert.equal(contractSupportsMining('0x' + selector), true);
+  assert.equal(selector, '0adca5d3');
 });

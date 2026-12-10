@@ -394,10 +394,12 @@ export function claimLimitsText(config) {
   return `El contrato limita cada cobro: ${parts.join(' y ')}.`;
 }
 
-/// Selector de `claimMiningReward(...)`. Si el contrato configurado no lo lleva
-/// en su bytecode es la versión anterior al minado: cobraría con un error
-/// opaco de ethers, así que se avisa antes de firmar nada.
-const CLAIM_SELECTOR = '8496893c';
+/// Selector de `claimMiningReward(bytes32,uint256,uint256,uint256,uint256,uint256,uint256,bytes)`.
+/// Si el contrato configurado no lo lleva en su bytecode es la versión anterior
+/// al minado: cobraría con un error opaco de ethers, así que se avisa antes de
+/// firmar nada. Tiene que ser el de la firma de la ABI de arriba, no uno escrito
+/// a mano de memoria; lo vigila `takcoin-gas.test.js`.
+const CLAIM_SELECTOR = '0adca5d3';
 
 export function contractSupportsMining(bytecode) {
   if (typeof bytecode !== 'string') return false;
