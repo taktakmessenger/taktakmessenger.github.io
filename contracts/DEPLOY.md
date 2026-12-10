@@ -154,6 +154,20 @@ Sale en rojo si falta alguna función (`treasury`, `maintenanceBps`,
 contrato, si la cuota o la espera no coinciden con el backend o si la clave firma
 con otra dirección.
 
+Lo último, y lo único que no cubre `check-deploy`: firmar un vale de verdad y
+simularlo contra el contrato, sin gastar gas. Comprueba que el digest del backend,
+la firma del oráculo y el `ecrecover` del contrato coinciden; además verifica que
+un vale firmado por otra clave se rechaza.
+
+```bash
+RPC_URL=https://polygon-bor-rpc.publicnode.com \
+MINING_CONTRACT=0x... \
+REPORT_SIGNER_KEY=0x...la_privada_del_oraculo... \
+npm run verify-claim
+```
+
+Si esto pasa, el cobro del usuario pasa.
+
 - `GET /api/mining/config` debe responder `"configured": true`.
 - En la app: tienda → panel de minado → conectar cartera → ver vídeos → cobrar.
 - El explorador de bloques de la red (p. ej. https://amoy.polygonscan.com) muestra la
