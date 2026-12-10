@@ -46,3 +46,14 @@ test('se reconoce el error de comisión de la cartera y no otros', () => {
   assert.equal(isGasError(new Error('user rejected the request')), false);
   assert.equal(isGasError(null), false);
 });
+
+// La cuota de mantenimiento se descuenta on-chain; si no se enseña, el usuario
+// firma un cobro del que no sabía el reparto.
+test('la cuota de mantenimiento se explica solo cuando existe', async () => {
+  const { maintenanceShareText } = await import('../src/lib/takcoin.js');
+  assert.equal(maintenanceShareText(0), null, 'sin cuota no hay aviso');
+  assert.equal(maintenanceShareText(undefined), null);
+  assert.match(maintenanceShareText(1000), /10 %/);
+  assert.match(maintenanceShareText(1000), /mantenimiento de TAK TAK/);
+  assert.match(maintenanceShareText(250), /2\.5 %/);
+});

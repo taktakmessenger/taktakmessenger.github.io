@@ -1,12 +1,15 @@
 // Despliega TakCoin en la red que diga RPC_URL. Sin claves en el código: todo
 // sale de variables de entorno.
 //
-//   RPC_URL                 endpoint de la red (p. ej. BSC mainnet o Polygon)
+//   RPC_URL                 endpoint de la red (p. ej. Polygon 137)
 //   DEPLOYER_KEY            clave privada que paga el gas (necesita POL/BNB)
 //   REPORT_SIGNER_ADDRESS   dirección pública del oráculo (la clave vive en el relé)
+//   TREASURY_ADDRESS        dónde cae la cuota de mantenimiento (por defecto, el deployer)
+//   MAINTENANCE_BPS         cuota de mantenimiento en puntos básicos (por defecto 0)
 //   INITIAL_SUPPLY          opcional, por defecto 100000000 (100M TKC)
 //   HALVING_SECONDS         opcional, por defecto 31536000 (365 días)
 //   REWARD_FACTOR           opcional, por defecto 1e15 (0,001 TKC por punto)
+//   CONFIRM_DEPLOY          en redes reales hay que poner "yes" para que despliegue
 //
 // La dirección resultante se guarda en contracts/deployments/<chainId>.json.
 const fs = require('fs');
@@ -15,42 +18,108 @@ const { ethers } = require('ethers');
 
 const ARTIFACT = path.join(__dirname, '..', 'artifacts', 'TakCoin.json');
 
+// Redes donde un despliegue gasta dinero de verdad: ahí se exige confirmación.
+const MAINNETS = new Set([56, 137]);
+// Tope de la cuota de mantenimiento, igual que el contrato.
+const MAX_MAINTENANCE_BPS = 2000n;
+
+function envAddress(name) {
+  const value = (process.env[name] || '').trim();
+  if (!value) return null;
+  if (!ethers.isAddress(value)) throw new Error(`${name} no es una dirección válida: ${value}`);
+  return ethers.getAddress(value);
+}
+
 async function main() {
-  const { RPC_URL, DEPLOYER_KEY, REPORT_SIGNER_ADDRESS } = process.env;
+  const { RPC_URL, DEPLOYER_KEY } = process.env;
   if (!RPC_URL) throw new Error('Falta RPC_URL');
   if (!DEPLOYER_KEY) throw new Error('Falta DEPLOYER_KEY');
-  if (!REPORT_SIGNER_ADDRESS || !ethers.isAddress(REPORT_SIGNER_ADDRESS)) {
-    throw new Error('Falta REPORT_SIGNER_ADDRESS (o no es una dirección válida)');
-  }
+
+  const reportSigner = envAddress('REPORT_SIGNER_ADDRESS');
+  if (!reportSigner) throw new Error('Falta REPORT_SIGNER_ADDRESS (o no es una dirección válida)');
 
   const initialSupply = ethers.parseUnits(String(process.env.INITIAL_SUPPLY || '100000000'), 18);
   const halvingSeconds = BigInt(process.env.HALVING_SECONDS || '31536000');
   const rewardFactor = BigInt(process.env.REWARD_FACTOR || '1000000000000000'); // 1e15
+  const maintenanceBps = BigInt(process.env.MAINTENANCE_BPS || '0');
+
+  if (maintenanceBps < 0n || maintenanceBps > MAX_MAINTENANCE_BPS) {
+    throw new Error(`MAINTENANCE_BPS fuera de rango (0-${MAX_MAINTENANCE_BPS})`);
+  }
 
   const artifact = JSON.parse(fs.readFileSync(ARTIFACT, 'utf8'));
   const provider = new ethers.JsonRpcProvider(RPC_URL);
   const wallet = new ethers.Wallet(DEPLOYER_KEY, provider);
 
   const net = await provider.getNetwork();
+  const treasury = envAddress('TREASURY_ADDRESS') || wallet.address;
   const balance = await provider.getBalance(wallet.address);
+
   console.log(`Red: chainId ${net.chainId}`);
-  console.log(`Deployer: ${wallet.address} · gas disponible: ${ethers.formatEther(balance)}`);
+  console.log(`Deployer: ${wallet.address}`);
+  console.log(`Gas disponible: ${ethers.formatEther(balance)}`);
+  console.log(`Oráculo: ${reportSigner}`);
+  console.log(`Tesorería: ${treasury} · cuota de mantenimiento: ${Number(maintenanceBps) / 100} %`);
+
   if (balance === 0n) throw new Error('La wallet del deployer no tiene gas (POL/BNB).');
 
-  console.log('Desplegando TakCoin...');
+  // Presupuesto antes de firmar nada: si no llega, mejor saberlo aquí.
   const factory = new ethers.ContractFactory(artifact.abi, artifact.bytecode, wallet);
-  const contract = await factory.deploy(REPORT_SIGNER_ADDRESS, initialSupply, halvingSeconds, rewardFactor);
+  const deployTx = await factory.getDeployTransaction(
+    reportSigner,
+    initialSupply,
+    halvingSeconds,
+    rewardFactor,
+    treasury,
+    maintenanceBps
+  );
+  const [gasEstimate, feeData] = await Promise.all([
+    provider.estimateGas({ ...deployTx, from: wallet.address }),
+    provider.getFeeData(),
+  ]);
+  const gasPrice = feeData.maxFeePerGas || feeData.gasPrice || 0n;
+  const cost = gasEstimate * gasPrice;
+  console.log(`Coste estimado: ${ethers.formatEther(cost)} (gas ${gasEstimate})`);
+  if (balance < cost) throw new Error('Saldo insuficiente para pagar el gas estimado.');
+
+  if (MAINNETS.has(Number(net.chainId)) && (process.env.CONFIRM_DEPLOY || '') !== 'yes') {
+    throw new Error(
+      `Estás desplegando en la red real ${net.chainId}. Revisa los datos y repite con CONFIRM_DEPLOY=yes.`
+    );
+  }
+
+  console.log('Desplegando TakCoin...');
+  const contract = await factory.deploy(
+    reportSigner,
+    initialSupply,
+    halvingSeconds,
+    rewardFactor,
+    treasury,
+    maintenanceBps
+  );
   const tx = contract.deploymentTransaction();
   console.log(`tx: ${tx.hash}`);
   await contract.waitForDeployment();
 
   const address = await contract.getAddress();
+  const supply = await contract.totalSupply();
+  const pool = await contract.rewardPool();
+  const held = await contract.balanceOf(address);
+
   console.log(`\nTakCoin desplegado en: ${address}`);
-  console.log(`  name:    ${await contract.name()}`);
-  console.log(`  symbol:  ${await contract.symbol()}`);
-  console.log(`  supply:  ${ethers.formatUnits(await contract.totalSupply(), 18)} TKC`);
-  console.log(`  pool:    ${ethers.formatUnits(await contract.rewardPool(), 18)} TKC`);
-  console.log(`  signer:  ${await contract.reportSigner()}`);
+  console.log(`  name:      ${await contract.name()}`);
+  console.log(`  symbol:    ${await contract.symbol()}`);
+  console.log(`  supply:    ${ethers.formatUnits(supply, 18)} TKC`);
+  console.log(`  pool:      ${ethers.formatUnits(pool, 18)} TKC`);
+  console.log(`  en el contrato: ${ethers.formatUnits(held, 18)} TKC`);
+  console.log(`  signer:    ${await contract.reportSigner()}`);
+  console.log(`  treasury:  ${await contract.treasury()}`);
+  console.log(`  cuota:     ${Number(await contract.maintenanceBps()) / 100} %`);
+
+  // El fallo que se corrigió: si el saldo del contrato no es el fondo, el token
+  // miente a exploradores y carteras. Se comprueba antes de dar el despliegue
+  // por bueno.
+  if (held !== pool) throw new Error('El saldo del contrato no coincide con el fondo: NO usar este despliegue.');
 
   const dir = path.join(__dirname, '..', 'deployments');
   fs.mkdirSync(dir, { recursive: true });
@@ -61,7 +130,9 @@ async function main() {
       {
         chainId: Number(net.chainId),
         address,
-        reportSigner: REPORT_SIGNER_ADDRESS,
+        reportSigner,
+        treasury,
+        maintenanceBps: maintenanceBps.toString(),
         initialSupply: initialSupply.toString(),
         halvingSeconds: halvingSeconds.toString(),
         rewardFactor: rewardFactor.toString(),
@@ -74,6 +145,12 @@ async function main() {
     )
   );
   console.log(`Guardado en ${path.relative(process.cwd(), out)}`);
+
+  console.log('\nPega esto en el panel del backend (Render) y reinicia:');
+  console.log(`  MINING_CONTRACT=${address}`);
+  console.log(`  CHAIN_ID=${net.chainId}`);
+  console.log(`  RPC_URL=${RPC_URL}`);
+  console.log('Y actualiza contracts/deployments en el repo y el README del token.');
 }
 
 main().catch((e) => {

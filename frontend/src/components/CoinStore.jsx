@@ -1,8 +1,11 @@
-import { useCallback, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import api from '../api/client';
 import WalletPay from './WalletPay';
-import TakCoinMining from './TakCoinMining';
 import { IconCoin } from './icons';
+
+// El minado arrastra `ethers` (~400 KB) y casi nadie entra a minar en la primera
+// pantalla. Se carga al abrir esa pestaña, no al abrir la tienda.
+const TakCoinMining = lazy(() => import('./TakCoinMining'));
 
 // Tienda de monedas.
 //
@@ -188,7 +191,9 @@ export default function CoinStore({ onBack, onPurchased }) {
         como regalo. La compra en sí sí se puede reembolsar si el pago falla.
       </p>
 
-      <TakCoinMining onMined={onPurchased} />
+      <Suspense fallback={<p className="store-hint">Cargando minado…</p>}>
+        <TakCoinMining onMined={onPurchased} />
+      </Suspense>
     </div>
   );
 }

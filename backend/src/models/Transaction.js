@@ -24,8 +24,13 @@ const transactionSchema = new mongoose.Schema(
         // salen "cuánto entró" y "cuánto es de la plataforma".
         'sale_revenue',
         'convert',
+        // Corte de la casa en un regalo pagado (ingreso, en monedas).
         'platform',
+        // Corte de un regalo financiado con monedas de regalo: no es ingreso.
         'platform_bonus',
+        // Salida de la ganancia del administrador hacia la app madre. Va aparte
+        // de `platform` para que el panel no reste una salida del ingreso.
+        'platform_transfer',
         'bonus',
         // Comisión de la casa en POKERTAK. La parte pagada es ingreso real; la
         // de regalo se queda en el circuito de monedas promocionales.

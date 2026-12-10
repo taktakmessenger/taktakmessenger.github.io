@@ -102,6 +102,8 @@ Cada paquete deja además un colchón sobre el retiro, así que ninguna operaci�
 | Panel de salud | `GET /api/health` | Muestra exactamente qué limita tu alcance. Sin shadowban opaco. |
 | Actividad visible | `GET /api/notifications` + WS `notification:new` | Un regalo no cae en saco roto: el creador lo ve al instante, sin abrir el monedero. |
 | TAK Creators | `POST /api/squads`, `/:slug/join`, `/:slug/feed` | Comunidad privada con código de invitación, contenido exclusivo y sala de voz. |
+| Minado real | `GET /api/mining/config`, `POST /api/mining/voucher` | Ver vídeos paga TKC de un contrato en Polygon, no un saldo que la app puede inventar. |
+| Póker con dinero real | `POST /api/poker/tables`, `WS poker:*` | Fichas pagadas y de regalo separadas, y el bote sobrevive a un reinicio del servidor. |
 
 ### TAK Creators
 
@@ -133,6 +135,33 @@ El SFU se configura por entorno: `SFU_ANNOUNCED_IP` (la IP pública por la que l
 clientes alcanzan el servidor de media), `SFU_RTC_MIN_PORT`/`SFU_RTC_MAX_PORT`
 (el rango UDP/TCP a abrir en el cortafuegos), `SFU_WORKERS` y
 `SFU_MAX_PARTICIPANTS`.
+
+### Minado de TakCoin (TKC)
+
+Ver un vídeo al 90 % o más acredita TKC. Lo que se cobra no es un número de la
+base de datos: el backend firma un vale y el contrato `TakCoin` (Polygon) paga
+del fondo. El contrato reconstruye el mensaje con su propio `chainid` y su
+propia dirección y recupera al firmante con `ecrecover`, así que un vale vale
+solo para esa red, ese contrato y ese usuario, y solo una vez (`reportHash`).
+
+- `GET /api/mining/config` — red, contrato, recompensa por vídeo, topes y la
+  cuota de mantenimiento, que la app enseña antes de firmar.
+- `GET /api/mining/me` — minado pendiente y lo minado hoy.
+- `POST /api/mining/voucher` — firma el vale del minado pendiente.
+- `POST /api/mining/claimed` — apunta el vale liquidado.
+
+Todo el minado es **moneda de regalo**: sirve para enviar regalos y comprar en
+la tienda, no se retira como dinero. Si el servidor no tiene `MINING_CONTRACT` y
+`REPORT_SIGNER_KEY`, los endpoints responden 503 y la app oculta la pantalla.
+
+### POKERTAK: fichas y escrow
+
+Cada mesa guarda una foto de sus asientos (`PokerEscrow`) en cada cambio. Si el
+servidor se reinicia a mitad de partida, las fichas vuelven a su dueño en vez de
+desaparecer. Al cerrar la mesa se devuelve lo que cada uno puso: la parte pagada
+se devuelve como retirable y la de regalo como monedas de regalo, para que una
+mesa no convierta fichas de regalo en dinero. La comisión de la casa se cobra al
+llegar al showdown.
 
 ## Requisitos
 
@@ -201,8 +230,18 @@ cd backend
 TEST_MONGODB_URI=mongodb://localhost:27017/taktak_test npm test
 ```
 
-Cobertura actual: autenticación, videos, wallet (incluido un test de regresión de
-doble gasto con peticiones concurrentes) y squads.
+Cobertura actual: **833 tests de backend** y **278 de frontend**. Incluye
+autenticación, videos, wallet (con un test de regresión de doble gasto con
+peticiones concurrentes), squads, póker (escrow tras reinicio), minado, compras
+y moderación.
+
+Los contratos se prueban aparte, sobre una EVM local:
+
+```bash
+cd contracts
+npm run compile
+npm test    # despliegue real en ganache, vale firmado, anti-replay, caducidad y quema
+```
 
 ## API
 

@@ -135,7 +135,9 @@ async function emergencyTransferToMotherApp({ adminId, confirm, destination }) {
   await Transaction.create({
     from: admin._id,
     amount: walletService.round2(status.adminEarningsUsd),
-    type: 'platform',
+    // Tipo propio: `platform` es el corte de los regalos (ingreso) y esto es
+    // dinero que SALE. Mezclarlos hacía que el panel restara la salida del ingreso.
+    type: 'platform_transfer',
     ttcType: 'ttcC',
     method: 'crypto',
     details: `Transferencia a APP madre ${dest}`,

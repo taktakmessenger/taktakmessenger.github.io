@@ -1516,6 +1516,9 @@ function initLiveSockets(server) {
         // acción: `showdown` la deja calculada en `table.rake`.
         if (table.phase === 'showdown' && before !== 'showdown') {
           poker.accrueRake(socket.data.pokerHost, table.rake);
+          // La mano movió fichas: la foto en disco tiene que seguirlas, o un
+          // reinicio devolvería la pila de antes de la mano.
+          await poker.persist(socket.data.pokerHost);
         }
         await broadcastTable(socket.data.pokerRoom, socket.data.pokerHost);
       } catch (err) {

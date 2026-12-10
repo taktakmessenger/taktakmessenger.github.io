@@ -334,9 +334,29 @@ export default function AdminPanel({ onBack }) {
           <div className="stat-card"><h3>Pendientes</h3><span className="amount">{stats.pendingVideos}</span></div>
           <div className="stat-card"><h3>Transacciones</h3><span className="amount">{stats.transactions}</span></div>
           <div className="stat-card total">
-            <h3>Ingresos ({Math.round((stats.platformShare ?? 0.4) * 100)}%)</h3>
-            <span className="amount">{Number(stats.platformEarnings ?? 0).toFixed(2)}</span>
+            <h3>Regalos (TKC)</h3>
+            <span className="amount">{Number(stats.giftEarnings ?? 0).toFixed(2)}</span>
             <small>{stats.giftsProcessed ?? 0} regalos</small>
+          </div>
+          <div className="stat-card total">
+            <h3>Póker (TKC)</h3>
+            <span className="amount">{Number(stats.pokerEarnings ?? 0).toFixed(2)}</span>
+            <small>{stats.pokerHands ?? 0} manos con comisión</small>
+          </div>
+          <div className="stat-card total">
+            <h3>Ventas (USD)</h3>
+            <span className="amount">{Number(stats.salesGrossUsd ?? 0).toFixed(2)}</span>
+            <small>{stats.salesCount ?? 0} compras</small>
+          </div>
+          <div className="stat-card total">
+            <h3>Tu parte ({Math.round((stats.platformShare ?? 0.4) * 100)}%)</h3>
+            <span className="amount">{Number(stats.salesAdminUsd ?? 0).toFixed(2)}</span>
+            <small>bóveda: {Number(stats.salesVaultUsd ?? 0).toFixed(2)} USD</small>
+          </div>
+          <div className="stat-card">
+            <h3>Movido a la app madre</h3>
+            <span className="amount">{Number(stats.movedOutUsd ?? 0).toFixed(2)}</span>
+            <small>neto: {Number(stats.netUsd ?? 0).toFixed(2)} USD</small>
           </div>
         </div>
       )}

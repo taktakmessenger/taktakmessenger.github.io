@@ -22,6 +22,7 @@ import {
   gasAmountText,
   gasShortfallMessage,
   isGasError,
+  maintenanceShareText,
 } from '../lib/takcoin';
 import { IconClip, IconCheck, IconCoin, IconWallet } from './icons';
 
@@ -228,6 +229,12 @@ export default function TakCoinMining({ onMined }) {
         minados son <strong>monedas de regalo</strong>: sirven para enviar regalos,
         no se pueden retirar como dinero.
       </p>
+
+      {maintenanceShareText(config.maintenanceBps) && (
+        <p className="store-hint" role="note">
+          {maintenanceShareText(config.maintenanceBps)}
+        </p>
+      )}
 
       {state.error && <p className="error" role="alert">{state.error}</p>}
       {state.notice && <p className="notice" role="status">{state.notice}</p>}

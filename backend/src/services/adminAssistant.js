@@ -789,7 +789,13 @@ async function runTool(name, args) {
         videos,
         videosPendientes: pendingVideos,
         transacciones: transactions,
-        ingresosPlataforma: earnings.total,
+        ingresosRegalosTkc: earnings.coins.gifts,
+        ingresosPokerTkc: earnings.coins.poker,
+        manosDePoker: earnings.pokerHands,
+        ventasUsd: earnings.usd.salesGross,
+        tuParteVentasUsd: earnings.usd.salesAdmin,
+        movidoAAppMadreUsd: earnings.movedOut.usd,
+        netoUsd: earnings.netUsd,
         regalosProcesados: earnings.gifts,
       };
     }

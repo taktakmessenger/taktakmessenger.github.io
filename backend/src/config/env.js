@@ -393,6 +393,11 @@ function resolveMining() {
     throw new Error('CHAIN_ID must be a positive integer');
   }
 
+  const maintenanceBps = Number(process.env.MINING_MAINTENANCE_BPS ?? 0);
+  if (!Number.isInteger(maintenanceBps) || maintenanceBps < 0 || maintenanceBps > 2000) {
+    throw new Error('MINING_MAINTENANCE_BPS must be an integer between 0 and 2000');
+  }
+
   // Un tope de recompensa en wei de TKC, para que un informe no pueda pagar
   // más de lo previsto aunque las unidades vengan infladas.
   const maxReward = BigInt(process.env.MINING_MAX_REWARD_WEI || '100000000000000000000'); // 100 TKC
@@ -414,6 +419,10 @@ function resolveMining() {
     dailyVideoCap: Number(process.env.MINING_DAILY_VIDEOS ?? 20),
     // TKC por vídeo visto al 90% o más.
     rewardPerVideo: Number(process.env.MINING_REWARD_PER_VIDEO ?? 5),
+    // Cuota de mantenimiento que el contrato descuenta de cada cobro, en puntos
+    // básicos. Debe coincidir con la del despliegue (`maintenanceBps`), y la app
+    // la enseña al usuario: si no se muestra, no se puede cobrar.
+    maintenanceBps,
     // Mínimo de segundos vistos para que un vídeo cuente.
     minWatchSeconds: Number(process.env.MINING_MIN_WATCH_SECONDS ?? 30),
     // 1e15 wei = 0,001 TKC por punto de score. Debe coincidir con el contrato.

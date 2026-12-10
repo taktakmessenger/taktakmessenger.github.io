@@ -11,7 +11,7 @@ real:
 - Assets con hash: `immutable`. `index.html` y `sw.js`: revalidan cada visita.
 - Keep-alive: 200 contra una URL HTTPS pública, y sigue insistiendo si la app
   no responde.
-- Pruebas: backend 303/303, frontend 48/48.
+- Pruebas: backend 833/833, frontend 278/278 y contratos en ganache, en verde.
 
 ## Por qué no he podido subirlo yo
 
@@ -144,6 +144,46 @@ En el enlace `https://<tu-servicio>.onrender.com`:
 - **Los archivos subidos se pierden en cada despliegue**: el disco gratuito de
   Render es efímero. Para conservar vídeos hay que montar un disco persistente
   (de pago) o usar almacenamiento externo tipo S3.
+
+## Relanzar TakCoin en Polygon (137)
+
+El TakCoin que hay hoy en Polygon es la versión **anterior al minado**: tiene los
+100 M TKC en el fondo, pero no sabe pagar recompensas (`claimMiningReward` no
+existe en su bytecode). Por eso hay que desplegar el contrato nuevo; no se puede
+"actualizar" el viejo.
+
+1. Prepara una cartera con POL para el gas (un despliegue cuesta céntimos).
+2. Genera la clave del oráculo (la que firma los vales) y **no la subas al repo**:
+
+   ```bash
+   node -e "const w=require('ethers').Wallet.createRandom();console.log(w.address);console.log(w.privateKey)"
+   ```
+
+3. Despliega desde `contracts/`:
+
+   ```bash
+   RPC_URL=https://polygon-bor-rpc.publicnode.com \
+   DEPLOYER_KEY=0x... \
+   REPORT_SIGNER_ADDRESS=0x... \
+   TREASURY_ADDRESS=0xb8ae095350e8b141204b4bd61894be08efed54fc \
+   MAINTENANCE_BPS=0 \
+   CONFIRM_DEPLOY=yes \
+   npm run deploy
+   ```
+
+   `TREASURY_ADDRESS` es la MetaMask del creador: ahí cae la cuota de
+   mantenimiento si algún día se activa. Con `MAINTENANCE_BPS=0` no se cobra
+   nada y la app no enseña ninguna cuota. Si se pone, por ejemplo, `1000`, el
+   contrato paga 90 % al usuario y 10 % a esa cartera, y la pantalla lo dice
+   antes de firmar.
+
+4. Copia `MINING_CONTRACT`, `CHAIN_ID=137` y `RPC_URL` en el entorno del backend
+   (Render) y reinicia. Sin esos valores `/api/mining` responde 503 y la app
+   oculta la pantalla de minado.
+
+5. Comprueba que el fondo cuadra: `totalSupply` debe ser igual a `rewardPool` y
+   al saldo del propio contrato. El script de despliegue lo verifica y aborta si
+   no coincide.
 
 ## Antes de abrirlo al público
 

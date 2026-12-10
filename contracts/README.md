@@ -40,8 +40,14 @@ npm run deploy
 ```
 
 Variables: `INITIAL_SUPPLY` (por defecto 100000000), `HALVING_SECONDS` (365 días),
-`REWARD_FACTOR` (1e15 = 0,001 TKC por punto). El resultado se guarda en
-`deployments/<chainId>.json`.
+`REWARD_FACTOR` (1e15 = 0,001 TKC por punto), `TREASURY_ADDRESS` (dónde cae la
+cuota de mantenimiento; por defecto, la del deployer) y `MAINTENANCE_BPS` (0-2000;
+0 = sin cuota). En redes reales (56, 137) hay que añadir `CONFIRM_DEPLOY=yes`.
+El resultado se guarda en `deployments/<chainId>.json`.
+
+En Polygon (137) hay desplegada una versión **sin minado** en
+`0x4DD6765637b039BeBCCda609c98529a43F7108f8`. No sirve para pagar recompensas:
+hay que desplegar esta versión y apuntar `MINING_CONTRACT` a la nueva dirección.
 
 ## Prueba
 
@@ -51,6 +57,16 @@ npm test   # levanta una EVM local (ganache) y comprueba el cobro y los abusos
 
 Cubre: estado inicial, que el contrato paga lo mismo que calculó el backend,
 rechazo de firma ajena, cobro real, anti-replay, vale caducado y quema.
+
+## La cuota de mantenimiento
+
+`maintenanceBps` reparte cada cobro: el usuario recibe `1 - bps/10000` y el
+`treasury` el resto, en la misma transacción. Es `immutable` y pública, así que
+no cambia sin desplegar otro contrato, y cualquiera puede leerla en el
+explorador. El backend tiene que usar el mismo valor (`MINING_MAINTENANCE_BPS`)
+porque lo publica en `/api/mining/config` y la app lo enseña antes de firmar: si
+los dos números no coinciden, la app diría una cuota y el contrato cobraría
+otra. Se cambian juntos o no se cambian.
 
 ## Parámetros que deben coincidir en los tres sitios
 

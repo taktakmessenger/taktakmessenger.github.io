@@ -41,10 +41,20 @@ router.get(
       videos,
       pendingVideos,
       transactions,
-      // Revenue booked from the platform cut on gifts. The percentage comes from
-      // config so the label can never drift from the real split.
-      platformEarnings: earnings.total,
+      // Desglose: monedas del corte de regalos y del póker, y dólares de las
+      // ventas. Cada cifra viene de su propia fuente para no mezclar monedas con
+      // dólares ni ingresos con transferencias de salida.
+      platformEarnings: earnings.coins.total,
+      giftEarnings: earnings.coins.gifts,
+      pokerEarnings: earnings.coins.poker,
+      pokerHands: earnings.pokerHands,
       giftsProcessed: earnings.gifts,
+      salesGrossUsd: earnings.usd.salesGross,
+      salesAdminUsd: earnings.usd.salesAdmin,
+      salesVaultUsd: earnings.usd.salesVault,
+      salesCount: earnings.usd.salesCount,
+      movedOutUsd: earnings.movedOut.usd,
+      netUsd: earnings.netUsd,
       platformShare: env.platformShare,
     });
   })

@@ -53,4 +53,17 @@ export default defineConfig({
     port: Number(process.env.PORT) || 4173,
     allowedHosts,
   },
+  build: {
+    // El bundle principal pesaba ~890 KB porque todo iba en un fichero. Estas
+    // librerías cambian poco y se cachean aparte; el resto del código se
+    // recompila sin invalidar su caché.
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          react: ['react', 'react-dom'],
+          ethers: ['ethers'],
+        },
+      },
+    },
+  },
 });

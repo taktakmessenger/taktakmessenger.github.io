@@ -9,11 +9,13 @@ on:
     paths:
       - 'backend/**'
       - 'frontend/**'
+      - 'contracts/**'
       - '.github/workflows/**'
   pull_request:
     paths:
       - 'backend/**'
       - 'frontend/**'
+      - 'contracts/**'
       - '.github/workflows/**'
 
 permissions:
@@ -108,4 +110,32 @@ jobs:
         run: npm ci
 
       - name: Tests
+        run: npm test
+
+  contracts:
+    name: Contratos (compilar y e2e en ganache)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: contracts
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: contracts/package-lock.json
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Compilar
+        run: npm run compile
+
+      - name: Comprobar que el artifact del repo es el que sale del fuente
+        run: git diff --exit-code artifacts/TakCoin.json
+
+      - name: e2e del minado sobre ganache
         run: npm test

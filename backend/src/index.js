@@ -7,6 +7,7 @@ const { initLiveSockets } = require('./services/liveSockets');
 const sfu = require('./services/sfuService');
 const manualPaymentService = require('./services/manualPaymentService');
 const transcodeQueue = require('./services/transcodeQueueService');
+const pokerEscrow = require('./services/pokerEscrow');
 
 /**
  * Revisa los pagos manuales pendientes cada pocos minutos.
@@ -82,6 +83,13 @@ async function main() {
       // `oomKilled` a mitad de una conversión) el vídeo quedó marcado
       // `processing` para siempre. Se desatasca para que se pueda reintentar.
       await transcodeQueue.recoverStuck().catch(() => {});
+
+      // Las fichas de POKERTAK son dinero ya cobrado: si el proceso murió con una
+      // mesa abierta, se devuelve lo que quedó en el tapete antes de aceptar
+      // jugadores nuevos.
+      await pokerEscrow.recoverOrphanTables().catch((err) =>
+        console.warn('[poker] no se pudieron devolver las mesas huérfanas:', err.message)
+      );
 
       startManualReviewScheduler();
     })

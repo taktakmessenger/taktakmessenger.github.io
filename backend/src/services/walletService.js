@@ -645,14 +645,58 @@ async function getWallet(userId) {
   };
 }
 
-// Total the platform has actually earned from the 40% cut. Bonus-funded gifts
-// are excluded: their cut is promotional coins, not money anyone paid.
+// Lo que la plataforma gana, separado por de dónde viene y por moneda. Antes se
+// sumaba un único tipo y el panel mezclaba el corte de los regalos (monedas) con
+// las transferencias a la app madre (dólares que salen), así que el "ingreso"
+// podía bajar al sacar dinero. Cada cifra se calcula de su propia fuente.
 async function getPlatformEarnings() {
-  const [row] = await Transaction.aggregate([
-    { $match: { type: 'platform' } },
-    { $group: { _id: null, total: { $sum: '$amount' }, count: { $sum: 1 } } },
+  const [giftCut, poker, sales, moved] = await Promise.all([
+    Transaction.aggregate([
+      { $match: { type: 'platform' } },
+      { $group: { _id: null, total: { $sum: '$amount' }, count: { $sum: 1 } } },
+    ]),
+    Transaction.aggregate([
+      { $match: { type: { $in: ['poker_rake', 'poker_event_rake'] } } },
+      { $group: { _id: null, total: { $sum: '$amount' }, count: { $sum: 1 } } },
+    ]),
+    Transaction.aggregate([
+      { $match: { type: 'sale_revenue' } },
+      { $group: { _id: null, gross: { $sum: '$amount' }, count: { $sum: 1 } } },
+    ]),
+    Transaction.aggregate([
+      { $match: { type: 'platform_transfer' } },
+      { $group: { _id: null, total: { $sum: '$amount' }, count: { $sum: 1 } } },
+    ]),
   ]);
-  return { total: round2(row?.total ?? 0), gifts: row?.count ?? 0 };
+
+  const giftCoins = round2(giftCut[0]?.total ?? 0);
+  const pokerCoins = round2(poker[0]?.total ?? 0);
+  // Las ventas se guardan en dólares: el reparto sale de la misma proporción que
+  // usa `vaultService`, para que las dos pantallas nunca den cifras distintas.
+  const salesGrossUsd = round2(sales[0]?.gross ?? 0);
+  const salesAdminUsd = round2(salesGrossUsd * env.platformShare);
+  const movedOutUsd = round2(moved[0]?.total ?? 0);
+
+  return {
+    coins: {
+      gifts: giftCoins,
+      poker: pokerCoins,
+      total: round2(giftCoins + pokerCoins),
+    },
+    usd: {
+      salesGross: salesGrossUsd,
+      salesAdmin: salesAdminUsd,
+      salesVault: round2(salesGrossUsd - salesAdminUsd),
+      salesCount: sales[0]?.count ?? 0,
+    },
+    movedOut: { usd: movedOutUsd, count: moved[0]?.count ?? 0 },
+    netUsd: round2(salesAdminUsd - movedOutUsd),
+    // Compatibilidad con quien ya leía estos dos campos: siguen siendo el corte
+    // de los regalos, que es lo que eran antes de separar las fuentes.
+    total: giftCoins,
+    gifts: giftCut[0]?.count ?? 0,
+    pokerHands: poker[0]?.count ?? 0,
+  };
 }
 
 async function listTransactions(userId, limit = 50) {

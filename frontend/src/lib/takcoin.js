@@ -363,4 +363,15 @@ export async function watchToken(contractAddress) {
   return true;
 }
 
+/// Cuánto de cada cobro se queda en mantenimiento. El contrato lo descuenta al
+/// pagar, así que la app tiene que decirlo antes de que el usuario firme: una
+/// cuota que no se enseña es dinero que el usuario no sabía que daba.
+export function maintenanceShareText(bps) {
+  const value = Number(bps) || 0;
+  if (value <= 0) return null;
+  const percent = value / 100;
+  const shown = Number.isInteger(percent) ? String(percent) : percent.toFixed(2).replace(/0$/, '');
+  return `${shown} % de cada cobro se queda en el mantenimiento de TAK TAK; el resto llega a tu cartera.`;
+}
+
 export { parseUnits, formatUnits };

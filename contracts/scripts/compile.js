@@ -16,6 +16,9 @@ function main() {
     language: 'Solidity',
     sources: { 'TakCoin.sol': { content: source } },
     settings: {
+      // `viaIR` evita el "stack too deep" de `claimMiningReward`, que con la
+      // firma de 8 parámetros más el reparto de la cuota ya no cabe en la pila.
+      viaIR: true,
       optimizer: { enabled: true, runs: 200 },
       outputSelection: { '*': { '*': ['abi', 'evm.bytecode.object'] } },
     },

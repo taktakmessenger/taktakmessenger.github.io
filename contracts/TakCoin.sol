@@ -58,6 +58,14 @@ contract TakCoin {
     // de score paga 0,001 TKC.
     uint256 public immutable rewardFactor;
 
+    // Cuota de mantenimiento sobre cada cobro, en puntos básicos (100 = 1 %). Va
+    // a `treasury` en el mismo instante del cobro, y es pública: la app la enseña
+    // al usuario antes de que firme. Con 0 no se cobra nada.
+    uint16 public immutable maintenanceBps;
+
+    // Destino de la cuota de mantenimiento.
+    address public immutable treasury;
+
     // Saldo acumulado para recompensas de minado. Es la única fuente de la que
     // sale `claimMiningReward`, así que el pago siempre está respaldado.
     uint256 public rewardPool;
@@ -82,26 +90,38 @@ contract TakCoin {
      * @param _initialSupply    Suministro inicial (va al fondo de recompensas).
      * @param _halvingInterval  Segundos entre halvings (365 días = 31_536_000).
      * @param _rewardFactor     Wei de TKC por punto de score (1e15 = 0,001 TKC).
+     * @param _treasury         Destino de la cuota de mantenimiento.
+     * @param _maintenanceBps   Cuota de mantenimiento en puntos básicos (0–2000).
      */
     constructor(
         address _reportSigner,
         uint256 _initialSupply,
         uint256 _halvingInterval,
-        uint256 _rewardFactor
+        uint256 _rewardFactor,
+        address _treasury,
+        uint16 _maintenanceBps
     ) {
         require(_reportSigner != address(0), "signer cero");
         require(_initialSupply > 0 && _initialSupply <= MAX_SUPPLY, "suministro fuera de rango");
         require(_rewardFactor > 0, "factor cero");
+        require(_maintenanceBps <= 2000, "cuota fuera de rango");
+        require(_maintenanceBps == 0 || _treasury != address(0), "tesoreria cero");
 
         reportSigner = _reportSigner;
         halvingInterval = _halvingInterval == 0 ? 365 days : _halvingInterval;
         rewardFactor = _rewardFactor;
         deployedAt = block.timestamp;
+        maintenanceBps = _maintenanceBps;
+        treasury = _treasury;
 
-        // Todo el suministro al fondo de recompensas del propio contrato.
+        // Todo el suministro nace en el fondo de recompensas, y el saldo del
+        // contrato lo refleja: si no, `totalSupply` no cuadraría con la suma de
+        // `balanceOf` y el token mentiría a exploradores y carteras.
         rewardPool = _initialSupply;
         totalSupply = _initialSupply;
+        balanceOf[address(this)] = _initialSupply;
         emit RewardPoolFunded(address(this), _initialSupply);
+        emit Transfer(address(0), address(this), _initialSupply);
     }
 
     // --- ERC-20 ---
@@ -160,9 +180,11 @@ contract TakCoin {
         require(rewardPool >= value, "fondo insuficiente");
         unchecked {
             rewardPool -= value;
+            balanceOf[address(this)] -= value;
         }
         totalSupply -= value;
         emit RewardPoolBurned(address(this), value);
+        emit Transfer(address(this), address(0), value);
     }
 
     // --- Minado ---
@@ -254,14 +276,26 @@ contract TakCoin {
         require(reward > 0, "recompensa cero");
         require(rewardPool >= reward, "fondo agotado");
 
+        // La cuota de mantenimiento sale del mismo importe y se paga en el acto:
+        // no se acumula ni se puede tocar después. Es pública (`maintenanceBps`)
+        // para que la app la enseñe antes de firmar.
+        uint256 fee = (reward * maintenanceBps) / 10_000;
+        uint256 payout = reward - fee;
+
         usedReport[reportHash] = true;
         unchecked {
             rewardPool -= reward;
+            balanceOf[address(this)] -= reward;
         }
-        balanceOf[msg.sender] += reward;
 
-        emit Transfer(address(this), msg.sender, reward);
-        emit MiningReward(msg.sender, reportHash, reward, score);
+        if (fee > 0) {
+            balanceOf[treasury] += fee;
+            emit Transfer(address(this), treasury, fee);
+        }
+        balanceOf[msg.sender] += payout;
+
+        emit Transfer(address(this), msg.sender, payout);
+        emit MiningReward(msg.sender, reportHash, payout, score);
     }
 
     /// Prefijo estándar EIP-191 ("\x19Ethereum Signed Message:\n32") sobre el
@@ -276,6 +310,14 @@ contract TakCoin {
             s := calldataload(add(signature.offset, 32))
             v := byte(0, calldataload(add(signature.offset, 64)))
         }
+        // La mitad del orden de secp256k1. Sin este tope, cada firma tiene una
+        // segunda versión válida (s' = n - s) y el mismo vale podría presentarse
+        // con dos firmas distintas.
+        require(
+            uint256(s) <= 0x7FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF5D576E7357A4501DDFE92F46681B20A0,
+            "firma maleable"
+        );
+        require(v == 27 || v == 28, "v invalida");
         return ecrecover(keccak256(abi.encodePacked("\x19Ethereum Signed Message:\n32", digest)), v, r, s);
     }
 }

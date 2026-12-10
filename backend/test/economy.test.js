@@ -158,3 +158,50 @@ test('platform earnings aggregate the 40% cut across gifts', async () => {
   assert.equal(res.body.platformEarnings, 16); // 40% of 40
   assert.equal(res.body.giftsProcessed, 1);
 });
+
+// El panel mezclaba tres fuentes distintas en una sola cifra: el corte de los
+// regalos (monedas), las ventas (dólares) y las transferencias a la app madre
+// (dólares que salen). Sumadas, "ganar" y "sacar" se anulaban. Cada fuente va
+// ahora por su lado.
+test('las ganancias separan regalos, póker, ventas y lo ya transferido', async () => {
+  const agent = app();
+  const sender = await registerUser(agent);
+  const creator = await registerUser(agent);
+  await setWallet(sender.user.id, { ttcC: 100, bonusC: 0 });
+
+  await agent
+    .post('/api/wallet/gift')
+    .set('Authorization', `Bearer ${sender.token}`)
+    .send({ recipientId: creator.user.id, amount: 40 });
+
+  const Transaction = require('../src/models/Transaction');
+  await Transaction.create([
+    { from: creator.user.id, type: 'poker_rake', amount: 12, ttcType: 'ttcC', method: 'poker' },
+    { from: creator.user.id, type: 'sale_revenue', amount: 100, ttcType: 'ttcC', currency: 'USD', method: 'crypto' },
+    { from: creator.user.id, type: 'platform_transfer', amount: 25, ttcType: 'ttcC', method: 'crypto' },
+  ]);
+
+  const admin = await User.create({
+    username: 'boss2',
+    email: 'boss2@example.com',
+    password: 'secret123',
+    role: 'admin',
+  });
+  const { signToken } = require('../src/utils/tokens');
+
+  const res = await agent
+    .get('/api/admin/stats')
+    .set('Authorization', `Bearer ${signToken(admin)}`);
+
+  assert.equal(res.status, 200);
+  assert.equal(res.body.giftEarnings, 16, '40% de 40 en regalos');
+  assert.equal(res.body.pokerEarnings, 12, 'la comisión de póker entra aparte');
+  assert.equal(res.body.platformEarnings, 28, 'monedas: regalos + póker');
+  assert.equal(res.body.pokerHands, 1);
+  assert.equal(res.body.salesGrossUsd, 100);
+  assert.equal(res.body.salesAdminUsd, 40, 'el 40% de la venta es de la plataforma');
+  assert.equal(res.body.salesVaultUsd, 60);
+  assert.equal(res.body.salesCount, 1);
+  assert.equal(res.body.movedOutUsd, 25, 'sacar dinero no resta del ingreso');
+  assert.equal(res.body.netUsd, 15, 'neto en dólares: 40 cobrados - 25 movidos');
+});

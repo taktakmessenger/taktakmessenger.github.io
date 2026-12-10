@@ -83,6 +83,10 @@ function publicConfig() {
     dailyMiningCap: mining.dailyMiningCap,
     dailyVideoCap: mining.dailyVideoCap,
     minWatchSeconds: mining.minWatchSeconds,
+    // Reparto del cobro: el contrato paga `1 - maintenanceBps/10000` al usuario y
+    // el resto a la tesorería. Va en la configuración pública para que la
+    // interfaz lo diga ANTES de que el usuario firme.
+    maintenanceBps: mining.maintenanceBps,
   };
 }
 

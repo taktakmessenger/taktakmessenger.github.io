@@ -6,8 +6,9 @@
 // administrador) se apunta en el libro de transacciones.
 //
 // Cada usuario tiene su propia sala privada: se identifica por el `hostId` (el
-// anfitrión del directo). Las mesas viven en memoria, como las salas de voz: no
-// sobreviven a un reinicio, y eso es aceptable porque una partida es efímera.
+// anfitrión del directo). Las mesas viven en memoria porque una mano se resuelve
+// en microsegundos, pero las fichas son dinero ya cobrado: cada cambio se copia
+// a Mongo (`pokerEscrow`) y al arrancar se devuelve lo que quedó a medias.
 
 const User = require('../models/User');
 const Transaction = require('../models/Transaction');
@@ -15,6 +16,7 @@ const env = require('../config/env');
 const { PokerTable } = require('../games/poker/pokerTable');
 const { decideBotAction } = require('../games/poker/bot');
 const wallet = require('./walletService');
+const escrow = require('./pokerEscrow');
 
 // Mesas abiertas: `tableId -> PokerTable`. El id es el del anfitrión.
 const tables = new Map();
@@ -70,6 +72,35 @@ function getOrCreateTable(hostId) {
 
 function getTable(hostId) {
   return tables.get(tableIdFor(hostId)) || null;
+}
+
+/**
+ * Copia a Mongo lo que hay ahora mismo sobre el tapete. Se llama al sentarse, al
+ * levantarse y al terminar cada mano: sin esto, un reinicio con fichas dentro se
+ * las lleva, porque la entrada ya se cobró del monedero.
+ *
+ * La memoria manda; Mongo solo guarda la foto. Si la escritura falla no se corta
+ * la partida: la mesa sigue en memoria y el siguiente intento la vuelve a copiar.
+ */
+async function persist(hostId) {
+  if (isPractice(hostId)) return null;
+  const table = getTable(hostId);
+  if (!table) return null;
+  const acc = rakeAccrual.get(tableIdFor(hostId)) || { paid: 0, bonus: 0, hands: 0 };
+  try {
+    return await escrow.save(tableIdFor(hostId), {
+      hostId: String(hostId),
+      seats: table.players().map((p) => ({
+        userId: p.userId,
+        username: p.username,
+        stack: p.stack,
+        paidStack: p.paidStack,
+      })),
+      rake: acc,
+    });
+  } catch {
+    return null;
+  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -273,6 +304,7 @@ async function sitDown(hostId, userId, username, buyIn) {
   const player = table.seats[seat];
   // Composición del respaldo: las monedas pagadas primero, como en el cobro.
   player.paidStack = wallet.round2(debit.paidUsed);
+  await persist(hostId);
   return player;
 }
 
@@ -293,8 +325,17 @@ async function standUp(hostId, userId) {
   const paid = wallet.round2(Math.min(chips, player.paidStack));
   const bonus = wallet.round2(chips - paid);
 
+  const before = table.phase;
   table.standUp(userId);
   await wallet.creditSpendable(userId, { ttcC: paid, bonusC: bonus });
+
+  // Levantarse a mitad puede cerrar la mano (se queda uno solo). Esa mano también
+  // paga comisión: si no se cobra aquí, el bote se reparte limpio y la casa
+  // pierde lo suyo.
+  if (table.phase === 'showdown' && before !== 'showdown') {
+    accrueRake(hostId, table.rake);
+  }
+  await persist(hostId);
   return { chips, paid, bonus };
 }
 
@@ -382,6 +423,10 @@ async function closeTable(hostId) {
   }
 
   const settled = await settleRake(hostId).catch(() => null);
+  // Con la comisión ya pagada, la foto se reescribe sin ella antes de cerrar: si
+  // el cierre fallara y el proceso reiniciara, la recuperación no puede volver a
+  // abonar al administrador una comisión que ya cobró.
+  await persist(hostId);
   const refunded = [];
   for (const player of table.players()) {
     try {
@@ -394,6 +439,7 @@ async function closeTable(hostId) {
   cancelAutoDeal(hostId);
   tables.delete(tableIdFor(hostId));
   rakeAccrual.delete(tableIdFor(hostId));
+  await escrow.close(tableIdFor(hostId), 'mesa cerrada').catch(() => {});
   return { settled, refunded };
 }
 
@@ -426,6 +472,7 @@ module.exports = {
   settleRake,
   closeTable,
   stats,
+  persist,
   tableIdFor,
   // Mesa de prácticas (bots, sin monedero).
   PRACTICE_HOST,
