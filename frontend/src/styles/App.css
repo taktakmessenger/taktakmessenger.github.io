@@ -7162,6 +7162,23 @@
 /* Puertas y grupos de la pantalla de búsqueda. Los estilos siguen el lenguaje
    de las maquetas: tarjetas con borde, esquinas de 16 px y el turquesa solo en
    lo que se puede tocar. */
+/* Barra de progreso de la subida: sin ella un vídeo grande parece colgado. */
+.upload-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+  margin: 0.25rem 0 0.75rem;
+}
+
+.upload-progress-bar {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  transition: width 0.2s ease;
+}
+
 .explore-tab-group {
   display: flex;
   flex-direction: column;

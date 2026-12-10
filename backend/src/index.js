@@ -48,6 +48,12 @@ async function main() {
     console.log(`🚀 TAK TAK API corriendo en puerto ${env.port}`);
   });
 
+  // Subir desde el móvil tarda: con el tope por defecto de Node (5 min para
+  // recibir la petición) una subida lenta se cortaba a mitad y el navegador lo
+  // contaba como "sin conexión". 15 minutos cubren un vídeo de 200 MB en 3G.
+  server.requestTimeout = 15 * 60 * 1000;
+  server.headersTimeout = 2 * 60 * 1000;
+
   // Live chat/gift transport. Uses the same HTTP server and port.
   initLiveSockets(server);
   console.log('📡 Sockets en vivo activos');

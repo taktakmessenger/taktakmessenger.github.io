@@ -80,6 +80,13 @@ router.get(
   })
 );
 
+// Tope de subida, público: el formulario lo pide al abrirse para avisar antes
+// de gastar datos subiendo un vídeo que el servidor va a rechazar a mitad (lo
+// que en el móvil se ve como "se cayó la conexión").
+router.get('/limits', (req, res) => {
+  res.json({ maxVideoBytes: env.maxVideoBytes });
+});
+
 // Newest approved videos, keyset-paginated by createdAt.
 router.get(
   '/',

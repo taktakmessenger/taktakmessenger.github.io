@@ -14,7 +14,10 @@ function errorHandler(err, req, res, next) {
   // status. Without this a file over the limit would surface as a 500.
   if (err.code === 'LIMIT_FILE_SIZE') {
     status = 413;
-    err.message = 'El archivo supera el tamaño máximo permitido';
+    // Con la cifra exacta el usuario sabe cuánto recortar; sin ella solo sabe
+    // que "no cabe".
+    const maxMb = Math.round(env.maxVideoBytes / 1024 / 1024);
+    err.message = `El archivo supera el tamaño máximo permitido (${maxMb} MB)`;
   } else if (err.code?.startsWith('LIMIT_')) {
     status = 400;
   }

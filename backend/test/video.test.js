@@ -239,3 +239,12 @@ test('follow is idempotent', async () => {
   const after = await agent.get(`/api/users/${b.username}`);
   assert.equal(after.body.user.profile.followers.length, 0);
 });
+
+test('el tope de subida se puede consultar sin cuenta', async () => {
+  const agent = app();
+  const res = await agent.get('/api/videos/limits');
+
+  assert.equal(res.status, 200);
+  assert.equal(typeof res.body.maxVideoBytes, 'number');
+  assert.ok(res.body.maxVideoBytes > 0);
+});
