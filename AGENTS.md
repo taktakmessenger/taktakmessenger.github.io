@@ -2403,3 +2403,11 @@ Decisiones que no conviene deshacer:
   sitio compila igual y hace otra cosa).
 - **`MAINTENANCE_BPS` por defecto 1000**, igual que `MINING_MAINTENANCE_BPS`: si
   el contrato cobra 0 y la app anuncia 10 %, la pantalla miente.
+- **Contrato vivo en Polygon (137):** `0x3961922dA67Cd8eDf0065E687035Ee933611bEe5`
+  (2026-12-10, 100 M TKC en el fondo, cuota 10 %, oráculo `0x249e5B75…6b9F`,
+  tesorería `0xb8AE…54fc`). El anterior `0x4DD676…08f8` declara 100 M y tiene 0:
+  no puede pagar y no se usa.
+- **Comprobar un despliegue antes de anunciarlo:** `npm run preflight` (imprime
+  los 8 argumentos del constructor), `npm run check-deploy` (contrato, oferta,
+  reglas, oráculo) y `npm run verify-claim` (firma un vale real y lo simula
+  contra el contrato; es lo único que prueba que el cobro pasará).
