@@ -80,7 +80,7 @@ pega los argumentos en el mismo orden que imprime el preflight:
 | # | Argumento | Valor por defecto |
 |---|-----------|-------------------|
 | 1 | `_reportSigner` | dirección del oráculo |
-| 2 | `_initialSupply` | `10000000000000000000000000` (10 M TKC, 18 decimales) |
+| 2 | `_initialSupply` | `100000000000000000000000000` (100 M TKC, 18 decimales) |
 | 3 | `_halvingInterval` | `31536000` (365 días) |
 | 4 | `_rewardFactor` | `1000000000000000` (0,001 TKC por punto) |
 | 5 | `_treasury` | tu tesorería |

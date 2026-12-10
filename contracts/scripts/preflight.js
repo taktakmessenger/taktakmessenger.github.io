@@ -66,7 +66,7 @@ async function main() {
     console.log('  AVISO deployer == oráculo: separa las claves, el oráculo no debería pagar gas de despliegue');
   }
 
-  const initialSupply = ethers.parseUnits(String(process.env.INITIAL_SUPPLY || '10000000'), 18);
+  const initialSupply = ethers.parseUnits(String(process.env.INITIAL_SUPPLY || '100000000'), 18);
   const halvingSeconds = BigInt(process.env.HALVING_SECONDS || '31536000');
   const rewardFactor = BigInt(process.env.REWARD_FACTOR || '1000000000000000');
   const maintenanceBps = BigInt(process.env.MAINTENANCE_BPS || '1000');

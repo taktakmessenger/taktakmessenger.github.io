@@ -9,7 +9,8 @@
 //                           1000 = 10 %, el mismo valor que MINING_MAINTENANCE_BPS
 //                           del backend: si no coinciden, la app enseña una
 //                           cuota que el contrato no cobra)
-//   INITIAL_SUPPLY          opcional, por defecto 10000000 (10M TKC)
+//   INITIAL_SUPPLY          opcional, por defecto 100000000 (100M TKC, el
+//                           suministro del README y del tope MAX_SUPPLY)
 //   HALVING_SECONDS         opcional, por defecto 31536000 (365 días)
 //   REWARD_FACTOR           opcional, por defecto 1e15 (0,001 TKC por punto)
 //   MAX_REWARD_PER_CLAIM    opcional, tope de TKC por cobro (por defecto 20)
@@ -43,7 +44,7 @@ async function main() {
   const reportSigner = envAddress('REPORT_SIGNER_ADDRESS');
   if (!reportSigner) throw new Error('Falta REPORT_SIGNER_ADDRESS (o no es una dirección válida)');
 
-  const initialSupply = ethers.parseUnits(String(process.env.INITIAL_SUPPLY || '10000000'), 18);
+  const initialSupply = ethers.parseUnits(String(process.env.INITIAL_SUPPLY || '100000000'), 18);
   const halvingSeconds = BigInt(process.env.HALVING_SECONDS || '31536000');
   const rewardFactor = BigInt(process.env.REWARD_FACTOR || '1000000000000000'); // 1e15
   const maintenanceBps = BigInt(process.env.MAINTENANCE_BPS || '1000');
