@@ -74,8 +74,18 @@ CONFIRM_DEPLOY=yes \
 npm run deploy
 ```
 
-Si prefieres firmar desde MetaMask (Remix → Deploy & Run → Injected Provider),
-pega los argumentos en el mismo orden que imprime el preflight:
+Si prefieres firmar desde la cartera sin Remix, `scripts/build-deploy-page.js`
+genera una página de un solo fichero (ethers, ABI y bytecode dentro) que conecta
+con MetaMask, comprueba que estás en Polygon, estima el gas y despliega. Marca en
+ámbar cualquier argumento que se separe del previsto y pide confirmación antes de
+firmar. La firma la hace la cartera: la página nunca ve una clave privada.
+
+```bash
+node scripts/build-deploy-page.js salida.html
+```
+
+Si prefieres Remix (Deploy & Run → Injected Provider), pega los argumentos en el
+mismo orden que imprime el preflight:
 
 | # | Argumento | Valor por defecto |
 |---|-----------|-------------------|
