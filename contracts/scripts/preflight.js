@@ -57,10 +57,12 @@ async function main() {
     ? ethers.getAddress(process.env.DEPLOYER_ADDRESS)
     : null;
 
-  const initialSupply = ethers.parseUnits(String(process.env.INITIAL_SUPPLY || '100000000'), 18);
+  const initialSupply = ethers.parseUnits(String(process.env.INITIAL_SUPPLY || '10000000'), 18);
   const halvingSeconds = BigInt(process.env.HALVING_SECONDS || '31536000');
   const rewardFactor = BigInt(process.env.REWARD_FACTOR || '1000000000000000');
   const maintenanceBps = BigInt(process.env.MAINTENANCE_BPS || '0');
+  const maxRewardPerClaim = ethers.parseUnits(String(process.env.MAX_REWARD_PER_CLAIM || '20'), 18);
+  const claimCooldown = BigInt(process.env.CLAIM_COOLDOWN || '900');
 
   console.log('\n1. El artifact sale del fuente');
   if (!artifact.solcVersion) bad('el artifact no declara la versión de solc: vuelve a compilar');
@@ -103,7 +105,9 @@ async function main() {
     halvingSeconds,
     rewardFactor,
     treasury,
-    maintenanceBps
+    maintenanceBps,
+    maxRewardPerClaim,
+    claimCooldown
   );
 
   // Una creación de contrato (sin `to`) devuelve el código que quedaría en

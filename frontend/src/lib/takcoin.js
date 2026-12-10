@@ -380,6 +380,20 @@ export function maintenanceShareText(bps) {
   return `${shown} % de cada cobro se queda en el mantenimiento de TAK TAK; el resto llega a tu cartera.`;
 }
 
+/// Límites que aplica el contrato al cobrar: tope por cobro y espera entre
+/// cobros. Se enseñan antes de firmar para que el usuario no descubra el límite
+/// con la transacción rechazada (y el gas ya pagado).
+export function claimLimitsText(config) {
+  if (!config) return null;
+  const cap = Number(config.maxRewardPerClaim) || 0;
+  const cooldown = Number(config.claimCooldownSeconds) || 0;
+  if (cap <= 0 && cooldown <= 0) return null;
+  const parts = [];
+  if (cap > 0) parts.push(`máximo ${cap} TKC por cobro`);
+  if (cooldown > 0) parts.push(`una espera de ${Math.round(cooldown / 60)} min entre cobros`);
+  return `El contrato limita cada cobro: ${parts.join(' y ')}.`;
+}
+
 /// Selector de `claimMiningReward(...)`. Si el contrato configurado no lo lleva
 /// en su bytecode es la versión anterior al minado: cobraría con un error
 /// opaco de ethers, así que se avisa antes de firmar nada.

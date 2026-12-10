@@ -52,10 +52,17 @@ router.get(
       salesGrossUsd: earnings.usd.salesGross,
       salesAdminUsd: earnings.usd.salesAdmin,
       salesVaultUsd: earnings.usd.salesVault,
+      salesIncentiveUsd: earnings.usd.salesIncentive,
+      incentiveCoins: earnings.coins.incentive,
+      incentiveSpentCoins: earnings.coins.incentiveSpent,
+      incentiveAvailableCoins: earnings.coins.incentiveAvailable,
       salesCount: earnings.usd.salesCount,
       movedOutUsd: earnings.movedOut.usd,
       netUsd: earnings.netUsd,
       platformShare: env.platformShare,
+      userShare: env.userShare,
+      incentiveShare: env.incentiveShare,
+      adminShare: env.adminShare,
     });
   })
 );

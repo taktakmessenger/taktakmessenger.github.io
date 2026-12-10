@@ -39,11 +39,18 @@ REPORT_SIGNER_ADDRESS=0x... \
 npm run deploy
 ```
 
-Variables: `INITIAL_SUPPLY` (por defecto 100000000), `HALVING_SECONDS` (365 días),
+Variables: `INITIAL_SUPPLY` (por defecto 10000000), `HALVING_SECONDS` (365 días),
 `REWARD_FACTOR` (1e15 = 0,001 TKC por punto), `TREASURY_ADDRESS` (dónde cae la
-cuota de mantenimiento; por defecto, la del deployer) y `MAINTENANCE_BPS` (0-2000;
-0 = sin cuota). En redes reales (56, 137) hay que añadir `CONFIRM_DEPLOY=yes`.
-El resultado se guarda en `deployments/<chainId>.json`.
+cuota de mantenimiento; por defecto, la del deployer), `MAINTENANCE_BPS` (0-2000;
+0 = sin cuota), `MAX_REWARD_PER_CLAIM` (tope de TKC por cobro; por defecto 20) y
+`CLAIM_COOLDOWN` (segundos entre cobros de una wallet; por defecto 900). En redes
+reales (56, 137) hay que añadir `CONFIRM_DEPLOY=yes`. El resultado se guarda en
+`deployments/<chainId>.json`.
+
+El tope por cobro y la espera entre cobros los aplica el contrato, no solo el
+relé: si la clave del oráculo se filtra, el daño máximo por transacción es ese
+tope, y nadie puede vaciar el fondo a base de cobros seguidos. El backend debe
+usar los mismos valores (`MINING_MAX_REWARD_WEI`, `MINING_CLAIM_COOLDOWN`).
 
 En Polygon (137) hay desplegada una versión **sin minado** en
 `0x4DD6765637b039BeBCCda609c98529a43F7108f8`. No sirve para pagar recompensas:

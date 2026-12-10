@@ -13,6 +13,8 @@ const ARTIFACT = path.join(__dirname, '..', 'artifacts', 'TakCoin.json');
 const WEIGHTS = { relay: 5, store: 8, uptime: 1, call: 10, reputation: 3 };
 const REWARD_FACTOR = 10n ** 15n; // 1e15
 const MAINTENANCE_BPS = 1000n; // 10 % de cada cobro, para poder comprobar el reparto
+const MAX_REWARD_PER_CLAIM = 150n * 10n ** 18n; // tope por cobro, para probarlo
+const CLAIM_COOLDOWN = 60n; // segundos entre cobros
 
 // Orden de secp256k1, para construir la versión maleable de una firma.
 const SECP256K1_N = 0xfffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141n;
@@ -77,7 +79,9 @@ async function main() {
       halvingSeconds,
       REWARD_FACTOR,
       treasury,
-      MAINTENANCE_BPS
+      MAINTENANCE_BPS,
+      MAX_REWARD_PER_CLAIM,
+      CLAIM_COOLDOWN
     );
     await token.waitForDeployment();
     const address = await token.getAddress();
@@ -89,6 +93,8 @@ async function main() {
     assert.equal(await token.reportSigner(), oracle.address);
     assert.equal(await token.treasury(), treasury);
     assert.equal(await token.maintenanceBps(), MAINTENANCE_BPS);
+    assert.equal(await token.maxRewardPerClaim(), MAX_REWARD_PER_CLAIM);
+    assert.equal(await token.claimCooldown(), CLAIM_COOLDOWN);
     assert.equal(await token.totalSupply(), initialSupply, 'suministro inicial');
     assert.equal(await token.rewardPool(), initialSupply, 'todo va al fondo');
     assert.equal(
@@ -200,6 +206,47 @@ async function main() {
     } catch { expiredRejected = true; }
     assert.ok(expiredRejected, 'un vale caducado debe rechazarse');
     console.log('OK rechaza un vale caducado');
+
+    // --- Espera entre cobros: el cobro seguido de la misma wallet se rechaza ---
+    // El cobro real de arriba dejó apuntado el momento, así que ahora mismo la
+    // wallet no puede volver a cobrar aunque el vale sea válido.
+    const smallUnits = { relay: 0, store: 0, uptime: 10000, call: 0, reputation: 0 }; // 10 TKC
+    const smallHash = ethers.keccak256(ethers.toUtf8Bytes('test-report-cooldown'));
+    const smallDigest = digestFor({ chainId, contract: address, user: user.address, reportHash: smallHash, units: smallUnits, deadline });
+    const smallSignature = await oracle.signMessage(ethers.getBytes(smallDigest));
+    assert.ok((await token.lastClaimAt(user.address)) > 0n, 'el contrato apunta el último cobro');
+    let cooldownRejected = false;
+    try {
+      await token.connect(user).claimMiningReward.staticCall(
+        smallHash, smallUnits.relay, smallUnits.store, smallUnits.uptime, smallUnits.call, smallUnits.reputation, deadline, smallSignature
+      );
+    } catch (e) { cooldownRejected = String(e.message || e).includes('espera entre cobros'); }
+    assert.ok(cooldownRejected, 'dos cobros seguidos de la misma wallet deben rechazarse');
+    console.log('OK rechaza dos cobros seguidos de la misma wallet');
+
+    // Pasada la espera, el mismo vale entra.
+    await provider.send('evm_increaseTime', [Number(CLAIM_COOLDOWN) + 1]);
+    await provider.send('evm_mine', []);
+    await token.connect(user).claimMiningReward.staticCall(
+      smallHash, smallUnits.relay, smallUnits.store, smallUnits.uptime, smallUnits.call, smallUnits.reputation, deadline, smallSignature
+    );
+    console.log('OK pasada la espera, el cobro entra');
+
+    // --- Tope por cobro: un vale por encima del tope se rechaza ---
+    // Es la red que limita el daño si la clave del oráculo se filtra: ni un vale
+    // enorme vacía el fondo en una sola transacción.
+    const bigUnits = { relay: 0, store: 0, uptime: 200000, call: 0, reputation: 0 }; // 200 TKC
+    const bigHash = ethers.keccak256(ethers.toUtf8Bytes('test-report-big'));
+    const bigDigest = digestFor({ chainId, contract: address, user: user.address, reportHash: bigHash, units: bigUnits, deadline });
+    const bigSignature = await oracle.signMessage(ethers.getBytes(bigDigest));
+    let capRejected = false;
+    try {
+      await token.connect(user).claimMiningReward.staticCall(
+        bigHash, bigUnits.relay, bigUnits.store, bigUnits.uptime, bigUnits.call, bigUnits.reputation, deadline, bigSignature
+      );
+    } catch (e) { capRejected = String(e.message || e).includes('supera el tope por cobro'); }
+    assert.ok(capRejected, 'un vale por encima del tope por cobro debe rechazarse');
+    console.log('OK rechaza un vale por encima del tope por cobro (200 > 150 TKC)');
 
     // --- Quema: el suministro baja y la invariante se mantiene ---
     const burnAmount = after / 2n;

@@ -132,10 +132,12 @@ async function sendGift({ senderId, recipientId, amount, videoId, giftName, gift
   const debit = await debitSpendable(senderId, amount);
   if (!debit) throw new HttpError(400, 'TTC-C insuficientes');
 
-  // The creator share is floored to whole Diamonds; the remainder goes to the
-  // platform so the two sides always sum to `amount`.
-  const creatorAmount = Math.floor(amount * env.creatorShare);
-  const platformAmount = round2(amount - creatorAmount);
+  // El reparto es 60 / 20 / 20: usuarios, fondo de incentivos y administración.
+  // Se redondea hacia abajo la parte del usuario y la de incentivos, y el resto
+  // va a administración, así las tres suman `amount` al céntimo.
+  const creatorAmount = Math.floor(amount * env.userShare);
+  const incentiveAmount = Math.floor(amount * env.incentiveShare);
+  const platformAmount = round2(amount - creatorAmount - incentiveAmount);
 
   // Which part of the creator share is cashable. Both ratios are derived from
   // the same amount, so flooring them together never exceeds the total.
@@ -156,6 +158,7 @@ async function sendGift({ senderId, recipientId, amount, videoId, giftName, gift
     ttcType: 'ttcC',
     creatorAmount,
     platformAmount,
+    incentiveAmount,
     giftName,
     giftId: gift.giftId,
     videoId,
@@ -170,6 +173,22 @@ async function sendGift({ senderId, recipientId, amount, videoId, giftName, gift
     ttcType: 'ttcC',
     creatorAmount: 0,
     platformAmount,
+    incentiveAmount: 0,
+    giftName,
+    videoId,
+  };
+
+  // El 20 % de incentivos no es ganancia: es presupuesto para referidos,
+  // premios y regalos promocionales. Se apunta como su propio asiento para que
+  // el panel pueda decir cuánto queda por repartir.
+  const incentiveEntry = {
+    from: recipientId,
+    amount: incentiveAmount,
+    type: paidGift ? 'incentive' : 'incentive_bonus',
+    ttcType: 'ttcC',
+    creatorAmount: 0,
+    platformAmount: 0,
+    incentiveAmount,
     giftName,
     videoId,
   };
@@ -177,7 +196,7 @@ async function sendGift({ senderId, recipientId, amount, videoId, giftName, gift
   await applyCreditAndLedger(
     recipientId,
     { ttcR: creatorTtcR, bonusC: creatorBonusC },
-    [ledgerEntry, platformEntry],
+    [ledgerEntry, platformEntry, incentiveEntry].filter((entry) => entry.amount > 0),
     { refund: { userId: senderId, bonusC: debit.bonusUsed, ttcC: debit.paidUsed } }
   );
 
@@ -193,6 +212,7 @@ async function sendGift({ senderId, recipientId, amount, videoId, giftName, gift
     creatorTtcR,
     creatorBonusC,
     platformAmount,
+    incentiveAmount,
     giftName,
     paidGift,
     remainingCoins: debit.user.wallet.ttcC,
@@ -650,9 +670,17 @@ async function getWallet(userId) {
 // las transferencias a la app madre (dólares que salen), así que el "ingreso"
 // podía bajar al sacar dinero. Cada cifra se calcula de su propia fuente.
 async function getPlatformEarnings() {
-  const [giftCut, poker, sales, moved] = await Promise.all([
+  const [giftCut, incentiveCut, incentiveSpend, poker, sales, moved] = await Promise.all([
     Transaction.aggregate([
       { $match: { type: 'platform' } },
+      { $group: { _id: null, total: { $sum: '$amount' }, count: { $sum: 1 } } },
+    ]),
+    Transaction.aggregate([
+      { $match: { type: { $in: ['incentive', 'incentive_bonus'] } } },
+      { $group: { _id: null, total: { $sum: '$amount' }, count: { $sum: 1 } } },
+    ]),
+    Transaction.aggregate([
+      { $match: { type: 'incentive_spend' } },
       { $group: { _id: null, total: { $sum: '$amount' }, count: { $sum: 1 } } },
     ]),
     Transaction.aggregate([
@@ -670,25 +698,37 @@ async function getPlatformEarnings() {
   ]);
 
   const giftCoins = round2(giftCut[0]?.total ?? 0);
+  const incentiveCoins = round2(incentiveCut[0]?.total ?? 0);
+  const incentiveSpent = round2(incentiveSpend[0]?.total ?? 0);
   const pokerCoins = round2(poker[0]?.total ?? 0);
   // Las ventas se guardan en dólares: el reparto sale de la misma proporción que
   // usa `vaultService`, para que las dos pantallas nunca den cifras distintas.
   const salesGrossUsd = round2(sales[0]?.gross ?? 0);
-  const salesAdminUsd = round2(salesGrossUsd * env.platformShare);
+  const salesAdminUsd = round2(salesGrossUsd * env.adminShare);
+  const salesIncentiveUsd = round2(salesGrossUsd * env.incentiveShare);
+  const salesUserUsd = round2(salesGrossUsd * env.userShare);
   const movedOutUsd = round2(moved[0]?.total ?? 0);
 
   return {
     coins: {
       gifts: giftCoins,
       poker: pokerCoins,
+      // Lo que ha entrado al fondo de incentivos con los regalos, y lo que se
+      // ha gastado de él (referidos, premios). La diferencia es lo disponible.
+      incentive: incentiveCoins,
+      incentiveSpent,
+      incentiveAvailable: round2(incentiveCoins - incentiveSpent),
       total: round2(giftCoins + pokerCoins),
     },
     usd: {
       salesGross: salesGrossUsd,
       salesAdmin: salesAdminUsd,
-      salesVault: round2(salesGrossUsd - salesAdminUsd),
+      salesUser: salesUserUsd,
+      salesIncentive: salesIncentiveUsd,
+      salesVault: salesUserUsd,
       salesCount: sales[0]?.count ?? 0,
     },
+    shares: { user: env.userShare, incentive: env.incentiveShare, admin: env.adminShare },
     movedOut: { usd: movedOutUsd, count: moved[0]?.count ?? 0 },
     netUsd: round2(salesAdminUsd - movedOutUsd),
     // Compatibilidad con quien ya leía estos dos campos: siguen siendo el corte

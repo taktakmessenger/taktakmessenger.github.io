@@ -169,6 +169,25 @@ async function payForPurchase({ buyerId, externalId, amountPaidMinor, currency, 
       throw err;
     }
 
+    // El premio sale del fondo de incentivos (el 20 % de cada reparto), así que
+    // se apunta como gasto suyo. El índice único sobre `externalId` hace que un
+    // webhook repetido no lo cuente dos veces.
+    try {
+      await Transaction.create({
+        from: referrerId,
+        amount: bonus,
+        type: 'incentive_spend',
+        ttcType: 'ttcC',
+        packageId,
+        externalId: `referral_spend_${externalId}`,
+        method: 'referral',
+        details: `Premio de referido pagado con el fondo de incentivos`,
+        status: 'completed',
+      });
+    } catch (err) {
+      if (err.code !== 11000) throw err;
+    }
+
     // El premio es de regalo: va a `bonusC`, no a `ttcC`. Es lo que impide
     // convertirlo en dinero retirable.
     await User.updateOne(

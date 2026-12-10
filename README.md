@@ -34,9 +34,11 @@ Flujo de un regalo:
 
 ```
 emisor Monedas compradas --(débito atómico)--> 60% -> Diamantes del creador
-                                               40% -> plataforma
+                                               20% -> fondo de incentivos
+                                               20% -> administración
 emisor Monedas de regalo --(débito atómico)--> 60% -> Monedas de regalo
-                                               40% -> plataforma (bonus)
+                                               20% -> fondo de incentivos (bonus)
+                                               20% -> administración (bonus)
 ```
 
 La diferencia entre las dos filas es la que protege el dinero. Un regalo pagado
@@ -49,13 +51,18 @@ quitarle nada al usuario: el bono sigue sirviendo para regalar.
 Dentro del saldo del emisor, **lo comprado se gasta antes que el bono**, para que
 un usuario que paga nunca vea su regalo degradado a no-retirable para el creador.
 
-El reparto es configurable con `CREATOR_SHARE` / `PLATFORM_SHARE`, pero ambos
-deben sumar 1 o el proceso se niega a arrancar (un desajuste crearía o destruiría
-tokens). El 40% de la plataforma se registra como asiento contable propio
-(`Transaction.type = 'platform'`), así los ingresos son auditables, y se agregan
-en `GET /api/admin/stats` como `platformEarnings`. El corte de un regalo pagado
-con bono se registra aparte (`platform_bonus`) y **no** cuenta como ingreso: es
-moneda promocional, no dinero cobrado.
+El reparto es **60 % usuarios · 20 % incentivos · 20 % administración** y se
+configura con `USER_SHARE` / `INCENTIVE_SHARE` / `ADMIN_SHARE`. Los tres deben
+sumar 1 o el proceso se niega a arrancar (un desajuste crearía o destruiría
+tokens). Cada parte se registra como asiento propio: `platform` (administración)
+e `incentive` (fondo de incentivos), así los ingresos son auditables y se agregan
+en `GET /api/admin/stats` como `platformEarnings` e `incentiveCoins`. El corte de
+un regalo pagado con bono se registra aparte (`platform_bonus`, `incentive_bonus`)
+y **no** cuenta como ingreso: es moneda promocional, no dinero cobrado.
+
+El 20 % de incentivos no es ganancia: es presupuesto para referidos, premios y
+regalos promocionales. Cada premio de referido se apunta como `incentive_spend`,
+así el panel puede enseñar cuánto queda disponible (`incentiveAvailable`).
 
 ### Precios y tasa de retiro
 
@@ -153,6 +160,14 @@ solo para esa red, ese contrato y ese usuario, y solo una vez (`reportHash`).
 Todo el minado es **moneda de regalo**: sirve para enviar regalos y comprar en
 la tienda, no se retira como dinero. Si el servidor no tiene `MINING_CONTRACT` y
 `REPORT_SIGNER_KEY`, los endpoints responden 503 y la app oculta la pantalla.
+
+Los valores de lanzamiento están pensados para que el fondo dure: **10 M TKC**
+de suministro, **1 TKC por vídeo**, tope de **20 TKC al día** y **20 vídeos**,
+**20 TKC por cobro** y **15 minutos** de espera entre cobros de la misma wallet.
+El 10 % de cada cobro va a la cartera del dueño (mantenimiento). El tope y la
+espera los aplica el contrato, no solo el relé: si la clave del oráculo se
+filtra, el daño por transacción queda acotado. Ver `DESPLIEGUE-TAKTAK.md` para
+cómo llega ese dinero a MetaMask y por qué el TKC no es USDT.
 
 ### POKERTAK: fichas y escrow
 

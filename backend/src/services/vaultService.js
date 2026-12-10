@@ -9,8 +9,9 @@ const { HttpError } = require('../utils/http');
 // La regla que ordena todo esto: cuando alguien compra monedas, el dinero real
 // no se queda entero en la app. Se parte al instante:
 //
-//   40% → billetera del administrador (ganancia de la plataforma)
 //   60% → bóveda (dinero de los usuarios, del que salen los retiros)
+//   20% → fondo de incentivos (referidos, premios y regalos promocionales)
+//   20% → billetera del administrador (ganancia de la plataforma)
 //
 // El 40% se reconoce como ganancia EN EL MOMENTO de la compra, no cuando se
 // gasta en regalos. Así el dueño cobra su parte desde el primer segundo y no
@@ -24,12 +25,15 @@ function toUsd(priceUsd) {
   return Math.round(Number(priceUsd) * 100) / 100;
 }
 
-// Reparto 40/60 con el resto a la bóveda, para que las dos partes sumen exacto.
+// Reparto 60/20/20: bóveda, incentivos y administración. La bóveda y los
+// incentivos se redondean a céntimos y el resto queda para administración, así
+// las tres partes suman exactamente lo cobrado.
 function split(usd) {
   const total = toUsd(usd);
-  const admin = Math.round(total * env.platformShare * 100) / 100;
-  const vault = Math.round((total - admin) * 100) / 100;
-  return { total, admin, vault };
+  const vault = Math.round(total * env.userShare * 100) / 100;
+  const incentive = Math.round(total * env.incentiveShare * 100) / 100;
+  const admin = Math.round((total - vault - incentive) * 100) / 100;
+  return { total, admin, vault, incentive };
 }
 
 /**
@@ -40,7 +44,7 @@ function split(usd) {
  * recalcular nada. No acredita monedas: eso lo hace la compra, por separado.
  */
 async function recordPurchaseRevenue({ externalId, priceUsd, method, userId }) {
-  const { total, admin, vault } = split(priceUsd);
+  const { total, admin, vault, incentive } = split(priceUsd);
 
   try {
     const entry = await Transaction.create({
@@ -52,14 +56,14 @@ async function recordPurchaseRevenue({ externalId, priceUsd, method, userId }) {
       amountPaid: total,
       currency: 'USD',
       externalId: `sale_${externalId}`,
-      details: `Venta ${total.toFixed(2)} USD · admin ${admin.toFixed(2)} · bóveda ${vault.toFixed(2)}`,
+      details: `Venta ${total.toFixed(2)} USD · usuarios ${vault.toFixed(2)} · incentivos ${incentive.toFixed(2)} · admin ${admin.toFixed(2)}`,
       status: 'completed',
     });
-    return { total, admin, vault, transactionId: entry._id, duplicate: false };
+    return { total, admin, vault, incentive, transactionId: entry._id, duplicate: false };
   } catch (error) {
     // Índice único sobre `externalId`: un reintento no suma dos veces.
     if (error && error.code === 11000) {
-      return { total, admin, vault, duplicate: true };
+      return { total, admin, vault, incentive, duplicate: true };
     }
     throw error;
   }
@@ -94,9 +98,10 @@ async function getVaultStatus() {
   ]);
 
   const gross = walletService.round2(revenue?.gross || 0);
-  // La bóveda debe el 60% (la parte del creador), no el 40%: ese 40% es la
-  // ganancia de la plataforma y no respalda los retiros de nadie.
-  const owedUsers = walletService.round2(gross * env.creatorShare);
+  // La bóveda debe el 60% (la parte del usuario). El 20% de incentivos y el 20%
+  // de administración no respaldan retiros: uno es presupuesto de captación y
+  // el otro, ganancia.
+  const owedUsers = walletService.round2(gross * env.userShare);
 
   return {
     network: env.crypto.network,
@@ -107,7 +112,11 @@ async function getVaultStatus() {
     explorer: env.crypto.explorer,
     grossSalesUsd: gross,
     sales: revenue?.count || 0,
-    adminEarningsUsd: walletService.round2(gross * env.platformShare),
+    adminEarningsUsd: walletService.round2(gross * env.adminShare),
+    incentiveFundUsd: walletService.round2(gross * env.incentiveShare),
+    userShare: env.userShare,
+    incentiveShare: env.incentiveShare,
+    adminShare: env.adminShare,
     vaultOwedUsd: walletService.round2(owedUsers - (paidOut?.total || 0)),
     paidOutDiamonds: walletService.round2(paidOut?.total || 0),
     payoutEnabled: env.crypto.vaultPayoutEnabled,

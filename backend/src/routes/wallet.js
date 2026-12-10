@@ -101,7 +101,7 @@ router.post(
     res.json({
       message: result.giftName
         ? `¡Enviaste ${result.giftName}! El creador recibió el ${Math.round(
-            env.creatorShare * 100
+            env.userShare * 100
           )}% de su valor.`
         : 'Regalo enviado exitosamente',
       transaction: result,
@@ -129,6 +129,9 @@ router.get(
       },
       creatorShare: env.creatorShare,
       platformShare: env.platformShare,
+      userShare: env.userShare,
+      incentiveShare: env.incentiveShare,
+      adminShare: env.adminShare,
       diamondsEarned: wallet.diamonds,
       withdrawable: wallet.diamonds > 0,
       message:

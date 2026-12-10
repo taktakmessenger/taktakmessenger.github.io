@@ -19,7 +19,8 @@ test('gift moves TTC-C to the recipient as TTC-R minus the platform share', asyn
 
   assert.equal(res.status, 200);
   assert.equal(res.body.transaction.creatorAmount, 30); // floor(50 * 0.6)
-  assert.equal(res.body.transaction.platformAmount, 20); // 40% remainder
+  assert.equal(res.body.transaction.incentiveAmount, 10); // floor(50 * 0.2)
+  assert.equal(res.body.transaction.platformAmount, 10); // 20% remainder
 
   const senderWallet = await agent
     .get('/api/wallet')

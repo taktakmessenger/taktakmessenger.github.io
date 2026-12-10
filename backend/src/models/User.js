@@ -111,6 +111,10 @@ const userSchema = new mongoose.Schema(
       videosToday: { type: Number, default: 0, min: 0 },
       // Ids de vídeo ya premiados hoy: un vídeo solo paga una vez al día.
       rewardedVideos: { type: [String], default: [] },
+      // Momento (ms) del último cobro. El contrato aplica una espera entre
+      // cobros de la misma wallet; el relé la replica aquí para no firmar un
+      // vale que va a revertir.
+      lastClaimAt: { type: Number, default: 0 },
     },
     stats: {
       totalLikes: { type: Number, default: 0 },

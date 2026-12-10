@@ -28,6 +28,16 @@ const transactionSchema = new mongoose.Schema(
         'platform',
         // Corte de un regalo financiado con monedas de regalo: no es ingreso.
         'platform_bonus',
+        // Fondo de incentivos: el 20 % de cada reparto que se destina a
+        // referidos, premios y regalos promocionales. Se apunta aparte de
+        // `platform` porque no es ganancia: es un presupuesto que se gasta en
+        // traer y mantener usuarios. La versión `_bonus` es la parte que sale
+        // de monedas de regalo y por tanto no tiene respaldo en dinero real.
+        'incentive',
+        'incentive_bonus',
+        // Gasto del fondo de incentivos: premio pagado a un usuario (referido,
+        // concurso, regalo promocional). Descuenta del presupuesto anterior.
+        'incentive_spend',
         // Salida de la ganancia del administrador hacia la app madre. Va aparte
         // de `platform` para que el panel no reste una salida del ingreso.
         'platform_transfer',
@@ -55,6 +65,8 @@ const transactionSchema = new mongoose.Schema(
     // Only populated for gifts: how the amount was split.
     creatorAmount: Number,
     platformAmount: Number,
+    // Parte del reparto que va al fondo de incentivos.
+    incentiveAmount: Number,
     giftName: { type: String, trim: true, maxlength: 40 },
     // Catalogue entry the gift came from. Present for gifts priced server-side.
     giftId: { type: mongoose.Schema.Types.ObjectId, ref: 'Gift' },

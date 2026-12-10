@@ -188,8 +188,10 @@ export default function Wallet({ onBack, onNavigate }) {
         <div className="monetization-banner">
           <strong>✅ {monetization.message}</strong>
           <small>
-            Ganas el {Math.round(monetization.creatorShare * 100)}% de cada regalo.
-            La plataforma retiene el {Math.round(monetization.platformShare * 100)}%.
+            Ganas el {Math.round((monetization.userShare ?? monetization.creatorShare) * 100)}% de
+            cada regalo. El {Math.round((monetization.incentiveShare ?? 0.2) * 100)}% va al fondo de
+            incentivos (referidos, premios y regalos promocionales) y el{' '}
+            {Math.round((monetization.adminShare ?? 0.2) * 100)}% a mantener la app.
           </small>
         </div>
       )}

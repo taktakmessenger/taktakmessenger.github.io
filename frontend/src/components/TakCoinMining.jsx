@@ -23,6 +23,7 @@ import {
   gasShortfallMessage,
   isGasError,
   maintenanceShareText,
+  claimLimitsText,
 } from '../lib/takcoin';
 import { IconClip, IconCheck, IconCoin, IconWallet } from './icons';
 
@@ -233,6 +234,12 @@ export default function TakCoinMining({ onMined }) {
       {maintenanceShareText(config.maintenanceBps) && (
         <p className="store-hint" role="note">
           {maintenanceShareText(config.maintenanceBps)}
+        </p>
+      )}
+
+      {claimLimitsText(config) && (
+        <p className="store-hint" role="note">
+          {claimLimitsText(config)}
         </p>
       )}
 

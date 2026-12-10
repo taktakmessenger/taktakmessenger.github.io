@@ -16,12 +16,16 @@ test.before(async () => connectTestDb());
 test.beforeEach(async () => resetDb());
 test.after(async () => disconnectTestDb());
 
-test('the revenue split is 60% creator / 40% platform', () => {
+test('el reparto es 60 % usuarios / 20 % incentivos / 20 % administracion', () => {
+  assert.equal(env.userShare, 0.6);
+  assert.equal(env.incentiveShare, 0.2);
+  assert.equal(env.adminShare, 0.2);
+  // Los nombres antiguos siguen valiendo: "plataforma" es incentivos + admin.
   assert.equal(env.creatorShare, 0.6);
   assert.equal(env.platformShare, 0.4);
 });
 
-test('a gift credits 60% to the creator and books the 40% cut', async () => {
+test('un regalo acredita el 60 % al creador y aparta el 20 % de incentivos', async () => {
   const agent = app();
   const sender = await registerUser(agent);
   const creator = await registerUser(agent);
@@ -36,7 +40,8 @@ test('a gift credits 60% to the creator and books the 40% cut', async () => {
 
   assert.equal(res.status, 200);
   assert.equal(res.body.transaction.creatorAmount, 60);
-  assert.equal(res.body.transaction.platformAmount, 40);
+  assert.equal(res.body.transaction.incentiveAmount, 20);
+  assert.equal(res.body.transaction.platformAmount, 20);
   assert.equal(res.body.remainingCoins, 0); // started at 100
 
   // The creator keeps the 60% as withdrawable Diamonds.
@@ -45,9 +50,12 @@ test('a gift credits 60% to the creator and books the 40% cut', async () => {
     .set('Authorization', `Bearer ${creator.token}`);
   assert.equal(wallet.body.diamonds, 60);
 
-  // The platform cut is recorded as its own ledger entry, not lost.
+  // El corte de administración y el fondo de incentivos van cada uno a su
+  // asiento: no se pierden ni se confunden con la ganancia.
   const platform = await Transaction.findOne({ type: 'platform' });
-  assert.equal(platform.amount, 40);
+  assert.equal(platform.amount, 20);
+  const incentive = await Transaction.findOne({ type: 'incentive' });
+  assert.equal(incentive.amount, 20);
 });
 
 test('creator share is floored and the remainder goes to the platform', async () => {
@@ -63,10 +71,13 @@ test('creator share is floored and the remainder goes to the platform', async ()
 
   assert.equal(res.status, 200);
   assert.equal(res.body.transaction.creatorAmount, 19); // floor(33 * 0.6)
-  assert.equal(res.body.transaction.platformAmount, 14); // remainder
-  // The two sides must always reconstruct the amount that was debited.
+  assert.equal(res.body.transaction.incentiveAmount, 6); // floor(33 * 0.2)
+  assert.equal(res.body.transaction.platformAmount, 8); // resto
+  // Las tres partes deben reconstruir siempre lo debitado.
   assert.equal(
-    res.body.transaction.creatorAmount + res.body.transaction.platformAmount,
+    res.body.transaction.creatorAmount +
+      res.body.transaction.incentiveAmount +
+      res.body.transaction.platformAmount,
     33
   );
 });
@@ -131,7 +142,7 @@ test('monetization is open from day one, with no thresholds', async () => {
   assert.equal(res.body.withdrawable, false);
 });
 
-test('platform earnings aggregate the 40% cut across gifts', async () => {
+test('las ganancias suman el 20 % de administracion de cada regalo', async () => {
   const agent = app();
   const sender = await registerUser(agent);
   const creator = await registerUser(agent);
@@ -155,7 +166,8 @@ test('platform earnings aggregate the 40% cut across gifts', async () => {
     .set('Authorization', `Bearer ${signToken(admin)}`);
 
   assert.equal(res.status, 200);
-  assert.equal(res.body.platformEarnings, 16); // 40% of 40
+  assert.equal(res.body.platformEarnings, 8); // 20 % de 40
+  assert.equal(res.body.incentiveCoins, 8); // el otro 20 %
   assert.equal(res.body.giftsProcessed, 1);
 });
 
@@ -194,14 +206,15 @@ test('las ganancias separan regalos, póker, ventas y lo ya transferido', async 
     .set('Authorization', `Bearer ${signToken(admin)}`);
 
   assert.equal(res.status, 200);
-  assert.equal(res.body.giftEarnings, 16, '40% de 40 en regalos');
+  assert.equal(res.body.giftEarnings, 8, '20 % de 40 en regalos');
   assert.equal(res.body.pokerEarnings, 12, 'la comisión de póker entra aparte');
-  assert.equal(res.body.platformEarnings, 28, 'monedas: regalos + póker');
+  assert.equal(res.body.platformEarnings, 20, 'monedas: regalos + póker');
   assert.equal(res.body.pokerHands, 1);
   assert.equal(res.body.salesGrossUsd, 100);
-  assert.equal(res.body.salesAdminUsd, 40, 'el 40% de la venta es de la plataforma');
-  assert.equal(res.body.salesVaultUsd, 60);
+  assert.equal(res.body.salesAdminUsd, 20, 'el 20 % de la venta es de la plataforma');
+  assert.equal(res.body.salesVaultUsd, 60, 'el 60 % respalda a los usuarios');
+  assert.equal(res.body.salesIncentiveUsd, 20, 'el 20 % va al fondo de incentivos');
   assert.equal(res.body.salesCount, 1);
   assert.equal(res.body.movedOutUsd, 25, 'sacar dinero no resta del ingreso');
-  assert.equal(res.body.netUsd, 15, 'neto en dólares: 40 cobrados - 25 movidos');
+  assert.equal(res.body.netUsd, -5, 'neto en dólares: 20 cobrados - 25 movidos');
 });

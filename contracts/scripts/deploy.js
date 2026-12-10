@@ -6,9 +6,11 @@
 //   REPORT_SIGNER_ADDRESS   dirección pública del oráculo (la clave vive en el relé)
 //   TREASURY_ADDRESS        dónde cae la cuota de mantenimiento (por defecto, el deployer)
 //   MAINTENANCE_BPS         cuota de mantenimiento en puntos básicos (por defecto 0)
-//   INITIAL_SUPPLY          opcional, por defecto 100000000 (100M TKC)
+//   INITIAL_SUPPLY          opcional, por defecto 10000000 (10M TKC)
 //   HALVING_SECONDS         opcional, por defecto 31536000 (365 días)
 //   REWARD_FACTOR           opcional, por defecto 1e15 (0,001 TKC por punto)
+//   MAX_REWARD_PER_CLAIM    opcional, tope de TKC por cobro (por defecto 20)
+//   CLAIM_COOLDOWN          opcional, segundos entre cobros de una wallet (por defecto 900)
 //   CONFIRM_DEPLOY          en redes reales hay que poner "yes" para que despliegue
 //
 // La dirección resultante se guarda en contracts/deployments/<chainId>.json.
@@ -38,10 +40,12 @@ async function main() {
   const reportSigner = envAddress('REPORT_SIGNER_ADDRESS');
   if (!reportSigner) throw new Error('Falta REPORT_SIGNER_ADDRESS (o no es una dirección válida)');
 
-  const initialSupply = ethers.parseUnits(String(process.env.INITIAL_SUPPLY || '100000000'), 18);
+  const initialSupply = ethers.parseUnits(String(process.env.INITIAL_SUPPLY || '10000000'), 18);
   const halvingSeconds = BigInt(process.env.HALVING_SECONDS || '31536000');
   const rewardFactor = BigInt(process.env.REWARD_FACTOR || '1000000000000000'); // 1e15
   const maintenanceBps = BigInt(process.env.MAINTENANCE_BPS || '0');
+  const maxRewardPerClaim = ethers.parseUnits(String(process.env.MAX_REWARD_PER_CLAIM || '20'), 18);
+  const claimCooldown = BigInt(process.env.CLAIM_COOLDOWN || '900');
 
   if (maintenanceBps < 0n || maintenanceBps > MAX_MAINTENANCE_BPS) {
     throw new Error(`MAINTENANCE_BPS fuera de rango (0-${MAX_MAINTENANCE_BPS})`);
@@ -60,6 +64,9 @@ async function main() {
   console.log(`Gas disponible: ${ethers.formatEther(balance)}`);
   console.log(`Oráculo: ${reportSigner}`);
   console.log(`Tesorería: ${treasury} · cuota de mantenimiento: ${Number(maintenanceBps) / 100} %`);
+  console.log(
+    `Tope por cobro: ${ethers.formatUnits(maxRewardPerClaim, 18)} TKC · espera entre cobros: ${claimCooldown} s`
+  );
 
   if (balance === 0n) throw new Error('La wallet del deployer no tiene gas (POL/BNB).');
 
@@ -71,7 +78,9 @@ async function main() {
     halvingSeconds,
     rewardFactor,
     treasury,
-    maintenanceBps
+    maintenanceBps,
+    maxRewardPerClaim,
+    claimCooldown
   );
   const [gasEstimate, feeData] = await Promise.all([
     provider.estimateGas({ ...deployTx, from: wallet.address }),
@@ -95,7 +104,9 @@ async function main() {
     halvingSeconds,
     rewardFactor,
     treasury,
-    maintenanceBps
+    maintenanceBps,
+    maxRewardPerClaim,
+    claimCooldown
   );
   const tx = contract.deploymentTransaction();
   console.log(`tx: ${tx.hash}`);
@@ -115,6 +126,8 @@ async function main() {
   console.log(`  signer:    ${await contract.reportSigner()}`);
   console.log(`  treasury:  ${await contract.treasury()}`);
   console.log(`  cuota:     ${Number(await contract.maintenanceBps()) / 100} %`);
+  console.log(`  tope/cobro: ${ethers.formatUnits(await contract.maxRewardPerClaim(), 18)} TKC`);
+  console.log(`  espera:     ${await contract.claimCooldown()} s`);
 
   // El fallo que se corrigió: si el saldo del contrato no es el fondo, el token
   // miente a exploradores y carteras. Se comprueba antes de dar el despliegue
@@ -133,6 +146,8 @@ async function main() {
         reportSigner,
         treasury,
         maintenanceBps: maintenanceBps.toString(),
+        maxRewardPerClaim: maxRewardPerClaim.toString(),
+        claimCooldown: claimCooldown.toString(),
         initialSupply: initialSupply.toString(),
         halvingSeconds: halvingSeconds.toString(),
         rewardFactor: rewardFactor.toString(),

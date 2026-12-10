@@ -41,17 +41,17 @@ async function makeAdmin(username = 'admin_boveda') {
   return { admin, token: signToken(admin) };
 }
 
-// --- Reparto 40/60 --------------------------------------------------------
+// --- Reparto 60/20/20 -----------------------------------------------------
 
-test('el reparto parte cada venta en 40% admin y 60% bóveda', () => {
-  assert.deepEqual(vaultService.split(10), { total: 10, admin: 4, vault: 6 });
-  assert.deepEqual(vaultService.split(9.99), { total: 9.99, admin: 4, vault: 5.99 });
+test('el reparto parte cada venta en 60 % bóveda, 20 % incentivos y 20 % admin', () => {
+  assert.deepEqual(vaultService.split(10), { total: 10, admin: 2, vault: 6, incentive: 2 });
+  assert.deepEqual(vaultService.split(9.99), { total: 9.99, admin: 2, vault: 5.99, incentive: 2 });
 });
 
 test('el reparto nunca pierde ni inventa céntimos', () => {
   for (const usd of [0.01, 0.05, 1, 7.77, 12.34, 99.99]) {
-    const { total, admin, vault } = vaultService.split(usd);
-    assert.equal(Math.round((admin + vault) * 100) / 100, total);
+    const { total, admin, vault, incentive } = vaultService.split(usd);
+    assert.equal(Math.round((admin + vault + incentive) * 100) / 100, total);
   }
 });
 
@@ -87,8 +87,9 @@ test('la bóveda resume lo vendido, la ganancia y lo que se debe a los usuarios'
   const status = await vaultService.getVaultStatus();
   assert.equal(status.grossSalesUsd, 30);
   assert.equal(status.sales, 2);
-  assert.equal(status.adminEarningsUsd, 12); // 40% de 30
-  assert.equal(status.vaultOwedUsd, 18); // 60% de 30
+  assert.equal(status.adminEarningsUsd, 6); // 20 % de 30
+  assert.equal(status.incentiveFundUsd, 6); // 20 % de 30
+  assert.equal(status.vaultOwedUsd, 18); // 60 % de 30
   assert.equal(status.network, 'BEP20');
   assert.equal(status.adminAddress, env.crypto.adminAddress);
   assert.equal(status.vaultAddress, env.crypto.vaultAddress);
@@ -139,8 +140,8 @@ test('la transferencia mueve la ganancia del admin y NO toca el dinero de los us
     .send({ confirm: true });
 
   assert.equal(res.status, 200, JSON.stringify(res.body));
-  assert.equal(res.body.movedUsd, 20); // solo el 40%
-  assert.equal(res.body.vaultOwedUsd, 30); // el 60% sigue en la bóveda
+  assert.equal(res.body.movedUsd, 10); // solo el 20 % de administración
+  assert.equal(res.body.vaultOwedUsd, 30); // el 60 % sigue en la bóveda
 
   // El saldo de los usuarios sigue intacto.
   const status = await vaultService.getVaultStatus();
@@ -175,5 +176,6 @@ test('el admin ve el estado de la bóveda', async () => {
 
   assert.equal(res.status, 200);
   assert.equal(res.body.grossSalesUsd, 10);
-  assert.equal(res.body.adminEarningsUsd, 4);
+  assert.equal(res.body.adminEarningsUsd, 2);
+  assert.equal(res.body.incentiveFundUsd, 2);
 });

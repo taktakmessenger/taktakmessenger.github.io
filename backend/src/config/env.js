@@ -16,22 +16,31 @@ function requiredInProduction(name) {
   return null;
 }
 
-// Revenue split for every gift. The creator keeps 60% and the platform 40%,
-// versus the 30-50% creators get on TikTok. Both values must add up to 1.
+// Reparto del dinero de la app: 60 % para los usuarios, 20 % para incentivos
+// (referidos, premios y regalos promocionales) y 20 % para la administración.
+// Los tres suman 1; si no, se crearía o se destruiría dinero en cada reparto.
 function resolveShares() {
-  const creatorShare = Number(process.env.CREATOR_SHARE ?? 0.6);
-  const platformShare = Number(process.env.PLATFORM_SHARE ?? 1 - creatorShare);
+  const userShare = Number(process.env.USER_SHARE ?? process.env.CREATOR_SHARE ?? 0.6);
+  const adminShare = Number(process.env.ADMIN_SHARE ?? 0.2);
+  const incentiveShare = Number(
+    process.env.INCENTIVE_SHARE ?? 1 - userShare - adminShare
+  );
 
-  if (!Number.isFinite(creatorShare) || creatorShare <= 0 || creatorShare >= 1) {
-    throw new Error('CREATOR_SHARE must be a fraction between 0 and 1');
+  for (const [name, value] of [
+    ['USER_SHARE', userShare],
+    ['INCENTIVE_SHARE', incentiveShare],
+    ['ADMIN_SHARE', adminShare],
+  ]) {
+    if (!Number.isFinite(value) || value < 0 || value >= 1) {
+      throw new Error(`${name} must be a fraction between 0 and 1`);
+    }
   }
-  // A mismatch here would silently create or destroy tokens, so it is fatal.
-  if (Math.abs(creatorShare + platformShare - 1) > 1e-9) {
+  if (Math.abs(userShare + incentiveShare + adminShare - 1) > 1e-9) {
     throw new Error(
-      `CREATOR_SHARE (${creatorShare}) and PLATFORM_SHARE (${platformShare}) must sum to 1`
+      `USER_SHARE (${userShare}) + INCENTIVE_SHARE (${incentiveShare}) + ADMIN_SHARE (${adminShare}) must sum to 1`
     );
   }
-  return { creatorShare, platformShare };
+  return { userShare, incentiveShare, adminShare };
 }
 
 const shares = resolveShares();
@@ -393,14 +402,18 @@ function resolveMining() {
     throw new Error('CHAIN_ID must be a positive integer');
   }
 
-  const maintenanceBps = Number(process.env.MINING_MAINTENANCE_BPS ?? 0);
+  // Tiene que ser igual al `maintenanceBps` con el que se despliega el
+  // contrato: si el backend dice 0 y el contrato cobra 10 %, la pantalla
+  // escondería una cuota que el usuario sí paga.
+  const maintenanceBps = Number(process.env.MINING_MAINTENANCE_BPS ?? 1000);
   if (!Number.isInteger(maintenanceBps) || maintenanceBps < 0 || maintenanceBps > 2000) {
     throw new Error('MINING_MAINTENANCE_BPS must be an integer between 0 and 2000');
   }
 
-  // Un tope de recompensa en wei de TKC, para que un informe no pueda pagar
-  // más de lo previsto aunque las unidades vengan infladas.
-  const maxReward = BigInt(process.env.MINING_MAX_REWARD_WEI || '100000000000000000000'); // 100 TKC
+  // Tope de recompensa por vale, en wei de TKC. Tiene que ser IGUAL o menor que
+  // el `maxRewardPerClaim` del contrato: si el backend firma más de lo que el
+  // contrato acepta, el usuario paga gas para nada.
+  const maxReward = BigInt(process.env.MINING_MAX_REWARD_WEI || '20000000000000000000'); // 20 TKC
 
   return {
     contract,
@@ -414,15 +427,19 @@ function resolveMining() {
     voucherTtlSeconds: Number(process.env.VOUCHER_TTL_SECONDS ?? 600),
     // Tope diario de minado por cuenta, en TKC (unidades enteras). Evita que un
     // script vacíe el fondo viendo vídeos en bucle.
-    dailyMiningCap: Number(process.env.MINING_DAILY_CAP ?? 100),
+    dailyMiningCap: Number(process.env.MINING_DAILY_CAP ?? 20),
     // Máximo de vídeos premiados al día por cuenta.
     dailyVideoCap: Number(process.env.MINING_DAILY_VIDEOS ?? 20),
     // TKC por vídeo visto al 90% o más.
-    rewardPerVideo: Number(process.env.MINING_REWARD_PER_VIDEO ?? 5),
+    rewardPerVideo: Number(process.env.MINING_REWARD_PER_VIDEO ?? 1),
     // Cuota de mantenimiento que el contrato descuenta de cada cobro, en puntos
     // básicos. Debe coincidir con la del despliegue (`maintenanceBps`), y la app
     // la enseña al usuario: si no se muestra, no se puede cobrar.
     maintenanceBps,
+    // Espera entre dos cobros de la misma cuenta, en segundos. Debe coincidir
+    // con `claimCooldown` del contrato: el relé no firma un vale que el
+    // contrato va a rechazar.
+    claimCooldown: Number(process.env.MINING_CLAIM_COOLDOWN ?? 900),
     // Mínimo de segundos vistos para que un vídeo cuente.
     minWatchSeconds: Number(process.env.MINING_MIN_WATCH_SECONDS ?? 30),
     // 1e15 wei = 0,001 TKC por punto de score. Debe coincidir con el contrato.
@@ -485,8 +502,14 @@ const env = {
   feedCandidatePool: Number(process.env.FEED_CANDIDATE_POOL ?? 300),
 
   // TTC economy split, expressed as a fraction of every gift.
-  creatorShare: shares.creatorShare,
-  platformShare: shares.platformShare,
+  // `creatorShare` y `platformShare` siguen existiendo para no romper a quien
+  // ya los leía: la parte del usuario es la misma, y "plataforma" es ahora la
+  // suma de incentivos + administración.
+  userShare: shares.userShare,
+  incentiveShare: shares.incentiveShare,
+  adminShare: shares.adminShare,
+  creatorShare: shares.userShare,
+  platformShare: shares.incentiveShare + shares.adminShare,
   // Cuánto vale 1 TTC al retirar o convertir, en dólares. Junto con
   // `creatorShare` marca el suelo por debajo del cual ningún paquete puede
   // venderse (ver `assertPackagesCoverPayout`).

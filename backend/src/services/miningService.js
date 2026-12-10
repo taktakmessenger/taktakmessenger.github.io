@@ -87,6 +87,10 @@ function publicConfig() {
     // el resto a la tesorería. Va en la configuración pública para que la
     // interfaz lo diga ANTES de que el usuario firme.
     maintenanceBps: mining.maintenanceBps,
+    // Tope y espera que aplica el contrato: la interfaz los enseña antes de
+    // firmar, para que nadie descubra el límite con la transacción rechazada.
+    maxRewardPerClaim: Number(mining.maxReward / 10n ** 18n),
+    claimCooldownSeconds: mining.claimCooldown,
   };
 }
 
@@ -109,6 +113,19 @@ async function issueVoucher(userId, userAddress) {
   if (!user) throw new HttpError(404, 'Usuario no encontrado');
 
   const counters = freshCounters(user);
+
+  // La espera entre cobros la aplica el contrato; aquí se comprueba antes para
+  // no firmar un vale que va a revertir y hacerle pagar gas al usuario.
+  const lastClaim = Number((user.mining && user.mining.lastClaimAt) || 0);
+  const waiting = mining.claimCooldown * 1000 - (Date.now() - lastClaim);
+  if (lastClaim > 0 && waiting > 0) {
+    const minutes = Math.ceil(waiting / 60000);
+    throw new HttpError(
+      429,
+      `Espera ${minutes} min antes de volver a cobrar: el contrato no permite dos cobros seguidos de la misma wallet.`
+    );
+  }
+
   const units = await unitsFor(userId);
 
   const pendingVideos = Math.max(0, units.uptime - counters.videosToday);
@@ -172,6 +189,7 @@ async function markClaimed(userId, { coins, videos, txHash }) {
     {
       $set: {
         'mining.day': counters.day,
+        'mining.lastClaimAt': Date.now(),
         'mining.minedToday': counters.minedToday + amount,
         'mining.videosToday': Math.min(
           mining.dailyVideoCap,

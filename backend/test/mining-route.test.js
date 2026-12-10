@@ -162,6 +162,34 @@ test('POST /api/mining/claimed acredita monedas promocionales (bonusC)', async (
   assert.equal(u.mining.minedToday, 15);
 });
 
+test('tras cobrar hay que esperar antes de pedir otro vale', async () => {
+  const agent = app();
+  const user = await registerUser(agent);
+  await seedWatchedVideos(user.user.id, 1);
+  const address = ethers.Wallet.createRandom().address;
+
+  const first = await agent
+    .post('/api/mining/voucher')
+    .set('Authorization', `Bearer ${user.token}`)
+    .send({ address });
+  assert.equal(first.status, 200, JSON.stringify(first.body));
+
+  await agent
+    .post('/api/mining/claimed')
+    .set('Authorization', `Bearer ${user.token}`)
+    .send({ coins: first.body.coins, videos: 1, txHash: '0x' + 'cd'.repeat(32) });
+
+  // El contrato no permite dos cobros seguidos: el relé no debe firmar uno que
+  // va a revertir y hacerle pagar gas al usuario.
+  await seedWatchedVideos(user.user.id, 1);
+  const second = await agent
+    .post('/api/mining/voucher')
+    .set('Authorization', `Bearer ${user.token}`)
+    .send({ address });
+  assert.equal(second.status, 429);
+  assert.match(second.body.error, /Espera \d+ min/);
+});
+
 test('el tope diario recorta el minado', async () => {
   const agent = app();
   const user = await registerUser(agent);

@@ -66,6 +66,14 @@ contract TakCoin {
     // Destino de la cuota de mantenimiento.
     address public immutable treasury;
 
+    // Tope de pago por cobro, en wei de TKC. Acota lo que puede sacar un solo
+    // vale: ni un error del oráculo ni su clave robada vacían el fondo en una
+    // transacción.
+    uint256 public immutable maxRewardPerClaim;
+
+    // Segundos de espera entre dos cobros de la misma wallet.
+    uint256 public immutable claimCooldown;
+
     // Saldo acumulado para recompensas de minado. Es la única fuente de la que
     // sale `claimMiningReward`, así que el pago siempre está respaldado.
     uint256 public rewardPool;
@@ -78,6 +86,8 @@ contract TakCoin {
     mapping(address => mapping(address => uint256)) public allowance;
     // Informes ya cobrados. Un `reportHash` aquí no se vuelve a pagar.
     mapping(bytes32 => bool) public usedReport;
+    // Momento del último cobro de cada wallet, para la espera entre cobros.
+    mapping(address => uint256) public lastClaimAt;
 
     event Transfer(address indexed from, address indexed to, uint256 value);
     event Approval(address indexed owner, address indexed spender, uint256 value);
@@ -92,6 +102,8 @@ contract TakCoin {
      * @param _rewardFactor     Wei de TKC por punto de score (1e15 = 0,001 TKC).
      * @param _treasury         Destino de la cuota de mantenimiento.
      * @param _maintenanceBps   Cuota de mantenimiento en puntos básicos (0–2000).
+     * @param _maxRewardPerClaim Tope de pago por cobro, en wei de TKC.
+     * @param _claimCooldown    Segundos de espera entre cobros de una wallet.
      */
     constructor(
         address _reportSigner,
@@ -99,13 +111,16 @@ contract TakCoin {
         uint256 _halvingInterval,
         uint256 _rewardFactor,
         address _treasury,
-        uint16 _maintenanceBps
+        uint16 _maintenanceBps,
+        uint256 _maxRewardPerClaim,
+        uint256 _claimCooldown
     ) {
         require(_reportSigner != address(0), "signer cero");
         require(_initialSupply > 0 && _initialSupply <= MAX_SUPPLY, "suministro fuera de rango");
         require(_rewardFactor > 0, "factor cero");
         require(_maintenanceBps <= 2000, "cuota fuera de rango");
         require(_maintenanceBps == 0 || _treasury != address(0), "tesoreria cero");
+        require(_maxRewardPerClaim > 0, "tope por cobro cero");
 
         reportSigner = _reportSigner;
         halvingInterval = _halvingInterval == 0 ? 365 days : _halvingInterval;
@@ -113,6 +128,8 @@ contract TakCoin {
         deployedAt = block.timestamp;
         maintenanceBps = _maintenanceBps;
         treasury = _treasury;
+        maxRewardPerClaim = _maxRewardPerClaim;
+        claimCooldown = _claimCooldown;
 
         // Todo el suministro nace en el fondo de recompensas, y el saldo del
         // contrato lo refleja: si no, `totalSupply` no cuadraría con la suma de
@@ -253,6 +270,10 @@ contract TakCoin {
     ) external {
         require(block.timestamp <= deadline, "vale caducado");
         require(!usedReport[reportHash], "informe ya cobrado");
+        require(
+            block.timestamp >= lastClaimAt[msg.sender] + claimCooldown,
+            "espera entre cobros"
+        );
 
         bytes32 digest = keccak256(
             abi.encode(
@@ -274,6 +295,7 @@ contract TakCoin {
         uint256 score = scoreOf(relayUnits, storeUnits, uptimeUnits, callUnits, reputationUnits);
         uint256 reward = _reward(score);
         require(reward > 0, "recompensa cero");
+        require(reward <= maxRewardPerClaim, "supera el tope por cobro");
         require(rewardPool >= reward, "fondo agotado");
 
         // La cuota de mantenimiento sale del mismo importe y se paga en el acto:
@@ -283,6 +305,7 @@ contract TakCoin {
         uint256 payout = reward - fee;
 
         usedReport[reportHash] = true;
+        lastClaimAt[msg.sender] = block.timestamp;
         unchecked {
             rewardPool -= reward;
             balanceOf[address(this)] -= reward;

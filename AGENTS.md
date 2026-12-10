@@ -2314,12 +2314,12 @@ leen de `backend/src/config/env.js`; ninguno está escrito a mano en la UI.
 
 | Qué | Reparto | Dónde |
 | --- | --- | --- |
-| Compra de monedas | 40% admin · 60% bóveda | `vaultService.split` |
-| Regalo | 60% creador · 40% plataforma | `walletService.sendGift` |
+| Compra de monedas | 60% bóveda · 20% incentivos · 20% admin | `vaultService.split` |
+| Regalo | 60% creador · 20% incentivos · 20% administración | `walletService.sendGift` |
 | Póker (mano) | 1% del bote a la casa | `pokerService` + `POKER_RAKE` |
 | Torneo | 10% casa · 40/30/20 a los tres primeros | `games/poker/prize.js` |
-| Referidos | 10% de lo comprado, en monedas de regalo | `referralService` |
-| Minado TKC | 5 TKC/vídeo, tope 100 TKC y 20 vídeos al día | `miningService` |
+| Referidos | 10% de lo comprado, en monedas de regalo, pagado con el fondo de incentivos | `referralService` |
+| Minado TKC | 1 TKC/vídeo, tope 20 TKC y 20 vídeos al día, 10% de mantenimiento | `miningService` |
 
 Trampas que ya están resueltas y no conviene deshacer:
 
@@ -2328,9 +2328,12 @@ Trampas que ya están resueltas y no conviene deshacer:
 - **El bono nunca se convierte en Diamantes.** Regalar con bono devuelve bono al
   creador; si se pagara en Diamantes, crear cuentas sería fabricar dinero.
 - **El 40% del regalo son monedas, no dólares.** El dinero real se parte al
-  comprar (40/60). Por eso el margen real de la plataforma sobre una venta es
-  45–57%, no el 40% que enseña el panel: la bóveda se queda con la diferencia
-  entre el 60% del importe y los Diamantes que se retiran a 0,01 USD.
+  comprar (60/20/20). Por eso el margen real de la administración sobre una
+  venta es menor que el 20% que enseña el panel: la bóveda se queda con la
+  diferencia entre el 60% del importe y los Diamantes que se retiran a 0,01 USD.
+- **El fondo de incentivos es presupuesto, no ganancia.** Lo que entra por el
+  20% se gasta en referidos, premios y regalos promocionales (`incentive_spend`);
+  no respalda retiros ni se suma a la ganancia del dueño.
 - **Ningún paquete puede venderse por debajo de `TTC_USD_RATE`**, o comprar y
   retirar daría beneficio. Se comprueba al arrancar (`assertPackagesCoverPayout`).
 - **Las mesas de POKERTAK se guardan en `PokerEscrow`.** La entrada se cobra al

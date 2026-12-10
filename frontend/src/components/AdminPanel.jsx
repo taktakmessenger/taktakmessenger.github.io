@@ -349,9 +349,17 @@ export default function AdminPanel({ onBack }) {
             <small>{stats.salesCount ?? 0} compras</small>
           </div>
           <div className="stat-card total">
-            <h3>Tu parte ({Math.round((stats.platformShare ?? 0.4) * 100)}%)</h3>
+            <h3>Tu parte ({Math.round((stats.adminShare ?? 0.2) * 100)}%)</h3>
             <span className="amount">{Number(stats.salesAdminUsd ?? 0).toFixed(2)}</span>
-            <small>bóveda: {Number(stats.salesVaultUsd ?? 0).toFixed(2)} USD</small>
+            <small>usuarios: {Number(stats.salesVaultUsd ?? 0).toFixed(2)} USD</small>
+          </div>
+          <div className="stat-card total">
+            <h3>Fondo de incentivos</h3>
+            <span className="amount">{Number(stats.incentiveAvailableCoins ?? 0).toFixed(2)}</span>
+            <small>
+              {Number(stats.incentiveCoins ?? 0).toFixed(2)} entrada ·{' '}
+              {Number(stats.incentiveSpentCoins ?? 0).toFixed(2)} gastado en referidos y premios
+            </small>
           </div>
           <div className="stat-card">
             <h3>Movido a la app madre</h3>
