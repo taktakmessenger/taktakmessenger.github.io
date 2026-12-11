@@ -4960,6 +4960,18 @@
   padding: 0;
 }
 
+/* En una sala la barra inferior se aparta, así que su hueco se devuelve al
+   contenido: solo queda el aire del indicador de inicio. */
+.app-room {
+  padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+}
+
+/* El aviso de instalar vive pegado a la barra; sin barra no tiene dónde
+   agarrarse y taparía la sala. */
+.app-room .install-bar {
+  display: none;
+}
+
 .tabbar {
   position: fixed;
   left: 0;
@@ -4978,6 +4990,19 @@
   background: rgba(10, 7, 20, 0.92);
   border-top: 1px solid var(--border);
   backdrop-filter: blur(18px) saturate(160%);
+  transition: transform 0.26s ease, opacity 0.2s ease, visibility 0s;
+}
+
+/* Plegada: baja fuera de la pantalla al entrar en una sala y sube al salir por
+   la flecha de regreso. `visibility` se retrasa al ocultar para que la
+   transición se vea, y es inmediata al mostrar; así tampoco se puede tabular a
+   botones que ya no están en pantalla. */
+.tabbar--hidden {
+  transform: translateY(calc(100% + 10px));
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform 0.26s ease, opacity 0.2s ease, visibility 0s linear 0.26s;
 }
 
 .tabbar-row {

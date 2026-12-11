@@ -37,6 +37,7 @@ import ApiKeys from './components/ApiKeys';
 import PublicProfile from './components/PublicProfile';
 import CoinStore from './components/CoinStore';
 import api from './api/client';
+import { isRoomView } from './lib/rooms';
 import { getToken } from './lib/session';
 import { syncPushSubscription } from './services/push.js';
 import './styles/App.css';
@@ -273,6 +274,10 @@ function Shell() {
 
   // Anything other than the feed needs a session.
   const needsAuth = ['upload', 'wallet', 'profile', 'admin', 'squads', 'health', 'messages', 'verification', 'settings', 'activity', 'tienda', 'poker', 'apikeys'].includes(view);
+  // En una sala la barra inferior se aparta hacia abajo para no tapar
+  // contenido, y vuelve al salir. Las pestañas emergentes no cuentan: se abren
+  // sobre el panel principal, que sigue debajo.
+  const roomOpen = isRoomView(view);
   // Pedir una vista protegida sin sesión abre el formulario y lo deja abierto
   // hasta que el flujo termina. Sin levantarlo aquí, el alta que acaba de crear
   // la sesión cerraría el formulario en el acto y se perdería la pantalla de
@@ -599,7 +604,7 @@ function Shell() {
 
   return (
     <ServerWakeGate>
-    <div className={`app ${view === 'feed' ? 'app-feed' : ''}`}>
+    <div className={`app ${view === 'feed' ? 'app-feed' : ''} ${roomOpen ? 'app-room' : ''}`}>
       <main className="main-content">{renderView()}</main>
 
       {/* La portada va por encima de todo hasta que termina su tiempo mínimo y
@@ -656,6 +661,7 @@ function Shell() {
         <Navigation
           sheet={sheet}
           onOpenSheet={openSheet}
+          hidden={roomOpen}
           currentView={view}
           setCurrentView={(next) => {
             if (next === 'feed') setHomeTab('videos');

@@ -45,7 +45,7 @@ const SHEET_TABS = [
 // el resto vive dentro del perfil, que es como lo hace TikTok. La lupa y la
 // campana de la barra superior se han ido: ya estaban aquí como "Explorar" y
 // "Avisos", y dos copias del mismo acceso solo hacían dudar de cuál tocar.
-export default function Navigation({ currentView, setCurrentView, sheet, onOpenSheet }) {
+export default function Navigation({ currentView, setCurrentView, sheet, onOpenSheet, hidden = false }) {
   const { user } = useAuth();
   const { subscribe } = useSocket();
   const [unread, setUnread] = useState(0);
@@ -139,7 +139,11 @@ export default function Navigation({ currentView, setCurrentView, sheet, onOpenS
   );
 
   return (
-    <nav className="tabbar" aria-label="Navegación principal">
+    <nav
+      className={`tabbar${hidden ? ' tabbar--hidden' : ''}`}
+      aria-label="Navegación principal"
+      aria-hidden={hidden || undefined}
+    >
       <div className="tabbar-row">
         {tabs.map((tab) => (
           <button

@@ -1143,6 +1143,17 @@ Por eso la estrategia es tapar con la marca propia, no borrar.
   `.tabbar-label`, actualiza `--tabbar-h` o el último reel se cortará por abajo.
 - El feed es la única vista sin `padding` ni `max-width` (clase `app-feed`): el
   reel ocupa toda la pantalla y la barra flota encima.
+- La barra se **pliega en las salas**. Al entrar en cualquier pantalla que no
+  sea el panel principal (`isRoomView` en `lib/rooms.js`), `.tabbar` recibe
+  `.tabbar--hidden`: baja fuera de la pantalla en 0,26 s, deja de recibir toques
+  y se oculta también para el teclado (`visibility: hidden` retrasada lo justo
+  para que la transición se vea). La flecha de regreso de la sala la vuelve a
+  subir. Mientras está plegada, `.app-room` devuelve su hueco al contenido (deja
+  18 px + área segura), así que la sala gana altura en vez de quedar tapada. Los
+  feeds (Inicio y Facetak) no se pliegan: son la misma superficie que el panel
+  principal y, sin barra, no habría forma de salir de ellos. Si añades una vista
+  nueva, clasifícala en `lib/rooms.js` y comprueba que tiene su flecha de
+  regreso: `test/rooms.test.js` cubre la lista.
 - Las pantallas que cuelgan del perfil (Ajustes, Monedero, Verificación, Salud)
   reciben `onBack` y pintan su cabecera con `.screen-head`. Respeta ese patrón:
   sin botón de volver, el usuario queda atrapado (no hay historial de router).
