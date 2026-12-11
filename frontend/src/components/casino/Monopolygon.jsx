@@ -9,6 +9,8 @@ import {
 } from '../../lib/casino/monopoly';
 import { formatCoins } from '../../lib/pokerUi';
 import { IconBuilding, IconCoin, IconDice } from '../icons';
+import { ParchisPawn } from './figures';
+import { useHop } from './useHop';
 
 // Monopolygon: un tablero de 16 casillas contra un bot. Las fichas son de
 // mentira (no se toca el monedero TTC); lo que se aprende es a comprar renta.
@@ -17,6 +19,34 @@ export default function Monopolygon() {
 
   const tile = game.pendingBuy === null ? null : MONOPOLY_BOARD[game.pendingBuy];
   const dice = game.lastRoll;
+  const { rootRef, hopFromTo, clear, forPiece } = useHop();
+
+  function roll() {
+    const next = rollAndAdvance(game);
+    // Al pasar por la salida la ficha vuelve al principio: animar ese salto se
+    // vería como si retrocediera por todo el tablero, así que se coloca sin
+    // movimiento.
+    if (next.you.pos > game.you.pos) hopFromTo('you', game.you.pos, next.you.pos);
+    if (next.bot.pos > game.bot.pos) hopFromTo('bot', game.bot.pos, next.bot.pos);
+    setGame(next);
+  }
+
+  function token(id, title, cell) {
+    const hop = forPiece(id, cell);
+    return (
+      <span
+        key={hop ? `salto-${hop.n}` : id}
+        className={`mono-token ${id}${hop ? ' fig-hop' : ''}`}
+        style={hop ? { '--hop-x': `${hop.dx}px`, '--hop-y': `${hop.dy}px` } : undefined}
+        onAnimationEnd={() => hop && clear(id)}
+        title={title}
+      >
+        <span className="fig-3d fig-3d--small">
+          <ParchisPawn team={id === 'you' ? 'you' : 'rival'} index={id === 'you' ? 0 : 1} />
+        </span>
+      </span>
+    );
+  }
 
   return (
     <section className="ct-game" aria-label="Monopolygon">
@@ -35,7 +65,7 @@ export default function Monopolygon() {
           <button
             type="button"
             className="ct-btn primary"
-            onClick={() => setGame((prev) => rollAndAdvance(prev))}
+            onClick={roll}
             disabled={game.pendingBuy !== null || Boolean(game.winner)}
           >
             <IconDice size={18} />
@@ -60,43 +90,7 @@ export default function Monopolygon() {
         )}
       </div>
 
-      <div className="mono-board">
-        {MONOPOLY_BOARD.map((item) => {
-          const owner = game.owner[item.id];
-          const hereYou = game.you.pos === item.id;
-          const hereBot = game.bot.pos === item.id;
-          return (
-            <div
-              key={item.id}
-              className={[
-                'mono-tile',
-                `kind-${item.kind}`,
-                owner ? `owned-${owner}` : '',
-                game.pendingBuy === item.id ? 'pending' : '',
-              ].filter(Boolean).join(' ')}
-            >
-              <span className="mono-tile-name">{item.name}</span>
-              {item.kind === 'district' ? (
-                <span className="mono-tile-price">
-                  {item.price} · renta {item.rent}
-                </span>
-              ) : (
-                <span className="mono-tile-price mono-tile-special">
-                  {item.kind === 'bonus' ? 'Cobra 150' : item.kind === 'tax' ? 'Paga 120' : 'Casilla'}
-                </span>
-              )}
-              <span className="mono-tile-owner">
-                {owner === 'you' ? 'Tuya' : owner === 'bot' ? 'Bot Tak' : ''}
-              </span>
-              <span className="mono-tokens">
-                {hereYou && <span className="mono-token you" title="Tu ficha" />}
-                {hereBot && <span className="mono-token bot" title="Ficha del bot" />}
-              </span>
-            </div>
-          );
-        })}
-      </div>
-
+      {/* La pantalla de la partida va arriba; el tablero, debajo. */}
       <div className="ct-panel">
         <div className="ct-panel-info">
           <span className="ct-label">Casilla actual</span>
@@ -125,6 +119,44 @@ export default function Monopolygon() {
         ) : (
           <span className="ct-hint">Tira los dados para mover tu ficha.</span>
         )}
+      </div>
+
+      <div className="mono-board" ref={rootRef}>
+        {MONOPOLY_BOARD.map((item) => {
+          const owner = game.owner[item.id];
+          const hereYou = game.you.pos === item.id;
+          const hereBot = game.bot.pos === item.id;
+          return (
+            <div
+              key={item.id}
+              data-cell={item.id}
+              className={[
+                'mono-tile',
+                `kind-${item.kind}`,
+                owner ? `owned-${owner}` : '',
+                game.pendingBuy === item.id ? 'pending' : '',
+              ].filter(Boolean).join(' ')}
+            >
+              <span className="mono-tile-name">{item.name}</span>
+              {item.kind === 'district' ? (
+                <span className="mono-tile-price">
+                  {item.price} · renta {item.rent}
+                </span>
+              ) : (
+                <span className="mono-tile-price mono-tile-special">
+                  {item.kind === 'bonus' ? 'Cobra 150' : item.kind === 'tax' ? 'Paga 120' : 'Casilla'}
+                </span>
+              )}
+              <span className="mono-tile-owner">
+                {owner === 'you' ? 'Tuya' : owner === 'bot' ? 'Bot Tak' : ''}
+              </span>
+              <span className="mono-tokens">
+                {hereYou && token('you', 'Tu ficha', item.id)}
+                {hereBot && token('bot', 'Ficha del bot', item.id)}
+              </span>
+            </div>
+          );
+        })}
       </div>
 
       {game.winner && (

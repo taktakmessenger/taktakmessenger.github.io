@@ -88,7 +88,7 @@ export function createDominoGame(mode = 'clasico', rng = Math.random) {
     pool: deck.slice(config.handSize * 2),
     chain: [],
     winner: null,
-    log: [`Mesa ${config.label}: tu mano está abajo. Empieza tú.`],
+    log: [`Mesa ${config.label}: tu mano está arriba. Empieza tú.`],
   };
 }
 

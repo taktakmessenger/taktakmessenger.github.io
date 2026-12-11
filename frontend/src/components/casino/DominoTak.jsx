@@ -92,16 +92,7 @@ export default function DominoTak() {
         </span>
       </div>
 
-      <div className="domino-chain" aria-label="Fichas jugadas">
-        {game.chain.length === 0 ? (
-          <span className="ct-hint">La mesa está vacía: empieza tú.</span>
-        ) : (
-          game.chain.map((tile, index) => (
-            <DominoTile key={`${tile.a}-${tile.b}-${index}`} tile={tile} className="on-table" disabled />
-          ))
-        )}
-      </div>
-
+      {/* Tu mano va arriba; la mesa, debajo. */}
       <div className="ct-panel column">
         <div className="ct-panel-row">
           <span className="ct-label">Tu mano (toca una ficha para jugarla)</span>
@@ -133,6 +124,16 @@ export default function DominoTak() {
             })
           )}
         </div>
+      </div>
+
+      <div className="domino-chain" aria-label="Fichas jugadas">
+        {game.chain.length === 0 ? (
+          <span className="ct-hint">La mesa está vacía: empieza tú.</span>
+        ) : (
+          game.chain.map((tile, index) => (
+            <DominoTile key={`${tile.a}-${tile.b}-${index}`} tile={tile} className="on-table" disabled />
+          ))
+        )}
       </div>
 
       {game.winner && (

@@ -8,7 +8,7 @@ import PokerTakLogo from '../PokerTakLogo';
 import { IconBuilding, IconChess, IconChips, IconDomino } from '../icons';
 import CasinoTakLogo from './CasinoTakLogo';
 import AjedrezTak from './AjedrezTak';
-import CasinoMedia from './CasinoMedia';
+import CasinoMedia, { CasinoChat, CasinoScreens } from './CasinoMedia';
 import DominoTak from './DominoTak';
 import Monopolygon from './Monopolygon';
 import ParchisTak from './ParchisTak';
@@ -38,6 +38,10 @@ function GameIcon({ id, size = 18 }) {
 export default function CasinoTak({ onBack }) {
   const { user } = useAuth();
   const [game, setGame] = useState('pokertak');
+  // Los tableros se pueden mirar en perspectiva o planos. En el móvil la
+  // perspectiva da volumen; en pantallas pequeñas o con prisa, plana se toca
+  // mejor.
+  const [flat, setFlat] = useState(false);
   const [coins, setCoins] = useState(null);
   const [spinning, setSpinning] = useState(false);
   const { bursts, fire } = useFireworks();
@@ -67,8 +71,12 @@ export default function CasinoTak({ onBack }) {
     return () => { alive = false; };
   }, [user]);
 
+  // POKERTAK es la mesa principal y va aparte: su vestíbulo ya trae su propia
+  // disposición, así que ni la tira de pantallas ni la vista 3D se le aplican.
+  const boardGame = game !== 'pokertak';
+
   return (
-    <div className="casino">
+    <div className={`casino${flat ? ' casino--flat' : ''}`}>
       <header className="casino-head">
         <div className="casino-brand">
           <button type="button" className="casino-back" onClick={onBack} aria-label="Volver">
@@ -88,12 +96,25 @@ export default function CasinoTak({ onBack }) {
           </div>
         </div>
 
-        {user && (
-          <span className="casino-balance" title="Tus monedas TTC">
-            <IconChips size={15} />
-            {coins === null ? '—' : `${formatCoins(coins)} TTC`}
-          </span>
-        )}
+        <div className="casino-head-actions">
+          {boardGame && (
+            <button
+              type="button"
+              className={`casino-3d${flat ? '' : ' on'}`}
+              onClick={() => setFlat((prev) => !prev)}
+              aria-pressed={!flat}
+              title="Cambiar entre tablero en perspectiva y plano"
+            >
+              {flat ? 'Vista 2D' : 'Vista 3D'}
+            </button>
+          )}
+          {user && (
+            <span className="casino-balance" title="Tus monedas TTC">
+              <IconChips size={15} />
+              {coins === null ? '—' : `${formatCoins(coins)} TTC`}
+            </span>
+          )}
+        </div>
       </header>
 
       <nav className="casino-tabs" role="tablist" aria-label="Juegos de Casinotak">
@@ -116,7 +137,9 @@ export default function CasinoTak({ onBack }) {
         ))}
       </nav>
 
-      <div className="casino-body">
+      <div className={`casino-body${boardGame ? ' casino-body--boards' : ''}`}>
+        {/* Las pantallas de la mesa van arriba; el tablero, debajo. */}
+        {boardGame && <CasinoScreens />}
         <main
           className="casino-main"
           id="casino-panel"
@@ -129,7 +152,7 @@ export default function CasinoTak({ onBack }) {
           {game === 'ajedreztak' && <AjedrezTak />}
           {game === 'dominotak' && <DominoTak />}
         </main>
-        <CasinoMedia allowCamera={game !== 'pokertak'} />
+        {boardGame ? <CasinoChat /> : <CasinoMedia allowCamera={false} />}
       </div>
 
       <Fireworks bursts={bursts} />

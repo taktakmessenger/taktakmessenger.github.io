@@ -2325,8 +2325,31 @@ cuatro juegos de tablero: Monopolygon, ParchisTak, AjedrezTak y Dominó Tak.
 - **Nada de Tailwind ni Material Symbols.** La CSP de la app no carga el CDN de
   Tailwind ni `script-src-attr` permite `onclick=`; los iconos salen de
   `components/icons.jsx` (`IconChips`, `IconDice`, `IconChess`, `IconDomino`,
-  `IconBuilding`). Los glifos de las piezas de ajedrez son texto, no iconos de
-  interfaz.
+  `IconBuilding`). Las maquetas de Stitch usan las dos cosas: sirven de
+  referencia de diseño, no se copian al código.
+- **Las piezas son figuras, no glifos.** `components/casino/figures.jsx` dibuja
+  en SVG el ajedrez (`ChessFigure`: el Ejército patriota en azul y oro contra el
+  Imperio español en rojo y plata, cada tipo con su silueta) y el parchís
+  (`ParchisPawn`: granjeros con sombrero de paja, peto del color de su ficha y
+  una herramienta en la mano). Se dibujan con `viewBox` y se escalan con el
+  contenedor: no hay imágenes ni fuentes de símbolos, y a 40 px lo que se lee es
+  el contraste, no el detalle. Son personajes de época y de granja, no el
+  parecido de personas reales.
+- **Movimiento 3D con CSS, no con WebGL.** `.fig-3d` pone la perspectiva y
+  `.fig-svg` inclina la figura; `useHop` (`components/casino/useHop.js`) mide
+  los rectángulos de las casillas (`data-cell`) y deja en `--hop-x/--hop-y` el
+  salto, que `.fig-hop` anima. Al comer, la pieza que gana se sacude con
+  `.fig-clash`. Si añades un tablero nuevo, marca sus casillas con `data-cell` y
+  usa el hook: nada de calcular distancias con el ancho del tablero.
+- **Pantallas arriba, tablero debajo.** En los cuatro juegos de mesa la tira de
+  cámaras (`CasinoScreens`) va encima del tablero y el chat al final
+  (`CasinoChat`), para que la mesa se mire primero y el tablero después. En
+  POKERTAK no se aplica: conserva su barra lateral (`CasinoMedia`). La cámara
+  vive en un hook (`useCasinoMedia`) para que las dos disposiciones compartan
+  lógica y solo haya un `getUserMedia` a la vez.
+- **Vista 3D / 2D.** El botón `casino-3d` de la cabecera pone `.casino--flat`,
+  que apaga la perspectiva y los saltos sin tocar el juego. No lo escondas en
+  POKERTAK: ahí no tiene sentido y por eso solo se pinta en los tableros.
 - **Un color de marca, dos tonos.** Los tableros usan violeta (`--primary`) en
   superficies y turquesa (`--turquoise`) en lo que hay que leer de un vistazo
   (precios, turnos, extremos). El rojo queda para `--danger`.

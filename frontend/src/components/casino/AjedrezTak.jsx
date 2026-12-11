@@ -7,15 +7,23 @@ import {
   movePiece,
 } from '../../lib/casino/chess';
 import { IconChess } from '../icons';
-
-// Glifos de ajedrez: son texto, no emoji de interfaz, y cada navegador dibuja la
-// misma forma con su fuente de símbolos.
-const GLYPHS = {
-  w: { k: '♔', q: '♕', r: '♖', b: '♗', n: '♘', p: '♙' },
-  b: { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' },
-};
+import { ARMIES, ChessFigure } from './figures';
+import { useHop } from './useHop';
 
 const FILES = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
+
+// El tablero se cuenta como una guerra: el Ejército patriota (azul y oro) contra
+// el Imperio español (rojo y plata). Cada pieza tiene nombre de la época para
+// que el jaque mate se lea como una batalla y no como un símbolo.
+const SIDE = { w: 'Patriotas', b: 'Realistas' };
+const ROL = {
+  k: 'el general',
+  q: 'la Libertadora',
+  r: 'el fuerte',
+  b: 'el oficial',
+  n: 'el jinete',
+  p: 'el soldado',
+};
 
 function squareName(index) {
   const row = Math.floor(index / 8);
@@ -23,20 +31,23 @@ function squareName(index) {
 }
 
 function statusText(status, turn) {
-  const who = turn === 'w' ? 'Blancas' : 'Negras';
-  if (status === 'checkmate') return `Jaque mate: ganan las ${turn === 'w' ? 'negras' : 'blancas'}`;
+  if (status === 'checkmate') return `Jaque mate: ganan los ${SIDE[turn === 'w' ? 'b' : 'w'].toLowerCase()}`;
   if (status === 'stalemate') return 'Ahogado: tablas';
-  if (status === 'check') return `Jaque a las ${who.toLowerCase()}`;
-  return `Turno: ${who}`;
+  if (status === 'check') return `Jaque a los ${SIDE[turn].toLowerCase()}`;
+  return `Turno: ${SIDE[turn]}`;
 }
 
 // AjedrezTak: dos jugadores en el mismo móvil, por turnos. Se elige la pieza y
-// después la casilla; los puntos marcan los movimientos legales.
+// después la casilla; los puntos marcan los movimientos legales. Las piezas son
+// figuras de la época y saltan de casilla en casilla.
 export default function AjedrezTak() {
   const [board, setBoard] = useState(initialBoard);
   const [turn, setTurn] = useState('w');
   const [selected, setSelected] = useState(null);
-  const [log, setLog] = useState(['Empiezan las blancas.']);
+  const [log, setLog] = useState(['Empiezan los patriotas.']);
+  // Cuando una pieza se come a otra, la que gana se sacude: el soldado pelea.
+  const [clash, setClash] = useState(null);
+  const { rootRef, hopFromTo, clear, forPiece } = useHop();
 
   const status = gameStatus(board, turn);
   const moves = selected === null ? [] : legalMoves(board, selected);
@@ -47,9 +58,11 @@ export default function AjedrezTak() {
       const piece = board[selected];
       const victim = board[index];
       const next = movePiece(board, selected, index);
-      const text = `${piece.color === 'w' ? 'Blancas' : 'Negras'}: ${PIECE_NAMES[piece.type]} `
+      const text = `${SIDE[piece.color]}: ${PIECE_NAMES[piece.type]} `
         + `${squareName(selected)} → ${squareName(index)}`
-        + (victim ? ` (come ${PIECE_NAMES[victim.type]})` : '');
+        + (victim ? ` (cae ${ROL[victim.type]})` : '');
+      hopFromTo('piece', selected, index);
+      if (victim) setClash({ index, n: Date.now() });
       setBoard(next);
       setSelected(null);
       setTurn(turn === 'w' ? 'b' : 'w');
@@ -67,7 +80,8 @@ export default function AjedrezTak() {
     setBoard(initialBoard());
     setTurn('w');
     setSelected(null);
-    setLog(['Empiezan las blancas.']);
+    setLog(['Empiezan los patriotas.']);
+    setClash(null);
   }
 
   return (
@@ -76,7 +90,8 @@ export default function AjedrezTak() {
         <div>
           <h2 className="ct-title">AjedrezTak</h2>
           <p className="ct-sub">
-            Toca una pieza y después la casilla destino. Los puntos son los movimientos legales.
+            {ARMIES.w.label} (azul) contra el {ARMIES.b.label.toLowerCase()} (rojo).
+            Toca una pieza y después la casilla destino.
           </p>
         </div>
         <div className="ct-actions">
@@ -90,18 +105,28 @@ export default function AjedrezTak() {
         </div>
       </header>
 
+      {/* La pantalla de la partida va arriba; el tablero, debajo. */}
+      <ul className="ct-log" aria-label="Jugadas">
+        {log.slice(-3).map((line, i) => (
+          <li key={`${i}-${line}`}>{line}</li>
+        ))}
+      </ul>
+
       <div className="chess-wrap">
-        <div className="chess-board" role="group" aria-label="Tablero de ajedrez">
+        <div className="chess-board" role="group" aria-label="Tablero de ajedrez" ref={rootRef}>
           {board.map((piece, index) => {
             const row = Math.floor(index / 8);
             const col = index % 8;
             const light = (row + col) % 2 === 0;
             const isMove = moves.includes(index);
+            const hop = forPiece('piece', index);
+            const fight = clash && clash.index === index ? clash : null;
             return (
               <button
                 key={index}
                 type="button"
-                aria-label={`${squareName(index)}${piece ? `, ${PIECE_NAMES[piece.type]} ${piece.color === 'w' ? 'blanca' : 'negra'}` : ''}`}
+                data-cell={index}
+                aria-label={`${squareName(index)}${piece ? `, ${ROL[piece.type]} de los ${SIDE[piece.color].toLowerCase()}` : ''}`}
                 className={[
                   'chess-cell',
                   light ? 'light' : 'dark',
@@ -111,7 +136,19 @@ export default function AjedrezTak() {
                 onClick={() => onSquare(index)}
               >
                 {piece && (
-                  <span className={`chess-piece ${piece.color}`}>{GLYPHS[piece.color][piece.type]}</span>
+                  <span
+                    key={hop ? `hop-${hop.n}` : 'quieta'}
+                    className={`chess-piece ${piece.color}${hop ? ' fig-hop' : ''}`}
+                    style={hop ? { '--hop-x': `${hop.dx}px`, '--hop-y': `${hop.dy}px` } : undefined}
+                    onAnimationEnd={() => hop && clear('piece')}
+                  >
+                    <span
+                      className={`fig-3d${fight ? ' fig-clash' : ''}`}
+                      onAnimationEnd={() => fight && setClash(null)}
+                    >
+                      <ChessFigure kind={piece.type} side={piece.color} />
+                    </span>
+                  </span>
                 )}
                 {isMove && !piece && <span className="chess-dot" aria-hidden="true" />}
               </button>
@@ -122,16 +159,10 @@ export default function AjedrezTak() {
 
       {(status === 'checkmate' || status === 'stalemate') && (
         <div className="ct-result" role="status">
-          {status === 'checkmate' ? 'Jaque mate. La partida ha terminado.' : 'Rey ahogado: tablas.'}
+          {status === 'checkmate' ? 'Jaque mate. La batalla ha terminado.' : 'Rey ahogado: tablas.'}
           <button type="button" className="ct-btn ghost" onClick={reset}>Nueva partida</button>
         </div>
       )}
-
-      <ul className="ct-log" aria-label="Jugadas">
-        {log.slice(-5).map((line, i) => (
-          <li key={`${i}-${line}`}>{line}</li>
-        ))}
-      </ul>
     </section>
   );
 }

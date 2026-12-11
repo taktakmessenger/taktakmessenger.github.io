@@ -12,8 +12,11 @@ const CHAT_ROOM = 'casino-tak';
 // el equipo. El chat sí es compartido: usa el canal de comentarios de la sala,
 // el mismo que el directo, así que los mensajes llegan a todos los que estén en
 // Casinotak.
-export default function CasinoMedia({ allowCamera = true }) {
-  const { user } = useAuth();
+//
+// La lógica vive en un hook porque la sala la usa en dos sitios: en la barra
+// lateral de POKERTAK y como tira de pantallas encima de los tableros. Nunca
+// están montadas las dos a la vez, así que solo hay un `getUserMedia` vivo.
+function useCasinoMedia({ allowCamera = true } = {}) {
   const [stream, setStream] = useState(null);
   const [error, setError] = useState('');
   const [muted, setMuted] = useState(false);
@@ -109,64 +112,124 @@ export default function CasinoMedia({ allowCamera = true }) {
     setMuted(false);
   }, [allowCamera]);
 
+  return { stream, muted, level, error, videoRef, start, stop, toggleMute };
+}
+
+function MediaHead({ media }) {
+  return (
+    <div className="casino-aside-head">
+      <h2 className="ct-title">Cámaras y voz</h2>
+      <span className={`ct-badge${media.stream ? ' live' : ''}`}>
+        <IconMic size={14} muted={media.muted || !media.stream} />
+        {media.stream ? (media.muted ? 'Mic silenciado' : 'Mic activo') : 'Mic apagado'}
+      </span>
+    </div>
+  );
+}
+
+function CamGrid({ media }) {
+  return (
+    <div className="cam-grid">
+      <div className={`cam-tile${media.stream ? ' on' : ''}`}>
+        <video
+          ref={media.videoRef}
+          className={media.stream ? 'cam-video' : 'cam-video hidden'}
+          autoPlay
+          muted
+          playsInline
+        />
+        {!media.stream && (
+          <span className="cam-empty">
+            <IconCamera off size={22} />
+            Tu cámara
+          </span>
+        )}
+      </div>
+      {[1, 2, 3].map((n) => (
+        <div key={n} className="cam-tile empty">
+          <span className="cam-empty">
+            <IconCamera off size={20} />
+            Asiento libre
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function CamControls({ media }) {
+  return (
+    <>
+      <div className="cam-controls">
+        <button
+          type="button"
+          className={`ct-btn${media.stream ? ' ghost' : ' primary'}`}
+          onClick={media.stream ? media.stop : media.start}
+        >
+          <IconCamera off={!media.stream} size={18} />
+          {media.stream ? 'Apagar cámara y mic' : 'Activar cámara y mic'}
+        </button>
+        {media.stream && (
+          <button
+            type="button"
+            className="ct-btn ghost"
+            onClick={media.toggleMute}
+            aria-pressed={media.muted}
+          >
+            <IconMic muted={media.muted} size={18} />
+            {media.muted ? 'Activar mic' : 'Silenciar'}
+          </button>
+        )}
+      </div>
+
+      {media.stream && (
+        <div className="mic-meter" aria-hidden="true">
+          <span style={{ width: `${Math.min(100, Math.round(media.level * 140))}%` }} />
+        </div>
+      )}
+
+      {media.error && <p className="ct-error" role="alert">{media.error}</p>}
+    </>
+  );
+}
+
+export function CasinoChat() {
+  const { user } = useAuth();
+  return (
+    <div className="casino-chat">
+      <h3 className="ct-label">Chat de la mesa</h3>
+      {user ? (
+        <LiveChat room={CHAT_ROOM} />
+      ) : (
+        <p className="ct-hint">Inicia sesión para escribir en el chat de Casinotak.</p>
+      )}
+    </div>
+  );
+}
+
+// Las pantallas van arriba, encima del tablero: en una mesa de juegos se mira
+// primero a la gente y después al tablero.
+export function CasinoScreens() {
+  const media = useCasinoMedia();
+  return (
+    <section className="casino-screens" aria-label="Cámaras y voz de la mesa">
+      <MediaHead media={media} />
+      <CamGrid media={media} />
+      <CamControls media={media} />
+    </section>
+  );
+}
+
+export default function CasinoMedia({ allowCamera = true }) {
+  const media = useCasinoMedia({ allowCamera });
   return (
     <aside className="casino-aside" aria-label="Cámaras, voz y chat de la mesa">
-      <div className="casino-aside-head">
-        <h2 className="ct-title">Cámaras y voz</h2>
-        <span className={`ct-badge${stream ? ' live' : ''}`}>
-          <IconMic size={14} muted={muted || !stream} />
-          {stream ? (muted ? 'Mic silenciado' : 'Mic activo') : 'Mic apagado'}
-        </span>
-      </div>
+      <MediaHead media={media} />
 
       {allowCamera ? (
         <>
-          <div className="cam-grid">
-            <div className={`cam-tile${stream ? ' on' : ''}`}>
-              <video
-                ref={videoRef}
-                className={stream ? 'cam-video' : 'cam-video hidden'}
-                autoPlay
-                muted
-                playsInline
-              />
-              {!stream && (
-                <span className="cam-empty">
-                  <IconCamera off size={22} />
-                  Tu cámara
-                </span>
-              )}
-            </div>
-            {[1, 2, 3].map((n) => (
-              <div key={n} className="cam-tile empty">
-                <span className="cam-empty">
-                  <IconCamera off size={20} />
-                  Asiento libre
-                </span>
-              </div>
-            ))}
-          </div>
-
-          <div className="cam-controls">
-            <button type="button" className={`ct-btn${stream ? ' ghost' : ' primary'}`} onClick={stream ? stop : start}>
-              <IconCamera off={!stream} size={18} />
-              {stream ? 'Apagar cámara y mic' : 'Activar cámara y mic'}
-            </button>
-            {stream && (
-              <button type="button" className="ct-btn ghost" onClick={toggleMute} aria-pressed={muted}>
-                <IconMic muted={muted} size={18} />
-                {muted ? 'Activar mic' : 'Silenciar'}
-              </button>
-            )}
-          </div>
-
-          {stream && (
-            <div className="mic-meter" aria-hidden="true">
-              <span style={{ width: `${Math.min(100, Math.round(level * 140))}%` }} />
-            </div>
-          )}
-
-          {error && <p className="ct-error" role="alert">{error}</p>}
+          <CamGrid media={media} />
+          <CamControls media={media} />
         </>
       ) : (
         <p className="ct-hint">
@@ -175,14 +238,7 @@ export default function CasinoMedia({ allowCamera = true }) {
         </p>
       )}
 
-      <div className="casino-chat">
-        <h3 className="ct-label">Chat de la mesa</h3>
-        {user ? (
-          <LiveChat room={CHAT_ROOM} />
-        ) : (
-          <p className="ct-hint">Inicia sesión para escribir en el chat de Casinotak.</p>
-        )}
-      </div>
+      <CasinoChat />
     </aside>
   );
 }
