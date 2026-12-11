@@ -12,7 +12,7 @@ import { IconCoin, IconPlay, IconGrid, IconUsers } from './icons';
 // vestíbulo enseña las salas públicas abiertas y, al elegir una, se entra a su
 // mesa. Arriba van los torneos programados que el administrador haya creado: al
 // abrir un torneo se entra a la mesa de su sala, que es donde se juega.
-export default function PokerLobby({ onBack }) {
+export default function PokerLobby({ onBack, embedded = false }) {
   const [tables, setTables] = useState([]);
   const [events, setEvents] = useState([]);
   const [practice, setPractice] = useState(null);
@@ -55,19 +55,21 @@ export default function PokerLobby({ onBack }) {
   const openEvents = events.filter((e) => e.status === 'scheduled');
 
   return (
-    <div className="ptak-lobby">
-      <header className="ptak-lobby-head">
-        {onBack && (
-          <button type="button" className="ptak-btn ghost" onClick={onBack} aria-label="Volver">
-            ←
-          </button>
-        )}
-        <PokerTakLogo size={44} />
-        <div className="ptak-lobby-title">
-          <strong className="ptak-name">POKERTAK</strong>
-          <span className="ptak-tagline">Somos la PEPA DEL QUIERO</span>
-        </div>
-      </header>
+    <div className={`ptak-lobby${embedded ? ' ptak-lobby-embedded' : ''}`}>
+      {!embedded && (
+        <header className="ptak-lobby-head">
+          {onBack && (
+            <button type="button" className="ptak-btn ghost" onClick={onBack} aria-label="Volver">
+              ←
+            </button>
+          )}
+          <PokerTakLogo size={44} />
+          <div className="ptak-lobby-title">
+            <strong className="ptak-name">POKERTAK</strong>
+            <span className="ptak-tagline">Somos la PEPA DEL QUIERO</span>
+          </div>
+        </header>
+      )}
 
       {error && <p className="ptak-error" role="alert">{error}</p>}
 

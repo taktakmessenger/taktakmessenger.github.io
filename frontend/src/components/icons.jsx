@@ -356,3 +356,66 @@ export function IconGlobe(props) {
     </Svg>
   );
 }
+
+export function IconChips(props) {
+  return (
+    <Svg {...props}>
+      <circle cx="12" cy="12" r="8.4" />
+      <circle cx="12" cy="12" r="3.4" />
+      <path d="M12 3.6v4.6" />
+      <path d="M12 15.8v4.6" />
+      <path d="M3.6 12h4.6" />
+      <path d="M15.8 12h4.6" />
+    </Svg>
+  );
+}
+
+export function IconDice(props) {
+  return (
+    <Svg {...props}>
+      <rect x="3.6" y="3.6" width="16.8" height="16.8" rx="3.4" />
+      <circle cx="8.6" cy="8.6" r="1.2" fill="currentColor" stroke="none" />
+      <circle cx="15.4" cy="8.6" r="1.2" fill="currentColor" stroke="none" />
+      <circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none" />
+      <circle cx="8.6" cy="15.4" r="1.2" fill="currentColor" stroke="none" />
+      <circle cx="15.4" cy="15.4" r="1.2" fill="currentColor" stroke="none" />
+    </Svg>
+  );
+}
+
+export function IconChess(props) {
+  return (
+    <Svg {...props}>
+      <path d="M9.2 20.6h5.6" />
+      <path d="M8.4 17.8h7.2" />
+      <path d="M9.4 17.8c0-2.4 1.2-3.4 1.2-5.2 0-1.4-.8-2-1.6-3.2-.6-.9 0-2.2 1.1-2.2h3.8c1.1 0 1.7 1.3 1.1 2.2-.8 1.2-1.6 1.8-1.6 3.2 0 1.8 1.2 2.8 1.2 5.2" />
+      <circle cx="12" cy="4.6" r="1.4" />
+    </Svg>
+  );
+}
+
+export function IconDomino(props) {
+  return (
+    <Svg {...props}>
+      <rect x="3.4" y="2.8" width="7.2" height="18.4" rx="2.2" />
+      <rect x="13.4" y="2.8" width="7.2" height="18.4" rx="2.2" />
+      <circle cx="7" cy="7" r="1.1" fill="currentColor" stroke="none" />
+      <circle cx="7" cy="12" r="1.1" fill="currentColor" stroke="none" />
+      <circle cx="7" cy="17" r="1.1" fill="currentColor" stroke="none" />
+      <circle cx="17" cy="7" r="1.1" fill="currentColor" stroke="none" />
+      <circle cx="17" cy="17" r="1.1" fill="currentColor" stroke="none" />
+    </Svg>
+  );
+}
+
+export function IconBuilding(props) {
+  return (
+    <Svg {...props}>
+      <path d="M4 20.4V7.2l7-3.6v16.8" />
+      <path d="M11 10.4l9 3.4v6.6" />
+      <path d="M2.6 20.4h18.8" />
+      <path d="M7.2 9.2v.1M7.2 12.4v.1M7.2 15.6v.1" />
+      <path d="M14.6 14.6v.1M17.4 15.6v.1" />
+    </Svg>
+  );
+}

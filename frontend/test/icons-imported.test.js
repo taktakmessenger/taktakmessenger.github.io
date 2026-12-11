@@ -11,10 +11,16 @@ import path from 'node:path';
 const COMPONENTS = path.join(import.meta.dirname, '..', 'src', 'components');
 
 function componentFiles() {
-  return fs
-    .readdirSync(COMPONENTS)
-    .filter((name) => name.endsWith('.jsx') && name !== 'icons.jsx')
-    .map((name) => path.join(COMPONENTS, name));
+  const out = [];
+  const walk = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (entry.name.endsWith('.jsx') && entry.name !== 'icons.jsx') out.push(full);
+    }
+  };
+  walk(COMPONENTS);
+  return out;
 }
 
 function usedIcons(source) {

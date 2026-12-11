@@ -1,0 +1,886 @@
+/* Casino Tak: la sala de juegos.
+   La identidad es la de siempre —violeta en superficies y cabeceras, turquesa
+   en lo que hay que leer de un vistazo (precios, turnos, extremos de la mesa)—.
+   Nada de un tercer color de marca: los tableros usan las mismas fichas. */
+
+.casino {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding-top: 0.25rem;
+}
+
+.casino-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.casino-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.casino-back {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 18px;
+  line-height: 1;
+}
+
+.casino-back:active {
+  transform: translateY(1px);
+}
+
+.casino-mark {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  color: var(--on-primary);
+  background: linear-gradient(135deg, var(--primary), var(--violet));
+  box-shadow: 0 10px 24px -12px var(--glow-purple);
+}
+
+.casino-brand-text {
+  min-width: 0;
+}
+
+.casino-name {
+  display: block;
+  font-size: 20px;
+  letter-spacing: 0.01em;
+}
+
+.casino-sub {
+  display: block;
+  font-size: 12px;
+  color: var(--turquoise);
+}
+
+.casino-balance {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 36px;
+  padding: 0 0.75rem;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--turquoise);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Pestañas de juego: se desplazan en horizontal en el móvil en vez de partirse
+   en tres filas, que empujaban el tablero fuera de la pantalla. */
+.casino-tabs {
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+  padding-bottom: 0.15rem;
+  scrollbar-width: none;
+}
+
+.casino-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.casino-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 13px;
+  white-space: nowrap;
+  transition: transform 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+
+.casino-tab:active {
+  transform: scale(0.97);
+}
+
+.casino-tab.on {
+  color: var(--on-primary);
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--primary), var(--violet));
+  box-shadow: 0 10px 24px -14px var(--glow-purple);
+}
+
+.casino-tab-tag {
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.1rem 0.35rem;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.28);
+}
+
+.casino-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 0.9rem;
+  align-items: start;
+}
+
+.casino-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.casino-aside {
+  position: sticky;
+  top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 0.85rem;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.casino-aside-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 900px) {
+  .casino-body {
+    grid-template-columns: 1fr;
+  }
+
+  .casino-aside {
+    position: static;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Piezas comunes de los cuatro tableros                              */
+/* ------------------------------------------------------------------ */
+.ct-game {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.ct-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.ct-title {
+  margin: 0;
+  font-size: 18px;
+}
+
+.ct-sub {
+  margin: 0.15rem 0 0;
+  max-width: 46ch;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.ct-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.ct-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 34px;
+  padding: 0 0.7rem;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--turquoise);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.ct-badge.alert {
+  color: var(--warning);
+  border-color: rgba(245, 158, 11, 0.55);
+}
+
+.ct-badge.live {
+  border-color: rgba(0, 245, 212, 0.5);
+}
+
+.ct-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 700;
+  font-size: 13.5px;
+  transition: transform 0.1s ease, opacity 0.15s ease;
+}
+
+.ct-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.ct-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ct-btn.primary {
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--primary), var(--violet));
+  color: var(--on-primary);
+  box-shadow: 0 10px 24px -14px var(--glow-purple);
+}
+
+.ct-btn.ghost {
+  background: transparent;
+}
+
+.ct-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.8rem;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.ct-panel.column {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.ct-panel-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.ct-panel-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.ct-panel-buttons {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.ct-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.ct-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 15px;
+}
+
+.ct-hint {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.ct-error {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--danger);
+}
+
+.ct-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  padding: 0.7rem 0.9rem;
+  border-radius: 14px;
+  background: rgba(0, 245, 212, 0.08);
+  border: 1px solid rgba(0, 245, 212, 0.4);
+  color: var(--turquoise);
+  font-weight: 700;
+  font-size: 13.5px;
+}
+
+.ct-log {
+  list-style: none;
+  margin: 0;
+  padding: 0.6rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--border);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.ct-log li::before {
+  content: '·';
+  margin-right: 0.4rem;
+  color: var(--turquoise);
+}
+
+.ct-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+@media (max-width: 600px) {
+  .ct-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Monopolygon                                                        */
+/* ------------------------------------------------------------------ */
+.mono-scores {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.mono-score {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.7rem;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: 12.5px;
+}
+
+.mono-score.you {
+  border-color: rgba(176, 75, 251, 0.55);
+}
+
+.mono-score strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--turquoise);
+  font-variant-numeric: tabular-nums;
+}
+
+.mono-bot-roll {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.mono-board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+@media (max-width: 520px) {
+  .mono-board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.mono-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-height: 84px;
+  padding: 0.5rem 0.55rem;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.mono-tile-name {
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  padding-right: 1.1rem;
+}
+
+.mono-tile-price {
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.mono-tile-special {
+  color: var(--turquoise);
+}
+
+.mono-tile-owner {
+  margin-top: auto;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.mono-tile.kind-start {
+  border-color: rgba(176, 75, 251, 0.55);
+}
+
+.mono-tile.kind-bonus {
+  border-color: rgba(0, 245, 212, 0.35);
+}
+
+.mono-tile.kind-tax {
+  border-color: rgba(239, 68, 68, 0.35);
+}
+
+.mono-tile.owned-you {
+  background: linear-gradient(180deg, rgba(176, 75, 251, 0.18), var(--surface-2));
+}
+
+.mono-tile.owned-you .mono-tile-owner {
+  color: var(--pink);
+}
+
+.mono-tile.owned-bot {
+  background: linear-gradient(180deg, rgba(0, 245, 212, 0.14), var(--surface-2));
+}
+
+.mono-tile.owned-bot .mono-tile-owner {
+  color: var(--turquoise);
+}
+
+.mono-tile.pending {
+  outline: 2px solid var(--turquoise);
+  outline-offset: -2px;
+}
+
+.mono-tokens {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.35rem;
+  display: flex;
+  gap: 0.15rem;
+}
+
+.mono-token {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+}
+
+.mono-token.you {
+  background: var(--pink);
+  box-shadow: 0 0 8px var(--glow-pink);
+}
+
+.mono-token.bot {
+  background: var(--turquoise);
+  box-shadow: 0 0 8px var(--glow-cyan);
+}
+
+/* ------------------------------------------------------------------ */
+/* ParchisTak                                                         */
+/* ------------------------------------------------------------------ */
+.parchis-track {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+
+.parchis-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-height: 56px;
+  padding: 0.3rem;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.parchis-cell.last {
+  border-color: rgba(0, 245, 212, 0.5);
+}
+
+.parchis-cell.goal {
+  grid-column: 1 / -1;
+  min-height: 40px;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(90deg, rgba(0, 245, 212, 0.14), rgba(176, 75, 251, 0.14));
+  border-color: rgba(0, 245, 212, 0.5);
+}
+
+.parchis-cell-n {
+  font-size: 10px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.parchis-cell-pieces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem;
+}
+
+.parchis-piece {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.parchis-piece.you {
+  color: #fff;
+  background: linear-gradient(180deg, var(--pink), var(--violet));
+}
+
+.parchis-piece.rival {
+  color: var(--on-accent);
+  background: linear-gradient(180deg, var(--turquoise), var(--turquoise-deep));
+}
+
+.parchis-hand {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.parchis-piece-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.3rem 0.5rem;
+  border-radius: 12px;
+  background: var(--surface-3);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 12.5px;
+  text-align: left;
+}
+
+.parchis-piece-btn.movable {
+  border-color: var(--turquoise);
+  box-shadow: 0 0 0 1px rgba(0, 245, 212, 0.3), 0 8px 18px -12px var(--glow-cyan);
+}
+
+.parchis-piece-btn:disabled {
+  opacity: 0.6;
+}
+
+.parchis-rival-row {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 32px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* ------------------------------------------------------------------ */
+/* AjedrezTak                                                         */
+/* ------------------------------------------------------------------ */
+.chess-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.chess-board {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  width: 100%;
+  max-width: 460px;
+  aspect-ratio: 1;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid var(--border);
+}
+
+.chess-cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  font-size: clamp(18px, 5vw, 30px);
+  line-height: 1;
+}
+
+.chess-cell.light {
+  background: #ded8ec;
+}
+
+.chess-cell.dark {
+  background: #6f5f8f;
+}
+
+.chess-cell.sel {
+  box-shadow: inset 0 0 0 3px var(--turquoise);
+}
+
+.chess-cell.move {
+  box-shadow: inset 0 0 0 3px rgba(0, 245, 212, 0.55);
+}
+
+.chess-piece.w {
+  color: #fdfcff;
+  text-shadow: 0 0 2px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(0, 0, 0, 0.6);
+}
+
+.chess-piece.b {
+  color: #14101c;
+  text-shadow: 0 0 2px rgba(255, 255, 255, 0.4);
+}
+
+.chess-dot {
+  position: absolute;
+  width: 20%;
+  height: 20%;
+  border-radius: 999px;
+  background: var(--turquoise);
+  box-shadow: 0 0 8px var(--glow-cyan);
+}
+
+/* ------------------------------------------------------------------ */
+/* Dominó Tak                                                         */
+/* ------------------------------------------------------------------ */
+.domino-chain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 96px;
+  padding: 0.6rem;
+  border-radius: 14px;
+  background:
+    radial-gradient(ellipse at top, rgba(26, 107, 82, 0.35), transparent 70%),
+    var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.domino-hand {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.domino-tile {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  min-height: 44px;
+  padding: 0.25rem 0.35rem;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  background: linear-gradient(160deg, #ffffff, #e8e4f5);
+  color: #1a1526;
+}
+
+.domino-tile.on-table {
+  background: linear-gradient(160deg, #f4f1ff, #cfc6ea);
+}
+
+.domino-tile.playable {
+  box-shadow: 0 0 0 2px var(--turquoise), 0 8px 18px -12px var(--glow-cyan);
+}
+
+.domino-tile.blocked {
+  opacity: 0.45;
+}
+
+.domino-half {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  width: 26px;
+  height: 26px;
+  padding: 2px;
+}
+
+.domino-pip {
+  border-radius: 999px;
+}
+
+.domino-pip.on {
+  background: #1a1526;
+}
+
+.domino-divider {
+  width: 1px;
+  align-self: stretch;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.domino-label {
+  margin-left: 0.2rem;
+  font-size: 10px;
+  font-weight: 700;
+  color: #4a4360;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------------ */
+/* Cámaras, voz y chat de la sala                                     */
+/* ------------------------------------------------------------------ */
+.cam-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.cam-tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.cam-tile.on {
+  border-color: var(--turquoise);
+  box-shadow: 0 0 0 1px rgba(0, 245, 212, 0.35);
+}
+
+.cam-tile.empty {
+  border-style: dashed;
+}
+
+.cam-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Espejo: uno espera verse como en un espejo, no como le ve la cámara. */
+  transform: scaleX(-1);
+}
+
+.cam-video.hidden {
+  display: none;
+}
+
+.cam-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  font-size: 11px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.cam-controls {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.mic-meter {
+  height: 6px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--surface-3);
+}
+
+.mic-meter span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--turquoise), var(--primary));
+  transition: width 0.12s linear;
+}
+
+.casino-chat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+/* LiveChat se ancla al vídeo del directo con `position: absolute`; aquí va en
+   el flujo normal, dentro de la barra lateral. */
+.casino-chat .live-chat {
+  position: static;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  pointer-events: auto;
+}
+
+.casino-chat .live-chat-list {
+  max-height: 200px;
+}
+
+.casino-chat .live-chat-list li {
+  background: var(--surface-3);
+  color: var(--text);
+}
+
+.casino-chat .live-chat-list li strong {
+  color: var(--turquoise);
+}
+
+.casino-chat .live-chat-form input {
+  min-height: 44px;
+}

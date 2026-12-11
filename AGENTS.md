@@ -2282,6 +2282,42 @@ Comprobación rápida de la sala sin cuentas reales: crear un creator público c
 `POST /api/squads` y entrar con dos sesiones (anfitrión y espectador) para ver
 los dos asientos y probar el envío de regalos.
 
+## Casino Tak: la sala de juegos
+
+La pestaña **Juegos** (vista interna `poker`, no se renombra para no romper
+atajos ni enlaces) abre **Casino Tak**, en `components/casino/CasinoTak.jsx`.
+POKERTAK es la mesa principal y conserva su vestíbulo (`PokerLobby`, que acepta
+`embedded` para no repetir cabecera), sus torneos y su mesa. Alrededor hay
+cuatro juegos de tablero: Monopolygon, ParchisTak, AjedrezTak y Dominó Tak.
+
+- **Los juegos de tablero no tocan el monedero.** Las fichas de Monopolygon y
+  los puntos del dominó son de práctica, en local, contra un bot. Ningún
+  componente de `casino/` llama a `/wallet` para escribir, ni a `sendGift`. El
+  único uso del saldo es informativo (la ficha "TTC" de la cabecera).
+- **La lógica va en `lib/casino/`, no en el componente.** `monopoly.js`,
+  `parchis.js`, `chess.js` y `domino.js` son funciones puras y se prueban en
+  `test/casino.test.js`. Si cambias una regla, cambia su test: es lo único que
+  fija que el ajedrez no deje mover una pieza clavada o que el dominó no acepte
+  una ficha que no encaja.
+- **La cámara de la barra lateral es local y solo se enciende al pulsarla.**
+  En la pestaña de POKERTAK no se monta: la mesa abre su propia cámara y dos
+  `getUserMedia` a la vez pelean por el dispositivo. Se apaga al desmontar.
+- **El chat de la sala es real**, no un juguete local: usa `LiveChat` con la
+  sala `casino-tak`, que viaja por el canal `live:*` (el mismo del directo). Un
+  invitado sin sesión puede leer la sala pero no escribir; la UI lo dice en vez
+  de dejar un formulario mudo.
+- **Nada de Tailwind ni Material Symbols.** La CSP de la app no carga el CDN de
+  Tailwind ni `script-src-attr` permite `onclick=`; los iconos salen de
+  `components/icons.jsx` (`IconChips`, `IconDice`, `IconChess`, `IconDomino`,
+  `IconBuilding`). Los glifos de las piezas de ajedrez son texto, no iconos de
+  interfaz.
+- **Un color de marca, dos tonos.** Los tableros usan violeta (`--primary`) en
+  superficies y turquesa (`--turquoise`) en lo que hay que leer de un vistazo
+  (precios, turnos, extremos). El rojo queda para `--danger`.
+- **Los estilos viven en `styles/casino.css`** y se cargan en `App.jsx` después
+  de `premium.css`. Mantén los nombres de clase: los e2e y los tests no los
+  cubren, pero renombrarlos deja la sala sin maquetar en silencio.
+
 ## Maquetas de diseño (`/maquetas/`)
 
 Son HTML estático servido por el backend, `noindex`, y **no** son la app. Hay dos

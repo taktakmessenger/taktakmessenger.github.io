@@ -52,7 +52,7 @@ export default function Splash({ fading = false, hasSession = false, onEnter }) 
         <div className="splash-copy">
           <h1 className="splash-title">Somos la Pepa del Queso</h1>
           <p className="splash-subtitle">
-            Vídeos, PokerTak en vivo, FaceTak y MarkeTak en un solo lugar.
+            Vídeos, Casino Tak, FaceTak y MarkeTak en un solo lugar.
           </p>
         </div>
       </div>

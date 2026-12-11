@@ -6,7 +6,7 @@ import { VoiceRoomProvider } from './contexts/VoiceRoomContext';
 import { GroupCallProvider } from './contexts/GroupCallContext';
 import Navigation from './components/Navigation';
 import AppTopBar from './components/AppTopBar';
-import PokerLobby from './components/PokerLobby';
+import CasinoTak from './components/casino/CasinoTak';
 import Splash from './components/Splash';
 import Home from './components/Home';
 import Wall from './components/Wall';
@@ -51,6 +51,7 @@ const SHEET_LABELS = {
   squads: 'Live',
 };
 import './styles/premium.css';
+import './styles/casino.css';
 
 // Sending a gift straight from the feed, priced by the server catalogue so the
 // client never chooses what a gift costs.
@@ -434,9 +435,10 @@ function Shell() {
       case 'squads':
         return <Squads onBack={() => goBack('feed')} initialSlug={initialCreator} />;
       case 'poker':
-        // El juego de Tak, con su propia pantalla: el vestíbulo enseña las mesas
-        // y los torneos, y desde ahí se entra a jugar.
-        return <PokerLobby onBack={() => goBack('feed')} />;
+        // Casino Tak: POKERTAK sigue siendo la mesa principal y, a su lado, se
+        // sientan los juegos de tablero. La vista interna sigue llamándose
+        // 'poker' para no romper atajos ni enlaces.
+        return <CasinoTak onBack={() => goBack('feed')} />;
       case 'health':
         return <AccountHealth onBack={() => goBack('settings')} />;
       case 'blocked':
