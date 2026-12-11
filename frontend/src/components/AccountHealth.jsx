@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import api from '../api/client';
+import { IconSearch } from './icons';
 
 const SEVERITY_ICON = { blocked: '⛔', limited: '⚠️', tip: '💡' };
 
@@ -27,7 +28,7 @@ export default function AccountHealth({ onBack }) {
             ←
           </button>
         )}
-        <h2>🔍 Salud de la cuenta</h2>
+        <h2 className="h-ico"><IconSearch size={18} /> Salud de la cuenta</h2>
       </div>
       <p className="muted">{report.policy}</p>
 

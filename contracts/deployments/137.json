@@ -1,0 +1,17 @@
+{
+  "chainId": 137,
+  "address": "0x3961922dA67Cd8eDf0065E687035Ee933611bEe5",
+  "reportSigner": "0x249e5B75918cC800473Af9E36FeEb4baC5126b9F",
+  "treasury": "0xb8AE095350e8B141204b4bD61894be08EFed54fc",
+  "initialSupply": "100000000000000000000000000",
+  "halvingSeconds": "31536000",
+  "rewardFactor": "1000000000000000",
+  "maintenanceBps": "1000",
+  "maxRewardPerClaim": "20000000000000000000",
+  "claimCooldown": "900",
+  "deployer": "0xb8AE095350e8B141204b4bD61894be08EFed54fc",
+  "txHash": "0xe1f7661055d28a0597c170135a833b0fa1dd1809ff831b80b1bad5f6b36e1795",
+  "block": 98809758,
+  "gasUsed": "1156418",
+  "deployedAt": "2026-12-10T16:29:05.000Z"
+}

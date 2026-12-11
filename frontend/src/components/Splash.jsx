@@ -1,49 +1,99 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 
-// Pantalla de bienvenida de TAK TAK. Es lo primero que se ve al abrir la app,
-// así que cumple dos funciones: presentar la marca y tapar el hueco mientras
-// AuthContext comprueba si la sesión guardada sigue siendo válida.
+// Portada de TAK TAK. Es lo primero que se ve al abrir la app y, cuando no hay
+// sesión, también la entrada: el sello de marca, la T, la pepa del queso y el
+// eslogan arriba, y debajo las formas de entrar (correo o teléfono, alta,
+// recuperación y modo invitado). Con sesión solo es la pantalla de carga y el
+// botón entra directo.
 //
-// El temporizador es un mínimo, no una espera fija: si la sesión tarda más, el
-// splash se queda; si ya está lista, desaparece en cuanto se cumple el mínimo.
-export default function Splash({ minDuration = 1100 }) {
-  const [hidden, setHidden] = useState(false);
-
+// Quien manda en el tiempo es App: aquí solo se pinta, se avisa con `onEnter`
+// de lo que eligió el usuario ('login', 'register', 'register-phone', 'forgot',
+// 'guest' o 'enter') y se aplica el fundido cuando `fading` llega en true. El
+// mismo dibujo existe también en el HTML (ver index.html), que se ve al
+// instante y evita el destello blanco del primer pintado; aquí se retira ese
+// duplicado en cuanto React monta.
+export default function Splash({ fading = false, hasSession = false, onEnter }) {
   useEffect(() => {
-    const timer = setTimeout(() => setHidden(true), minDuration);
-    return () => clearTimeout(timer);
-  }, [minDuration]);
+    document.getElementById('boot-splash')?.remove();
+  }, []);
 
   return (
-    <div className={`splash ${hidden ? 'splash--hidden' : ''}`} aria-hidden={hidden}>
-      <div className="splash-glow" />
+    <div
+      className={`splash ${hasSession ? '' : 'splash--landing'} ${
+        fading ? 'splash--hidden' : ''
+      }`}
+      aria-hidden={fading}
+    >
+      <header className="splash-head">
+        <span className="splash-badge">TAKTAK OFICIAL</span>
+      </header>
 
-      <div className="splash-logo">
-        <svg viewBox="0 0 64 64" width="92" height="92" role="img" aria-label="TAK TAK">
-          <defs>
-            <linearGradient id="splash-mark" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#ff2d8d" />
-              <stop offset="55%" stopColor="#b04bfb" />
-              <stop offset="100%" stopColor="#00f7d4" />
-            </linearGradient>
-          </defs>
-          <g fill="url(#splash-mark)">
-            <rect x="12" y="19" width="18" height="4.6" rx="2.3" />
-            <rect x="18.7" y="19" width="4.6" height="26" rx="2.3" />
-            <rect x="34" y="19" width="18" height="4.6" rx="2.3" />
-            <rect x="40.7" y="19" width="4.6" height="26" rx="2.3" />
-          </g>
-        </svg>
+      <div className="splash-body">
+        <div className="splash-logo">
+          <img
+            src="./taktak-app-icon.png"
+            alt="TakTak"
+            width="192"
+            height="192"
+            decoding="async"
+          />
+        </div>
+
+        <div className="splash-avatar">
+          <img
+            src="./pepa-inicio.png"
+            alt="La pepa del queso"
+            width="96"
+            height="96"
+            decoding="async"
+          />
+        </div>
+
+        <div className="splash-copy">
+          <h1 className="splash-title">Somos la Pepa del Queso</h1>
+          <p className="splash-subtitle">
+            Vídeos, Casinotak, FaceTak y MarkeTak en un solo lugar.
+          </p>
+        </div>
       </div>
 
-      <h1 className="splash-word">TAK TAK</h1>
-      <p className="splash-tagline">Crea, regala, gana</p>
+      {hasSession ? (
+        <button type="button" className="splash-cta" onClick={() => onEnter('enter')}>
+          Entrar a TakTak
+        </button>
+      ) : (
+        <div className="splash-access">
+          <button type="button" className="splash-cta" onClick={() => onEnter('login')}>
+            Entrar con correo o teléfono
+          </button>
 
-      <div className="splash-dots" aria-hidden="true">
-        <span />
-        <span />
-        <span />
-      </div>
+          <div className="splash-access-row">
+            <button
+              type="button"
+              className="splash-cta splash-cta--ghost"
+              onClick={() => onEnter('register')}
+            >
+              Crear cuenta
+            </button>
+            <button
+              type="button"
+              className="splash-cta splash-cta--ghost"
+              onClick={() => onEnter('register-phone')}
+            >
+              Con teléfono
+            </button>
+          </div>
+
+          <div className="splash-access-links">
+            <button type="button" className="splash-link" onClick={() => onEnter('forgot')}>
+              ¿Olvidaste tu contraseña?
+            </button>
+            <button type="button" className="splash-link" onClick={() => onEnter('guest')}>
+              Explorar sin cuenta
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Crear anuncio con TAK TAK</title>
+    <link rel="stylesheet" href="/embed/app.css" />
+  </head>
+  <body>
+    <div class="tt-head">
+      <span class="tt-brand">TAK TAK</span>
+      <span class="tt-tag">Vídeo publicitario</span>
+    </div>
+    <form id="tt-form">
+      <label class="tt-field">
+        <span>Nombre del negocio</span>
+        <input id="tt-name" class="tt-input" maxlength="60" required />
+      </label>
+      <label class="tt-field">
+        <span>Frase corta</span>
+        <input id="tt-claim" class="tt-input" maxlength="90" placeholder="Lo que vendes, en una línea" />
+      </label>
+      <div class="tt-row">
+        <label class="tt-field">
+          <span>Botón</span>
+          <input id="tt-cta" class="tt-input" maxlength="40" value="Ver más" />
+        </label>
+        <label class="tt-field">
+          <span>Estilo</span>
+          <select id="tt-style" class="tt-select">
+            <option value="violeta">Violeta</option>
+            <option value="cian">Cian</option>
+            <option value="dorado">Dorado</option>
+          </select>
+        </label>
+      </div>
+      <label class="tt-field">
+        <span>Enlace (opcional)</span>
+        <input id="tt-url" class="tt-input" type="url" placeholder="https://tutienda.com" maxlength="300" />
+      </label>
+      <label class="tt-field">
+        <span>Imagen de fondo (opcional, URL)</span>
+        <input id="tt-image" class="tt-input" type="url" placeholder="https://…/foto.jpg" maxlength="500" />
+      </label>
+      <button id="tt-submit" class="tt-button" type="submit">Crear vídeo</button>
+      <div id="tt-status" class="tt-status" role="status"></div>
+      <video id="tt-video" class="tt-video tt-hidden" controls playsinline></video>
+      <div id="tt-actions" class="tt-actions tt-hidden">
+        <a id="tt-download" class="tt-link" download>Descargar</a>
+        <a id="tt-open" class="tt-link tt-primary" target="_blank" rel="noopener">Ver en TAK TAK</a>
+      </div>
+    </form>
+    <script src="/embed/app.js"></script>
+  </body>
+</html>

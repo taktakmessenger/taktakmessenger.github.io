@@ -1,10 +1,20 @@
 import { useCallback, useEffect, useState } from 'react';
 import api from '../api/client';
 import { useVoiceRoom } from '../contexts/VoiceRoomContext';
+import { useAuth } from '../contexts/AuthContext';
+import {
+  IconUsers,
+  IconPlus,
+  IconLock,
+  IconGlobe,
+  IconBroadcast,
+  IconCamera,
+  IconEye,
+} from './icons';
 
 // TAK Creators: la comunidad privada de un creador. Los creators públicos están
 // abiertos; los privados piden el código de invitación que comparte el dueño.
-export default function Squads() {
+export default function Squads({ onBack, initialSlug }) {
   const [squads, setSquads] = useState([]);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
@@ -13,11 +23,12 @@ export default function Squads() {
   const [joinCode, setJoinCode] = useState({});
   const [active, setActive] = useState(null);
   const { room: voiceRoomState, join: joinVoice, leave: leaveVoice } = useVoiceRoom();
+  const { user } = useAuth();
 
   const load = useCallback(async () => {
     try {
       const { data } = await api.get('/squads');
-      setSquads(data.squads);
+      setSquads(data.squads || []);
     } catch (err) {
       setError(err.message);
     }
@@ -26,6 +37,23 @@ export default function Squads() {
   useEffect(() => {
     load();
   }, [load]);
+
+  // Llegada desde un enlace compartido: se abre el creator del enlace en cuanto
+  // la lista está cargada. Solo una vez, para no reabrirla si el usuario cierra.
+  useEffect(() => {
+    if (!initialSlug || active || !squads.length) return;
+    if (!squads.some((s) => s.slug === initialSlug)) return;
+    // Se abre igual que al pulsar la tarjeta: el detalle lo sirve el feed del
+    // creator, no la lista (`active` lleva `{ squad, members }`).
+    openFeed(initialSlug).then(() => {
+      // Quien llega por el enlace viene a ver el directo, no la lista: se baja
+      // hasta el detalle en cuanto carga.
+      requestAnimationFrame(() => {
+        document.querySelector('.squad-feed')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialSlug, squads, active]);
 
   async function create(e) {
     e.preventDefault();
@@ -60,6 +88,13 @@ export default function Squads() {
     }
   }
 
+  // "Salir" solo tiene sentido si se pertenece: antes salía siempre y al
+  // pulsarlo en un creator ajeno daba error.
+  function esMiembro(squad) {
+    if (!user?._id) return false;
+    return (squad.members || []).some((m) => String(m.user?._id || m.user) === String(user._id));
+  }
+
   async function leave(slug) {
     setError('');
     setNotice('');
@@ -85,7 +120,16 @@ export default function Squads() {
 
   return (
     <div className="squads">
-      <h2>👥 TAK Creators</h2>
+      <div className="screen-head">
+        {onBack && (
+          <button type="button" className="btn-ghost" onClick={onBack} aria-label="Volver">
+            ←
+          </button>
+        )}
+        <h2>
+          <IconUsers size={22} /> TAK Creators
+        </h2>
+      </div>
       <p className="muted">
         Tu comunidad privada: contenido exclusivo y sala de voz, sin depender de los
         comentarios públicos.
@@ -96,7 +140,7 @@ export default function Squads() {
 
       <div className="wallet-actions">
         <button type="button" className="btn-primary" onClick={() => setShowCreate((v) => !v)}>
-          ➕ Crear creator
+          <IconPlus size={18} /> Crear creator
         </button>
       </div>
 
@@ -137,7 +181,10 @@ export default function Squads() {
             <li key={squad._id} className="squad-card">
               <div className="squad-head">
                 <strong>{squad.name}</strong>
-                <span className="badge">{squad.visibility === 'private' ? '🔒 Privado' : '🌐 Público'}</span>
+                <span className="badge">
+                  {squad.visibility === 'private' ? <IconLock size={13} /> : <IconGlobe size={13} />}
+                  {squad.visibility === 'private' ? 'Privado' : 'Público'}
+                </span>
               </div>
               {squad.description && <p>{squad.description}</p>}
               <small>por @{squad.owner?.username} · sala {squad.voiceRoom}</small>
@@ -159,9 +206,11 @@ export default function Squads() {
                 <button type="button" className="btn-ghost" onClick={() => openFeed(squad.slug)}>
                   Ver contenido
                 </button>
-                <button type="button" className="btn-ghost" onClick={() => leave(squad.slug)}>
-                  Salir
-                </button>
+                {esMiembro(squad) && (
+                  <button type="button" className="btn-ghost" onClick={() => leave(squad.slug)}>
+                    Salir
+                  </button>
+                )}
               </div>
             </li>
           ))}
@@ -170,11 +219,23 @@ export default function Squads() {
 
       {active && (
         <div className="squad-feed">
-          <h3>Contenido de {active.squad.name}</h3>
+          <div className="screen-head">
+            <button
+              type="button"
+              className="btn-ghost"
+              onClick={() => setActive(null)}
+              aria-label="Volver"
+            >
+              ←
+            </button>
+            <h3>Contenido de {active.squad.name}</h3>
+          </div>
 
           <div className="voice-room">
             <div className="voice-room-head">
-              <h4>📡 Directo</h4>
+              <h4>
+                <IconBroadcast size={16} /> Directo
+              </h4>
               {voiceRoomState?.slug === active.squad.slug ? (
                 <span className="voice-live">● En directo</span>
               ) : (
@@ -188,15 +249,29 @@ export default function Squads() {
                 Salir del directo
               </button>
             ) : (
-              <button
-                type="button"
-                className="btn-primary"
-                onClick={() =>
-                  joinVoice({ slug: active.squad.slug, name: active.squad.name })
-                }
-              >
-                🎥 Entrar al directo
-              </button>
+              <div className="voice-room-actions">
+                <button
+                  type="button"
+                  className="btn-primary"
+                  onClick={() =>
+                    joinVoice({ slug: active.squad.slug, name: active.squad.name })
+                  }
+                >
+                  <IconCamera size={18} /> Entrar al directo
+                </button>
+                {/* Espectador: ver y comentar sin encender cámara ni micrófono.
+                    Es la forma de entrar de quien solo quiere mirar (y de quien
+                    no quiere dar permisos de cámara en el móvil). */}
+                <button
+                  type="button"
+                  className="btn-secondary"
+                  onClick={() =>
+                    joinVoice({ slug: active.squad.slug, name: active.squad.name, spectate: true })
+                  }
+                >
+                  <IconEye size={18} /> Ver como espectador
+                </button>
+              </div>
             )}
           </div>
 

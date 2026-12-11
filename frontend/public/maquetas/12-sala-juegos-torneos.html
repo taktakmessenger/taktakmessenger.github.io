@@ -1,0 +1,325 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TakTak Web — Sala de Juegos y Torneos (Desktop)</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <script src="./tailwind.js"></script>
+  <script src="./config-12.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+
+  <!-- Desktop Web App Shell -->
+  <div class="min-h-[1024px] w-full bg-dark-surface flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Top Desktop Header -->
+    <header class="sticky top-0 z-40 h-16 bg-dark-surface border-b border-dark-outline px-gutter-xl flex items-center justify-between gap-gutter-xl">
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <img src="./logo-taktak.webp" alt="TakTak" class="w-9 h-9 rounded-md object-cover">
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">TakTak</span>
+      </div>
+
+      <div class="flex-1 max-w-md relative flex items-center">
+        <span class="material-symbols-outlined absolute left-gutter-md text-dark-on-surface-variant" aria-hidden="true">search</span>
+        <input type="search" placeholder="Buscar vídeos, creadores, PokerTak o MarkeTak..." aria-label="Buscar en TakTak" class="w-full rounded-full bg-dark-surface-container border border-dark-outline pl-10 pr-gutter-lg py-gutter-sm font-body text-body-sm text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-taktak-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-taktak-cyan">
+      </div>
+
+      <div class="flex items-center gap-gutter-md shrink-0">
+        <button data-component-id="button-secondary-with-icon" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-dark-surface-container-high text-dark-on-surface border border-dark-outline px-gutter-lg py-gutter-sm font-label text-label-lg transition-transform duration-state-change active:scale-95">
+          <span class="material-symbols-outlined text-taktak-pink" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg">Subir</span>
+        </button>
+
+        <div class="inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline px-gutter-md py-gutter-xs">
+          <span class="material-symbols-outlined text-taktak-cyan text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">toll</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-dark-on-surface">4,850 TTC</span>
+        </div>
+
+        <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" role="img" aria-label="Tu perfil @lunabeats" class="w-9 h-9 rounded-full overflow-hidden border border-taktak-cyan bg-dark-surface-container shrink-0">
+          <img src="./avatar.svg" alt="Luna Beats" class="w-full h-full object-cover">
+        </div>
+      </div>
+    </header>
+
+    <!-- 3-Column Desktop Body: Left Sidebar + Center Games & Tournaments + Right Beat Runner Leaderboard & Quick PokerTak Tables -->
+    <div class="flex-1 grid grid-cols-12">
+
+      <!-- Shared Left Navigation Sidebar (PokerTak Active) -->
+      <aside aria-label="Navegación principal" class="col-span-3 lg:col-span-2 min-h-[1024px] border-r border-dark-outline bg-dark-surface-container-low p-gutter-lg flex flex-col gap-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <nav class="flex flex-col gap-gutter-xs">
+          <button type="button" class="flex items-center gap-gutter-md rounded-lg px-gutter-md py-gutter-sm text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined">home</span>
+            <span data-design-text-token="label-lg">Para ti</span>
+          </button>
+          <button type="button" class="flex items-center gap-gutter-md rounded-lg px-gutter-md py-gutter-sm text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined">group</span>
+            <span data-design-text-token="label-lg">Siguiendo</span>
+          </button>
+          <button type="button" aria-current="page" class="flex items-center gap-gutter-md rounded-lg bg-dark-surface-container-high px-gutter-md py-gutter-sm text-dark-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-taktak-cyan" style="font-variation-settings: &#39;FILL&#39; 1;">sports_esports</span>
+            <span data-design-text-token="label-lg">PokerTak</span>
+          </button>
+          <button type="button" class="flex items-center gap-gutter-md rounded-lg px-gutter-md py-gutter-sm text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined">videocam</span>
+            <span data-design-text-token="label-lg">FaceTak</span>
+          </button>
+          <button type="button" class="flex items-center gap-gutter-md rounded-lg px-gutter-md py-gutter-sm text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined">shopping_bag</span>
+            <span data-design-text-token="label-lg">MarkeTak</span>
+          </button>
+          <button type="button" class="flex items-center gap-gutter-md rounded-lg px-gutter-md py-gutter-sm text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined">person</span>
+            <span data-design-text-token="label-lg">Perfil</span>
+          </button>
+        </nav>
+
+        <div class="border-t border-dark-outline pt-gutter-lg flex flex-col gap-gutter-md">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Cuentas seguidas</span>
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <img src="./avatar.svg" alt="Mateo Dev" class="w-8 h-8 rounded-full object-cover shrink-0">
+              <div class="flex flex-col">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">@mateodev</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">En PokerTak</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <img src="./avatar.svg" alt="Valeria Rojas" class="w-8 h-8 rounded-full object-cover shrink-0">
+              <div class="flex flex-col">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">@valeria</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">En vivo</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center Games & Tournaments Lobby -->
+      <main class="col-span-5 lg:col-span-6 p-gutter-xl flex flex-col gap-gutter-lg bg-dark-surface">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface">Sala de Juegos y Torneos</h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Compite en Beat Runner o únete a mesas P2P de PokerTak</p>
+          </div>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div role="tablist" aria-label="Categorías de juegos" class="flex items-center gap-gutter-sm">
+          <button role="tab" type="button" aria-selected="true" onclick="filterGames(this, &#39;all&#39;)" class="game-filter rounded-full bg-dark-primary text-dark-on-primary px-gutter-lg py-gutter-xs font-label text-label-sm">
+            <span data-design-text-token="label-sm">Todos</span>
+          </button>
+          <button role="tab" type="button" aria-selected="false" onclick="filterGames(this, &#39;poker&#39;)" class="game-filter rounded-full bg-dark-surface-container-high text-dark-on-surface-variant px-gutter-lg py-gutter-xs font-label text-label-sm">
+            <span data-design-text-token="label-sm">PokerTak</span>
+          </button>
+          <button role="tab" type="button" aria-selected="false" onclick="filterGames(this, &#39;arcade&#39;)" class="game-filter rounded-full bg-dark-surface-container-high text-dark-on-surface-variant px-gutter-lg py-gutter-xs font-label text-label-sm">
+            <span data-design-text-token="label-sm">Ritmo y Reflejos</span>
+          </button>
+        </div>
+
+        <!-- Featured PokerTak Live Table Card -->
+        <section aria-labelledby="pokertak-title" class="game-card-poker rounded-xl bg-dark-surface-container-low border border-dark-outline overflow-hidden flex flex-col">
+          <div class="relative h-48 w-full overflow-hidden">
+            <img src="./avatar.svg" alt="Mesa en vivo de PokerTak Texas Hold&#39;em" class="w-full h-full object-cover">
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-dark-scrim/95 via-dark-scrim/40 to-transparent"></div>
+
+            <div class="absolute top-gutter-md left-gutter-md flex items-center gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm rounded-full bg-dark-primary text-dark-on-primary px-gutter-md py-gutter-xs">EN VIVO</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm rounded-full bg-dark-scrim/80 text-taktak-cyan px-gutter-md py-gutter-xs tabular-nums">5/6 Jugadores</span>
+            </div>
+
+            <div class="absolute bottom-gutter-md left-gutter-md right-gutter-md">
+              <h2 id="pokertak-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">PokerTak · Mesa Neón</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Texas Hold&#39;em P2P · Ciegas 25/50 TTC</p>
+            </div>
+          </div>
+
+          <div class="p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="grid grid-cols-3 gap-gutter-sm rounded-lg bg-dark-surface-container p-gutter-md">
+              <div class="flex flex-col">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Bote actual</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md tabular-nums text-taktak-cyan">1,920 TTC</span>
+              </div>
+              <div class="flex flex-col">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Entrada</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md tabular-nums text-dark-on-surface">500 TTC</span>
+              </div>
+              <div class="flex flex-col">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Ronda</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Turn</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm">
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="flex-1 inline-flex items-center justify-center rounded-full bg-dark-primary text-dark-on-primary px-gutter-lg py-gutter-sm font-label text-label-sm transition-transform duration-state-change active:scale-95">
+                <span data-design-text-token="label-sm">Entrar a la mesa</span>
+              </button>
+
+              <button type="button" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-dark-surface-container-high text-dark-on-surface border border-dark-outline px-gutter-lg py-gutter-sm font-label text-label-sm transition-transform duration-state-change active:scale-95">
+                <span class="material-symbols-outlined text-taktak-cyan text-body-md" aria-hidden="true">group_add</span>
+                <span data-design-text-token="label-sm">Crear sala</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Arcade Minigames 2-Column Grid -->
+        <section aria-labelledby="arcade-heading" class="game-card-arcade flex flex-col gap-gutter-md">
+          <h2 id="arcade-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Minijuegos en el Feed</h2>
+
+          <div class="grid grid-cols-2 items-stretch gap-gutter-md">
+            <article class="h-full rounded-xl bg-dark-surface-container-low border border-dark-outline p-gutter-md flex flex-col justify-between gap-gutter-md">
+              <div class="flex items-start gap-gutter-md">
+                <img src="./avatar.svg" alt="TakTak Beat Runner" class="w-16 h-20 rounded-lg object-cover shrink-0">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Beat Runner</h3>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-taktak-cyan tabular-nums">128 BPM · #4</span>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Tu récord: 14,800 pts</p>
+                </div>
+              </div>
+              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs rounded-full bg-dark-secondary text-dark-on-secondary px-gutter-md py-gutter-xs font-label text-label-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">sports_esports</span>
+                <span data-design-text-token="label-sm">Jugar ahora</span>
+              </button>
+            </article>
+
+            <article class="h-full rounded-xl bg-dark-surface-container-low border border-dark-outline p-gutter-md flex flex-col justify-between gap-gutter-md">
+              <div class="flex items-start gap-gutter-md">
+                <img src="./avatar.svg" alt="Reflex Dash" class="w-16 h-20 rounded-lg object-cover shrink-0">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Reflex Dash</h3>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant tabular-nums">2.1K activos</span>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Torneo 30s · +250 TTC</p>
+                </div>
+              </div>
+              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs rounded-full bg-dark-secondary text-dark-on-secondary px-gutter-md py-gutter-xs font-label text-label-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">bolt</span>
+                <span data-design-text-token="label-sm">Jugar reto</span>
+              </button>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <!-- Right Panel: Beat Runner Leaderboard & Quick PokerTak Tables -->
+      <aside aria-label="Clasificación y Mesas PokerTak" class="col-span-4 min-h-[1024px] border-l border-dark-outline bg-dark-surface-container-low p-gutter-lg flex flex-col justify-between gap-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <div class="flex flex-col gap-gutter-xl">
+          <!-- Beat Runner Leaderboard -->
+          <section aria-labelledby="leaderboard-title" class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between border-b border-dark-outline pb-gutter-sm">
+              <h2 id="leaderboard-title" data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Top Beat Runner</h2>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-taktak-cyan">Semanal</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="rounded-lg bg-dark-surface-container border border-dark-outline px-gutter-md py-gutter-sm flex items-center justify-between">
+                <div class="flex items-center gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-taktak-cyan">#1</span>
+                  <img src="./avatar.svg" alt="Mateo Dev" class="w-8 h-8 rounded-full object-cover">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">@mateodev</span>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-dark-on-surface">15,200</span>
+              </div>
+
+              <div class="rounded-lg bg-dark-surface-container border border-dark-outline px-gutter-md py-gutter-sm flex items-center justify-between">
+                <div class="flex items-center gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-dark-on-surface-variant">#2</span>
+                  <img src="./avatar.svg" alt="Valeria" class="w-8 h-8 rounded-full object-cover">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">@valeria</span>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-dark-on-surface">15,040</span>
+              </div>
+
+              <div class="rounded-lg bg-dark-surface-container border border-dark-outline px-gutter-md py-gutter-sm flex items-center justify-between">
+                <div class="flex items-center gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-dark-on-surface-variant">#3</span>
+                  <div class="w-8 h-8 rounded-full bg-dark-surface-container-high flex items-center justify-center text-taktak-cyan">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">DT</span>
+                  </div>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">@diego_ttc</span>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-dark-on-surface">14,910</span>
+              </div>
+
+              <div class="rounded-lg bg-dark-surface-container-high border border-taktak-cyan px-gutter-md py-gutter-sm flex items-center justify-between">
+                <div class="flex items-center gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-taktak-cyan">#4</span>
+                  <img src="./avatar.svg" alt="Luna Beats" class="w-8 h-8 rounded-full object-cover">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">@lunabeats</span>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-taktak-cyan">14,800</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Direct PokerTak Tables -->
+          <section aria-labelledby="tables-title" class="flex flex-col gap-gutter-md">
+            <h2 id="tables-title" data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Mesas PokerTak Activas</h2>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="rounded-xl bg-dark-surface-container border border-dark-outline p-gutter-md flex items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Mesa Neón P2P</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums text-dark-on-surface-variant">25/50 TTC · 5/6 asientos</span>
+                </div>
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center rounded-full bg-dark-primary text-dark-on-primary px-gutter-lg py-gutter-sm font-label text-label-sm shrink-0">
+                  <span data-design-text-token="label-sm">Entrar</span>
+                </button>
+              </div>
+
+              <div class="rounded-xl bg-dark-surface-container border border-dark-outline p-gutter-md flex items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Mesa Turbo 6-Max</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums text-dark-on-surface-variant">50/100 TTC · 3/6 asientos</span>
+                </div>
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center rounded-full bg-dark-primary text-dark-on-primary px-gutter-lg py-gutter-sm font-label text-label-sm shrink-0">
+                  <span data-design-text-token="label-sm">Entrar</span>
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="rounded-xl bg-dark-surface-container border border-dark-outline p-gutter-md flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-taktak-cyan" aria-hidden="true">redeem</span>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">Regalos animados de torneo</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Paquetes licenciados · LottieFiles y Kenney</span>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <script>
+    function filterGames(btn, mode) {
+      document.querySelectorAll('.game-filter').forEach(b => {
+        const active = b === btn;
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+        b.classList.toggle('bg-dark-primary', active);
+        b.classList.toggle('text-dark-on-primary', active);
+        b.classList.toggle('bg-dark-surface-container-high', !active);
+        b.classList.toggle('text-dark-on-surface-variant', !active);
+      });
+      document.querySelector('.game-card-poker').classList.toggle('hidden', mode === 'arcade');
+      document.querySelector('.game-card-arcade').classList.toggle('hidden', mode === 'poker');
+    }
+  </script>
+
+
+</body></html>

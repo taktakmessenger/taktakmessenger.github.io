@@ -1,0 +1,250 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TakTak Web — Perfil de Usuario (Desktop)</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <script src="./tailwind.js"></script>
+  <script src="./config-10.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+
+  <!-- Desktop Web App Shell -->
+  <div class="min-h-[1024px] w-full bg-dark-surface flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Top Desktop Header -->
+    <header class="sticky top-0 z-40 h-16 bg-dark-surface border-b border-dark-outline px-gutter-xl flex items-center justify-between gap-gutter-xl">
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <img src="./logo-taktak.webp" alt="TakTak" class="w-9 h-9 rounded-md object-cover">
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">TakTak</span>
+      </div>
+
+      <div class="flex-1 max-w-md relative flex items-center">
+        <span class="material-symbols-outlined absolute left-gutter-md text-dark-on-surface-variant" aria-hidden="true">search</span>
+        <input type="search" placeholder="Buscar vídeos, creadores, PokerTak o MarkeTak..." aria-label="Buscar en TakTak" class="w-full rounded-full bg-dark-surface-container border border-dark-outline pl-10 pr-gutter-lg py-gutter-sm font-body text-body-sm text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-taktak-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-taktak-cyan">
+      </div>
+
+      <div class="flex items-center gap-gutter-md shrink-0">
+        <button data-component-id="button-secondary-with-icon" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-dark-surface-container-high text-dark-on-surface border border-dark-outline px-gutter-lg py-gutter-sm font-label text-label-lg transition-transform duration-state-change active:scale-95">
+          <span class="material-symbols-outlined text-taktak-pink" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg">Subir</span>
+        </button>
+
+        <div class="inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline px-gutter-md py-gutter-xs">
+          <span class="material-symbols-outlined text-taktak-cyan text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">toll</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-dark-on-surface">4,850 TTC</span>
+        </div>
+
+        <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" role="img" aria-label="Tu perfil @lunabeats" class="w-9 h-9 rounded-full overflow-hidden border border-taktak-cyan bg-dark-surface-container shrink-0">
+          <img src="./avatar.svg" alt="Luna Beats" class="w-full h-full object-cover">
+        </div>
+      </div>
+    </header>
+
+    <!-- 2-Column Desktop Body: Left Sidebar + Wide Creator Profile -->
+    <div class="flex-1 grid grid-cols-12">
+
+      <!-- Shared Left Navigation Sidebar (Perfil Active) -->
+      <aside aria-label="Navegación principal" class="col-span-3 lg:col-span-2 min-h-[1024px] border-r border-dark-outline bg-dark-surface-container-low p-gutter-lg flex flex-col gap-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <nav class="flex flex-col gap-gutter-xs">
+          <button type="button" class="flex items-center gap-gutter-md rounded-lg px-gutter-md py-gutter-sm text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined">home</span>
+            <span data-design-text-token="label-lg">Para ti</span>
+          </button>
+          <button type="button" class="flex items-center gap-gutter-md rounded-lg px-gutter-md py-gutter-sm text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined">group</span>
+            <span data-design-text-token="label-lg">Siguiendo</span>
+          </button>
+          <button type="button" class="flex items-center gap-gutter-md rounded-lg px-gutter-md py-gutter-sm text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined">sports_esports</span>
+            <span data-design-text-token="label-lg">PokerTak</span>
+          </button>
+          <button type="button" class="flex items-center gap-gutter-md rounded-lg px-gutter-md py-gutter-sm text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined">videocam</span>
+            <span data-design-text-token="label-lg">FaceTak</span>
+          </button>
+          <button type="button" class="flex items-center gap-gutter-md rounded-lg px-gutter-md py-gutter-sm text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined">shopping_bag</span>
+            <span data-design-text-token="label-lg">MarkeTak</span>
+          </button>
+          <button type="button" aria-current="page" class="flex items-center gap-gutter-md rounded-lg bg-dark-surface-container-high px-gutter-md py-gutter-sm text-dark-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-taktak-pink" style="font-variation-settings: &#39;FILL&#39; 1;">person</span>
+            <span data-design-text-token="label-lg">Perfil</span>
+          </button>
+        </nav>
+
+        <div class="border-t border-dark-outline pt-gutter-lg flex flex-col gap-gutter-md">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Cuentas seguidas</span>
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <img src="./avatar.svg" alt="Mateo Dev" class="w-8 h-8 rounded-full object-cover shrink-0">
+              <div class="flex flex-col">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">@mateodev</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">En PokerTak</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <img src="./avatar.svg" alt="Valeria Rojas" class="w-8 h-8 rounded-full object-cover shrink-0">
+              <div class="flex flex-col">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">@valeria</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">En vivo</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Desktop Profile View -->
+      <main class="col-span-9 lg:col-span-10 p-gutter-xl flex flex-col gap-gutter-xl bg-dark-surface">
+
+        <!-- Creator Identity Header Card -->
+        <section aria-label="Información del creador" class="rounded-xl bg-dark-surface-container-low border border-dark-outline p-gutter-xl flex items-center justify-between gap-gutter-xl">
+          <div class="flex items-center gap-gutter-xl">
+            <button type="button" data-component-id="avatar-editable" data-component-type="avatar" data-component-variant="editable" aria-label="Editar avatar" class="relative w-24 h-24 rounded-full overflow-hidden border-2 border-taktak-cyan bg-dark-surface-container shrink-0">
+              <img src="./avatar.svg" alt="Avatar de Luna Beats" class="w-full h-full object-cover">
+              <span class="material-symbols-outlined absolute bottom-1 right-1 w-7 h-7 rounded-full bg-dark-primary text-dark-on-primary flex items-center justify-center text-body-sm border-2 border-dark-surface" aria-hidden="true">photo_camera</span>
+            </button>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-xs">
+                <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface">Luna Beats</h1>
+                <span class="material-symbols-outlined text-taktak-cyan text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-label="Verificado">verified</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface-variant">@lunabeats</span>
+              </div>
+
+              <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant max-w-prose text-pretty">
+                Creadora de retos rítmicos en TakTak Beat Runner · Clips diarios y beats a 128 BPM.
+              </p>
+
+              <div class="flex items-center gap-gutter-xl pt-gutter-xs">
+                <div class="flex items-baseline gap-gutter-xs">
+                  <span data-design-text-token="title-md" class="font-title text-title-md tabular-nums text-dark-on-surface">184</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Siguiendo</span>
+                </div>
+                <div class="flex items-baseline gap-gutter-xs">
+                  <span data-design-text-token="title-md" class="font-title text-title-md tabular-nums text-dark-on-surface">412.8K</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Seguidores</span>
+                </div>
+                <div class="flex items-baseline gap-gutter-xs">
+                  <span data-design-text-token="title-md" class="font-title text-title-md tabular-nums text-dark-on-surface">3.4M</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Me gusta</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-md shrink-0">
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center rounded-full bg-dark-primary text-dark-on-primary px-gutter-lg py-gutter-sm font-label text-label-sm transition-transform duration-state-change active:scale-95">
+              <span data-design-text-token="label-sm">Editar perfil</span>
+            </button>
+            <button type="button" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-dark-surface-container-high text-dark-on-surface border border-dark-outline px-gutter-lg py-gutter-sm font-label text-label-sm transition-transform duration-state-change active:scale-95">
+              <span class="material-symbols-outlined text-taktak-cyan text-body-md" aria-hidden="true">sports_esports</span>
+              <span data-design-text-token="label-sm">Récords</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Profile Video Tabs & 4-Column Desktop Grid -->
+        <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="flex-1 flex flex-col gap-gutter-lg">
+          <div role="tablist" aria-label="Colecciones del perfil" class="flex items-center gap-gutter-xl border-b border-dark-outline">
+            <button role="tab" id="tab-videos" aria-selected="true" aria-controls="panel-videos" tabindex="0" onclick="switchProfileTab(&#39;videos&#39;)" class="profile-tab inline-flex items-center gap-gutter-xs py-gutter-md border-b-2 border-taktak-pink font-label text-label-lg text-dark-on-surface">
+              <span class="material-symbols-outlined" aria-hidden="true">grid_on</span>
+              <span data-design-text-token="label-lg">Vídeos</span>
+            </button>
+            <button role="tab" id="tab-likes" aria-selected="false" aria-controls="panel-likes" tabindex="-1" onclick="switchProfileTab(&#39;likes&#39;)" class="profile-tab inline-flex items-center gap-gutter-xs py-gutter-md font-label text-label-lg text-dark-on-surface-variant">
+              <span class="material-symbols-outlined" aria-hidden="true">favorite</span>
+              <span data-design-text-token="label-lg">Me gusta</span>
+            </button>
+            <button role="tab" id="tab-saved" aria-selected="false" aria-controls="panel-saved" tabindex="-1" onclick="switchProfileTab(&#39;saved&#39;)" class="profile-tab inline-flex items-center gap-gutter-xs py-gutter-md font-label text-label-lg text-dark-on-surface-variant">
+              <span class="material-symbols-outlined" aria-hidden="true">bookmark</span>
+              <span data-design-text-token="label-lg">Guardados</span>
+            </button>
+          </div>
+
+          <!-- Panel: 4-Column Desktop Video Grid -->
+          <div role="tabpanel" id="panel-videos" aria-labelledby="tab-videos" tabindex="0" class="grid grid-cols-4 gap-gutter-md">
+            <div class="relative aspect-[3/4] bg-dark-surface-container overflow-hidden rounded-lg border border-dark-outline">
+              <img src="./avatar.svg" alt="Beat Runner 14,800 pts" class="w-full h-full object-cover">
+              <div class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-dark-scrim/90 to-transparent"></div>
+              <span class="absolute top-gutter-sm left-gutter-sm rounded-sm bg-dark-primary text-dark-on-primary px-gutter-sm py-gutter-xs font-label text-label-sm">Fijado</span>
+              <div class="absolute bottom-gutter-sm left-gutter-sm flex items-center gap-gutter-xs text-dark-on-surface">
+                <span class="material-symbols-outlined text-body-sm">play_arrow</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">1.2M</span>
+              </div>
+            </div>
+
+            <div class="relative aspect-[3/4] bg-dark-surface-container overflow-hidden rounded-lg border border-dark-outline">
+              <img src="./avatar.svg" alt="Nivel Neón Beat Runner" class="w-full h-full object-cover">
+              <div class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-dark-scrim/90 to-transparent"></div>
+              <div class="absolute bottom-gutter-sm left-gutter-sm flex items-center gap-gutter-xs text-dark-on-surface">
+                <span class="material-symbols-outlined text-body-sm">play_arrow</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">482K</span>
+              </div>
+            </div>
+
+            <div class="relative aspect-[3/4] bg-dark-surface-container overflow-hidden rounded-lg border border-dark-outline">
+              <img src="./avatar.svg" alt="Coreo nocturna TakTak" class="w-full h-full object-cover">
+              <div class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-dark-scrim/90 to-transparent"></div>
+              <div class="absolute bottom-gutter-sm left-gutter-sm flex items-center gap-gutter-xs text-dark-on-surface">
+                <span class="material-symbols-outlined text-body-sm">play_arrow</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">319K</span>
+              </div>
+            </div>
+
+            <div class="relative aspect-[3/4] bg-dark-surface-container overflow-hidden rounded-lg border border-dark-outline">
+              <img src="./avatar.svg" alt="Setup de grabación estudio" class="w-full h-full object-cover">
+              <div class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-dark-scrim/90 to-transparent"></div>
+              <div class="absolute bottom-gutter-sm left-gutter-sm flex items-center gap-gutter-xs text-dark-on-surface">
+                <span class="material-symbols-outlined text-body-sm">play_arrow</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">194K</span>
+              </div>
+            </div>
+          </div>
+
+          <div role="tabpanel" id="panel-likes" aria-labelledby="tab-likes" tabindex="0" class="hidden p-gutter-xl text-center">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Tus vídeos con Me gusta aparecen aquí.</p>
+          </div>
+
+          <div role="tabpanel" id="panel-saved" aria-labelledby="tab-saved" tabindex="0" class="hidden p-gutter-xl text-center">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Tus sonidos y clips guardados están sincronizados.</p>
+          </div>
+        </div>
+      </main>
+
+    </div>
+  </div>
+
+  <script>
+    function switchProfileTab(tabId) {
+      document.querySelectorAll('.profile-tab').forEach(btn => {
+        const active = btn.id === 'tab-' + tabId;
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.setAttribute('tabindex', active ? '0' : '-1');
+        btn.classList.toggle('border-b-2', active);
+        btn.classList.toggle('border-taktak-pink', active);
+        btn.classList.toggle('text-dark-on-surface', active);
+        btn.classList.toggle('text-dark-on-surface-variant', !active);
+      });
+      ['videos', 'likes', 'saved'].forEach(id => {
+        document.getElementById('panel-' + id).classList.toggle('hidden', id !== tabId);
+      });
+    }
+  </script>
+
+
+</body></html>

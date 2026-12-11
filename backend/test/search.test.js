@@ -229,3 +229,55 @@ test('searchService.search devuelve vacío sin término', async () => {
   const result = await searchService.search('   ');
   assert.deepEqual(result, { query: '', users: [], videos: [], tags: [] });
 });
+
+// --- Tendencias (lo que se ve en Explorar antes de escribir) ----------------
+
+test('las tendencias traen las etiquetas más usadas y los vídeos con más likes', async () => {
+  const agent = app();
+  const user = await registerUser(agent);
+
+  await Video.create({
+    title: 'Baile neón',
+    videoUrl: '/uploads/a.mp4',
+    creator: user.user.id,
+    moderationStatus: 'approved',
+    tags: ['baile', 'neon'],
+    likes: 5,
+  });
+  await Video.create({
+    title: 'Baile en la plaza',
+    videoUrl: '/uploads/b.mp4',
+    creator: user.user.id,
+    moderationStatus: 'approved',
+    tags: ['baile'],
+    likes: 9,
+  });
+  // Ni el rechazado ni el marcado como adulto deben asomar.
+  await Video.create({
+    title: 'Rechazado',
+    videoUrl: '/uploads/c.mp4',
+    creator: user.user.id,
+    moderationStatus: 'rejected',
+    tags: ['baile'],
+    likes: 99,
+  });
+  await Video.create({
+    title: 'Solo adultos',
+    videoUrl: '/uploads/d.mp4',
+    creator: user.user.id,
+    moderationStatus: 'approved',
+    isNSFW: true,
+    tags: ['baile'],
+    likes: 80,
+  });
+
+  const res = await agent.get('/api/search/trending');
+  assert.equal(res.status, 200);
+  assert.equal(res.body.tags[0].tag, 'baile');
+  assert.equal(res.body.tags[0].count, 2);
+  assert.deepEqual(
+    res.body.videos.map((v) => v.title),
+    ['Baile en la plaza', 'Baile neón']
+  );
+  assert.equal(res.body.videos[0].creator.username, user.user.username);
+});

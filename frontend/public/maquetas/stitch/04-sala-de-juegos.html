@@ -1,0 +1,259 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TakTak — Sala de Juegos</title>
+  <script src="../tailwind.js"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'taktak-pink': '#C084FC',
+        'taktak-violet': '#8B5CF6',
+        'taktak-cyan': '#00F5D4',
+        'success': '#22C55E',
+        'warning': '#F59E0B',
+        'error': '#EF4444',
+        'dark-primary': '#B04BFB',
+        'dark-on-primary': '#FFFFFF',
+        'dark-secondary': '#00F5D4',
+        'dark-on-secondary': '#00201A',
+        'dark-background': '#121214',
+        'dark-on-background': '#F5F5F7',
+        'dark-surface': '#121214',
+        'dark-surface-container-low': '#18181B',
+        'dark-surface-container': '#202024',
+        'dark-surface-container-high': '#2A2A30',
+        'dark-on-surface': '#F5F5F7',
+        'dark-on-surface-variant': '#B4B4BE',
+        'dark-outline': '#3F3F46',
+        'dark-scrim': '#09090B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+<link rel="stylesheet" href="./telefono.css">
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="relative w-full max-w-md mx-auto min-h-[884px] bg-dark-surface flex flex-col pb-16" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 bg-dark-surface border-b border-dark-outline px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <div>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface">Sala de Juegos</h1>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Gana TTC jugando en vivo</p>
+      </div>
+      <span class="inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline px-gutter-md py-gutter-xs">
+        <span class="material-symbols-outlined text-taktak-cyan text-body-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">toll</span>
+        <span id="games-ttc-balance" data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-dark-on-surface">4,850 TTC</span>
+      </span>
+    </header>
+
+    <main class="flex-1 px-gutter-lg pt-gutter-lg pb-gutter-xl flex flex-col gap-gutter-lg">
+      <!-- PokerTak Card -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-xl bg-dark-surface-container-low border border-dark-outline overflow-hidden flex flex-col">
+        <img src="./img/foto-2.webp" alt="Mesa de PokerTak en vivo" class="w-full h-40 object-cover">
+        <div class="p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">PokerTak · Mesa Rápida</h2>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-taktak-cyan tabular-nums">100 TTC</span>
+          </header>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">
+            Apuesta 100 TTC en una mano instantánea contra la mesa y cobra al instante.
+          </p>
+          <footer>
+            <a href="./05-sala-pokertak.html" class="w-full inline-flex items-center justify-center gap-gutter-xs rounded-full bg-dark-primary text-dark-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg active:scale-95 transition-transform duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">playing_cards</span>
+              <span data-design-text-token="label-lg">Entrar a Sala PokerTak</span>
+            </a>
+          </footer>
+        </div>
+      </article>
+
+      <!-- Arena de Duelos IA Card -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-xl bg-dark-surface-container-low border border-taktak-cyan/50 p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Arena de Duelos IA</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-taktak-cyan tabular-nums">Bote 680 TTC</span>
+        </header>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">
+          Duelos en vivo en pantalla dividida. Impulsa a tu creador con TTC y lanza efectos Glenis IA en tiempo real.
+        </p>
+        <footer>
+          <a href="./06-arena-de-duelos-ia.html" class="w-full inline-flex items-center justify-center gap-gutter-xs rounded-full bg-dark-secondary text-dark-on-secondary px-gutter-lg py-gutter-sm font-label text-label-lg active:scale-95 transition-transform duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
+            <span data-design-text-token="label-lg">Entrar a Duelos IA</span>
+          </a>
+        </footer>
+      </article>
+
+      <!-- Beat Runner Card -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-xl bg-dark-surface-container-low border border-dark-outline p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Beat Runner</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-success tabular-nums shrink-0">+5 TTC / toque</span>
+        </header>
+        <div class="flex items-center gap-gutter-md">
+          <img src="./img/foto-1.webp" alt="Beat Runner" class="w-16 h-16 rounded-lg object-cover shrink-0">
+          <div class="flex flex-col gap-gutter-xs">
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">
+              Pulsa el botón rítmico para acumular energía y publicar tu récord en el feed.
+            </p>
+            <span id="beat-score" data-design-text-token="label-sm" class="font-label text-label-sm text-taktak-cyan tabular-nums">Puntuación actual: 4,900 pts</span>
+          </div>
+        </div>
+        <footer class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" onclick="tapBeatRunner()" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-dark-secondary text-dark-on-secondary px-gutter-md py-gutter-sm font-label text-label-lg active:scale-95 transition-transform duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
+            <span data-design-text-token="label-lg">+5 TTC</span>
+          </button>
+          <button type="button" onclick="publishRecord()" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline text-dark-on-surface px-gutter-md py-gutter-sm font-label text-label-lg active:scale-95 transition-transform duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">share</span>
+            <span data-design-text-token="label-lg">Publicar</span>
+          </button>
+        </footer>
+      </article>
+
+      <!-- Leaderboard -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Clasificación en vivo</h2>
+        <div class="rounded-xl bg-dark-surface-container-low border border-dark-outline divide-y divide-dark-outline">
+          <div class="p-gutter-md flex items-center justify-between">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface">1. @mateopro</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-taktak-cyan">12,450 pts</span>
+          </div>
+          <div class="p-gutter-md flex items-center justify-between">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface">2. @lunabeats</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-taktak-cyan">9,820 pts</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Toast -->
+    <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 rounded-full bg-dark-surface-container-high border border-taktak-cyan px-gutter-lg py-gutter-xs">
+      <span id="toast-text" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Listo</span>
+    </div>
+
+    <!-- Shared Bottom Navigation -->
+    <nav aria-label="Navegación principal" class="fixed bottom-0 inset-x-0 max-w-md mx-auto z-40 h-16 bg-dark-surface border-t border-dark-outline grid grid-cols-5 items-center px-gutter-sm">
+      <a href="./02-feed-para-ti.html" class="flex flex-col items-center justify-center gap-gutter-xs text-dark-on-surface-variant">
+        <span class="material-symbols-outlined">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Inicio</span>
+      </a>
+      <a href="./04-sala-de-juegos.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs text-dark-on-surface">
+        <span class="material-symbols-outlined text-taktak-cyan" style="font-variation-settings: &#39;FILL&#39; 1;">sports_esports</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Juegos</span>
+      </a>
+      <div class="flex items-center justify-center">
+        <a href="./03-estudio-taktak.html" aria-label="Crear vídeo" class="relative inline-flex items-center justify-center w-12 h-8">
+          <span class="absolute left-0 w-10 h-8 rounded-md bg-taktak-cyan"></span>
+          <span class="absolute right-0 w-10 h-8 rounded-md bg-taktak-pink"></span>
+          <span class="relative z-10 w-10 h-8 rounded-md bg-dark-on-surface text-dark-surface flex items-center justify-center">
+            <span class="material-symbols-outlined">add</span>
+          </span>
+        </a>
+      </div>
+      <a href="./07-bandeja-y-quantumcall.html" class="flex flex-col items-center justify-center gap-gutter-xs text-dark-on-surface-variant">
+        <span class="material-symbols-outlined">chat</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Bandeja</span>
+      </a>
+      <a href="./12-billetera-y-perfil.html" class="flex flex-col items-center justify-center gap-gutter-xs text-dark-on-surface-variant">
+        <span class="material-symbols-outlined">account_balance_wallet</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Billetera</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    let ttc = 4850;
+    let beatScore = 4900;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2000);
+    }
+    function updateBalance() {
+      document.getElementById('games-ttc-balance').textContent = `${ttc.toLocaleString('en-US')} TTC`;
+    }
+    function playPokerRound() {
+      const win = Math.random() >= 0.45;
+      ttc += win ? 150 : -100;
+      updateBalance();
+      showToast(win ? '¡Ganaste la mano! +150 TTC' : 'Mano perdida (-100 TTC)');
+    }
+    function tapBeatRunner() {
+      ttc += 5;
+      beatScore += 120;
+      updateBalance();
+      document.getElementById('beat-score').textContent = `Puntuación actual: ${beatScore.toLocaleString('en-US')} pts`;
+      showToast('+5 TTC sumados en Beat Runner');
+    }
+    function publishRecord() {
+      showToast(`Récord de ${beatScore.toLocaleString('en-US')} pts publicado en Para ti`);
+    }
+  </script>
+
+
+</body></html>

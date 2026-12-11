@@ -1,0 +1,415 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TakTak — Feed Para Ti</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <script src="./tailwind.js"></script>
+  <script src="./config-01.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    @keyframes spinDisc {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-disc {
+      animation: spinDisc 6s linear infinite;
+    }
+    @keyframes heartPop {
+      0% { transform: scale(0.4); opacity: 0; }
+      40% { transform: scale(1.25); opacity: 1; }
+      100% { transform: scale(1.6) translateY(-28px); opacity: 0; }
+    }
+    .animate-heart-burst {
+      animation: heartPop 650ms ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-taktak-pink selection:text-dark-on-primary">
+
+  <!-- Mobile App Shell (390px TikTok-style Vertical Video Feed) -->
+  <div id="app-shell" class="relative w-full max-w-md mx-auto min-h-[884px] bg-dark-surface overflow-hidden flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Full-Bleed Vertical Video Stage -->
+    <main id="video-stage" class="relative flex-1 min-h-[884px] w-full overflow-hidden select-none" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+      <!-- Active Video Slide 1 -->
+      <article id="slide-0" class="video-slide absolute inset-0 w-full h-full transition-opacity duration-surface-enter ease-surface-enter">
+        <img src="./avatar.svg" alt="Creadora jugando TakTak Beat Runner con iluminación neón" class="w-full h-full object-cover">
+        <!-- Top & Bottom Directional Scrims for WCAG AA Contrast -->
+        <div class="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-dark-scrim/85 via-dark-scrim/40 to-transparent"></div>
+        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-80 bg-gradient-to-t from-dark-scrim/95 via-dark-scrim/70 to-transparent"></div>
+      </article>
+
+      <!-- Active Video Slide 2 (Hidden by default, switched via Next/Prev controls) -->
+      <article id="slide-1" class="video-slide hidden absolute inset-0 w-full h-full transition-opacity duration-surface-enter ease-surface-enter">
+        <img src="./avatar.svg" alt="Bailarín urbano bajo luces de neón en la ciudad" class="w-full h-full object-cover">
+        <div class="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-dark-scrim/85 via-dark-scrim/40 to-transparent"></div>
+        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-80 bg-gradient-to-t from-dark-scrim/95 via-dark-scrim/70 to-transparent"></div>
+      </article>
+
+      <!-- Double-tap Heart Burst Container -->
+      <div id="heart-burst-layer" class="pointer-events-none absolute inset-0 z-20 flex items-center justify-center"></div>
+
+      <!-- Pause Indicator (shown when user taps video) -->
+      <div id="pause-indicator" class="hidden pointer-events-none absolute inset-0 z-20 flex items-center justify-center">
+        <div class="w-16 h-16 rounded-full bg-dark-scrim/60 flex items-center justify-center text-dark-on-surface">
+          <span class="material-symbols-outlined text-display-lg-mobile" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+        </div>
+      </div>
+
+      <!-- Top Header Overlay: Brand Mark + Feed Tabs + Search/Sound -->
+      <header class="absolute inset-x-0 top-0 z-30 flex items-center justify-between px-gutter-lg pt-gutter-lg pb-gutter-sm">
+        <div class="flex items-center gap-gutter-xs shrink-0">
+          <img src="./logo-taktak.webp" alt="TakTak" class="w-7 h-7 rounded-md object-cover">
+        </div>
+
+        <!-- COMPONENT: tabs-horizontal -->
+        <nav data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" aria-label="Canales del feed" class="flex items-center">
+          <div role="tablist" aria-label="Canales del feed" class="flex items-center gap-gutter-md">
+            <button role="tab" id="tab-siguiendo" aria-selected="false" tabindex="-1" onclick="selectFeedTab(&#39;siguiendo&#39;)" class="feed-tab relative pb-gutter-xs font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Siguiendo</span>
+            </button>
+            <button role="tab" id="tab-para-ti" aria-selected="true" tabindex="0" onclick="selectFeedTab(&#39;para-ti&#39;)" class="feed-tab relative pb-gutter-xs font-label text-label-lg text-dark-on-surface after:content-[&#39;&#39;] after:absolute after:bottom-0 after:left-1/4 after:right-1/4 after:h-0.5 after:rounded-full after:bg-taktak-pink transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Para ti</span>
+            </button>
+            <button role="tab" id="tab-juegos" aria-selected="false" tabindex="-1" onclick="selectFeedTab(&#39;juegos&#39;)" class="feed-tab relative pb-gutter-xs font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Juegos</span>
+            </button>
+          </div>
+        </nav>
+
+        <div class="flex items-center gap-gutter-xs shrink-0">
+          <button type="button" id="mute-btn" aria-label="Activar o silenciar sonido" onclick="toggleMute()" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-scrim/45 text-dark-on-surface hover:bg-dark-scrim/70 transition-colors duration-state-change">
+            <span id="mute-icon" class="material-symbols-outlined">volume_up</span>
+          </button>
+          <button type="button" aria-label="Buscar vídeos y hashtags" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-scrim/45 text-dark-on-surface hover:bg-dark-scrim/70 transition-colors duration-state-change">
+            <span class="material-symbols-outlined">search</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Right-Side Vertical Social Action Rail -->
+      <aside aria-label="Acciones del vídeo" class="absolute right-gutter-md bottom-24 z-30 flex flex-col items-center gap-gutter-lg">
+
+        <!-- Creator Avatar + Follow Badge -->
+        <div class="relative flex flex-col items-center">
+          <!-- COMPONENT: avatar-image -->
+          <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" role="img" aria-label="Avatar de @lunabeats" class="w-12 h-12 rounded-full overflow-hidden border-2 border-dark-on-surface bg-dark-surface-container shrink-0">
+            <img id="creator-avatar" src="./avatar.svg" alt="Luna Beats" class="w-full h-full object-cover">
+          </div>
+          <button type="button" id="follow-badge-btn" aria-label="Seguir creador" onclick="toggleFollow()" class=" -mt-2.5 w-6 h-6 rounded-full bg-dark-primary text-dark-on-primary flex items-center justify-center border-2 border-dark-surface transition-transform duration-state-change active:scale-90">
+            <span id="follow-badge-icon" class="material-symbols-outlined text-body-sm">add</span>
+          </button>
+        </div>
+
+        <!-- Like Action -->
+        <div class="flex flex-col items-center gap-gutter-xs">
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" id="like-btn" aria-label="Me gusta" onclick="toggleLike()" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-dark-scrim/45 text-taktak-pink transition-transform duration-state-change ease-state-change active:scale-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-taktak-cyan">
+            <span id="like-icon" class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+          </button>
+          <span id="like-count" data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-dark-on-surface">128.4K</span>
+        </div>
+
+        <!-- Comments Action -->
+        <div class="flex flex-col items-center gap-gutter-xs">
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Abrir comentarios" onclick="openCommentsDrawer()" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-dark-scrim/45 text-dark-on-surface transition-transform duration-state-change ease-state-change active:scale-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-taktak-cyan">
+            <span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;">chat_bubble</span>
+          </button>
+          <span id="comment-count" data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-dark-on-surface">2,418</span>
+        </div>
+
+        <!-- Bookmark Action -->
+        <div class="flex flex-col items-center gap-gutter-xs">
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" id="save-btn" aria-label="Guardar vídeo" onclick="toggleSave()" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-dark-scrim/45 text-dark-on-surface transition-transform duration-state-change ease-state-change active:scale-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-taktak-cyan">
+            <span id="save-icon" class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 0;">bookmark</span>
+          </button>
+          <span id="save-count" data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-dark-on-surface">14.2K</span>
+        </div>
+
+        <!-- Share Action -->
+        <div class="flex flex-col items-center gap-gutter-xs">
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Compartir vídeo" onclick="triggerShareToast()" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-dark-scrim/45 text-dark-on-surface transition-transform duration-state-change ease-state-change active:scale-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-taktak-cyan">
+            <span class="material-symbols-outlined">share</span>
+          </button>
+          <span id="share-count" data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-dark-on-surface">8,910</span>
+        </div>
+
+        <!-- Next Video Quick Switcher -->
+        <button type="button" aria-label="Siguiente vídeo" onclick="switchSlide(1)" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-surface-container/80 border border-dark-outline text-dark-on-surface hover:bg-dark-surface-container-high transition-transform duration-state-change active:scale-90">
+          <span class="material-symbols-outlined">keyboard_arrow_down</span>
+        </button>
+
+        <!-- Spinning Audio Vinyl Disc -->
+        <div class="w-10 h-10 rounded-full bg-dark-surface-container border-4 border-dark-surface-container-high p-1 animate-disc overflow-hidden">
+          <img id="disc-avatar" src="./avatar.svg" alt="Audio actual" class="w-full h-full rounded-full object-cover">
+        </div>
+      </aside>
+
+      <!-- Bottom-Left Creator Metadata, Minigame Challenge CTA & Caption -->
+      <section aria-label="Información del vídeo" class="absolute left-gutter-lg right-20 bottom-20 z-30 flex flex-col items-start gap-gutter-sm">
+
+        <!-- Integrated TakTak Minigame Pill (Beat Runner) -->
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" id="minigame-cta" class="inline-flex items-center gap-gutter-xs rounded-full bg-dark-secondary text-dark-on-secondary px-gutter-md py-gutter-xs font-label text-label-sm transition-transform duration-state-change active:scale-95">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">sports_esports</span>
+          <span data-design-text-token="label-sm">Jugar Beat Runner · Récord 14,800</span>
+        </button>
+
+        <!-- Creator Handle + Verified Badge -->
+        <div class="flex items-center gap-gutter-xs">
+          <h2 id="creator-handle" data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">@lunabeats</h2>
+          <span class="material-symbols-outlined text-taktak-cyan text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-label="Cuenta verificada">verified</span>
+        </div>
+
+        <!-- Video Caption & Hashtags -->
+        <p id="video-caption" data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface text-pretty max-w-prose">
+          Nuevo nivel neón en TakTak Beat Runner. ¿Quién supera mi puntuación sin fallar un beat? <span class="font-semibold text-taktak-cyan">#gaming #beatrunner #taktak</span>
+        </p>
+
+        <!-- Audio Track Row -->
+        <div class="flex items-center gap-gutter-xs text-dark-on-surface-variant">
+          <span class="material-symbols-outlined text-body-md text-dark-on-surface" aria-hidden="true">music_note</span>
+          <span id="audio-title" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Sonido original — Luna Beats · 128 BPM</span>
+        </div>
+      </section>
+
+      <!-- Playback Progress Bar -->
+      <div class="absolute inset-x-0 bottom-16 z-30 h-0.5 bg-dark-surface-container-high">
+        <div id="progress-bar" class="h-full w-2/5 bg-taktak-pink transition-all duration-state-change"></div>
+      </div>
+
+      <!-- Share Toast Feedback -->
+      <div id="share-toast" class="hidden absolute left-1/2 -translate-x-1/2 top-20 z-40 rounded-full bg-dark-surface-container-high border border-dark-outline px-gutter-lg py-gutter-xs">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Enlace de TakTak copiado al portapapeles</span>
+      </div>
+    </main>
+
+    <!-- Bottom Navigation Bar (TikTok 5-Slot Shell) -->
+    <nav aria-label="Navegación principal" class="fixed bottom-0 inset-x-0 max-w-md mx-auto z-40 h-16 bg-dark-surface border-t border-dark-outline grid grid-cols-5 items-center px-gutter-sm">
+
+      <!-- Inicio (Active) -->
+      <button type="button" class="flex flex-col items-center justify-center gap-gutter-xs text-dark-on-surface" aria-current="page">
+        <span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Inicio</span>
+      </button>
+
+      <!-- Juegos -->
+      <button type="button" class="flex flex-col items-center justify-center gap-gutter-xs text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined">sports_esports</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Juegos</span>
+      </button>
+
+      <!-- Create (+) Signature Dual-Tone Button -->
+      <div class="flex items-center justify-center">
+        <button type="button" aria-label="Grabar o subir vídeo" class="relative w-12 h-8 flex items-center justify-center transition-transform duration-state-change active:scale-95">
+          <span class="absolute left-0 w-10 h-8 rounded-md bg-taktak-cyan"></span>
+          <span class="absolute right-0 w-10 h-8 rounded-md bg-taktak-pink"></span>
+          <span class="relative z-10 w-10 h-8 rounded-md bg-dark-on-surface text-dark-surface flex items-center justify-center">
+            <span class="material-symbols-outlined">add</span>
+          </span>
+        </button>
+      </div>
+
+      <!-- Bandeja -->
+      <button type="button" class="relative flex flex-col items-center justify-center gap-gutter-xs text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined">chat</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Bandeja</span>
+      </button>
+
+      <!-- Perfil -->
+      <button type="button" class="flex flex-col items-center justify-center gap-gutter-xs text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined">person</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Perfil</span>
+      </button>
+    </nav>
+
+    <!-- Comments Drawer (Bottom Sheet Dialog) -->
+    <!-- COMPONENT: drawer-left -->
+    <dialog id="comments-drawer" data-component-id="drawer-left" data-component-type="drawer" data-component-variant="left" aria-labelledby="drawer-comments-title" class="m-0 mt-auto w-full max-w-md mx-auto rounded-t-xl bg-dark-surface-container-low text-dark-on-surface border-t border-dark-outline p-gutter-lg backdrop:bg-dark-scrim/70">
+      <header class="flex items-center justify-between pb-gutter-md border-b border-dark-outline">
+        <h2 id="drawer-comments-title" data-design-text-token="title-md" class="font-title text-title-md">2,418 comentarios</h2>
+        <button type="button" aria-label="Cerrar comentarios" onclick="closeCommentsDrawer()" class="inline-flex items-center justify-center w-8 h-8 rounded-full hover:bg-dark-surface-container-high text-dark-on-surface-variant">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </header>
+      <div class="py-gutter-md flex flex-col gap-gutter-md max-h-64 overflow-y-auto">
+        <div class="flex items-start gap-gutter-sm">
+          <img src="./avatar.svg" alt="Mateo Dev" class="w-8 h-8 rounded-full object-cover shrink-0">
+          <div class="flex-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">@mateodev</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Acabo de hacer 15,200 en Beat Runner, te paso el clip ahora mismo.</p>
+          </div>
+          <span class="material-symbols-outlined text-body-md text-taktak-pink" style="font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+        </div>
+        <div class="flex items-start gap-gutter-sm">
+          <img src="./avatar.svg" alt="Luna Beats" class="w-8 h-8 rounded-full object-cover shrink-0">
+          <div class="flex-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-taktak-cyan">@lunabeats · Creadora</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">¡Duelo directo en el próximo vídeo! Sube tu replay con #beatrunner.</p>
+          </div>
+          <span class="material-symbols-outlined text-body-md text-dark-on-surface-variant">favorite</span>
+        </div>
+      </div>
+      <footer class="pt-gutter-sm border-t border-dark-outline flex items-center gap-gutter-sm">
+        <input type="text" placeholder="Añadir comentario..." aria-label="Añadir comentario" class="flex-1 rounded-full bg-dark-surface-container border border-dark-outline px-gutter-md py-gutter-sm font-body text-body-sm text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-taktak-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-taktak-cyan">
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="closeCommentsDrawer()" class="inline-flex items-center justify-center rounded-full bg-dark-primary text-dark-on-primary px-gutter-md py-gutter-sm font-label text-label-sm">
+          <span data-design-text-token="label-sm">Enviar</span>
+        </button>
+      </footer>
+    </dialog>
+
+  </div>
+
+  <script data-stitch-original-script="212bd10b191d4ce6===../../images/avatar_creator_luna.jpg|||63e4fcd0d68c3e3e===../../images/avatar_creator_mateo.jpg">
+    const videos = [
+      {
+        handle: '@lunabeats',
+        avatar: './avatar.svg',
+        caption: 'Nuevo nivel neón en TakTak Beat Runner. ¿Quién supera mi puntuación sin fallar un beat? #gaming #beatrunner #taktak',
+        audio: 'Sonido original — Luna Beats · 128 BPM',
+        game: 'Jugar Beat Runner · Récord 14,800',
+        likes: '128.4K',
+        comments: '2,418',
+        saves: '14.2K',
+        shares: '8,910'
+      },
+      {
+        handle: '@mateostreet',
+        avatar: './avatar.svg',
+        caption: 'Coreo nocturna con luces de la ciudad y cámara en vivo desde TakTak Studio. #dance #trend #aivideo',
+        audio: 'Neon Pulse Remix — DJ TakTak',
+        game: 'Jugar Reflex Dash · Récord 9,450',
+        likes: '84.9K',
+        comments: '1,104',
+        saves: '9,320',
+        shares: '4,215'
+      }
+    ];
+
+    let currentSlide = 0;
+    let isLiked = true;
+    let isSaved = false;
+    let isMuted = false;
+    let isFollowed = false;
+    let isPaused = false;
+    let lastTap = 0;
+
+    function selectFeedTab(tabId) {
+      document.querySelectorAll('.feed-tab').forEach(btn => {
+        const active = btn.id === 'tab-' + tabId;
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.setAttribute('tabindex', active ? '0' : '-1');
+        if (active) {
+          btn.classList.remove('text-dark-on-surface-variant');
+          btn.classList.add('text-dark-on-surface', "after:content-['']", 'after:absolute', 'after:bottom-0', 'after:left-1/4', 'after:right-1/4', 'after:h-0.5', 'after:rounded-full', 'after:bg-taktak-pink');
+        } else {
+          btn.classList.add('text-dark-on-surface-variant');
+          btn.classList.remove('text-dark-on-surface', "after:content-['']", 'after:absolute', 'after:bottom-0', 'after:left-1/4', 'after:right-1/4', 'after:h-0.5', 'after:rounded-full', 'after:bg-taktak-pink');
+        }
+      });
+    }
+
+    function switchSlide(delta) {
+      document.getElementById('slide-' + currentSlide).classList.add('hidden');
+      currentSlide = (currentSlide + delta + videos.length) % videos.length;
+      document.getElementById('slide-' + currentSlide).classList.remove('hidden');
+
+      const v = videos[currentSlide];
+      document.getElementById('creator-handle').textContent = v.handle;
+      document.getElementById('creator-avatar').src = v.avatar;
+      document.getElementById('disc-avatar').src = v.avatar;
+      document.getElementById('video-caption').textContent = v.caption;
+      document.getElementById('audio-title').textContent = v.audio;
+      document.getElementById('minigame-cta').querySelector('span:last-child').textContent = v.game;
+      document.getElementById('like-count').textContent = v.likes;
+      document.getElementById('comment-count').textContent = v.comments;
+      document.getElementById('save-count').textContent = v.saves;
+      document.getElementById('share-count').textContent = v.shares;
+    }
+
+    function toggleLike() {
+      isLiked = !isLiked;
+      const btn = document.getElementById('like-btn');
+      const icon = document.getElementById('like-icon');
+      if (isLiked) {
+        btn.classList.remove('text-dark-on-surface');
+        btn.classList.add('text-taktak-pink');
+        icon.style.fontVariationSettings = "'FILL' 1";
+      } else {
+        btn.classList.remove('text-taktak-pink');
+        btn.classList.add('text-dark-on-surface');
+        icon.style.fontVariationSettings = "'FILL' 0";
+      }
+    }
+
+    function toggleSave() {
+      isSaved = !isSaved;
+      const btn = document.getElementById('save-btn');
+      const icon = document.getElementById('save-icon');
+      icon.style.fontVariationSettings = isSaved ? "'FILL' 1" : "'FILL' 0";
+      btn.classList.toggle('text-taktak-cyan', isSaved);
+      btn.classList.toggle('text-dark-on-surface', !isSaved);
+    }
+
+    function toggleFollow() {
+      isFollowed = !isFollowed;
+      const icon = document.getElementById('follow-badge-icon');
+      icon.textContent = isFollowed ? 'check' : 'add';
+    }
+
+    function toggleMute() {
+      isMuted = !isMuted;
+      document.getElementById('mute-icon').textContent = isMuted ? 'volume_off' : 'volume_up';
+    }
+
+    function openCommentsDrawer() {
+      const d = document.getElementById('comments-drawer');
+      if (d && typeof d.showModal === 'function') d.showModal();
+    }
+
+    function closeCommentsDrawer() {
+      const d = document.getElementById('comments-drawer');
+      if (d && typeof d.close === 'function') d.close();
+    }
+
+    function triggerShareToast() {
+      const toast = document.getElementById('share-toast');
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2000);
+    }
+
+    document.getElementById('video-stage').addEventListener('click', (e) => {
+      if (e.target.closest('button, aside, header, nav, dialog')) return;
+      const now = Date.now();
+      if (now - lastTap < 280) {
+        if (!isLiked) toggleLike();
+        const burst = document.createElement('span');
+        burst.className = 'material-symbols-outlined text-taktak-pink text-display-lg animate-heart-burst';
+        burst.style.fontVariationSettings = "'FILL' 1";
+        burst.textContent = 'favorite';
+        const layer = document.getElementById('heart-burst-layer');
+        layer.innerHTML = '';
+        layer.appendChild(burst);
+      } else {
+        isPaused = !isPaused;
+        document.getElementById('pause-indicator').classList.toggle('hidden', !isPaused);
+      }
+      lastTap = now;
+    });
+  </script>
+
+
+</body></html>

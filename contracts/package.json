@@ -1,0 +1,22 @@
+{
+  "name": "taktak-contracts",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Contrato TakCoin (TKC) y scripts de compilación/despliegue",
+  "scripts": {
+    "compile": "node scripts/compile.js",
+    "deploy": "node scripts/deploy.js",
+    "test": "node test/e2e.test.js",
+    "preflight": "node scripts/preflight.js",
+    "check-deploy": "node scripts/check-deploy.js",
+    "oracle-address": "node scripts/oracle-address.js",
+    "verify-claim": "node scripts/verify-claim.js"
+  },
+  "dependencies": {
+    "ethers": "^6.13.4"
+  },
+  "devDependencies": {
+    "ganache": "^7.9.2",
+    "solc": "0.8.24"
+  }
+}

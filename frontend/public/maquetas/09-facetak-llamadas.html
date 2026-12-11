@@ -1,0 +1,301 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TakTak Web — FaceTak y Llamadas (Desktop)</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <script src="./tailwind.js"></script>
+  <script src="./config-09.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+
+  <!-- Desktop Web App Shell -->
+  <div class="min-h-[1024px] w-full bg-dark-surface flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Top Desktop Header -->
+    <header class="sticky top-0 z-40 h-16 bg-dark-surface border-b border-dark-outline px-gutter-xl flex items-center justify-between gap-gutter-xl">
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <img src="./logo-taktak.webp" alt="TakTak" class="w-9 h-9 rounded-md object-cover">
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">TakTak</span>
+      </div>
+
+      <div class="flex-1 max-w-md relative flex items-center">
+        <span class="material-symbols-outlined absolute left-gutter-md text-dark-on-surface-variant" aria-hidden="true">search</span>
+        <input type="search" placeholder="Buscar vídeos, creadores, PokerTak o MarkeTak..." aria-label="Buscar en TakTak" class="w-full rounded-full bg-dark-surface-container border border-dark-outline pl-10 pr-gutter-lg py-gutter-sm font-body text-body-sm text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-taktak-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-taktak-cyan">
+      </div>
+
+      <div class="flex items-center gap-gutter-md shrink-0">
+        <button data-component-id="button-secondary-with-icon" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-dark-surface-container-high text-dark-on-surface border border-dark-outline px-gutter-lg py-gutter-sm font-label text-label-lg transition-transform duration-state-change active:scale-95">
+          <span class="material-symbols-outlined text-taktak-pink" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg">Subir</span>
+        </button>
+
+        <div class="inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline px-gutter-md py-gutter-xs">
+          <span class="material-symbols-outlined text-taktak-cyan text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">toll</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-dark-on-surface">4,850 TTC</span>
+        </div>
+
+        <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" role="img" aria-label="Tu perfil @lunabeats" class="w-9 h-9 rounded-full overflow-hidden border border-taktak-cyan bg-dark-surface-container shrink-0">
+          <img src="./avatar.svg" alt="Luna Beats" class="w-full h-full object-cover">
+        </div>
+      </div>
+    </header>
+
+    <!-- 3-Column Desktop Body: Left Sidebar + Center FaceTak Call Stage + Right Contacts & WhaTaka Panel -->
+    <div class="flex-1 grid grid-cols-12">
+
+      <!-- Shared Left Navigation Sidebar (FaceTak Active) -->
+      <aside aria-label="Navegación principal" class="col-span-3 lg:col-span-2 min-h-[1024px] border-r border-dark-outline bg-dark-surface-container-low p-gutter-lg flex flex-col gap-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <nav class="flex flex-col gap-gutter-xs">
+          <button type="button" class="flex items-center gap-gutter-md rounded-lg px-gutter-md py-gutter-sm text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined">home</span>
+            <span data-design-text-token="label-lg">Para ti</span>
+          </button>
+          <button type="button" class="flex items-center gap-gutter-md rounded-lg px-gutter-md py-gutter-sm text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined">group</span>
+            <span data-design-text-token="label-lg">Siguiendo</span>
+          </button>
+          <button type="button" class="flex items-center gap-gutter-md rounded-lg px-gutter-md py-gutter-sm text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined">sports_esports</span>
+            <span data-design-text-token="label-lg">PokerTak</span>
+          </button>
+          <button type="button" aria-current="page" class="flex items-center gap-gutter-md rounded-lg bg-dark-surface-container-high px-gutter-md py-gutter-sm text-dark-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-taktak-cyan" style="font-variation-settings: &#39;FILL&#39; 1;">videocam</span>
+            <span data-design-text-token="label-lg">FaceTak</span>
+          </button>
+          <button type="button" class="flex items-center gap-gutter-md rounded-lg px-gutter-md py-gutter-sm text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined">shopping_bag</span>
+            <span data-design-text-token="label-lg">MarkeTak</span>
+          </button>
+          <button type="button" class="flex items-center gap-gutter-md rounded-lg px-gutter-md py-gutter-sm text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined">person</span>
+            <span data-design-text-token="label-lg">Perfil</span>
+          </button>
+        </nav>
+
+        <div class="border-t border-dark-outline pt-gutter-lg flex flex-col gap-gutter-md">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Cuentas seguidas</span>
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <img src="./avatar.svg" alt="Mateo Dev" class="w-8 h-8 rounded-full object-cover shrink-0">
+              <div class="flex flex-col">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">@mateodev</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">En PokerTak</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <img src="./avatar.svg" alt="Valeria Rojas" class="w-8 h-8 rounded-full object-cover shrink-0">
+              <div class="flex flex-col">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">@valeria</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">En vivo</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center Active FaceTak Video Call Stage -->
+      <main class="col-span-5 lg:col-span-6 p-gutter-xl flex flex-col gap-gutter-lg bg-dark-surface">
+        <!-- Top Call Header + Mode Switcher -->
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface">FaceTak y Llamadas</h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Conexión P2P cifrada con minería TTC activa</p>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm rounded-full bg-dark-surface-container-high border border-dark-outline px-gutter-md py-gutter-xs text-taktak-cyan shrink-0">P2P Cifrado</span>
+        </div>
+
+        <!-- Mode Switcher -->
+        <div role="tablist" aria-label="Canales de comunicación" class="grid grid-cols-3 rounded-full bg-dark-surface-container-low p-gutter-xs border border-dark-outline">
+          <button role="tab" type="button" aria-selected="true" onclick="switchCallTab(&#39;facetak&#39;, this)" class="call-tab rounded-full bg-dark-primary text-dark-on-primary py-gutter-xs font-label text-label-sm">
+            <span data-design-text-token="label-sm">FaceTak</span>
+          </button>
+          <button role="tab" type="button" aria-selected="false" onclick="switchCallTab(&#39;quantum&#39;, this)" class="call-tab rounded-full py-gutter-xs font-label text-label-sm text-dark-on-surface-variant">
+            <span data-design-text-token="label-sm">QuantumCall</span>
+          </button>
+          <button role="tab" type="button" aria-selected="false" onclick="switchCallTab(&#39;whataka&#39;, this)" class="call-tab rounded-full py-gutter-xs font-label text-label-sm text-dark-on-surface-variant">
+            <span data-design-text-token="label-sm">WhaTaka</span>
+          </button>
+        </div>
+
+        <!-- Large Desktop HD Video Call Card -->
+        <section id="web-facetak-stage" aria-labelledby="facetak-active-title" class="rounded-xl bg-dark-surface-container-low border border-dark-outline overflow-hidden flex flex-col">
+          <div class="relative aspect-video w-full overflow-hidden">
+            <img src="./avatar.svg" alt="Videollamada FaceTak en curso con @mateodev" class="w-full h-full object-cover">
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-dark-scrim/95 via-dark-scrim/25 to-transparent"></div>
+
+            <div class="absolute top-gutter-lg left-gutter-lg right-gutter-lg flex items-start justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm rounded-full bg-dark-scrim/80 text-taktak-cyan px-gutter-md py-gutter-xs tabular-nums">FaceTak HD · 04:18</span>
+              <div class="w-24 h-32 rounded-lg overflow-hidden border-2 border-taktak-pink bg-dark-surface-container">
+                <img src="./avatar.svg" alt="Tu cámara" class="w-full h-full object-cover">
+              </div>
+            </div>
+
+            <div class="absolute bottom-gutter-lg left-gutter-lg right-gutter-lg flex items-center justify-between gap-gutter-md">
+              <div>
+                <h2 id="facetak-active-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">@mateodev</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Conectado vía nodo WhaTaka P2P · +12 TTC/min</p>
+              </div>
+              <div class="flex items-center gap-gutter-sm shrink-0">
+                <button type="button" aria-label="Silenciar micrófono" class="w-11 h-11 rounded-full bg-dark-surface-container-high text-dark-on-surface flex items-center justify-center">
+                  <span class="material-symbols-outlined">mic</span>
+                </button>
+                <button type="button" aria-label="Alternar cámara" class="w-11 h-11 rounded-full bg-dark-surface-container-high text-dark-on-surface flex items-center justify-center">
+                  <span class="material-symbols-outlined">videocam</span>
+                </button>
+                <button type="button" aria-label="Compartir pantalla" class="w-11 h-11 rounded-full bg-dark-surface-container-high text-dark-on-surface flex items-center justify-center">
+                  <span class="material-symbols-outlined">screen_share</span>
+                </button>
+                <button type="button" aria-label="Finalizar llamada" class="w-11 h-11 rounded-full bg-dark-primary text-dark-on-primary flex items-center justify-center">
+                  <span class="material-symbols-outlined">call_end</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- QuantumCall Encrypted Dialer Panel -->
+        <section id="web-quantum-dialer" aria-labelledby="web-qc-title" class="hidden rounded-xl bg-dark-surface-container-low border border-dark-outline p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 id="web-qc-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">QuantumCall Cifrado</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Llamadas de voz cifradas E2E por red WhaTaka P2P</p>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-taktak-cyan">Transporte E2E</span>
+          </div>
+
+          <div class="flex items-center gap-gutter-md">
+            <input id="web-qc-target" type="text" placeholder="@usuario o número QuantumCall" aria-label="Destino QuantumCall" class="flex-1 rounded-lg bg-dark-surface-container border border-dark-outline px-gutter-md py-gutter-sm font-body text-body-sm text-dark-on-surface focus:border-taktak-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-taktak-cyan">
+            <button type="button" onclick="startWebQuantumCall()" class="rounded-full bg-dark-primary text-dark-on-primary px-gutter-xl py-gutter-sm font-label text-label-lg inline-flex items-center gap-gutter-xs shrink-0 active:scale-95 transition-transform duration-state-change">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">call</span>
+              <span data-design-text-token="label-lg">Iniciar QuantumCall</span>
+            </button>
+          </div>
+          <p id="web-qc-status" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Wallet vinculada · Sin registros en servidor</p>
+        </section>
+      </main>
+
+      <!-- Right Contacts & WhaTaka Chat Panel -->
+      <aside aria-label="Contactos y WhaTaka" class="col-span-4 min-h-[1024px] border-l border-dark-outline bg-dark-surface-container-low p-gutter-lg flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <div class="flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between border-b border-dark-outline pb-gutter-md">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Contactos y Llamadas</h2>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-taktak-cyan">3 en línea</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <!-- Contact 1 -->
+            <article class="rounded-xl bg-dark-surface-container border border-dark-outline p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-md">
+                <img src="./avatar.svg" alt="Mateo Dev" class="w-10 h-10 rounded-full object-cover shrink-0 border border-taktak-cyan">
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">@mateodev</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">FaceTak activo · 04:18</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-xs shrink-0">
+                <button type="button" aria-label="Llamada telefónica P2P" class="w-9 h-9 rounded-full bg-dark-surface-container-high text-dark-on-surface flex items-center justify-center">
+                  <span class="material-symbols-outlined text-body-md">call</span>
+                </button>
+                <button type="button" aria-label="Videollamada FaceTak" class="w-9 h-9 rounded-full bg-dark-secondary text-dark-on-secondary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-body-md">videocam</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Contact 2 -->
+            <article class="rounded-xl bg-dark-surface-container border border-dark-outline p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-md">
+                <img src="./avatar.svg" alt="Valeria Rojas" class="w-10 h-10 rounded-full object-cover shrink-0 border border-taktak-pink">
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">@valeria</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Disponible para FaceTak</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-xs shrink-0">
+                <button type="button" aria-label="Llamada telefónica P2P" class="w-9 h-9 rounded-full bg-dark-surface-container-high text-dark-on-surface flex items-center justify-center">
+                  <span class="material-symbols-outlined text-body-md">call</span>
+                </button>
+                <button type="button" aria-label="Videollamada FaceTak" class="w-9 h-9 rounded-full bg-dark-secondary text-dark-on-secondary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-body-md">videocam</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Contact 3 -->
+            <article class="rounded-xl bg-dark-surface-container border border-dark-outline p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-md">
+                <div class="w-10 h-10 rounded-full bg-dark-surface-container-high flex items-center justify-center text-taktak-cyan shrink-0">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">DT</span>
+                </div>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">@diego_ttc</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Llamada de voz · Ayer, 21:15</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-xs shrink-0">
+                <button type="button" aria-label="Llamada telefónica P2P" class="w-9 h-9 rounded-full bg-dark-surface-container-high text-dark-on-surface flex items-center justify-center">
+                  <span class="material-symbols-outlined text-body-md">call</span>
+                </button>
+                <button type="button" aria-label="Videollamada FaceTak" class="w-9 h-9 rounded-full bg-dark-secondary text-dark-on-secondary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-body-md">videocam</span>
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <form class="pt-gutter-md border-t border-dark-outline flex items-center gap-gutter-sm">
+          <input type="text" placeholder="Mensaje WhaTaka cifrado..." aria-label="Mensaje WhaTaka cifrado" class="flex-1 rounded-full bg-dark-surface-container border border-dark-outline px-gutter-md py-gutter-sm font-body text-body-sm text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-taktak-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-taktak-cyan">
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center rounded-full bg-dark-primary text-dark-on-primary px-gutter-lg py-gutter-sm font-label text-label-sm">
+            <span data-design-text-token="label-sm">Enviar</span>
+          </button>
+        </form>
+      </aside>
+
+    </div>
+  </div>
+
+  <script>
+    function switchCallTab(mode, btn) {
+      document.querySelectorAll('.call-tab').forEach(b => {
+        const active = b === btn;
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+        b.classList.toggle('bg-dark-primary', active);
+        b.classList.toggle('text-dark-on-primary', active);
+        b.classList.toggle('text-dark-on-surface-variant', !active);
+      });
+      const stage = document.getElementById('web-facetak-stage');
+      const dialer = document.getElementById('web-quantum-dialer');
+      if (mode === 'quantum') {
+        stage.classList.add('hidden');
+        dialer.classList.remove('hidden');
+      } else {
+        dialer.classList.add('hidden');
+        stage.classList.remove('hidden');
+      }
+    }
+
+    function startWebQuantumCall() {
+      const target = (document.getElementById('web-qc-target').value || '').trim() || 'adg1q9x...4k2';
+      document.getElementById('web-qc-status').textContent = `Llamada QuantumCall E2E en curso con ${target}`;
+    }
+  </script>
+
+
+</body></html>

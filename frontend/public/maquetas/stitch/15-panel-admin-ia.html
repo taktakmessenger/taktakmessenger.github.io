@@ -1,0 +1,510 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TakTak — Panel de Administración con IA</title>
+  <script src="../tailwind.js"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'taktak-pink': '#C084FC',
+        'taktak-violet': '#8B5CF6',
+        'taktak-cyan': '#00F5D4',
+        'success': '#22C55E',
+        'warning': '#F59E0B',
+        'error': '#EF4444',
+        'dark-primary': '#B04BFB',
+        'dark-on-primary': '#FFFFFF',
+        'dark-secondary': '#00F5D4',
+        'dark-on-secondary': '#00201A',
+        'dark-background': '#121214',
+        'dark-on-background': '#F5F5F7',
+        'dark-surface': '#121214',
+        'dark-surface-container-low': '#18181B',
+        'dark-surface-container': '#202024',
+        'dark-surface-container-high': '#2A2A30',
+        'dark-on-surface': '#F5F5F7',
+        'dark-on-surface-variant': '#B4B4BE',
+        'dark-outline': '#3F3F46',
+        'dark-scrim': '#09090B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+<link rel="stylesheet" href="./telefono.css">
+</head>
+<body class="panel-admin bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-[1024px] bg-dark-surface flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Sidebar -->
+    <aside class="w-64 shrink-0 min-h-[1024px] bg-dark-surface-container-low border-r border-dark-outline p-gutter-lg flex flex-col justify-between gap-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <div class="flex items-center gap-gutter-sm">
+          <img src="./img/foto-4.webp" alt="TakTak" class="w-8 h-8 rounded-md object-cover">
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">TakTak Admin</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-taktak-cyan">Copilot IA v2</span>
+          </div>
+        </div>
+
+        <nav aria-label="Secciones de administración" class="flex flex-col gap-gutter-xs">
+          <button type="button" onclick="selectSection(&#39;resumen&#39;, this)" class="nav-btn flex items-center gap-gutter-sm rounded-lg bg-dark-surface-container-high border border-dark-outline px-gutter-md py-gutter-sm text-left text-dark-on-surface">
+            <span class="material-symbols-outlined text-taktak-cyan text-body-md" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Resumen IA</span>
+          </button>
+          <button type="button" onclick="selectSection(&#39;moderacion&#39;, this)" class="nav-btn flex items-center gap-gutter-sm rounded-lg px-gutter-md py-gutter-sm text-left text-dark-on-surface-variant hover:text-dark-on-surface">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">shield</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Moderación</span>
+          </button>
+          <button type="button" onclick="selectSection(&#39;moneyprinter&#39;, this)" class="nav-btn flex items-center gap-gutter-sm rounded-lg px-gutter-md py-gutter-sm text-left text-dark-on-surface-variant hover:text-dark-on-surface">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">MoneyPrinterTurbo</span>
+          </button>
+          <button type="button" onclick="selectSection(&#39;pagos&#39;, this)" class="nav-btn flex items-center gap-gutter-sm rounded-lg px-gutter-md py-gutter-sm text-left text-dark-on-surface-variant hover:text-dark-on-surface">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">payments</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Creadores y TTC</span>
+          </button>
+          <button type="button" onclick="selectSection(&#39;infra&#39;, this)" class="nav-btn flex items-center gap-gutter-sm rounded-lg px-gutter-md py-gutter-sm text-left text-dark-on-surface-variant hover:text-dark-on-surface">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">dns</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Repo y Cloud</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm border-t border-dark-outline pt-gutter-md">
+        <div class="rounded-lg bg-dark-surface-container border border-dark-outline px-gutter-md py-gutter-sm flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">Administrador activo</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface truncate">eliecerdepablos@gmail.com</span>
+        </div>
+        <a href="./16-campana-creadores.html" class="flex items-center gap-gutter-sm rounded-full bg-dark-surface-container border border-dark-outline px-gutter-md py-gutter-xs text-dark-on-surface">
+          <span class="material-symbols-outlined text-taktak-cyan text-body-sm" aria-hidden="true">campaign</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Campaña Creadores</span>
+        </a>
+        <a href="./01-portada-y-acceso.html" class="flex items-center gap-gutter-sm rounded-full bg-dark-surface-container border border-dark-outline px-gutter-md py-gutter-xs text-dark-on-surface">
+          <span class="material-symbols-outlined text-dark-on-surface-variant text-body-sm" aria-hidden="true">smartphone</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Vista App Android</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Bar -->
+      <header class="sticky top-0 z-30 bg-dark-surface border-b border-dark-outline px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md">
+          <h1 id="page-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface shrink-0">
+            Centro de Control IA
+          </h1>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm rounded-full bg-dark-surface-container-high border border-dark-outline px-gutter-md py-gutter-xs text-taktak-cyan">
+            taktakmessenger.github.io
+          </span>
+        </div>
+
+        <form onsubmit="runQuickAudit(event)" class="flex items-center gap-gutter-sm">
+          <input id="global-ai-query" type="text" placeholder="Pregunta a la IA (ej. fraude UTM, cola S3)..." aria-label="Consulta rápida IA" class="w-72 rounded-full bg-dark-surface-container-low border border-dark-outline px-gutter-lg py-gutter-xs font-body text-body-sm text-dark-on-surface focus:border-taktak-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-taktak-cyan">
+          <button type="submit" class="inline-flex items-center gap-gutter-xs rounded-full bg-dark-primary text-dark-on-primary px-gutter-lg py-gutter-xs font-label text-label-lg shrink-0">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-lg">Analizar ahora</span>
+          </button>
+        </form>
+      </header>
+
+      <!-- Dashboard Content -->
+      <main class="flex-1 p-gutter-xl flex flex-col gap-gutter-xl">
+        <!-- Top KPI Row -->
+        <section aria-label="Métricas principales" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+          <div class="h-full rounded-xl bg-dark-surface-container-low border border-dark-outline p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Usuarios Activos (24h)</span>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg tabular-nums text-dark-on-surface">18,420</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-success">+14.2%</span>
+            </div>
+          </div>
+
+          <div class="h-full rounded-xl bg-dark-surface-container-low border border-dark-outline p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Moderación IA (Hoy)</span>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg tabular-nums text-dark-on-surface">3,890</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-taktak-cyan">99.4% OK</span>
+            </div>
+          </div>
+
+          <div class="h-full rounded-xl bg-dark-surface-container-low border border-dark-outline p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Clips MoneyPrinterTurbo</span>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg tabular-nums text-dark-on-surface">412</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-warning">6 en cola</span>
+            </div>
+          </div>
+
+          <div class="h-full rounded-xl bg-dark-surface-container-low border border-dark-outline p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Pagos TTC y Creadores</span>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg tabular-nums text-taktak-cyan">124,500</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-dark-on-surface-variant">$2,490 USD</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Main Split Grid -->
+        <section id="panel-overview" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <!-- Left 7 cols: AI Moderation & Creator Queue -->
+          <div class="lg:col-span-7 rounded-xl bg-dark-surface-container-low border border-dark-outline p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Cola de Moderación IA y Vídeos</h2>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Revisión automática de audio, vídeo y atribución UTM antes de publicar en Para ti.</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs" role="tablist" aria-label="Filtro de moderación">
+                <button type="button" onclick="filterModeration(&#39;all&#39;, this)" class="mod-tab rounded-full bg-dark-primary text-dark-on-primary px-gutter-md py-gutter-xs font-label text-label-sm" role="tab" aria-selected="true">
+                  <span data-design-text-token="label-sm">Todos</span>
+                </button>
+                <button type="button" onclick="filterModeration(&#39;review&#39;, this)" class="mod-tab rounded-full bg-dark-surface-container-high border border-dark-outline px-gutter-md py-gutter-xs font-label text-label-sm text-dark-on-surface" role="tab" aria-selected="false">
+                  <span data-design-text-token="label-sm">Revisar</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="mod-list" class="flex flex-col gap-gutter-sm">
+              <!-- Item 1 -->
+              <article data-status="ok" class="mod-item rounded-lg bg-dark-surface-container border border-dark-outline p-gutter-md flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-md min-w-0">
+                  <img src="./img/foto-5.webp" alt="Coreografía @lunabeats" class="w-14 h-14 rounded-lg object-cover shrink-0">
+                  <div class="flex flex-col gap-gutter-xs min-w-0">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">@lunabeats</span>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-taktak-cyan">TAK-LUNA26</span>
+                    </div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">IA Score: 99% Seguro · #TakTakDance · 350 installs</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-gutter-xs shrink-0">
+                  <button type="button" onclick="decidePost(this, &#39;Aprobado&#39;)" class="inline-flex items-center gap-gutter-xs rounded-full bg-dark-secondary text-dark-on-secondary px-gutter-md py-gutter-xs font-label text-label-sm">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="label-sm">Aprobar</span>
+                  </button>
+                </div>
+              </article>
+
+              <!-- Item 2 -->
+              <article data-status="review" class="mod-item rounded-lg bg-dark-surface-container border border-dark-outline p-gutter-md flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-md min-w-0">
+                  <img src="./img/foto-3.webp" alt="Clip gamer @mateopro" class="w-14 h-14 rounded-lg object-cover shrink-0">
+                  <div class="flex flex-col gap-gutter-xs min-w-0">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">@mateopro</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-warning">Revisar audio</span>
+                    </div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">IA detectó música externa al 00:14 · #gaming</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-gutter-xs shrink-0">
+                  <button type="button" onclick="decidePost(this, &#39;Aprobado&#39;)" class="rounded-full bg-dark-surface-container-high border border-dark-outline px-gutter-md py-gutter-xs font-label text-label-sm text-dark-on-surface">
+                    <span data-design-text-token="label-sm">Aprobar</span>
+                  </button>
+                  <button type="button" onclick="decidePost(this, &#39;Ocultado&#39;)" class="rounded-full bg-dark-primary text-dark-on-primary px-gutter-md py-gutter-xs font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Ocultar</span>
+                  </button>
+                </div>
+              </article>
+
+              <!-- Item 3 -->
+              <article data-status="ok" class="mod-item rounded-lg bg-dark-surface-container border border-dark-outline p-gutter-md flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-md min-w-0">
+                  <img src="./img/foto-1.webp" alt="Beat Runner @sofia_v" class="w-14 h-14 rounded-lg object-cover shrink-0">
+                  <div class="flex flex-col gap-gutter-xs min-w-0">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">@sofia_v</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">MoneyPrinterTurbo</span>
+                    </div>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">IA Score: 97% Apto · Clip generado 15s · #aivideo</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-gutter-xs shrink-0">
+                  <button type="button" onclick="decidePost(this, &#39;Aprobado&#39;)" class="inline-flex items-center gap-gutter-xs rounded-full bg-dark-secondary text-dark-on-secondary px-gutter-md py-gutter-xs font-label text-label-sm">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="label-sm">Aprobar</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Right 5 cols: AI Copilot + Repo & Stack Health -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <!-- AI Copilot Card -->
+            <div class="rounded-xl bg-dark-surface-container-low border border-dark-outline p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Asistente Copilot IA</h2>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">En línea</span>
+              </div>
+              <div class="flex flex-wrap gap-gutter-xs">
+                <button type="button" onclick="askCopilot(&#39;fraude&#39;)" class="rounded-full bg-dark-surface-container-high border border-dark-outline px-gutter-md py-gutter-xs font-label text-label-sm text-dark-on-surface">
+                  <span data-design-text-token="label-sm">Auditar fraude UTM</span>
+                </button>
+                <button type="button" onclick="askCopilot(&#39;ttc&#39;)" class="rounded-full bg-dark-surface-container-high border border-dark-outline px-gutter-md py-gutter-xs font-label text-label-sm text-dark-on-surface">
+                  <span data-design-text-token="label-sm">Resumir pagos TTC</span>
+                </button>
+                <button type="button" onclick="askCopilot(&#39;repo&#39;)" class="rounded-full bg-dark-surface-container-high border border-dark-outline px-gutter-md py-gutter-xs font-label text-label-sm text-dark-on-surface">
+                  <span data-design-text-token="label-sm">Estado GitHub Pages</span>
+                </button>
+              </div>
+              <div class="rounded-lg bg-dark-surface border border-dark-outline p-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-taktak-cyan">Diagnóstico IA</span>
+                <p id="copilot-output" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface text-pretty">
+                  0 anomalías antifraude en las últimas 24h. La campaña /tiktok-campaign mantiene una conversión del 17.5% desde clics UTM a descargas verificadas.
+                </p>
+              </div>
+              <form onsubmit="sendCopilotPrompt(event)" class="flex items-center gap-gutter-sm">
+                <input id="copilot-input" type="text" required placeholder="Escribe una orden para el Copilot..." aria-label="Orden para el Copilot IA" class="flex-1 rounded-full bg-dark-surface border border-dark-outline px-gutter-md py-gutter-xs font-body text-body-sm text-dark-on-surface focus:border-taktak-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-taktak-cyan">
+                <button type="submit" aria-label="Enviar orden" class="w-9 h-9 rounded-full bg-dark-primary text-dark-on-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">send</span>
+                </button>
+              </form>
+            </div>
+
+            <!-- Infrastructure & Repo Status -->
+            <div class="rounded-xl bg-dark-surface-container-low border border-dark-outline p-gutter-lg flex flex-col gap-gutter-md">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Servicios del Repositorio</h2>
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="rounded-lg bg-dark-surface-container border border-dark-outline px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                  <div class="flex flex-col">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">GitHub Pages (taktak-web)</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant">taktakmessenger.github.io</span>
+                  </div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">Activo</span>
+                </div>
+                <div class="rounded-lg bg-dark-surface-container border border-dark-outline px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                  <div class="flex flex-col">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Render API (taktak-app)</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant">Express + MongoDB + Redis</span>
+                  </div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">Operativo</span>
+                </div>
+                <div class="rounded-lg bg-dark-surface-container border border-dark-outline px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                  <div class="flex flex-col">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Firebase &amp; MinIO S3 / R2</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant">Auth + Firestore + Vídeos</span>
+                  </div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-taktak-cyan">Sincronizado</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- MoneyPrinterTurbo AI Panel (hidden until selected) -->
+        <section id="panel-moneyprinter" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div class="lg:col-span-5 rounded-xl bg-dark-surface-container-low border border-dark-outline p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Generador MoneyPrinterTurbo</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">
+              Crea guiones, voz en español y clips verticales listos para publicar en Para ti o en la campaña de TikTok.
+            </p>
+            <form onsubmit="enqueueClip(event)" class="flex flex-col gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Tema o guion corto</span>
+                <input id="mp-topic" type="text" required placeholder="Ej. 3 trucos para ganar TTC en Beat Runner" class="rounded-md bg-dark-surface border border-dark-outline px-gutter-md py-gutter-sm font-body text-body-sm text-dark-on-surface focus:border-taktak-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-taktak-cyan">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Formato</span>
+                <select id="mp-format" class="rounded-md bg-dark-surface border border-dark-outline px-gutter-md py-gutter-sm font-body text-body-sm text-dark-on-surface focus:border-taktak-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-taktak-cyan">
+                  <option value="15s Vertical">Clip 15s Vertical (9:16)</option>
+                  <option value="60s TikTok">TikTok Campaña 60s (9:16)</option>
+                </select>
+              </label>
+              <button type="submit" class="rounded-full bg-dark-primary text-dark-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg">
+                <span data-design-text-token="label-lg">Encolar clip con IA</span>
+              </button>
+            </form>
+          </div>
+
+          <div class="lg:col-span-7 rounded-xl bg-dark-surface-container-low border border-dark-outline p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Cola de Renderizado IA</h2>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-taktak-cyan">Worker GPU activo</span>
+            </div>
+            <div id="mp-queue" class="flex flex-col gap-gutter-sm">
+              <div class="rounded-lg bg-dark-surface-container border border-dark-outline p-gutter-md flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Top 5 jugadas PokerTak · 15s Vertical</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Subtítulos neón + voz neural · Listo para S3</span>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-success shrink-0">Completado</span>
+              </div>
+              <div class="rounded-lg bg-dark-surface-container border border-dark-outline p-gutter-md flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Invitación TAK-LUNA26 · 60s TikTok</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Renderizando escena 3 de 4</span>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-warning shrink-0">En progreso</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="hidden fixed top-20 right-6 z-50 rounded-full bg-dark-surface-container-high border border-taktak-cyan px-gutter-lg py-gutter-xs">
+      <span id="toast-text" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Listo</span>
+    </div>
+  </div>
+
+  <script>
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2400);
+    }
+    function selectSection(id, btn) {
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        const active = b === btn;
+        b.classList.toggle('bg-dark-surface-container-high', active);
+        b.classList.toggle('border', active);
+        b.classList.toggle('border-dark-outline', active);
+        b.classList.toggle('text-dark-on-surface', active);
+        b.classList.toggle('text-dark-on-surface-variant', !active);
+      });
+      const titles = {
+        resumen: 'Centro de Control IA',
+        moderacion: 'Moderación Automática IA',
+        moneyprinter: 'Estudio MoneyPrinterTurbo',
+        pagos: 'Creadores y Liquidación TTC',
+        infra: 'Repositorio y Servicios Cloud'
+      };
+      document.getElementById('page-heading').textContent = titles[id] || 'Centro de Control IA';
+      const isMp = id === 'moneyprinter';
+      document.getElementById('panel-overview').classList.toggle('hidden', isMp);
+      document.getElementById('panel-moneyprinter').classList.toggle('hidden', !isMp);
+      showToast(`Vista: ${titles[id]}`);
+    }
+    function enqueueClip(e) {
+      e.preventDefault();
+      const topic = document.getElementById('mp-topic').value.trim();
+      const fmt = document.getElementById('mp-format').value;
+      if (!topic) return;
+      const row = document.createElement('div');
+      row.className = 'rounded-lg bg-dark-surface-container border border-dark-outline p-gutter-md flex items-center justify-between gap-gutter-md';
+      row.innerHTML = `<div class="flex flex-col gap-gutter-xs"><span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">${topic} · ${fmt}</span><span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Guion IA generado · Subiendo a cola GPU</span></div><span data-design-text-token="label-sm" class="font-label text-label-sm text-taktak-cyan shrink-0">En cola</span>`;
+      document.getElementById('mp-queue').prepend(row);
+      document.getElementById('mp-topic').value = '';
+      showToast('Clip encolado en MoneyPrinterTurbo');
+    }
+    function filterModeration(mode, btn) {
+      document.querySelectorAll('.mod-tab').forEach(b => {
+        const active = b === btn;
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+        b.classList.toggle('bg-dark-primary', active);
+        b.classList.toggle('text-dark-on-primary', active);
+        b.classList.toggle('bg-dark-surface-container-high', !active);
+        b.classList.toggle('border', !active);
+        b.classList.toggle('border-dark-outline', !active);
+        b.classList.toggle('text-dark-on-surface', !active);
+      });
+      document.querySelectorAll('.mod-item').forEach(item => {
+        if (mode === 'all') {
+          item.classList.remove('hidden');
+        } else {
+          item.classList.toggle('hidden', item.dataset.status !== mode);
+        }
+      });
+    }
+    function decidePost(btn, action) {
+      const card = btn.closest('.mod-item');
+      card.style.opacity = '0.55';
+      showToast(`Elemento ${action.toLowerCase()} por administrador`);
+    }
+    function askCopilot(topic) {
+      const out = document.getElementById('copilot-output');
+      const answers = {
+        fraude: 'Auditoría UTM completada: 350 instalaciones de TAK-LUNA26 verificadas sin IP duplicadas ni tráfico bot. Retención antifraude sugerida: 0%.',
+        ttc: 'Resumen TTC: 124,500 TTC emitidos en regalos y minijuegos hoy. Liquidación pendiente a creadores: $2,490 USD (neto 30 días).',
+        repo: 'taktakmessenger.github.io (GitHub Pages) y taktak-api en Render responden en 42ms. Build Vite + Capacitor Android listo.'
+      };
+      out.textContent = answers[topic] || answers.fraude;
+    }
+    function runQuickAudit(e) {
+      e.preventDefault();
+      const q = document.getElementById('global-ai-query').value.trim();
+      if (!q) {
+        askCopilot('fraude');
+        return;
+      }
+      document.getElementById('copilot-output').textContent = `Análisis IA sobre "${q}": métricas estables en taktak-api, sin alertas críticas en Firestore ni en la cola de vídeos.`;
+      showToast('Análisis IA completado');
+    }
+    function sendCopilotPrompt(e) {
+      e.preventDefault();
+      const input = document.getElementById('copilot-input');
+      const q = input.value.trim();
+      if (!q) return;
+      document.getElementById('copilot-output').textContent = `Copilot IA: "${q}" procesado. Se priorizaron 2 clips en MoneyPrinterTurbo y se actualizó el reporte de creadores.`;
+      input.value = '';
+      showToast('Orden ejecutada por Copilot IA');
+    }
+  </script>
+
+
+</body></html>

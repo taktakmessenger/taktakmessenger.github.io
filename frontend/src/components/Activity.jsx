@@ -1,6 +1,15 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import api from '../api/client';
+import {
+  IconGift,
+  IconUser,
+  IconHeart,
+  IconComment,
+  IconPlay,
+  IconUsers,
+  IconBell,
+} from './icons';
 
 // Pantalla de actividad: regalos, seguidores, me gusta y comentarios.
 //
@@ -9,14 +18,18 @@ import api from '../api/client';
 // el perfil), porque un aviso que no lleva a ninguna parte obliga a buscarlo a
 // mano.
 
+// Iconos de cada tipo de aviso. Van en SVG como el resto de la interfaz: el
+// emoji lo dibuja cada sistema y en algunos equipos salía un cuadro vacío.
 const ICONS = {
-  gift: '🎁',
-  follow: '👤',
-  like: '❤️',
-  comment: '💬',
-  reply: '↩️',
-  post_like: '❤️',
-  post_comment: '💬',
+  gift: IconGift,
+  follow: IconUser,
+  like: IconHeart,
+  comment: IconComment,
+  reply: IconComment,
+  post_like: IconHeart,
+  post_comment: IconComment,
+  tournament: IconPlay,
+  referral: IconUsers,
 };
 
 function textFor(n) {
@@ -66,6 +79,21 @@ function textFor(n) {
           <span className="activity-preview">{n.preview}</span>
         </>
       );
+    case 'tournament':
+      // Aviso de la casa: quien lo firma es el administrador, así que el texto
+      // no habla de él sino del torneo.
+      return (
+        <>
+          🃏 Nuevo torneo de POKERTAK: <strong>{n.title || 'sin título'}</strong>
+        </>
+      );
+    case 'referral':
+      return (
+        <>
+          <strong>{who}</strong> compró monedas con tu enlace · ganaste{' '}
+          <span className="activity-amount">{n.amount} monedas de regalo</span>
+        </>
+      );
     default:
       return (
         <>
@@ -92,7 +120,7 @@ function relativeTime(iso) {
   return new Date(iso).toLocaleDateString();
 }
 
-export default function Activity({ onBack, onOpenVideo, onOpenProfile, onOpenWall }) {
+export default function Activity({ onBack, onOpenVideo, onOpenProfile, onOpenWall, onOpenPoker }) {
   const { user } = useAuth();
   const [items, setItems] = useState([]);
   const [cursor, setCursor] = useState(null);
@@ -128,6 +156,12 @@ export default function Activity({ onBack, onOpenVideo, onOpenProfile, onOpenWal
   }, [user]);
 
   function openTarget(n) {
+    // Un aviso de torneo lleva a la sala de juegos, que es donde se ve el
+    // cartel y uno se inscribe.
+    if (n.type === 'tournament' && onOpenPoker) {
+      onOpenPoker(n.event);
+      return;
+    }
     // Un aviso de Facetak lleva a Facetak: la publicación no tiene pantalla propia.
     if (n.type?.startsWith('post_') && onOpenWall) {
       onOpenWall();
@@ -172,7 +206,10 @@ export default function Activity({ onBack, onOpenVideo, onOpenProfile, onOpenWal
               disabled={!n.video?._id && !n.actor?._id}
             >
               <span className="activity-icon" aria-hidden="true">
-                {ICONS[n.type] || '🔔'}
+                {(() => {
+                  const Icon = ICONS[n.type] || IconBell;
+                  return <Icon size={18} />;
+                })()}
               </span>
               <span className="activity-body">
                 <span className="activity-text">{textFor(n)}</span>

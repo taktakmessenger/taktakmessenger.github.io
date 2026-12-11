@@ -1,0 +1,329 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TakTak — Billetera y Perfil</title>
+  <script src="../tailwind.js"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'taktak-pink': '#C084FC',
+        'taktak-violet': '#8B5CF6',
+        'taktak-cyan': '#00F5D4',
+        'success': '#22C55E',
+        'warning': '#F59E0B',
+        'error': '#EF4444',
+        'dark-primary': '#B04BFB',
+        'dark-on-primary': '#FFFFFF',
+        'dark-secondary': '#00F5D4',
+        'dark-on-secondary': '#00201A',
+        'dark-background': '#121214',
+        'dark-on-background': '#F5F5F7',
+        'dark-surface': '#121214',
+        'dark-surface-container-low': '#18181B',
+        'dark-surface-container': '#202024',
+        'dark-surface-container-high': '#2A2A30',
+        'dark-on-surface': '#F5F5F7',
+        'dark-on-surface-variant': '#B4B4BE',
+        'dark-outline': '#3F3F46',
+        'dark-scrim': '#09090B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+<link rel="stylesheet" href="./telefono.css">
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="relative w-full max-w-md mx-auto min-h-[884px] bg-dark-surface flex flex-col pb-16" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 bg-dark-surface border-b border-dark-outline px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-md">
+        <img src="./img/foto-3.webp" alt="Luna Beats" class="w-11 h-11 rounded-full object-cover border-2 border-taktak-cyan shrink-0">
+        <div class="flex flex-col">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Luna Beats</h1>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">@lunabeats · Creadora verificada</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-taktak-cyan">TAK-LUNA26</span>
+        <a href="./14-ajustes-y-permisos.html" aria-label="Ajustes y permisos Android" class="w-9 h-9 rounded-full bg-dark-surface-container-high border border-dark-outline flex items-center justify-center text-dark-on-surface">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">settings</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 px-gutter-lg pt-gutter-lg pb-gutter-xl flex flex-col gap-gutter-lg">
+      <!-- TTC Balance & Launched Token -->
+      <section class="rounded-xl bg-dark-surface-container border border-dark-outline p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-taktak-cyan">Token TTC</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">· Lanzado</span>
+          </div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant">Polygon Mainnet</span>
+        </div>
+        <span id="wallet-balance" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile tabular-nums text-dark-on-surface">4,850 TTC</span>
+        <div class="rounded-lg bg-dark-surface-container-low border border-dark-outline px-gutter-md py-gutter-xs flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col">
+            <span id="wallet-address" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant">0x71C...9A4F (Tu dirección)</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant">Contrato: 0x4A9...TTC2</span>
+          </div>
+          <button type="button" onclick="copyWalletAddress()" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-taktak-cyan shrink-0">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">content_copy</span>
+            <span data-design-text-token="label-sm">Recibir</span>
+          </button>
+        </div>
+        <form onsubmit="withdrawTTC(event)" class="flex items-center gap-gutter-sm">
+          <input id="withdraw-amount" type="number" min="1" placeholder="Monto TTC a enviar" class="flex-1 rounded-lg bg-dark-surface-container-low border border-dark-outline px-gutter-md py-gutter-sm font-body text-body-md tabular-nums text-dark-on-surface focus:border-taktak-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-taktak-cyan">
+          <button type="submit" class="rounded-full bg-dark-primary text-dark-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg shrink-0">
+            <span data-design-text-token="label-lg">Enviar</span>
+          </button>
+        </form>
+        <button type="button" onclick="openWalletModal()" class="w-full inline-flex items-center justify-center gap-gutter-xs rounded-full bg-dark-secondary text-dark-on-secondary px-gutter-lg py-gutter-sm font-label text-label-lg">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">link</span>
+          <span id="connected-wallet-btn" data-design-text-token="label-lg">Conectar cualquier billetera</span>
+        </button>
+      </section>
+
+      <!-- TakTak P2P Mining Report -->
+      <section class="rounded-xl bg-dark-surface-container-low border border-dark-outline p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Minería TakTak P2P</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-taktak-cyan">MINING_REPORT</span>
+        </div>
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <div class="rounded-lg bg-dark-surface-container p-gutter-sm flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Relay</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md tabular-nums text-dark-on-surface">120</span>
+          </div>
+          <div class="rounded-lg bg-dark-surface-container p-gutter-sm flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Store</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md tabular-nums text-dark-on-surface">45</span>
+          </div>
+          <div class="rounded-lg bg-dark-surface-container p-gutter-sm flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Call</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md tabular-nums text-dark-on-surface">90</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Creator Campaign Earnings -->
+      <section class="rounded-xl bg-dark-surface-container-low border border-dark-outline p-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Campaña Creadores</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-success tabular-nums">$730 USD</span>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">
+          350 instalaciones atribuidas · 20 ventas con código TAK-LUNA26.
+        </p>
+      </section>
+
+      <!-- Recent Activity -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Movimientos recientes</h2>
+        <div id="wallet-history" class="flex flex-col gap-gutter-sm">
+          <div class="rounded-lg bg-dark-surface-container-low border border-dark-outline p-gutter-md flex items-center justify-between">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Regalo recibido en directo</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-success">+200 TTC</span>
+          </div>
+          <div class="rounded-lg bg-dark-surface-container-low border border-dark-outline p-gutter-md flex items-center justify-between">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Recompensa nodo TakTak P2P</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-success">+85 TTC</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- In-App Wallet Connect Drawer -->
+    <div id="wallet-connect-drawer" class="hidden fixed inset-0 z-50 flex items-end justify-center bg-dark-scrim/80">
+      <div class="w-full max-w-md rounded-t-xl bg-dark-surface-container border-t border-dark-outline p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <div class="flex flex-col">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Conectar billetera</h2>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Conexión directa sin salir de TakTak</span>
+          </div>
+          <button type="button" onclick="closeWalletModal()" aria-label="Cerrar conexión" class="w-8 h-8 rounded-full bg-dark-surface-container-high flex items-center justify-center text-dark-on-surface">
+            <span class="material-symbols-outlined text-body-md">close</span>
+          </button>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" onclick="connectWallet(&#39;MetaMask&#39;, &#39;0x71C...9A4F&#39;)" class="rounded-xl bg-dark-surface-container-low border border-dark-outline p-gutter-md flex items-center gap-gutter-sm text-left">
+            <span class="material-symbols-outlined text-warning" aria-hidden="true">account_balance_wallet</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">MetaMask</span>
+          </button>
+          <button type="button" onclick="connectWallet(&#39;Trust Wallet&#39;, &#39;0x84E...21B0&#39;)" class="rounded-xl bg-dark-surface-container-low border border-dark-outline p-gutter-md flex items-center gap-gutter-sm text-left">
+            <span class="material-symbols-outlined text-taktak-cyan" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Trust Wallet</span>
+          </button>
+          <button type="button" onclick="connectWallet(&#39;Phantom&#39;, &#39;7xKp...9mVq&#39;)" class="rounded-xl bg-dark-surface-container-low border border-dark-outline p-gutter-md flex items-center gap-gutter-sm text-left">
+            <span class="material-symbols-outlined text-taktak-pink" aria-hidden="true">bolt</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Phantom</span>
+          </button>
+          <button type="button" onclick="connectWallet(&#39;WalletConnect&#39;, &#39;0x92F...4C18&#39;)" class="rounded-xl bg-dark-surface-container-low border border-dark-outline p-gutter-md flex items-center gap-gutter-sm text-left">
+            <span class="material-symbols-outlined text-taktak-cyan" aria-hidden="true">qr_code_2</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">WalletConnect</span>
+          </button>
+        </div>
+        <form onsubmit="connectCustomWallet(event)" class="flex items-center gap-gutter-sm">
+          <input id="custom-wallet-input" type="text" required placeholder="Pega cualquier dirección o URI wc:..." class="flex-1 rounded-full bg-dark-surface border border-dark-outline px-gutter-md py-gutter-xs font-mono text-mono-sm text-dark-on-surface focus:border-taktak-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-taktak-cyan">
+          <button type="submit" class="rounded-full bg-dark-primary text-dark-on-primary px-gutter-md py-gutter-xs font-label text-label-sm shrink-0">
+            <span data-design-text-token="label-sm">Vincular</span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 rounded-full bg-dark-surface-container-high border border-taktak-cyan px-gutter-lg py-gutter-xs">
+      <span id="toast-text" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Listo</span>
+    </div>
+
+    <!-- Shared Bottom Navigation -->
+    <nav aria-label="Navegación principal" class="fixed bottom-0 inset-x-0 max-w-md mx-auto z-40 h-16 bg-dark-surface border-t border-dark-outline grid grid-cols-5 items-center px-gutter-sm">
+      <a href="./02-feed-para-ti.html" class="flex flex-col items-center justify-center gap-gutter-xs text-dark-on-surface-variant">
+        <span class="material-symbols-outlined">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Inicio</span>
+      </a>
+      <a href="./04-sala-de-juegos.html" class="flex flex-col items-center justify-center gap-gutter-xs text-dark-on-surface-variant">
+        <span class="material-symbols-outlined">sports_esports</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Juegos</span>
+      </a>
+      <div class="flex items-center justify-center">
+        <a href="./03-estudio-taktak.html" aria-label="Crear vídeo" class="relative inline-flex items-center justify-center w-12 h-8">
+          <span class="absolute left-0 w-10 h-8 rounded-md bg-taktak-cyan"></span>
+          <span class="absolute right-0 w-10 h-8 rounded-md bg-taktak-pink"></span>
+          <span class="relative z-10 w-10 h-8 rounded-md bg-dark-on-surface text-dark-surface flex items-center justify-center">
+            <span class="material-symbols-outlined">add</span>
+          </span>
+        </a>
+      </div>
+      <a href="./07-bandeja-y-quantumcall.html" class="flex flex-col items-center justify-center gap-gutter-xs text-dark-on-surface-variant">
+        <span class="material-symbols-outlined">chat</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Bandeja</span>
+      </a>
+      <a href="./12-billetera-y-perfil.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs text-dark-on-surface">
+        <span class="material-symbols-outlined text-taktak-cyan" style="font-variation-settings: &#39;FILL&#39; 1;">account_balance_wallet</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Billetera</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    let ttc = 4850;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2000);
+    }
+    function copyWalletAddress() {
+      const addr = '0x71C9A4F';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(addr).catch(() => {});
+      }
+      showToast('Dirección TTC copiada para recibir');
+    }
+    function openWalletModal() {
+      document.getElementById('wallet-connect-drawer').classList.remove('hidden');
+    }
+    function closeWalletModal() {
+      document.getElementById('wallet-connect-drawer').classList.add('hidden');
+    }
+    function connectWallet(provider, addr) {
+      document.getElementById('wallet-address').textContent = `${addr} (${provider})`;
+      document.getElementById('connected-wallet-btn').textContent = `Conectada: ${provider}`;
+      closeWalletModal();
+      showToast(`${provider} conectada dentro de TakTak`);
+    }
+    function connectCustomWallet(e) {
+      e.preventDefault();
+      const input = document.getElementById('custom-wallet-input');
+      const val = input.value.trim();
+      if (!val) return;
+      const shortVal = val.length > 14 ? `${val.slice(0, 6)}...${val.slice(-4)}` : val;
+      connectWallet('Web3', shortVal);
+      input.value = '';
+    }
+    function withdrawTTC(e) {
+      e.preventDefault();
+      const input = document.getElementById('withdraw-amount');
+      const amt = Number(input.value || 0);
+      if (amt <= 0 || amt > ttc) {
+        showToast('Monto inválido o saldo insuficiente');
+        return;
+      }
+      ttc -= amt;
+      document.getElementById('wallet-balance').textContent = `${ttc.toLocaleString('en-US')} TTC`;
+      const row = document.createElement('div');
+      row.className = 'rounded-lg bg-dark-surface-container-low border border-dark-outline p-gutter-md flex items-center justify-between';
+      row.innerHTML = `<span class="font-body text-body-sm text-dark-on-surface">Retiro TTC enviado</span><span class="font-label text-label-sm tabular-nums text-taktak-pink">-${amt} TTC</span>`;
+      document.getElementById('wallet-history').prepend(row);
+      input.value = '';
+      showToast(`Retiro de ${amt} TTC enviado`);
+    }
+  </script>
+
+
+</body></html>

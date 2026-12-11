@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Mango Tak">
+  <defs>
+    <linearGradient id="mg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E6B3FF"/><stop offset=".5" stop-color="#C05CFF"/><stop offset="1" stop-color="#7B2CBF"/>
+    </linearGradient>
+  </defs>
+  <path d="M40 14c9 4 14 13 12 23-2 12-14 20-26 18C14 53 6 41 9 29 12 17 24 10 36 12c2 0 3 1 4 2Z" fill="url(#mg)"/>
+  <path d="M40 14c-3-4-8-6-13-5 1 5 5 9 10 10" fill="#3BE39A"/>
+  <path d="M47 12c-1-5-5-8-10-8 0 5 4 9 9 10" fill="#0F9E68" opacity=".85"/>
+  <ellipse cx="27" cy="28" rx="6" ry="4" fill="#FFFFFF" opacity=".35" transform="rotate(-25 27 28)"/>
+</svg>

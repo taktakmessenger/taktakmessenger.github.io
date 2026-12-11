@@ -5,6 +5,7 @@ import {
   pushSupported,
   subscribeToPush,
 } from '../services/push';
+import { IconBell } from './icons';
 
 // Aviso para activar las notificaciones.
 //
@@ -65,7 +66,9 @@ export default function NotificationPrompt({ user, onOpenSettings }) {
   return (
     <div className="notif-prompt" role="dialog" aria-label="Activar notificaciones de llamadas">
       <div className="notif-prompt-body">
-        <span className="notif-prompt-icon" aria-hidden="true">🔔</span>
+        <span className="notif-prompt-icon" aria-hidden="true">
+          <IconBell size={22} />
+        </span>
         <div>
           <strong>Activa las notificaciones para recibir llamadas</strong>
           <p>

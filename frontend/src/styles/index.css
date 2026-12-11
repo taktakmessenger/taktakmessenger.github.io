@@ -1,42 +1,62 @@
 :root {
-  /* Paleta neón fosforescente de la marca TAK TAK. */
-  --bg: #07070d;
-  --bg-2: #0d0a1a;
-  --surface: rgba(28, 16, 48, 0.72);
-  --surface-solid: #1a0f2e;
-  --surface-2: rgba(48, 28, 82, 0.6);
-  --border: rgba(176, 75, 251, 0.22);
-  --border-strong: rgba(176, 75, 251, 0.45);
-  --text: #f4f0ff;
-  --muted: #a99cc9;
+  /* Tokens exactos del design system de TakTak (tailwind.config del archivo de
+     referencia): violeta claro #C084FC, violeta #8B5CF6, cian #00F5D4 y la
+     escala neutra oscura. El color de los botones es dark-primary #B04BFB,
+     distinto del violeta claro de acento. */
+  --pink: #c084fc;
+  --violet: #8b5cf6;
+  --accent: #00f5d4;
+  --accent-strong: #00d4b6;
+  --gold: #ffd600;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
 
   --primary: #b04bfb;
-  --primary-hover: #9b32ee;
-  --pink: #ff2d8d;
-  --accent: #00f7d4;
-  --accent-strong: #14b8a6;
-  --danger: #ff5c8a;
+  --primary-hover: #9b35f0;
+  --on-primary: #ffffff;
+  --on-accent: #00201a;
 
-  /* Turquesa con nombre propio. Se usaba `var(--turquoise, …)` en varios sitios
-     pero el token no existía: todas esas reglas caían al violeta sin que se
-     notara. Aquí queda definido, como segundo color base junto al violeta. */
-  --turquoise: #00f7d4;
-  --turquoise-deep: #0fb8a6;
+  --bg: #121214;
+  --bg-2: #18181b;
+  --surface: #18181b;
+  --surface-solid: #18181b;
+  --surface-2: #202024;
+  --surface-3: #2a2a30;
+  --border: #3f3f46;
+  --border-strong: rgba(192, 132, 252, 0.45);
+  --text: #f5f5f7;
+  --muted: #b4b4be;
+  --scrim: #09090b;
 
-  --glow-pink: rgba(255, 45, 141, 0.45);
-  --glow-purple: rgba(176, 75, 251, 0.5);
-  --glow-cyan: rgba(0, 247, 212, 0.4);
+  --turquoise: #00f5d4;
+  --turquoise-deep: #00d4b6;
 
+  /* Radios: sm 4, base 8, md 12, lg 16, xl 24, full. */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
   --radius: 16px;
-  --radius-sm: 10px;
-  --shadow: 0 18px 50px -20px rgba(0, 0, 0, 0.85);
+  --radius-xl: 24px;
 
-  /* Alto de la barra inferior. El feed y los reels lo descuentan para no
-     quedar tapados por ella; si cambia el padding de `.tabbar`, cambia aquí.
-     Con etiquetas largas ("Notificaciones", "TAK Live Creator") que ocupan dos
-     líneas, la barra mide ~69px: se presupuestan 72 para que el contenido no
-     asome por detrás. */
-  --tabbar-h: 72px;
+  /* Escala tipografica del design system. */
+  --fs-display: 28px;
+  --fs-headline-lg: 24px;
+  --fs-headline-md: 18px;
+  --fs-title-md: 16px;
+  --fs-body-md: 14px;
+  --fs-body-sm: 12px;
+  --fs-label-lg: 14px;
+  --fs-label-sm: 11px;
+
+  --gradient-btn-cyan: linear-gradient(135deg, #00f5d4 0%, #00d4b6 100%);
+  --gradient-taktak: linear-gradient(135deg, #c084fc 0%, #8b5cf6 50%, #00f5d4 100%);
+
+  --glow-pink: rgba(192, 132, 252, 0.45);
+  --glow-purple: rgba(139, 92, 246, 0.5);
+  --glow-cyan: rgba(0, 245, 212, 0.4);
+
+  --shadow: 0 15px 40px rgba(0, 0, 0, 0.85);
+  --tabbar-h: 124px;
 }
 
 * {
@@ -47,12 +67,10 @@ body {
   margin: 0;
   min-height: 100dvh;
   color: var(--text);
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  background:
-    radial-gradient(1100px 620px at 12% -8%, rgba(176, 75, 251, 0.22), transparent 60%),
-    radial-gradient(950px 560px at 105% 8%, rgba(255, 45, 141, 0.18), transparent 55%),
-    radial-gradient(900px 700px at 50% 118%, rgba(0, 247, 212, 0.14), transparent 60%),
-    linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 55%, var(--bg) 100%);
+  font-family: 'Instrument Sans', 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: var(--fs-body-md);
+  line-height: 1.45;
+  background: var(--bg);
   background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
 }
@@ -61,11 +79,30 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   letter-spacing: -0.01em;
 }
 
+h1 {
+  font-size: var(--fs-headline-lg);
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: var(--fs-headline-md);
+  line-height: 1.33;
+  font-weight: 700;
+}
+
+h3 {
+  font-size: var(--fs-title-md);
+  line-height: 1.375;
+  font-weight: 700;
+}
+
 button {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   font: inherit;
   cursor: pointer;
 }
@@ -93,7 +130,7 @@ textarea:focus,
 select:focus {
   outline: none;
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(176, 75, 251, 0.25);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.25);
 }
 
 .btn-primary,
@@ -103,10 +140,19 @@ select:focus {
 .btn-link {
   border: none;
   border-radius: 999px;
+  /* 44 px de alto como mínimo: por debajo de eso el dedo falla el botón en el
+     móvil, que es donde se usa la app. */
+  min-height: 44px;
   padding: 0.62rem 1.2rem;
   font-weight: 700;
   letter-spacing: 0.01em;
   transition: transform 0.12s ease, box-shadow 0.2s ease, background 0.2s ease, opacity 0.15s ease;
+}
+
+.btn-ghost {
+  /* Un botón que solo lleva una flecha mide lo que el icono: se le da el ancho
+     mínimo táctil para que se acierte con el dedo. */
+  min-width: 44px;
 }
 
 .btn-primary {

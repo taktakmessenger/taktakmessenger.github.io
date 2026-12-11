@@ -11,7 +11,7 @@ real:
 - Assets con hash: `immutable`. `index.html` y `sw.js`: revalidan cada visita.
 - Keep-alive: 200 contra una URL HTTPS pública, y sigue insistiendo si la app
   no responde.
-- Pruebas: backend 303/303, frontend 48/48.
+- Pruebas: backend 833/833, frontend 279/279 y contratos en ganache, en verde.
 
 ## Por qué no he podido subirlo yo
 
@@ -116,7 +116,7 @@ Para abrir TAK TAK de verdad hace falta desplegar el backend, que es lo que hace
    - `MONGODB_URI`: cadena de MongoDB Atlas. **Tiene que incluir
      `?replicaSet=...`**, porque la app usa transacciones y sin replica set
      fallan los regalos y las compras.
-   - Las de pago (`STRIPE_*`, `PAYPAL_*`) solo si vas a cobrar ya.
+   - Las de pago (`STRIPE_*`) solo si vas a cobrar ya.
 5. `JWT_SECRET` lo genera Render solo. No lo cambies después: cerraría la sesión
    a todo el mundo.
 6. Espera el primer build. El frontend se compila dentro de la imagen, así que
@@ -144,6 +144,88 @@ En el enlace `https://<tu-servicio>.onrender.com`:
 - **Los archivos subidos se pierden en cada despliegue**: el disco gratuito de
   Render es efímero. Para conservar vídeos hay que montar un disco persistente
   (de pago) o usar almacenamiento externo tipo S3.
+
+## Relanzar TakCoin en Polygon (137)
+
+El TakCoin que hay hoy en Polygon es la versión **anterior al minado**: tiene los
+100 M TKC en el fondo, pero no sabe pagar recompensas (`claimMiningReward` no
+existe en su bytecode). Por eso hay que desplegar el contrato nuevo; no se puede
+"actualizar" el viejo.
+
+El contrato nuevo sale con los valores de lanzamiento ya pensados para que el
+minado sea sostenible: **10 M TKC** de suministro (no 100 M), **1 TKC por
+vídeo**, tope de **20 TKC por cobro** y **15 minutos de espera** entre cobros de
+la misma wallet, con **10 % de mantenimiento** que va a la cartera del dueño.
+Menos tokens y menos por vídeo hacen que cada TKC valga más y que el fondo dure
+años en vez de meses.
+
+1. Prepara una cartera con POL para el gas. Medido en Polygon con el precio de
+   hoy: **1.072.348 de gas ≈ 0,42 POL** (céntimos). La MetaMask del creador
+   (`0xb8AE...54fc`) tiene 139,46 POL, así que le sobra para desplegar y para
+   los vales de prueba.
+2. Genera la clave del oráculo (la que firma los vales) y **no la subas al repo**:
+
+   ```bash
+   node -e "const w=require('ethers').Wallet.createRandom();console.log(w.address);console.log(w.privateKey)"
+   ```
+
+3. Despliega desde `contracts/`:
+
+   ```bash
+   RPC_URL=https://polygon-bor-rpc.publicnode.com \
+   DEPLOYER_KEY=0x... \
+   REPORT_SIGNER_ADDRESS=0x... \
+   TREASURY_ADDRESS=0xb8ae095350e8b141204b4bd61894be08efed54fc \
+   MAINTENANCE_BPS=1000 \
+   MAX_REWARD_PER_CLAIM=20 \
+   CLAIM_COOLDOWN=900 \
+   CONFIRM_DEPLOY=yes \
+   npm run deploy
+   ```
+
+   `TREASURY_ADDRESS` es la MetaMask del creador: ahí cae la cuota de
+   mantenimiento. Con `MAINTENANCE_BPS=1000` el contrato paga 90 % al usuario y
+   10 % a esa cartera en cada cobro, y la pantalla lo dice antes de firmar.
+   `MAX_REWARD_PER_CLAIM` y `CLAIM_COOLDOWN` los aplica el propio contrato: si la
+   clave del oráculo se filtra, lo máximo que se puede sacar por transacción es
+   ese tope.
+
+4. Copia `MINING_CONTRACT`, `CHAIN_ID=137` y `RPC_URL` en el entorno del backend
+   (Render) y reinicia. Sin esos valores `/api/mining` responde 503 y la app
+   oculta la pantalla de minado.
+
+5. Comprueba que el fondo cuadra: `totalSupply` debe ser igual a `rewardPool` y
+   al saldo del propio contrato. El script de despliegue lo verifica y aborta si
+   no coincide.
+
+## Cómo llega el dinero del minado a tu MetaMask
+
+Hay dos caminos distintos y conviene no mezclarlos:
+
+1. **La cuota de mantenimiento del minado (10 % de cada cobro).** Es on-chain y
+   automática: cuando un usuario cobra, el contrato parte el pago y manda el 10 %
+   a `TREASURY_ADDRESS`, que es tu MetaMask. Llega en **TKC**, no en USDT, y no
+   hace falta que hagas nada: aparece en la cartera al confirmarse la
+   transacción. El otro 90 % va a la wallet del usuario.
+
+2. **El 20 % de administración del dinero de la app.** Se contabiliza en el
+   momento de cada venta (`vaultService`) y se ve en el panel del administrador.
+   El dinero real está en la cuenta de cobro (la pasarela o la wallet de la app),
+   y sale a tu MetaMask cuando lo retiras desde el panel. No es automático: es
+   contabilidad hasta que se mueve.
+
+**TKC no es USDT.** El TKC se gana minando y no tiene mercado propio: para
+convertirlo en USDT hace falta que alguien lo compre o que la app lo ricompre con
+dinero de sus ingresos. La política que queda escrita (y que el panel refleja) es
+esta: la app no promete convertir TKC en USDT; cuando hay ingresos reales, el
+20 % de administración puede destinarse a recomprar TKC a un precio publicado y
+con un presupuesto mensual máximo. Sin ingresos, no hay conversión: inventarla
+sería pagar con dinero que no existe.
+
+Por eso el minado paga **monedas de regalo**: sirven para regalar dentro de la
+app y para la cuota de mantenimiento, y solo se vuelven retirables si el dueño
+decide recomprarlas con ingresos. Es lo más seguro que se puede hacer sin crear
+liquidez de la nada.
 
 ## Antes de abrirlo al público
 

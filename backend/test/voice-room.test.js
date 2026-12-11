@@ -96,6 +96,37 @@ test('un miembro entra a la sala y el otro recibe el aviso', async () => {
   });
 });
 
+// Reingresar a la MISMA sala no debe sacar al socket: el cliente que reabre la
+// sala (la mesa de POKERTAK la abre al entrar por su pestaña, y StrictMode monta
+// los efectos dos veces) recibía un `voice:left` por el reingreso, hacía
+// `cleanup()` y paraba su propia cámara. El efecto volvía a entrar y el bucle
+// dejaba las caras del asiento en negro.
+test('reingresar a la misma sala no expulsa al socket ni avisa de salida', async () => {
+  const agent = app();
+  const owner = await registerUser(agent);
+  const squad = await createSquad(agent, owner.token);
+
+  await withServer(async (url) => {
+    const a = await connect(url, owner.token);
+    try {
+      a.emit('voice:join', { slug: squad.slug, mesh: true });
+      await nextEvent(a, 'voice:joined');
+
+      // Segundo ingreso a la misma sala: no debe llegar `voice:left`.
+      let gotLeft = false;
+      a.on('voice:left', () => { gotLeft = true; });
+      a.emit('voice:join', { slug: squad.slug, mesh: true });
+      const rejoined = await nextEvent(a, 'voice:joined');
+      assert.equal(rejoined.room, squad.voiceRoom);
+
+      await new Promise((r) => setTimeout(r, 300));
+      assert.equal(gotLeft, false, 'reingresar a la misma sala no debe sacar al socket');
+    } finally {
+      a.close();
+    }
+  });
+});
+
 test('la señalización viaja entre pares de la misma sala', async () => {
   const agent = app();
   const owner = await registerUser(agent);
@@ -277,9 +308,11 @@ test('el modo es de la sala: el primero decide y el segundo se adapta', async ()
       a.emit('voice:join', { slug: squad.slug });
       const joinedA = await nextEvent(a, 'voice:joined');
 
-      // El SFU no siempre está disponible (worker no descargado). Si lo está,
-      // el primero debe haber entrado por SFU y traer las capacidades del router.
-      if (sfu.isAvailable()) {
+      // El SFU no siempre está disponible: el módulo puede estar instalado y el
+      // worker no arrancar (binario sin compilar, sin puertos UDP). Se pregunta
+      // por el worker de verdad, no por la bandera, o el test miente en verde.
+      const sfuReady = await sfu.ensureStarted();
+      if (sfuReady) {
         assert.equal(joinedA.mode, 'sfu');
         assert.ok(joinedA.routerRtpCapabilities?.codecs?.length > 0, 'debe traer los códecs del router');
       } else {
@@ -298,8 +331,10 @@ test('el modo es de la sala: el primero decide y el segundo se adapta', async ()
 });
 
 test('la señalización del SFU crea transporte, publica y suscribe al otro', async () => {
-  if (!sfu.isAvailable()) {
-    // Sin SFU el test no aplica; se deja constancia en vez de fingir un verde.
+  if (!(await sfu.ensureStarted())) {
+    // Sin worker no hay SFU que probar; se deja constancia en vez de fingir un
+    // verde. `isAvailable()` no sirve aquí: dice que el módulo está cargado,
+    // no que el worker arranque.
     assert.ok(true, 'SFU no disponible en este entorno');
     return;
   }

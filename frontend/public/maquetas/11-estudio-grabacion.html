@@ -1,0 +1,273 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TakTak Web — Estudio de Grabación (Desktop)</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <script src="./tailwind.js"></script>
+  <script src="./config-11.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+
+  <!-- Desktop Web App Shell -->
+  <div class="min-h-[1024px] w-full bg-dark-surface flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Top Desktop Header -->
+    <header class="sticky top-0 z-40 h-16 bg-dark-surface border-b border-dark-outline px-gutter-xl flex items-center justify-between gap-gutter-xl">
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <img src="./logo-taktak.webp" alt="TakTak" class="w-9 h-9 rounded-md object-cover">
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">TakTak</span>
+      </div>
+
+      <div class="flex-1 max-w-md relative flex items-center">
+        <span class="material-symbols-outlined absolute left-gutter-md text-dark-on-surface-variant" aria-hidden="true">search</span>
+        <input type="search" placeholder="Buscar vídeos, creadores, PokerTak o MarkeTak..." aria-label="Buscar en TakTak" class="w-full rounded-full bg-dark-surface-container border border-dark-outline pl-10 pr-gutter-lg py-gutter-sm font-body text-body-sm text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-taktak-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-taktak-cyan">
+      </div>
+
+      <div class="flex items-center gap-gutter-md shrink-0">
+        <button data-component-id="button-secondary-with-icon" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-dark-surface-container-high text-dark-on-surface border border-dark-outline px-gutter-lg py-gutter-sm font-label text-label-lg transition-transform duration-state-change active:scale-95">
+          <span class="material-symbols-outlined text-taktak-pink" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg">Subir</span>
+        </button>
+
+        <div class="inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline px-gutter-md py-gutter-xs">
+          <span class="material-symbols-outlined text-taktak-cyan text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">toll</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-dark-on-surface">4,850 TTC</span>
+        </div>
+
+        <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" role="img" aria-label="Tu perfil @lunabeats" class="w-9 h-9 rounded-full overflow-hidden border border-taktak-cyan bg-dark-surface-container shrink-0">
+          <img src="./avatar.svg" alt="Luna Beats" class="w-full h-full object-cover">
+        </div>
+      </div>
+    </header>
+
+    <!-- 3-Column Desktop Body: Left Sidebar + Center Studio Capture + Right Publish Panel -->
+    <div class="flex-1 grid grid-cols-12">
+
+      <!-- Shared Left Navigation Sidebar -->
+      <aside aria-label="Navegación principal" class="col-span-3 lg:col-span-2 min-h-[1024px] border-r border-dark-outline bg-dark-surface-container-low p-gutter-lg flex flex-col gap-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <nav class="flex flex-col gap-gutter-xs">
+          <button type="button" class="flex items-center gap-gutter-md rounded-lg px-gutter-md py-gutter-sm text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined">home</span>
+            <span data-design-text-token="label-lg">Para ti</span>
+          </button>
+          <button type="button" class="flex items-center gap-gutter-md rounded-lg px-gutter-md py-gutter-sm text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined">group</span>
+            <span data-design-text-token="label-lg">Siguiendo</span>
+          </button>
+          <button type="button" class="flex items-center gap-gutter-md rounded-lg px-gutter-md py-gutter-sm text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined">sports_esports</span>
+            <span data-design-text-token="label-lg">PokerTak</span>
+          </button>
+          <button type="button" class="flex items-center gap-gutter-md rounded-lg px-gutter-md py-gutter-sm text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined">videocam</span>
+            <span data-design-text-token="label-lg">FaceTak</span>
+          </button>
+          <button type="button" class="flex items-center gap-gutter-md rounded-lg px-gutter-md py-gutter-sm text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined">shopping_bag</span>
+            <span data-design-text-token="label-lg">MarkeTak</span>
+          </button>
+          <button type="button" class="flex items-center gap-gutter-md rounded-lg px-gutter-md py-gutter-sm text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined">person</span>
+            <span data-design-text-token="label-lg">Perfil</span>
+          </button>
+        </nav>
+
+        <div class="border-t border-dark-outline pt-gutter-lg flex flex-col gap-gutter-md">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Cuentas seguidas</span>
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <img src="./avatar.svg" alt="Mateo Dev" class="w-8 h-8 rounded-full object-cover shrink-0">
+              <div class="flex flex-col">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">@mateodev</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">En PokerTak</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <img src="./avatar.svg" alt="Valeria Rojas" class="w-8 h-8 rounded-full object-cover shrink-0">
+              <div class="flex flex-col">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">@valeria</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">En vivo</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center Studio Camera & Capture Deck -->
+      <main class="col-span-5 lg:col-span-6 p-gutter-xl flex flex-col gap-gutter-lg bg-dark-surface">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface">TakTak Studio</h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Graba con cámara web o carga clips en 4K</p>
+          </div>
+
+          <button type="button" class="inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline px-gutter-md py-gutter-xs text-dark-on-surface shrink-0">
+            <span class="material-symbols-outlined text-taktak-cyan text-body-md" aria-hidden="true">music_note</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Añadir sonido</span>
+          </button>
+        </div>
+
+        <!-- Mode Selector: 15s / 60s / AI Studio -->
+        <div role="tablist" aria-label="Modo de creación" class="grid grid-cols-3 rounded-full bg-dark-surface-container-low p-gutter-xs border border-dark-outline">
+          <button role="tab" type="button" aria-selected="true" onclick="selectMode(this)" class="cam-mode rounded-full bg-dark-primary text-dark-on-primary py-gutter-xs font-label text-label-sm">
+            <span data-design-text-token="label-sm">15s</span>
+          </button>
+          <button role="tab" type="button" aria-selected="false" onclick="selectMode(this)" class="cam-mode rounded-full py-gutter-xs font-label text-label-sm text-dark-on-surface-variant">
+            <span data-design-text-token="label-sm">60s</span>
+          </button>
+          <button role="tab" type="button" aria-selected="false" onclick="selectMode(this)" class="cam-mode inline-flex items-center justify-center gap-gutter-xs rounded-full py-gutter-xs font-label text-label-sm text-taktak-cyan">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">bolt</span>
+            <span data-design-text-token="label-sm">AI Studio</span>
+          </button>
+        </div>
+
+        <!-- Studio Camera Viewfinder -->
+        <div class="relative aspect-video w-full rounded-xl overflow-hidden bg-dark-surface-container border border-dark-outline">
+          <img src="./avatar.svg" alt="Vista previa de cámara en estudio TakTak" class="w-full h-full object-cover">
+          <div class="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-dark-scrim/90 to-transparent"></div>
+
+          <div class="absolute inset-x-gutter-md top-gutter-sm h-1 rounded-full bg-dark-surface-container-high overflow-hidden">
+            <div id="rec-progress" class="h-full w-0 bg-taktak-pink transition-all duration-state-change"></div>
+          </div>
+
+          <!-- Right Camera Tools -->
+          <div class="absolute right-gutter-md top-gutter-lg flex flex-col gap-gutter-sm rounded-xl bg-dark-scrim/75 p-gutter-sm">
+            <button type="button" aria-label="Girar cámara" class="w-9 h-9 rounded-full bg-dark-surface-container-high text-dark-on-surface flex items-center justify-center">
+              <span class="material-symbols-outlined text-body-md">flip_camera_ios</span>
+            </button>
+            <button type="button" onclick="cycleSpeed()" aria-label="Velocidad" class="w-9 h-9 rounded-full bg-dark-surface-container-high text-dark-on-surface flex items-center justify-center">
+              <span id="speed-label" data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">1x</span>
+            </button>
+            <button type="button" aria-label="Filtros neón" class="w-9 h-9 rounded-full bg-dark-surface-container-high text-taktak-cyan flex items-center justify-center">
+              <span class="material-symbols-outlined text-body-md">auto_awesome</span>
+            </button>
+            <button type="button" aria-label="Temporizador" class="w-9 h-9 rounded-full bg-dark-surface-container-high text-dark-on-surface flex items-center justify-center">
+              <span class="material-symbols-outlined text-body-md">timer</span>
+            </button>
+          </div>
+
+          <!-- Bottom Capture Controls -->
+          <div class="absolute bottom-gutter-md inset-x-gutter-lg flex items-center justify-between">
+            <button type="button" class="inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface-container-high text-dark-on-surface px-gutter-md py-gutter-xs font-label text-label-sm">
+              <span class="material-symbols-outlined text-taktak-cyan text-body-md" aria-hidden="true">face_retouching_natural</span>
+              <span data-design-text-token="label-sm">Efectos</span>
+            </button>
+
+            <button type="button" id="record-btn" aria-label="Iniciar grabación" onclick="toggleRecord()" class="w-16 h-16 rounded-full border-4 border-taktak-pink p-1.5 flex items-center justify-center transition-transform duration-state-change active:scale-95">
+              <span id="record-core" class="w-full h-full rounded-full bg-taktak-pink transition-all duration-state-change"></span>
+            </button>
+
+            <button type="button" class="inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface-container-high text-dark-on-surface px-gutter-md py-gutter-xs font-label text-label-sm">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">upload_file</span>
+              <span data-design-text-token="label-sm">Cargar vídeo</span>
+            </button>
+          </div>
+        </div>
+      </main>
+
+      <!-- Right Publish & Metadata Panel -->
+      <aside aria-label="Detalles de publicación" class="col-span-4 min-h-[1024px] border-l border-dark-outline bg-dark-surface-container-low p-gutter-lg flex flex-col justify-between gap-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <div class="flex flex-col gap-gutter-lg">
+          <div class="border-b border-dark-outline pb-gutter-md">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Detalles del vídeo</h2>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="video-caption" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">Descripción</label>
+            <textarea id="video-caption" rows="3" class="w-full rounded-xl bg-dark-surface-container border border-dark-outline p-gutter-md font-body text-body-sm text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-taktak-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-taktak-cyan" placeholder="Describe tu clip y añade #hashtags...">Nuevo reto en TakTak Beat Runner a 128 BPM #gaming #beatrunner</textarea>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="video-link" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">Vincular minijuego o producto</label>
+            <select id="video-link" class="w-full rounded-xl bg-dark-surface-container border border-dark-outline px-gutter-md py-gutter-sm font-body text-body-sm text-dark-on-surface focus:border-taktak-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-taktak-cyan">
+              <option>Beat Runner · Minijuego oficial</option>
+              <option>PokerTak · Mesa Neón P2P</option>
+              <option>MarkeTak · Auriculares Pulse Pro</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">Quién puede ver este vídeo</span>
+            <div class="grid grid-cols-3 gap-gutter-xs">
+              <button type="button" class="rounded-lg bg-dark-surface-container-high border border-taktak-cyan py-gutter-xs font-label text-label-sm text-dark-on-surface">
+                <span data-design-text-token="label-sm">Público</span>
+              </button>
+              <button type="button" class="rounded-lg bg-dark-surface-container border border-dark-outline py-gutter-xs font-label text-label-sm text-dark-on-surface-variant">
+                <span data-design-text-token="label-sm">Amigos</span>
+              </button>
+              <button type="button" class="rounded-lg bg-dark-surface-container border border-dark-outline py-gutter-xs font-label text-label-sm text-dark-on-surface-variant">
+                <span data-design-text-token="label-sm">Privado</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-gutter-md border-t border-dark-outline grid grid-cols-2 gap-gutter-sm">
+          <button type="button" class="inline-flex items-center justify-center rounded-full bg-dark-surface-container-high border border-dark-outline px-gutter-lg py-gutter-sm font-label text-label-sm text-dark-on-surface">
+            <span data-design-text-token="label-sm">Borrador</span>
+          </button>
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center rounded-full bg-dark-primary text-dark-on-primary px-gutter-lg py-gutter-sm font-label text-label-sm">
+            <span data-design-text-token="label-sm">Publicar</span>
+          </button>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <script>
+    const speeds = ['0.5x', '1x', '2x'];
+    let speedIdx = 1;
+    let recording = false;
+
+    function cycleSpeed() {
+      speedIdx = (speedIdx + 1) % speeds.length;
+      document.getElementById('speed-label').textContent = speeds[speedIdx];
+    }
+
+    function selectMode(el) {
+      document.querySelectorAll('.cam-mode').forEach(btn => {
+        const active = btn === el;
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.classList.toggle('bg-dark-primary', active);
+        btn.classList.toggle('text-dark-on-primary', active);
+        btn.classList.toggle('text-dark-on-surface-variant', !active && !btn.textContent.includes('AI'));
+      });
+    }
+
+    function toggleRecord() {
+      recording = !recording;
+      const core = document.getElementById('record-core');
+      const prog = document.getElementById('rec-progress');
+      if (recording) {
+        core.classList.remove('rounded-full', 'w-full', 'h-full');
+        core.classList.add('rounded-md', 'w-6', 'h-6');
+        prog.classList.remove('w-0');
+        prog.classList.add('w-2/3');
+      } else {
+        core.classList.add('rounded-full', 'w-full', 'h-full');
+        core.classList.remove('rounded-md', 'w-6', 'h-6');
+        prog.classList.add('w-0');
+        prog.classList.remove('w-2/3');
+      }
+    }
+  </script>
+
+
+</body></html>

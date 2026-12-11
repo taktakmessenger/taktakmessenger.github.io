@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import api from '../api/client';
 import { useAuth } from '../contexts/AuthContext';
 import Marketak from './Marketak';
+import { IconBag, IconCamera } from './icons';
 
 function initials(person) {
   const name = person?.displayName || person?.username || '?';
@@ -126,7 +127,7 @@ function Composer({ onPublished }) {
           onClick={() => fileInputRef.current?.click()}
           disabled={uploading}
         >
-          {uploading ? 'Subiendo…' : '📷 Foto o vídeo'}
+          {uploading ? 'Subiendo…' : <><IconCamera size={16} /> Foto o vídeo</>}
         </button>
         <button type="submit" className="btn-primary" disabled={sending || uploading}>
           {sending ? 'Publicando…' : 'Publicar'}
@@ -148,7 +149,7 @@ function PostComments({ postId, currentUser, onCountChange }) {
     setLoading(true);
     try {
       const { data } = await api.get(`/posts/${postId}/comments`);
-      setComments(data.comments);
+      setComments(data.comments || []);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -368,7 +369,7 @@ function PostCard({ post, currentUser, onOpenProfile }) {
 //
 // `embedded` es cuando se pinta dentro de Inicio, en la pestaña Publicaciones:
 // ahí manda el selector de Inicio y la cabecera grande sobra.
-export default function Wall({ onOpenProfile, onMessage, embedded = false }) {
+export default function Wall({ onOpenProfile, onMessage, embedded = false, onBack }) {
   const { user } = useAuth();
   const [section, setSection] = useState('posts');
   const [posts, setPosts] = useState([]);
@@ -382,7 +383,7 @@ export default function Wall({ onOpenProfile, onMessage, embedded = false }) {
     setError('');
     try {
       const { data } = await api.get('/posts');
-      setPosts(data.posts);
+      setPosts(data.posts || []);
       setCursor(data.nextCursor);
     } catch (err) {
       setError(err.message);
@@ -401,7 +402,7 @@ export default function Wall({ onOpenProfile, onMessage, embedded = false }) {
     setError('');
     try {
       const { data } = await api.get(`/posts?cursor=${encodeURIComponent(cursor)}`);
-      setPosts((prev) => [...prev, ...data.posts]);
+      setPosts((prev) => [...prev, ...(data.posts || [])]);
       setCursor(data.nextCursor);
     } catch (err) {
       setError(err.message);
@@ -414,6 +415,11 @@ export default function Wall({ onOpenProfile, onMessage, embedded = false }) {
     <div className={`wall ${embedded ? 'wall-embedded' : ''}`}>
       {!embedded && (
         <header className="wall-header">
+          {onBack && (
+            <button type="button" className="btn-ghost" onClick={onBack} aria-label="Volver">
+              ←
+            </button>
+          )}
           <h1>Facetak</h1>
           <p className="muted">Lo que comparte la comunidad TAK TAK</p>
         </header>
@@ -438,7 +444,7 @@ export default function Wall({ onOpenProfile, onMessage, embedded = false }) {
           className={`wall-section-btn ${section === 'market' ? 'active' : ''}`}
           onClick={() => setSection('market')}
         >
-          🛍️ Marketak
+          <IconBag size={18} /> Marketak
         </button>
       </div>
 

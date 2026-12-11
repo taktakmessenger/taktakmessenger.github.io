@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Diamante">
+  <defs>
+    <linearGradient id="dg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#B8FBFF"/><stop offset=".55" stop-color="#3ED6F0"/><stop offset="1" stop-color="#8B5CF6"/>
+    </linearGradient>
+  </defs>
+  <path d="M32 58 8 26l8-12h32l8 12L32 58Z" fill="url(#dg)"/>
+  <path d="M16 26h32M32 58 24 26l8-12 8 12-8 32Z" fill="none" stroke="#0B2A3A" stroke-width="1.6" opacity=".35"/>
+  <path d="M8 26h48l-8-12H16l-8 12Z" fill="#DFFBFF" opacity=".55"/>
+  <path d="M22 20h8l-3 5h-8l3-5Z" fill="#FFFFFF" opacity=".8"/>
+</svg>

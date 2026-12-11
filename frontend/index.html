@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#07070d" />
+    <meta name="theme-color" content="#121214" />
     <meta
       name="description"
       content="TAK TAK: vídeos cortos, regalos, wallet TTC y TAK Creators."
@@ -11,7 +11,9 @@
     <title>TAK TAK</title>
 
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <link rel="apple-touch-icon" href="./favicon.svg" />
+    <link rel="apple-touch-icon" href="./taktak-app-icon.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="TAK TAK" />
@@ -19,11 +21,141 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Instrument+Sans:wght@400;500;600&family=Outfit:wght@500;600;700;800;900&display=swap"
       rel="stylesheet"
     />
+
+    <!-- Fondo oscuro y splash desde el primer pintado. Sin esto el navegador
+         enseña un lienzo blanco mientras baja el bundle (la "ventana blanca"
+         antes de la morada). Son las reglas mínimas: los colores de la marca y
+         la colocación del splash; el resto lo pone la hoja de estilos. -->
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #121214;
+      }
+      #boot-splash {
+        position: fixed;
+        inset: 0;
+        z-index: 999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+        padding: calc(env(safe-area-inset-top, 0px) + 1.5rem) 1.5rem
+          calc(env(safe-area-inset-bottom, 0px) + 1.5rem);
+        text-align: center;
+        background:
+          radial-gradient(720px 540px at 2% -4%, rgba(124, 58, 237, 0.42), transparent 60%),
+          radial-gradient(660px 500px at 104% 0%, rgba(0, 245, 212, 0.16), transparent 58%),
+          radial-gradient(700px 560px at 50% 58%, rgba(139, 92, 246, 0.24), transparent 66%),
+          linear-gradient(180deg, #150b26 0%, #171029 45%, #0b0f24 100%);
+      }
+      /* La T entra creciendo, con el halo violeta del resto de la app. */
+      @keyframes taktakLogoIn {
+        0% { transform: scale(0.8); opacity: 0; }
+        55% { transform: scale(1.08); opacity: 1; }
+        100% { transform: scale(1); opacity: 1; }
+      }
+      #boot-splash .splash-head {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+      }
+      #boot-splash .splash-badge {
+        padding: 0.35rem 1rem;
+        border: 1px solid #00f5d4;
+        border-radius: 999px;
+        background: #202024;
+        color: #00f5d4;
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+      }
+      #boot-splash .splash-body {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1.25rem;
+        width: 100%;
+        max-width: 26rem;
+      }
+      #boot-splash .splash-logo {
+        width: min(48vw, 192px);
+        aspect-ratio: 1;
+        border-radius: 1.5rem;
+        border: 1px solid #3f3f46;
+        background: #000;
+        overflow: hidden;
+        box-shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.95), 0 0 44px -14px rgba(192, 132, 252, 0.45);
+        animation: taktakLogoIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+      #boot-splash .splash-logo img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      #boot-splash .splash-avatar {
+        width: 96px;
+        height: 96px;
+        border-radius: 50%;
+        border: 2px solid #00f5d4;
+        background: #202024;
+        overflow: hidden;
+      }
+      #boot-splash .splash-avatar img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 38%;
+        transform: scale(1.25);
+      }
+      #boot-splash .splash-title {
+        margin: 0;
+        font-family: 'Outfit', system-ui, sans-serif;
+        font-size: clamp(1.9rem, 8.5vw, 2.5rem);
+        font-weight: 800;
+        line-height: 1.08;
+        letter-spacing: -0.02em;
+        background: linear-gradient(90deg, #c084fc 0%, #8b5cf6 50%, #00f5d4 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+      }
+      #boot-splash .splash-subtitle {
+        margin: 0.6rem 0 0;
+        max-width: 22rem;
+        color: #b4b4be;
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        font-size: 0.95rem;
+        line-height: 1.45;
+      }
+    </style>
   </head>
   <body>
+    <div id="boot-splash" aria-hidden="true">
+      <div class="splash-head"><span class="splash-badge">TAKTAK OFICIAL</span></div>
+      <div class="splash-body">
+        <div class="splash-logo">
+          <img src="./taktak-app-icon.png" alt="TakTak" width="192" height="192" decoding="async" />
+        </div>
+        <div class="splash-avatar">
+          <img src="./pepa-inicio.png" alt="La pepa del queso" width="96" height="96" decoding="async" />
+        </div>
+        <div class="splash-copy">
+          <h1 class="splash-title">Somos la Pepa del Queso</h1>
+          <p class="splash-subtitle">Vídeos, PokerTak en vivo, FaceTak y MarkeTak en un solo lugar.</p>
+        </div>
+      </div>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

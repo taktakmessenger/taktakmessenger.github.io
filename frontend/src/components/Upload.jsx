@@ -1,6 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import api from '../api/client';
 import { mediaErrorMessage } from '../lib/mediaErrors';
+import {
+  DEFAULT_MAX_VIDEO_BYTES,
+  checkUploadSize,
+  uploadFailureMessage,
+} from '../lib/uploadLimits';
+import { IconCamera } from './icons';
 
 const FILTERS = [
   { id: 'none', label: 'Normal' },
@@ -15,7 +21,7 @@ const FILTERS = [
 const OPTIMIZE_POLL_MS = 3000;
 const OPTIMIZE_MAX_TRIES = 100; // ~5 minutos
 
-export default function Upload({ onUploaded }) {
+export default function Upload({ onUploaded, onBack }) {
   const videoRef = useRef(null);
   const recorderRef = useRef(null);
   const chunksRef = useRef([]);
@@ -34,17 +40,49 @@ export default function Upload({ onUploaded }) {
   const [sources, setSources] = useState([]);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  // Catálogo de música y pista elegida. El catálogo lo siembra el backend con
+  // pistas CC0; si falla la carga, la sección no se muestra y el vídeo se sube
+  // sin música en vez de bloquear la publicación.
+  const [sounds, setSounds] = useState([]);
+  const [sound, setSound] = useState('');
   // Tras publicar, se sigue el estado de la conversión hasta que termina.
   const [optimizing, setOptimizing] = useState(null); // { id, status, error }
   const pollRef = useRef(null);
+  // Tope de subida del servidor y porcentaje enviado. Sin el porcentaje, una
+  // subida lenta parece colgada y el corte se lee como "no hay conexión".
+  const [maxBytes, setMaxBytes] = useState(DEFAULT_MAX_VIDEO_BYTES);
+  const [progress, setProgress] = useState(0);
+  // El porcentaje también en un ref: el `catch` se ejecuta con el valor que
+  // tenía el estado al empezar la subida (0), no con el último pintado.
+  const progressRef = useRef(0);
+
+  // El tope lo pone el servidor: se pregunta al abrir para avisar antes de
+  // gastar datos subiendo algo que no cabe.
+  useEffect(() => {
+    api
+      .get('/videos/limits')
+      .then(({ data }) => {
+        if (data?.maxVideoBytes) setMaxBytes(data.maxVideoBytes);
+      })
+      .catch(() => {});
+  }, []);
 
   // Only verified newsrooms are offered, because claiming any other source
   // could never earn the badge.
   useEffect(() => {
     api
       .get('/videos/news-sources')
-      .then(({ data }) => setSources(data.sources))
+      .then(({ data }) => setSources(data.sources || []))
       .catch(() => setSources([]));
+  }, []);
+
+  // Catálogo de música para el vídeo (como TikTok). Un fallo de red deja la
+  // lista vacía y la sección oculta: no puede impedir publicar.
+  useEffect(() => {
+    api
+      .get('/sounds', { params: { limit: 30 } })
+      .then(({ data }) => setSounds(data.sounds || []))
+      .catch(() => setSounds([]));
   }, []);
 
   // Release the camera when the view unmounts, otherwise the light stays on.
@@ -68,7 +106,10 @@ export default function Upload({ onUploaded }) {
       tries += 1;
       try {
         const { data } = await api.get(`/videos/${id}/status`);
-        if (data.transcodeStatus === 'ready') {
+        // `none` es terminal: el servidor no tiene la optimización activada y
+        // sirve el original. Se trata como listo; si no, la pantalla se quedaría
+        // "optimizando" cinco minutos por algo que ya terminó.
+        if (data.transcodeStatus === 'ready' || data.transcodeStatus === 'none') {
           setOptimizing({ id, status: 'ready' });
           return;
         }
@@ -161,8 +202,16 @@ export default function Upload({ onUploaded }) {
       setError('Elige o graba un video primero.');
       return;
     }
+    const tooBig = checkUploadSize(file, maxBytes);
+    if (tooBig) {
+      setError(tooBig);
+      return;
+    }
+
     setError('');
     setBusy(true);
+    setProgress(0);
+    progressRef.current = 0;
     try {
       const body = new FormData();
       body.append('video', file);
@@ -170,6 +219,7 @@ export default function Upload({ onUploaded }) {
       if (form.description) body.append('description', form.description);
       if (form.tags) body.append('tags', form.tags);
       body.append('isNSFW', String(isNSFW));
+      if (sound) body.append('sound', sound);
       if (newsSource) {
         body.append('newsSource', newsSource);
         body.append('sourceUrl', sourceUrl);
@@ -177,6 +227,12 @@ export default function Upload({ onUploaded }) {
 
       const { data } = await api.post('/videos/upload', body, {
         headers: { 'Content-Type': 'multipart/form-data' },
+        onUploadProgress: (e) => {
+          if (!e.total) return;
+          const pct = Math.round((e.loaded / e.total) * 100);
+          progressRef.current = pct;
+          setProgress(pct);
+        },
       });
       // No se navega todavía: se muestra "optimizando" y se sigue el estado. Si
       // el navegador no puede reproducir el original (H.265 de iPhone), este es
@@ -184,15 +240,27 @@ export default function Upload({ onUploaded }) {
       setOptimizing({ id: data.video._id, status: 'processing' });
       watchOptimization(data.video._id);
     } catch (err) {
-      setError(err.message);
+      // Con respuesta del servidor se enseña su mensaje (413, 403…). Sin ella
+      // es un corte de red: el porcentaje dice cuánto llegó.
+      setError(
+        err.status
+          ? err.message
+          : uploadFailureMessage({ loaded: progressRef.current, total: 100, maxBytes })
+      );
     } finally {
       setBusy(false);
+      setProgress(0);
     }
   }
 
   return (
     <div className="upload-card">
-      <h2>Crear contenido</h2>
+      <div className="screen-head">
+        <button type="button" className="btn-ghost" onClick={onBack} aria-label="Volver">
+          ←
+        </button>
+        <h2>Crear contenido</h2>
+      </div>
 
       {optimizing ? (
         <OptimizePanel
@@ -221,6 +289,9 @@ export default function Upload({ onUploaded }) {
           update={update}
           isNSFW={isNSFW}
           setIsNSFW={setIsNSFW}
+          sounds={sounds}
+          sound={sound}
+          setSound={setSound}
           sources={sources}
           newsSource={newsSource}
           setNewsSource={setNewsSource}
@@ -228,6 +299,7 @@ export default function Upload({ onUploaded }) {
           setSourceUrl={setSourceUrl}
           error={error}
           busy={busy}
+          progress={progress}
           onPickFile={pickFile}
           onStartCamera={startCamera}
           onStartRecording={startRecording}
@@ -331,6 +403,9 @@ function UploadForm({
   update,
   isNSFW,
   setIsNSFW,
+  sounds,
+  sound,
+  setSound,
   sources,
   newsSource,
   setNewsSource,
@@ -338,6 +413,7 @@ function UploadForm({
   setSourceUrl,
   error,
   busy,
+  progress,
   onPickFile,
   onStartCamera,
   onStartRecording,
@@ -363,7 +439,7 @@ function UploadForm({
             onStartCamera();
           }}
         >
-          🎥 Grabar con cámara
+          <IconCamera size={16} /> Grabar con cámara
         </button>
       </div>
 
@@ -441,6 +517,31 @@ function UploadForm({
           onChange={update('tags')}
         />
 
+        {sounds.length > 0 && (
+          <fieldset className="upload-sound">
+            <legend>🎵 Música (opcional)</legend>
+            <select value={sound} onChange={(e) => setSound(e.target.value)}>
+              <option value="">Sin música</option>
+              {sounds.map((s) => (
+                <option key={s._id} value={s._id}>
+                  {s.title} — {s.artist}
+                </option>
+              ))}
+            </select>
+            {sound && (
+              <audio
+                className="sound-preview"
+                src={sounds.find((s) => s._id === sound)?.audioUrl}
+                controls
+                preload="none"
+              />
+            )}
+            <small className="muted">
+              La música se mezcla con el audio original al publicar.
+            </small>
+          </fieldset>
+        )}
+
         <label className="upload-toggle">
           <input
             type="checkbox"
@@ -478,8 +579,21 @@ function UploadForm({
 
         {error && <p className="error" role="alert">{error}</p>}
 
+        {busy && progress > 0 && (
+          <div
+            className="upload-progress"
+            role="progressbar"
+            aria-valuenow={progress}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-label="Subiendo vídeo"
+          >
+            <span className="upload-progress-bar" style={{ width: `${progress}%` }} />
+          </div>
+        )}
+
         <button type="submit" className="btn-primary" disabled={busy || !file}>
-          {busy ? 'Publicando…' : '🚀 Publicar'}
+          {busy ? (progress > 0 ? `Subiendo… ${progress} %` : 'Publicando…') : '🚀 Publicar'}
         </button>
       </form>
     </>

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import api from '../api/client';
 import { useAuth } from '../contexts/AuthContext';
+import { IconCamera } from './icons';
 
 // Hoja de contacto del creador. Se abre tocando su nombre en el reel y ofrece
 // lo que pide la idea de WhaTaka: hablar o llamar sin salir del video que se
@@ -126,7 +127,7 @@ export default function CreatorSheet({ creator, onClose, onMessage, onCall, onRe
             onClick={() => guard(() => onCall(creator, 'video'))}
             disabled={isSelf}
           >
-            <span aria-hidden="true">🎥</span>
+            <span aria-hidden="true"><IconCamera size={20} /></span>
             <strong>Videollamada</strong>
             <small>Cara a cara</small>
           </button>

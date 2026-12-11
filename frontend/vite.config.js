@@ -31,11 +31,24 @@ export default defineConfig({
         changeOrigin: true,
         ws: true,
       },
+      // Enlace del banner publicitario: cuenta el clic, deja la cookie de
+      // atribución y redirige a la web del anunciante.
+      '/r': {
+        target: process.env.VITE_API_PROXY || 'http://localhost:4000',
+        changeOrigin: true,
+      },
       // Uploaded originals and HLS renditions are served by the backend. Without
       // this rule the dev server answers /uploads/* with index.html, so every
       // freshly uploaded video fails to play (production nginx already proxies
       // this path).
       '/uploads': {
+        target: process.env.VITE_API_PROXY || 'http://localhost:4000',
+        changeOrigin: true,
+      },
+      // El HLS del bucket se sirve por el backend (`/media/*`) para esquivar el
+      // CORS de R2. Sin esta regla, el servidor de desarrollo respondería con
+      // index.html y el vídeo no cargaría en local.
+      '/media': {
         target: process.env.VITE_API_PROXY || 'http://localhost:4000',
         changeOrigin: true,
       },
@@ -45,5 +58,24 @@ export default defineConfig({
     host: true,
     port: Number(process.env.PORT) || 4173,
     allowedHosts,
+  },
+  build: {
+    // El bundle principal pesaba ~890 KB porque todo iba en un fichero. Estas
+    // librerías cambian poco y se cachean aparte; el resto del código se
+    // recompila sin invalidar su caché.
+    rollupOptions: {
+      // `preview.html` es la vista previa de los tableros de Casinotak: se
+      // compila junto a la app y se sirve como página suelta, sin sesión.
+      input: {
+        main: 'index.html',
+        preview: 'preview.html',
+      },
+      output: {
+        manualChunks: {
+          react: ['react', 'react-dom'],
+          ethers: ['ethers'],
+        },
+      },
+    },
   },
 });

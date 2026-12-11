@@ -1,40 +1,58 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { SocketProvider } from './contexts/SocketContext';
 import { CallProvider, useCall } from './contexts/CallContext';
 import { VoiceRoomProvider } from './contexts/VoiceRoomContext';
+import { GroupCallProvider } from './contexts/GroupCallContext';
 import Navigation from './components/Navigation';
+import AppTopBar from './components/AppTopBar';
+import CasinoTak from './components/casino/CasinoTak';
 import Splash from './components/Splash';
 import Home from './components/Home';
+import Wall from './components/Wall';
 import Upload from './components/Upload';
 import Wallet from './components/Wallet';
 import Profile from './components/Profile';
 import AdminPanel from './components/AdminPanel';
 import Squads from './components/Squads';
-import Wall from './components/Wall';
 import AccountHealth from './components/AccountHealth';
 import Verification from './components/Verification';
 import AuthForm from './components/AuthForm';
+import InstallApp from './components/InstallApp';
 import Messages from './components/Messages';
 import CallOverlay from './components/CallOverlay';
+import GroupCallOverlay from './components/GroupCallOverlay';
 import Settings from './components/Settings';
-import PhoneLink from './components/PhoneLink';
 import NotificationPrompt from './components/NotificationPrompt';
 import ConnectionBanner from './components/ConnectionBanner';
+import ServerWakeGate from './components/ServerWakeGate';
 import VoiceRoomBar from './components/VoiceRoomBar';
 import VoiceRoomAudio from './components/VoiceRoomAudio';
 import LiveStage from './components/LiveStage';
+import GiftIcon from './components/GiftIcon';
 import Activity from './components/Activity';
 import Explore from './components/Explore';
 import BlockedUsers from './components/BlockedUsers';
+import ApiKeys from './components/ApiKeys';
 import PublicProfile from './components/PublicProfile';
 import CoinStore from './components/CoinStore';
-import PaymentResult from './components/PaymentResult';
-import PaymentMethods from './components/PaymentMethods';
 import api from './api/client';
+import { isRoomView } from './lib/rooms';
 import { getToken } from './lib/session';
 import { syncPushSubscription } from './services/push.js';
 import './styles/App.css';
+
+// Título de cada pestaña emergente de la barra inferior. Se usa para el rótulo
+// del panel y para el lector de pantalla.
+const SHEET_LABELS = {
+  explore: 'Explorar',
+  activity: 'Avisos',
+  tienda: 'Tienda',
+  wall: 'Facetak',
+  squads: 'Live',
+};
+import './styles/premium.css';
+import './styles/casino.css';
 
 // Sending a gift straight from the feed, priced by the server catalogue so the
 // client never chooses what a gift costs.
@@ -111,7 +129,7 @@ function GiftModal({ video, onClose, onSent, onBuyCoins }) {
               disabled={tooExpensive(g.coinCost)}
               title={tooExpensive(g.coinCost) ? 'No te llegan las monedas' : undefined}
             >
-              <span aria-hidden="true">🎁</span>
+              <GiftIcon gift={g} size={34} />
               <strong>{g.name}</strong>
               <small>{g.coinCost} monedas</small>
             </button>
@@ -132,28 +150,36 @@ function GiftModal({ video, onClose, onSent, onBuyCoins }) {
 }
 
 function Shell() {
-  // La portada de acceso es la entrada de quien no tiene sesión. A quien ya la
-  // tiene se le deja en el feed: obligarle a pasar por el acceso sería un paso
-  // de más en cada arranque.
-  const [view, setView] = useState(() => (getToken() ? 'feed' : 'acceso'));
+  // Con sesión se entra directo al feed, como en TikTok: el vídeo es la primera
+  // pantalla. Sin sesión la portada hace de entrada (correo o teléfono, alta,
+  // recuperación y modo invitado) y no se retira hasta que el usuario elige;
+  // ya dentro, las pestañas que piden cuenta abren el acceso en ese momento,
+  // que es donde tiene sentido pedirlo.
+  // Los atajos del icono en Android llegan como `/?ir=poker` y similares: se
+  // abre esa pantalla de una vez y se limpia la URL para que al recargar no
+  // vuelva a saltar.
+  const [initialCreator, setInitialCreator] = useState(null);
+  const [view, setView] = useState(() => {
+    const ir = new URLSearchParams(window.location.search).get('ir');
+    if (['feed', 'upload', 'poker', 'messages'].includes(ir)) {
+      window.history.replaceState({}, '', window.location.pathname);
+      return ir;
+    }
+    return 'feed';
+  });
   // El alta inicia sesión en el acto (el backend devuelve token al crear la
   // cuenta). Sin este pestillo, en cuanto `user` existe el formulario se
   // desmontaría y la pantalla de verificación del correo, que vive dentro del
   // formulario, no llegaría a verse nunca. Se baja al terminar el flujo.
   const [authOpen, setAuthOpen] = useState(false);
+  // Vista con la que abre el acceso cuando se entra desde la portada: correo o
+  // teléfono, alta, alta con teléfono o recuperación de contraseña.
+  const [authInitial, setAuthInitial] = useState('login');
   const [giftTarget, setGiftTarget] = useState(null);
-  const [paymentProvider, setPaymentProvider] = useState('stripe');
-  // Orden de PayPal que hay que confirmar al volver de la aprobación.
-  const [paypalLinkOrder, setPaypalLinkOrder] = useState(null);
   // Usuario con el que se quiere abrir un chat desde el feed. Se pasa a
   // Mensajes para que abra el hilo directamente en vez de dejar al usuario
   // buscándolo a mano en la bandeja.
   const [chatTarget, setChatTarget] = useState(null);
-  // Invitación a vincular el teléfono, una sola vez por cuenta. Muchas cuentas
-  // se crean por correo y quedan sin número: sin teléfono no se las puede llamar
-  // desde el marcador. Se muestra una vez y se recuerda el descarte para no
-  // insistir en cada inicio de sesión.
-  const [phonePrompt, setPhonePrompt] = useState(false);
   // Vídeo que hay que abrir al arrancar, cuando se llega por un enlace
   // compartido (`/?video=<id>`). Se pasa al feed, que lo coloca el primero.
   const [focusVideoId, setFocusVideoId] = useState(null);
@@ -165,15 +191,93 @@ function Shell() {
   const { user, loading } = useAuth();
   const { startCall } = useCall();
 
-  // Anything other than the feed needs a session.
-  const needsAuth = ['upload', 'wallet', 'profile', 'admin', 'squads', 'health', 'messages', 'verification', 'settings', 'activity', 'tienda', 'pago-exito'].includes(view);
+  // Pantalla de bienvenida: se ve un mínimo de 5,5 s (con la marca y el eslogan
+  // ya en pantalla) y no se retira hasta que la sesión esté resuelta. Primero
+  // llega el fundido (`splashFading`) y, cuando termina, se desmonta. Si la
+  // comprobación de sesión tarda más de la cuenta, el splash se queda: nunca se
+  // ve la app a medias.
+  const SPLASH_MIN_MS = 5500;
+  const [splashMinDone, setSplashMinDone] = useState(false);
+  const [splashGone, setSplashGone] = useState(false);
+  // Facetak vive dentro de Inicio (pestana Publicaciones). Un solo destino:
+  // abrir Facetak es abrir Inicio en esa pestana, no una pantalla aparte.
+  const [homeTab, setHomeTab] = useState('videos');
+  // Pila de salas visitadas. La flecha de vuelta devuelve a la sala de la que
+  // se vino, no a una fija: sin esto, entrar a Administración desde el perfil y
+  // volver pasaba por Ajustes (una sala que el usuario no había abierto) antes
+  // de llegar al perfil.
+  const historyRef = useRef([]);
+  // Pestaña emergente de la segunda fila de la barra. Se abre encima de la
+  // pantalla actual y al cerrarla se vuelve exactamente donde se estaba: el
+  // feed no se recarga ni pierde el vídeo.
+  const [sheet, setSheet] = useState(null);
+  const SHEET_AUTH = ['activity', 'tienda', 'squads'];
+  const openSheet = (id) => {
+    // Las pestañas que necesitan cuenta piden entrar en vez de abrirse vacías.
+    if (SHEET_AUTH.includes(id) && !user) {
+      setAuthOpen(true);
+      return;
+    }
+    setSheet(id);
+  };
+  const closeSheet = () => setSheet(null);
 
+  const goTo = (next) => {
+    // Cambiar de sección cierra la pestaña emergente: si no, su icono se queda
+    // encendido sobre una pantalla que ya no es la suya.
+    setSheet(null);
+    if (next === 'wall') {
+      setHomeTab('posts');
+      if (view !== 'feed') historyRef.current.push(view);
+      setView('feed');
+      return;
+    }
+    if (next !== view) historyRef.current.push(view);
+    setView(next);
+  };
+  const goBack = (fallback) => {
+    const prev = historyRef.current.pop();
+    setView(prev || fallback);
+  };
+  // Con sesión la portada es solo la pantalla de carga y se retira sola. Sin
+  // sesión es la entrada de la app, así que se queda hasta que el usuario
+  // elija: entrar, crear cuenta o explorar como invitado.
   useEffect(() => {
-    if (!user || user.phoneVerified) return;
-    const seen = localStorage.getItem(`taktak_phone_prompt_${user.id}`);
-    if (!seen) setPhonePrompt(true);
-  }, [user]);
+    if (loading || !user) return undefined;
+    const t = setTimeout(() => setSplashMinDone(true), SPLASH_MIN_MS);
+    return () => clearTimeout(t);
+  }, [loading, user]);
 
+  // Lo que se toca en la portada: 'enter' con sesión, y sin ella las vías de
+  // entrada. El invitado entra al feed; el resto abre el formulario ya en su
+  // pantalla, sin pasar por la de bienvenida.
+  const enterFromPortada = (kind) => {
+    if (kind === 'enter') {
+      setSplashMinDone(true);
+      return;
+    }
+    setSplashGone(true);
+    if (kind === 'guest') {
+      setView('feed');
+      return;
+    }
+    setAuthInitial(kind);
+    setView('acceso');
+  };
+  const splashVisible = !splashGone;
+  const splashFading = splashMinDone && !loading;
+  useEffect(() => {
+    if (!splashFading) return undefined;
+    const t = setTimeout(() => setSplashGone(true), 700);
+    return () => clearTimeout(t);
+  }, [splashFading]);
+
+  // Anything other than the feed needs a session.
+  const needsAuth = ['upload', 'wallet', 'profile', 'admin', 'squads', 'health', 'messages', 'verification', 'settings', 'activity', 'tienda', 'poker', 'apikeys'].includes(view);
+  // En una sala la barra inferior se aparta hacia abajo para no tapar
+  // contenido, y vuelve al salir. Las pestañas emergentes no cuentan: se abren
+  // sobre el panel principal, que sigue debajo.
+  const roomOpen = isRoomView(view);
   // Pedir una vista protegida sin sesión abre el formulario y lo deja abierto
   // hasta que el flujo termina. Sin levantarlo aquí, el alta que acaba de crear
   // la sesión cerraría el formulario en el acto y se perdería la pantalla de
@@ -183,26 +287,35 @@ function Shell() {
   }, [needsAuth, user]);
 
   // Abrir una pantalla directamente cuando se llega desde fuera: el push de un
-  // aviso (`/?view=activity`) o la vuelta de una pasarela de pago
-  // (`/?view=pago-exito`). Se lee una sola vez, al arrancar: a partir de ahí
+  // aviso (`/?view=activity`). Se lee una sola vez, al arrancar: a partir de ahí
   // manda el estado, no la URL.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const target = params.get('view');
     if (target === 'activity') setView('activity');
-    if (target === 'wall') setView('wall');
-    if (target === 'pago-exito') {
-      setPaymentProvider(params.get('provider') || 'stripe');
-      setView('pago-exito');
+    if (target === 'wall') {
+      setHomeTab('posts');
+      setView('feed');
     }
-    // Vuelta de la vinculación de PayPal: PayPal añade `token=<orden>` a la URL
-    // de retorno. Ese token es el id de la orden, y hay que confirmarlo para
-    // guardar el método. Se guarda aquí y la pantalla lo confirma al montarse.
-    if (params.get('link') === '1' && params.get('token')) {
-      setPaypalLinkOrder(params.get('token'));
-      setView('metodos-pago');
+    if (target === 'squads') setView('squads');
+    // Enlace compartido de un creator (`/?creator=<slug>`): abre la lista de
+    // creators y deja ese abierto, que es lo que promete el botón de compartir
+    // del directo. Si la persona no tiene sesión, el acceso se pide antes y el
+    // slug se conserva para cuando entre.
+    const creator = params.get('creator');
+    if (creator) {
+      setInitialCreator(creator);
+      setView('squads');
     }
-    if (target === 'metodos-pago') setView('metodos-pago');
+    // Aviso de torneo: abre la pestaña del juego, que es donde se juega.
+    if (target === 'poker') setView('poker');
+    // Vuelta desde la app de MetaMask (móvil): el enlace directo apunta a la
+    // tienda para que el usuario, ya con cartera inyectada, caiga donde estaba.
+    if (target === 'tienda') setView('tienda');
+    // Vuelta de la verificación de edad: Didit redirige aquí al terminar. La
+    // pantalla de verificación refresca el estado al montarse, así que basta
+    // con abrirla.
+    if (target === 'verification') setView('verification');
     // Enlace compartido de un vídeo (`/?video=<id>`). Se guarda el id y se deja
     // el feed como vista: el feed lo abre él mismo al cargar. No se cambia la
     // URL después, para no ensuciar el historial del navegador.
@@ -212,11 +325,6 @@ function Shell() {
       setView('feed');
     }
   }, []);
-
-  function dismissPhonePrompt() {
-    if (user) localStorage.setItem(`taktak_phone_prompt_${user.id}`, '1');
-    setPhonePrompt(false);
-  }
 
   // Al haber sesión, se reenvía al servidor la suscripción push que este
   // navegador ya tuviera. El servidor guarda qué dispositivo pertenece a qué
@@ -268,10 +376,6 @@ function Shell() {
     [user]
   );
 
-  if (loading) {
-    return <Splash />;
-  }
-
   function renderView() {
     // Pedir una vista protegida sin sesión abre el formulario de acceso ya
     // desplegado: la portada de bienvenida es para la entrada a la app, no para
@@ -300,7 +404,11 @@ function Shell() {
     if (view === 'acceso') {
       return (
         <AuthForm
-          initialView="welcome"
+          initialView={authInitial}
+          onBack={() => {
+            setView('feed');
+            setSplashGone(false);
+          }}
           onDone={() => setView('feed')}
           onGuest={() => setView('feed')}
         />
@@ -309,45 +417,44 @@ function Shell() {
 
     switch (view) {
       case 'upload':
-        return <Upload onUploaded={() => setView('feed')} />;
+        return <Upload
+          onUploaded={() => {
+            historyRef.current = [];
+            setView('feed');
+          }}
+          onBack={() => goBack('feed')}
+        />;
       case 'wallet':
-        return <Wallet onBack={() => setView('settings')} onNavigate={setView} />;
+        return <Wallet onBack={() => goBack('settings')} onNavigate={goTo} />;
       case 'tienda':
         return (
           <CoinStore
-            onBack={() => setView('wallet')}
+            onBack={() => goBack('wallet')}
             onPurchased={() => setView('wallet')}
-            onManageMethods={() => setView('metodos-pago')}
-          />
-        );
-      case 'pago-exito':
-        return <PaymentResult provider={paymentProvider} onDone={() => setView('wallet')} />;
-      case 'metodos-pago':
-        return (
-          <PaymentMethods
-            onBack={() => setView('wallet')}
-            paypalOrderId={paypalLinkOrder}
-            onPaypalConfirmed={() => setPaypalLinkOrder(null)}
           />
         );
       case 'profile':
-        return <Profile onNavigate={setView} />;
+        return <Profile onNavigate={goTo} onBack={() => goBack('feed')} />;
       case 'settings':
-        return <Settings onBack={() => setView('profile')} onNavigate={setView} />;
+        return <Settings onBack={() => goBack('profile')} onNavigate={goTo} />;
       case 'squads':
-        return <Squads />;
-      case 'wall':
-        // Facetak es de lectura pública, como el feed: un visitante puede verlo.
-        // Para publicar o comentar se le pide la sesión desde el propio Facetak.
-        return <Wall onOpenProfile={() => setView('profile')} onMessage={messageCreator} />;
+        return <Squads onBack={() => goBack('feed')} initialSlug={initialCreator} />;
+      case 'poker':
+        // Casinotak: POKERTAK sigue siendo la mesa principal y, a su lado, se
+        // sientan los juegos de tablero. La vista interna sigue llamándose
+        // 'poker' para no romper atajos ni enlaces.
+        return <CasinoTak onBack={() => goBack('feed')} />;
       case 'health':
-        return <AccountHealth onBack={() => setView('settings')} />;
+        return <AccountHealth onBack={() => goBack('settings')} />;
       case 'blocked':
-        return <BlockedUsers onBack={() => setView('settings')} />;
+        return <BlockedUsers onBack={() => goBack('settings')} />;
+      case 'apikeys':
+        return <ApiKeys onBack={() => goBack('settings')} />;
       case 'explore':
         return (
           <Explore
             initialQuery={exploreQuery}
+            onBack={() => goBack('feed')}
             onOpenProfile={(person) => {
               setProfileUsername(person?.username || null);
               setView('public-profile');
@@ -369,39 +476,43 @@ function Shell() {
         return (
           <PublicProfile
             username={profileUsername}
-            onBack={() => setView('explore')}
+            onBack={() => goBack('explore')}
             onMessage={messageCreator}
             onCall={callPeer}
           />
         );
       case 'verification':
-        return <Verification onBack={() => setView('settings')} />;
+        return <Verification onBack={() => goBack('settings')} />;
       case 'messages':
         return (
           <Messages
             onCall={callPeerFromChat}
             initialUser={chatTarget}
             onConsumeInitialUser={() => setChatTarget(null)}
+            onBack={() => goBack('feed')}
           />
         );
       case 'activity':
         return (
           <Activity
-            onBack={() => setView('feed')}
+            onBack={() => goBack('feed')}
             onOpenVideo={() => setView('feed')}
             onOpenProfile={() => setView('profile')}
-            onOpenWall={() => setView('wall')}
+            onOpenWall={() => goTo('wall')}
+            onOpenPoker={() => setView('poker')}
           />
         );
       case 'admin':
         return user?.role === 'admin' ? (
-          <AdminPanel />
+          <AdminPanel onBack={() => goBack('settings')} />
         ) : (
           <div className="centered">No tienes acceso al panel de administración.</div>
         );
       default:
         return (
           <Home
+            tab={homeTab}
+            onTabChange={setHomeTab}
             onGiftRequest={openGift}
             onCall={callPeer}
             onMessage={messageCreator}
@@ -416,13 +527,148 @@ function Shell() {
     }
   }
 
+  // Las pestañas emergentes reutilizan las pantallas que ya existen. La flecha
+  // de vuelta de esas pantallas cierra el panel (onBack) y lo que abre otra
+  // sección lo cierra antes de navegar, para no dejar dos capas abiertas.
+  function renderSheet() {
+    switch (sheet) {
+      case 'explore':
+        return (
+          <Explore
+            initialQuery={exploreQuery}
+            onBack={closeSheet}
+            onOpenProfile={(person) => {
+              setSheet(null);
+              setProfileUsername(person?.username || null);
+              setView('public-profile');
+            }}
+            onOpenVideo={(video) => {
+              setSheet(null);
+              setFocusVideoId(video.id || video._id);
+              setView('feed');
+            }}
+            onOpenTag={(tag) => setExploreQuery(tag)}
+          />
+        );
+      case 'activity':
+        return (
+          <Activity
+            onBack={closeSheet}
+            onOpenVideo={() => {
+              setSheet(null);
+              setView('feed');
+            }}
+            onOpenProfile={() => {
+              setSheet(null);
+              setView('profile');
+            }}
+            onOpenWall={() => {
+              setSheet(null);
+              setHomeTab('posts');
+              setView('feed');
+            }}
+            onOpenPoker={() => {
+              setSheet(null);
+              setView('poker');
+            }}
+          />
+        );
+      case 'tienda':
+        return (
+          <CoinStore
+            onBack={closeSheet}
+            onPurchased={() => {
+              setSheet(null);
+              setView('wallet');
+            }}
+          />
+        );
+      case 'wall':
+        return (
+          <Wall
+            onBack={closeSheet}
+            onOpenProfile={(person) => {
+              setSheet(null);
+              setProfileUsername(person?.username || null);
+              setView('public-profile');
+            }}
+            onMessage={messageCreator}
+          />
+        );
+      case 'squads':
+        return <Squads onBack={closeSheet} initialSlug={initialCreator} />;
+      default:
+        return null;
+    }
+  }
+
   return (
-    <div className={`app ${view === 'feed' ? 'app-feed' : ''}`}>
+    <ServerWakeGate>
+    <div className={`app ${view === 'feed' ? 'app-feed' : ''} ${roomOpen ? 'app-room' : ''}`}>
       <main className="main-content">{renderView()}</main>
+
+      {/* La portada va por encima de todo hasta que termina su tiempo mínimo y
+          la sesión está lista; el botón de entrada la adelanta sin esperar. El
+          dibujo que se ve al instante es el de index.html, que se retira aquí al
+          montar, así que nunca se solapan dos. */}
+      {splashVisible && (
+        <Splash fading={splashFading} hasSession={!!user} onEnter={enterFromPortada} />
+      )}
+
+      {/* La barra superior vive fuera de las vistas: lleva la billetera, que es
+          una acción y no una sección. Solo se pinta en la pantalla principal (y
+          en las que ella misma abre), no en cada pestaña: al montarse fija en
+          la esquina, tapaba los botones propios de otras pantallas (por ejemplo
+          el "＋" de TakTak Móvil) y bloqueaba la operación. En la portada
+          tampoco se dibuja porque aún no hay sesión. */}
+      {TOPBAR_VIEWS.has(view) && (
+        <AppTopBar
+          currentView={view === 'feed' && homeTab === 'posts' ? 'wall' : view}
+          onOpen={goTo}
+        />
+      )}
+
+      {/* La pestaña emergente de la segunda fila. Va por encima del contenido y
+          por debajo de la barra, para poder cambiar de sección sin cerrarla. */}
+      {sheet && (
+        <section
+          className="app-sheet"
+          role="dialog"
+          aria-modal="true"
+          aria-label={SHEET_LABELS[sheet] || 'Panel'}
+        >
+          <div className="app-sheet-head">
+            <span className="app-sheet-grip" aria-hidden="true" />
+            <button
+              type="button"
+              className="app-sheet-close"
+              onClick={closeSheet}
+              aria-label="Cerrar"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
+          </div>
+          <div className="app-sheet-body">{renderSheet()}</div>
+        </section>
+      )}
 
       {/* La barra inferior no se muestra en la portada: no hay a dónde ir
           todavía y las pestañas ofrecerían pantallas que piden sesión. */}
-      {view !== 'acceso' && <Navigation currentView={view} setCurrentView={setView} />}
+      {view !== 'acceso' && <InstallApp />}
+      {view !== 'acceso' && (
+        <Navigation
+          sheet={sheet}
+          onOpenSheet={openSheet}
+          hidden={roomOpen}
+          currentView={view}
+          setCurrentView={(next) => {
+            if (next === 'feed') setHomeTab('videos');
+            goTo(next);
+          }}
+        />
+      )}
 
       {giftTarget && user && (
         <GiftModal
@@ -440,6 +686,10 @@ function Shell() {
           debe verse sin cambiar de pestaña. */}
       <CallOverlay />
 
+      {/* La llamada grupal, por el mismo motivo: suena aunque estés en otra
+          pestaña. */}
+      <GroupCallOverlay />
+
       {/* La barra de la sala de voz también vive fuera de las vistas: si se
           desmontara al cambiar de pestaña, el audio remoto se cortaría. Es lo
           que permite seguir en el feed mientras hablas con tu creator. */}
@@ -456,27 +706,6 @@ function Shell() {
           minimiza, la barra de arriba sigue mostrando el estado. */}
       {user && <LiveStage />}
 
-      {/* Se ofrece una sola vez tras entrar con correo o Google, porque esas
-          cuentas no tienen teléfono y sin él no se las puede llamar por número.
-          Es opcional y descartable: obligar a dar el teléfono para usar la app
-          espantaría a quien solo quiere ver vídeos.
-          En WhaTaka no se dibuja: es un modal que bloquea la pantalla entera, y
-          ahí vive el marcador, que es justo donde se llama a otra persona. Antes
-          tapaba el marcador y el selector de país, así que parecían muertos. Ya
-          se ofrece sobre el feed al entrar. */}
-      {phonePrompt && user && !user.phoneVerified && view !== 'messages' && (
-        <div className="modal" role="dialog" aria-modal="true">
-          <div className="modal-content">
-            <h3>¿Añades tu teléfono?</h3>
-            <PhoneLink
-              onDone={dismissPhonePrompt}
-              onSkip={dismissPhonePrompt}
-              skipLabel="Ahora no"
-            />
-          </div>
-        </div>
-      )}
-
       {/* Aviso de conexión: si la señal en vivo se cae, se dice en pantalla en
           vez de dejar la app muda. El socket se recupera solo, así que el aviso
           desaparece en cuanto vuelve. */}
@@ -488,12 +717,20 @@ function Shell() {
           En WhaTaka no se dibuja: es una tarjeta anclada abajo y ahí choca con
           el compositor del chat y con el teclado del marcador. Ya se ofrece al
           entrar, sobre el feed, así que quien lo quiera activar lo ve igual. */}
-      {user && view !== 'messages' && (
+      {/* En el póker y en WhaTaka no se dibuja: la tarjeta flota abajo y tapaba
+          los botones de la mesa y el compositor del chat. */}
+      {user && view !== 'messages' && view !== 'poker' && (
         <NotificationPrompt user={user} onOpenSettings={() => setView('settings')} />
       )}
     </div>
+    </ServerWakeGate>
   );
 }
+
+// Pantallas donde se pinta la barra superior (la billetera). Se limita a la
+// portada y a las pantallas que se abren desde ella, para que no se cuele fija
+// encima de otras pestañas y bloquee sus botones.
+const TOPBAR_VIEWS = new Set(['feed', 'explore', 'activity']);
 
 export default function App() {
   return (
@@ -501,7 +738,9 @@ export default function App() {
       <SocketProvider>
         <CallProvider>
           <VoiceRoomProvider>
-            <Shell />
+            <GroupCallProvider>
+              <Shell />
+            </GroupCallProvider>
           </VoiceRoomProvider>
         </CallProvider>
       </SocketProvider>

@@ -1,0 +1,304 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TakTak — Live Panel 10 Personas</title>
+  <script src="../tailwind.js"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'taktak-pink': '#C084FC',
+        'taktak-violet': '#8B5CF6',
+        'taktak-cyan': '#00F5D4',
+        'success': '#22C55E',
+        'warning': '#F59E0B',
+        'error': '#EF4444',
+        'dark-primary': '#B04BFB',
+        'dark-on-primary': '#FFFFFF',
+        'dark-secondary': '#00F5D4',
+        'dark-on-secondary': '#00201A',
+        'dark-background': '#121214',
+        'dark-on-background': '#F5F5F7',
+        'dark-surface': '#121214',
+        'dark-surface-container-low': '#18181B',
+        'dark-surface-container': '#202024',
+        'dark-surface-container-high': '#2A2A30',
+        'dark-on-surface': '#F5F5F7',
+        'dark-on-surface-variant': '#B4B4BE',
+        'dark-outline': '#3F3F46',
+        'dark-scrim': '#09090B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+<link rel="stylesheet" href="./telefono.css">
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="relative w-full max-w-md mx-auto min-h-[884px] bg-dark-surface flex flex-col pb-16" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 bg-dark-surface border-b border-dark-outline px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="./02-feed-para-ti.html" aria-label="Volver al Feed" class="w-9 h-9 rounded-full bg-dark-surface-container-high border border-dark-outline flex items-center justify-center text-dark-on-surface shrink-0">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Live Multi-Panel</h1>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-taktak-pink tabular-nums">EN VIVO · 10/10 en sala</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-gutter-xs shrink-0">
+        <span class="inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline px-gutter-sm py-gutter-xs">
+          <span class="material-symbols-outlined text-taktak-cyan text-body-sm" aria-hidden="true">visibility</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-dark-on-surface">1,482</span>
+        </span>
+      </div>
+    </header>
+
+    <main class="flex-1 px-gutter-lg pt-gutter-md pb-gutter-xl flex flex-col gap-gutter-md">
+      <!-- Top 2 Host / Co-Host Slots -->
+      <section aria-label="Anfitriones en vivo" class="grid grid-cols-2 gap-gutter-sm">
+        <div class="relative rounded-xl overflow-hidden border-2 border-taktak-cyan bg-dark-surface-container-low">
+          <img src="./img/foto-3.webp" alt="@lunabeats" class="w-full h-28 object-cover">
+          <div class="absolute inset-x-0 bottom-0 px-gutter-sm py-gutter-xs bg-dark-scrim/80 flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">1. @lunabeats</span>
+            <span class="material-symbols-outlined text-taktak-cyan text-body-sm" aria-hidden="true">graphic_eq</span>
+          </div>
+        </div>
+        <div class="relative rounded-xl overflow-hidden border border-dark-outline bg-dark-surface-container-low">
+          <img src="./img/foto-3.webp" alt="@mateopro" class="w-full h-28 object-cover">
+          <div class="absolute inset-x-0 bottom-0 px-gutter-sm py-gutter-xs bg-dark-scrim/80 flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">2. @mateopro</span>
+            <span class="material-symbols-outlined text-success text-body-sm" aria-hidden="true">mic</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8 Guest Slots (Slots 3 to 10) -->
+      <section aria-label="Invitados en panel" class="grid grid-cols-4 gap-gutter-xs">
+        <div class="relative rounded-lg overflow-hidden border border-dark-outline bg-dark-surface-container-low">
+          <img src="./img/foto-5.webp" alt="@sofia_v" class="w-full h-20 object-cover">
+          <div class="absolute inset-x-0 bottom-0 px-gutter-xs py-gutter-xs bg-dark-scrim/80 flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface truncate">@sofia</span>
+            <span class="material-symbols-outlined text-success text-body-sm shrink-0" aria-hidden="true">mic</span>
+          </div>
+        </div>
+        <div class="relative rounded-lg overflow-hidden border border-dark-outline bg-dark-surface-container-low">
+          <img src="./img/foto-5.webp" alt="@carlos_fx" class="w-full h-20 object-cover">
+          <div class="absolute inset-x-0 bottom-0 px-gutter-xs py-gutter-xs bg-dark-scrim/80 flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface truncate">@carlos</span>
+            <span class="material-symbols-outlined text-dark-on-surface-variant text-body-sm shrink-0" aria-hidden="true">mic_off</span>
+          </div>
+        </div>
+        <div class="relative rounded-lg overflow-hidden border border-dark-outline bg-dark-surface-container-low">
+          <img src="./img/foto-1.webp" alt="@valeria_m" class="w-full h-20 object-cover">
+          <div class="absolute inset-x-0 bottom-0 px-gutter-xs py-gutter-xs bg-dark-scrim/80 flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface truncate">@valeria</span>
+            <span class="material-symbols-outlined text-success text-body-sm shrink-0" aria-hidden="true">mic</span>
+          </div>
+        </div>
+        <div class="relative rounded-lg overflow-hidden border border-dark-outline bg-dark-surface-container-low">
+          <img src="./img/foto-2.webp" alt="@diego_tk" class="w-full h-20 object-cover">
+          <div class="absolute inset-x-0 bottom-0 px-gutter-xs py-gutter-xs bg-dark-scrim/80 flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface truncate">@diego</span>
+            <span class="material-symbols-outlined text-dark-on-surface-variant text-body-sm shrink-0" aria-hidden="true">mic_off</span>
+          </div>
+        </div>
+        <div class="relative rounded-lg overflow-hidden border border-dark-outline bg-dark-surface-container-low">
+          <img src="./img/foto-2.webp" alt="@nina_art" class="w-full h-20 object-cover">
+          <div class="absolute inset-x-0 bottom-0 px-gutter-xs py-gutter-xs bg-dark-scrim/80 flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface truncate">@nina</span>
+            <span class="material-symbols-outlined text-success text-body-sm shrink-0" aria-hidden="true">mic</span>
+          </div>
+        </div>
+        <div class="relative rounded-lg overflow-hidden border border-dark-outline bg-dark-surface-container-low">
+          <img src="./img/foto-4.webp" alt="@leo_beat" class="w-full h-20 object-cover">
+          <div class="absolute inset-x-0 bottom-0 px-gutter-xs py-gutter-xs bg-dark-scrim/80 flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface truncate">@leo</span>
+            <span class="material-symbols-outlined text-dark-on-surface-variant text-body-sm shrink-0" aria-hidden="true">mic_off</span>
+          </div>
+        </div>
+        <div class="relative rounded-lg overflow-hidden border border-dark-outline bg-dark-surface-container-low">
+          <img src="./img/foto-6.webp" alt="@camila_g" class="w-full h-20 object-cover">
+          <div class="absolute inset-x-0 bottom-0 px-gutter-xs py-gutter-xs bg-dark-scrim/80 flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface truncate">@camila</span>
+            <span class="material-symbols-outlined text-success text-body-sm shrink-0" aria-hidden="true">mic</span>
+          </div>
+        </div>
+        <button type="button" onclick="toggleJoinSeat()" class="relative rounded-lg overflow-hidden border border-taktak-cyan bg-dark-surface-container flex flex-col items-center justify-center h-20 gap-gutter-xs">
+          <span id="seat10-icon" class="material-symbols-outlined text-taktak-cyan text-body-md" aria-hidden="true">person_add</span>
+          <span id="seat10-label" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">10. Unirse</span>
+        </button>
+      </section>
+
+      <!-- Live Controls Bar -->
+      <section aria-label="Controles de transmisión" class="grid grid-cols-3 gap-gutter-sm">
+        <button type="button" onclick="toggleLiveMic()" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-dark-secondary text-dark-on-secondary py-gutter-xs font-label text-label-sm">
+          <span id="live-mic-icon" class="material-symbols-outlined text-body-sm" aria-hidden="true">mic</span>
+          <span id="live-mic-text" data-design-text-token="label-sm">Voz ON</span>
+        </button>
+        <button type="button" onclick="toggleLiveCam()" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline py-gutter-xs font-label text-label-sm text-dark-on-surface">
+          <span id="live-cam-icon" class="material-symbols-outlined text-taktak-cyan text-body-sm" aria-hidden="true">videocam</span>
+          <span id="live-cam-text" data-design-text-token="label-sm">Cam ON</span>
+        </button>
+        <a href="./11-tienda-de-regalos.html" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-dark-primary text-dark-on-primary py-gutter-xs font-label text-label-sm">
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">redeem</span>
+          <span data-design-text-token="label-sm">Regalo</span>
+        </a>
+      </section>
+
+      <!-- Live Room Chat -->
+      <section class="rounded-xl bg-dark-surface-container-low border border-dark-outline p-gutter-md flex flex-col gap-gutter-sm">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-taktak-cyan">Chat del Live</span>
+        <div id="live-chat" class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">@mateopro: ¡Bienvenidos los 10 al panel!</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">@sofia_v: Enviando Cohete TTC</span>
+        </div>
+        <form onsubmit="sendLiveChat(event)" class="flex items-center gap-gutter-sm">
+          <input id="live-msg" type="text" required placeholder="Comenta en el Live..." class="flex-1 rounded-full bg-dark-surface border border-dark-outline px-gutter-md py-gutter-xs font-body text-body-sm text-dark-on-surface focus:border-taktak-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-taktak-cyan">
+          <button type="submit" class="rounded-full bg-dark-primary text-dark-on-primary px-gutter-md py-gutter-xs font-label text-label-sm shrink-0">
+            <span data-design-text-token="label-sm">Enviar</span>
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <!-- Toast -->
+    <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 rounded-full bg-dark-surface-container-high border border-taktak-cyan px-gutter-lg py-gutter-xs">
+      <span id="toast-text" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Listo</span>
+    </div>
+
+    <!-- Shared Bottom Navigation -->
+    <nav aria-label="Navegación principal" class="fixed bottom-0 inset-x-0 max-w-md mx-auto z-40 h-16 bg-dark-surface border-t border-dark-outline grid grid-cols-5 items-center px-gutter-sm">
+      <a href="./02-feed-para-ti.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs text-dark-on-surface">
+        <span class="material-symbols-outlined text-taktak-cyan" style="font-variation-settings: &#39;FILL&#39; 1;">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Inicio</span>
+      </a>
+      <a href="./04-sala-de-juegos.html" class="flex flex-col items-center justify-center gap-gutter-xs text-dark-on-surface-variant">
+        <span class="material-symbols-outlined">sports_esports</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Juegos</span>
+      </a>
+      <div class="flex items-center justify-center">
+        <a href="./03-estudio-taktak.html" aria-label="Crear vídeo" class="relative inline-flex items-center justify-center w-12 h-8">
+          <span class="absolute left-0 w-10 h-8 rounded-md bg-taktak-cyan"></span>
+          <span class="absolute right-0 w-10 h-8 rounded-md bg-taktak-pink"></span>
+          <span class="relative z-10 w-10 h-8 rounded-md bg-dark-on-surface text-dark-surface flex items-center justify-center">
+            <span class="material-symbols-outlined">add</span>
+          </span>
+        </a>
+      </div>
+      <a href="./07-bandeja-y-quantumcall.html" class="flex flex-col items-center justify-center gap-gutter-xs text-dark-on-surface-variant">
+        <span class="material-symbols-outlined">chat</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Bandeja</span>
+      </a>
+      <a href="./12-billetera-y-perfil.html" class="flex flex-col items-center justify-center gap-gutter-xs text-dark-on-surface-variant">
+        <span class="material-symbols-outlined">account_balance_wallet</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Billetera</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    let mic = true;
+    let cam = true;
+    let joined = false;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2000);
+    }
+    function toggleLiveMic() {
+      mic = !mic;
+      document.getElementById('live-mic-icon').textContent = mic ? 'mic' : 'mic_off';
+      document.getElementById('live-mic-text').textContent = mic ? 'Voz ON' : 'Voz OFF';
+      showToast(mic ? 'Micrófono activado' : 'Micrófono silenciado');
+    }
+    function toggleLiveCam() {
+      cam = !cam;
+      document.getElementById('live-cam-icon').textContent = cam ? 'videocam' : 'videocam_off';
+      document.getElementById('live-cam-text').textContent = cam ? 'Cam ON' : 'Cam OFF';
+      showToast(cam ? 'Cámara encendida' : 'Cámara apagada');
+    }
+    function toggleJoinSeat() {
+      joined = !joined;
+      document.getElementById('seat10-icon').textContent = joined ? 'check_circle' : 'person_add';
+      document.getElementById('seat10-label').textContent = joined ? '10. @tú' : '10. Unirse';
+      showToast(joined ? 'Subiste al puesto 10 del Live' : 'Saliste del puesto 10');
+    }
+    function sendLiveChat(e) {
+      e.preventDefault();
+      const input = document.getElementById('live-msg');
+      const txt = input.value.trim();
+      if (!txt) return;
+      const line = document.createElement('span');
+      line.className = 'font-body text-body-sm text-dark-on-surface';
+      line.textContent = `@tú: ${txt}`;
+      document.getElementById('live-chat').appendChild(line);
+      input.value = '';
+    }
+  </script>
+
+
+</body></html>

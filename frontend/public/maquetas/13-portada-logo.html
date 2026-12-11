@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TakTak Web — Portada Logo y Queso (Desktop)</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <script src="./tailwind.js"></script>
+  <script src="./config-13.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] w-full bg-dark-surface flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Minimal Top Nav -->
+    <header class="h-20 border-b border-dark-outline px-gutter-xl flex items-center justify-between">
+      <div class="flex items-center gap-gutter-sm">
+        <img src="./logo-taktak.webp" alt="TakTak" class="w-10 h-10 rounded-md object-cover border border-dark-outline">
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">TakTak</span>
+      </div>
+
+      <nav aria-label="Navegación principal" class="flex items-center gap-gutter-xl">
+        <a href="#" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface">Feed Para Ti</a>
+        <a href="#" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface">PokerTak</a>
+        <a href="#" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface">FaceTak</a>
+        <a href="#" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface">MarkeTak</a>
+      </nav>
+
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center rounded-full bg-dark-primary text-dark-on-primary px-gutter-lg py-gutter-sm font-label text-label-sm transition-transform duration-state-change active:scale-95">
+        <span data-design-text-token="label-sm">Entrar a TakTak</span>
+      </button>
+    </header>
+
+    <!-- Centered Hero Composition: T in the middle, Small Cheese below, Gradient Slogan below -->
+    <main class="flex-1 flex flex-col items-center justify-center text-center px-gutter-xl py-section gap-gutter-xl">
+
+      <!-- 1. La T en medio -->
+      <div class="w-56 h-56 rounded-xl overflow-hidden border border-dark-outline bg-dark-scrim flex items-center justify-center">
+        <img src="./avatar.svg" alt="Logo T de TakTak" class="w-full h-full object-cover">
+      </div>
+
+      <!-- 2. El queso pequeño debajo (recortado de la foto) -->
+      <div class="w-28 h-28 rounded-full overflow-hidden border-2 border-taktak-cyan bg-dark-surface-container shrink-0">
+        <img src="./avatar.svg" alt="Queso dorado TakTak" class="w-full h-full object-cover object-[50%_38%] scale-125">
+      </div>
+
+      <!-- 3. Eslogan con letras igual a la T -->
+      <section aria-label="Eslogan oficial" class="flex flex-col items-center gap-gutter-sm max-w-xl">
+        <h1 data-design-text-token="display-lg" class="font-display text-display-lg bg-gradient-to-r from-taktak-pink via-taktak-violet to-taktak-cyan bg-clip-text text-transparent text-balance">
+          Somos la Pepa del Queso
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty max-w-prose">
+          Vídeos verticales, partidas de PokerTak en vivo, FaceTak cifrado y MarkeTak en un solo ecosistema.
+        </p>
+      </section>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center justify-center gap-gutter-md">
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center rounded-full bg-dark-primary text-dark-on-primary px-gutter-lg py-gutter-sm font-label text-label-sm transition-transform duration-state-change active:scale-95">
+          <span data-design-text-token="label-sm">Explorar Feed</span>
+        </button>
+
+        <button data-component-id="button-secondary-with-icon" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-dark-surface-container-high text-dark-on-surface border border-dark-outline px-gutter-lg py-gutter-sm font-label text-label-sm transition-transform duration-state-change active:scale-95">
+          <span class="material-symbols-outlined text-taktak-cyan text-body-md" aria-hidden="true">sports_esports</span>
+          <span data-design-text-token="label-sm">Ir a PokerTak</span>
+        </button>
+      </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-dark-outline px-gutter-xl py-gutter-md flex items-center justify-between">
+      <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">TakTak · Somos la Pepa del Queso</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">P2P · FaceTak · PokerTak · MarkeTak</span>
+    </footer>
+
+  </div>
+
+
+
+</body></html>

@@ -34,9 +34,11 @@ Flujo de un regalo:
 
 ```
 emisor Monedas compradas --(débito atómico)--> 60% -> Diamantes del creador
-                                               40% -> plataforma
+                                               20% -> fondo de incentivos
+                                               20% -> administración
 emisor Monedas de regalo --(débito atómico)--> 60% -> Monedas de regalo
-                                               40% -> plataforma (bonus)
+                                               20% -> fondo de incentivos (bonus)
+                                               20% -> administración (bonus)
 ```
 
 La diferencia entre las dos filas es la que protege el dinero. Un regalo pagado
@@ -49,13 +51,18 @@ quitarle nada al usuario: el bono sigue sirviendo para regalar.
 Dentro del saldo del emisor, **lo comprado se gasta antes que el bono**, para que
 un usuario que paga nunca vea su regalo degradado a no-retirable para el creador.
 
-El reparto es configurable con `CREATOR_SHARE` / `PLATFORM_SHARE`, pero ambos
-deben sumar 1 o el proceso se niega a arrancar (un desajuste crearía o destruiría
-tokens). El 40% de la plataforma se registra como asiento contable propio
-(`Transaction.type = 'platform'`), así los ingresos son auditables, y se agregan
-en `GET /api/admin/stats` como `platformEarnings`. El corte de un regalo pagado
-con bono se registra aparte (`platform_bonus`) y **no** cuenta como ingreso: es
-moneda promocional, no dinero cobrado.
+El reparto es **60 % usuarios · 20 % incentivos · 20 % administración** y se
+configura con `USER_SHARE` / `INCENTIVE_SHARE` / `ADMIN_SHARE`. Los tres deben
+sumar 1 o el proceso se niega a arrancar (un desajuste crearía o destruiría
+tokens). Cada parte se registra como asiento propio: `platform` (administración)
+e `incentive` (fondo de incentivos), así los ingresos son auditables y se agregan
+en `GET /api/admin/stats` como `platformEarnings` e `incentiveCoins`. El corte de
+un regalo pagado con bono se registra aparte (`platform_bonus`, `incentive_bonus`)
+y **no** cuenta como ingreso: es moneda promocional, no dinero cobrado.
+
+El 20 % de incentivos no es ganancia: es presupuesto para referidos, premios y
+regalos promocionales. Cada premio de referido se apunta como `incentive_spend`,
+así el panel puede enseñar cuánto queda disponible (`incentiveAvailable`).
 
 ### Precios y tasa de retiro
 
@@ -102,6 +109,8 @@ Cada paquete deja además un colchón sobre el retiro, así que ninguna operaci�
 | Panel de salud | `GET /api/health` | Muestra exactamente qué limita tu alcance. Sin shadowban opaco. |
 | Actividad visible | `GET /api/notifications` + WS `notification:new` | Un regalo no cae en saco roto: el creador lo ve al instante, sin abrir el monedero. |
 | TAK Creators | `POST /api/squads`, `/:slug/join`, `/:slug/feed` | Comunidad privada con código de invitación, contenido exclusivo y sala de voz. |
+| Minado real | `GET /api/mining/config`, `POST /api/mining/voucher` | Ver vídeos paga TKC de un contrato en Polygon, no un saldo que la app puede inventar. |
+| Póker con dinero real | `POST /api/poker/tables`, `WS poker:*` | Fichas pagadas y de regalo separadas, y el bote sobrevive a un reinicio del servidor. |
 
 ### TAK Creators
 
@@ -133,6 +142,56 @@ El SFU se configura por entorno: `SFU_ANNOUNCED_IP` (la IP pública por la que l
 clientes alcanzan el servidor de media), `SFU_RTC_MIN_PORT`/`SFU_RTC_MAX_PORT`
 (el rango UDP/TCP a abrir en el cortafuegos), `SFU_WORKERS` y
 `SFU_MAX_PARTICIPANTS`.
+
+### Minado de TakCoin (TKC)
+
+Ver un vídeo al 90 % o más acredita TKC. Lo que se cobra no es un número de la
+base de datos: el backend firma un vale y el contrato `TakCoin` (Polygon) paga
+del fondo. El contrato reconstruye el mensaje con su propio `chainid` y su
+propia dirección y recupera al firmante con `ecrecover`, así que un vale vale
+solo para esa red, ese contrato y ese usuario, y solo una vez (`reportHash`).
+
+- `GET /api/mining/config` — red, contrato, recompensa por vídeo, topes y la
+  cuota de mantenimiento, que la app enseña antes de firmar.
+- `GET /api/mining/me` — minado pendiente y lo minado hoy.
+- `POST /api/mining/voucher` — firma el vale del minado pendiente.
+- `POST /api/mining/claimed` — apunta el vale liquidado.
+
+Todo el minado es **moneda de regalo**: sirve para enviar regalos y comprar en
+la tienda, no se retira como dinero. Si el servidor no tiene `MINING_CONTRACT` y
+`REPORT_SIGNER_KEY`, los endpoints responden 503 y la app oculta la pantalla.
+
+Los valores de lanzamiento están pensados para que el fondo dure: **10 M TKC**
+de suministro, **1 TKC por vídeo**, tope de **20 TKC al día** y **20 vídeos**,
+**20 TKC por cobro** y **15 minutos** de espera entre cobros de la misma wallet.
+El 10 % de cada cobro va a la cartera del dueño (mantenimiento). El tope y la
+espera los aplica el contrato, no solo el relé: si la clave del oráculo se
+filtra, el daño por transacción queda acotado. Ver `DESPLIEGUE-TAKTAK.md` para
+cómo llega ese dinero a MetaMask y por qué el TKC no es USDT.
+
+### POKERTAK: fichas y escrow
+
+Cada mesa guarda una foto de sus asientos (`PokerEscrow`) en cada cambio. Si el
+servidor se reinicia a mitad de partida, las fichas vuelven a su dueño en vez de
+desaparecer. Al cerrar la mesa se devuelve lo que cada uno puso: la parte pagada
+se devuelve como retirable y la de regalo como monedas de regalo, para que una
+mesa no convierta fichas de regalo en dinero. La comisión de la casa se cobra al
+llegar al showdown.
+
+### Casinotak: los juegos de tablero
+
+La pestaña **Juegos** abre **Casinotak**. POKERTAK sigue siendo la mesa
+principal (vestíbulo, torneos y mesa) y a su lado se sientan cuatro juegos:
+Monopolygon, ParchisTak, AjedrezTak y Dominó Tak (clásico doble 6 y cubano
+doble 9). Los cuatro se juegan en local contra un bot y **no tocan el
+monedero**: las fichas de Monopolygon y los puntos del dominó son de práctica.
+
+El emblema de la sala es una ruleta: al tocarla (en la pestaña **Juegos** o en
+la cabecera) gira y estalla en fuegos artificiales. La barra lateral enciende
+cámara y micrófono del dispositivo y comparte el chat de la sala (`casino-tak`)
+por el mismo canal de comentarios del directo. La lógica de cada juego vive
+aparte del componente, en `frontend/src/lib/casino/`, y se prueba en
+`frontend/test/casino.test.js`.
 
 ## Requisitos
 
@@ -201,8 +260,18 @@ cd backend
 TEST_MONGODB_URI=mongodb://localhost:27017/taktak_test npm test
 ```
 
-Cobertura actual: autenticación, videos, wallet (incluido un test de regresión de
-doble gasto con peticiones concurrentes) y squads.
+Cobertura actual: **833 tests de backend** y **279 de frontend**. Incluye
+autenticación, videos, wallet (con un test de regresión de doble gasto con
+peticiones concurrentes), squads, póker (escrow tras reinicio), minado, compras
+y moderación.
+
+Los contratos se prueban aparte, sobre una EVM local:
+
+```bash
+cd contracts
+npm run compile
+npm test    # despliegue real en ganache, vale firmado, anti-replay, caducidad y quema
+```
 
 ## API
 
@@ -231,16 +300,18 @@ doble gasto con peticiones concurrentes) y squads.
 | GET | `/api/sounds` | — | Sonidos reutilizables |
 | GET | `/api/payments/packages` | — | Paquetes de monedas |
 | GET | `/api/payments/config` | — | Pasarelas activas y clave publicable |
-| POST | `/api/payments/checkout` | ✅ | Abrir pago (Stripe Checkout / PayPal) |
+| POST | `/api/payments/checkout` | ✅ | Abrir pago (Stripe Checkout) |
 | POST | `/api/payments/webhook` | 🔑 | Webhook de compra (firma + idempotencia) |
 | GET | `/api/payments/methods` | ✅ | Métodos de pago guardados |
 | POST | `/api/payments/methods/card/setup` | ✅ | Abrir alta de tarjeta (SetupIntent) |
 | POST | `/api/payments/methods/card` | ✅ | Guardar tarjeta tokenizada |
-| POST | `/api/payments/methods/paypal/link` | ✅ | Abrir vinculación de PayPal |
-| POST | `/api/payments/methods/paypal/confirm` | ✅ | Confirmar vinculación de PayPal |
 | POST | `/api/payments/methods/:id/default` | ✅ | Marcar método predeterminado |
 | DELETE | `/api/payments/methods/:id` | ✅ | Borrar método guardado |
 | POST | `/api/payments/methods/:id/pay` | ✅ | Cobrar paquete con método guardado |
+| GET | `/api/verification/age` | ✅ | Estado de verificación de edad |
+| POST | `/api/verification/age/start` | ✅ | Abrir sesión con Didit (devuelve la URL) |
+| POST | `/api/verification/age/refresh` | ✅ | Releer el veredicto de Didit |
+| POST | `/api/verification/didit/webhook` | 🔑 | Webhook de Didit (firma HMAC) |
 | GET | `/api/wallet` | ✅ | Saldos |
 | GET | `/api/wallet/transactions` | ✅ | Historial |
 | GET | `/api/wallet/monetization` | ✅ | Monetización abierta |
@@ -258,15 +329,106 @@ doble gasto con peticiones concurrentes) y squads.
 | GET | `/api/admin/videos` | 🛡️ | Cola de moderación |
 | PATCH | `/api/admin/videos/:id/moderate` | 🛡️ | Aprobar / rechazar |
 | POST | `/api/admin/users/:id/credit` | 🛡️ | Ajustar saldo |
+| GET | `/api/api-keys` | ✅ | Claves de API del usuario (solo prefijo) |
+| POST | `/api/api-keys` | ✅ | Crear clave (devuelve el secreto una vez) |
+| DELETE | `/api/api-keys/:id` | ✅ | Revocar clave |
+| GET | `/api/api-keys/ads` | ✅ | Anuncios creados con esas claves |
+| GET | `/api/public/me` | 🔑 | Uso y cuota de la clave |
+| POST | `/api/public/ads` | 🔑 | Crear vídeo publicitario (202) |
+| GET | `/api/public/ads/:id` | 🔑 | Estado del vídeo |
+| GET | `/api/public/ads` | 🔑 | Últimos vídeos de la clave |
+| GET | `/embed/frame` | 🔑 | Página del widget (va en iframe) |
+| GET | `/embed/widget.js` | — | Cargador que se pega en la web del cliente |
+| GET | `/api/ads/banner` | — | Banner publicitario del feed (uno al azar) |
+| POST | `/api/ads/:id/click` | — | Clic en el banner (suma 1 y devuelve la web) |
+| GET | `/r/:id` | — | Enlace del banner: cookie de atribución + redirección |
+| PATCH | `/api/admin/ads/:id/publish` | 🛡️ | Publicar / retirar un anuncio del banner |
+| GET | `/api/admin/ads` | 🛡️ | Anuncios con impresiones, clics y facturación |
+
+### Anuncios en la web del cliente (clave de API + widget)
+
+Un negocio que vende desde su propia página puede poner TAK TAK dentro de ella
+sin que sus visitantes tengan cuenta: genera una clave en Ajustes → *Anuncios
+para tu web*, y pega el widget.
+
+```html
+<div id="taktak-anuncio"></div>
+<script src="https://taktak.vip/embed/widget.js"
+        data-key="tkt_live_…"
+        data-target="#taktak-anuncio"></script>
+```
+
+El visitante rellena nombre del negocio, frase, botón y (opcional) una foto; el
+servidor compone un MP4 vertical 720×1280 de 10 s con ffmpeg y lo devuelve.
+
+Cómo está protegido:
+
+- La clave se guarda como hash SHA-256 y solo se enseña al crearla.
+- `allowedOrigins` limita desde qué dominios se puede usar. Con esa lista se
+  calcula `frame-ancestors`, que es lo que aplica el navegador: la app sigue sin
+  poder enmarcarse y solo el widget se abre, y solo en los dominios del dueño.
+  En llamadas directas a la API además se comprueba el `Origin`.
+- Cuota diaria de vídeos por clave (`dailyQuota`, 20 por defecto). Se cobra solo
+  al crear el vídeo: el sondeo del estado no consume.
+- Un render a la vez: el plan gratuito de Render tiene 512 MB y dos ffmpeg en
+  paralelo lo tumban.
+
+API directa (servidor a servidor), sin widget:
+
+```bash
+curl -X POST https://taktak.vip/api/public/ads \
+  -H "x-api-key: tkt_live_…" -H "content-type: application/json" \
+  -d '{"business":{"name":"Panadería Sol","claim":"Pan caliente","cta":"Pide ya"},"style":"violeta"}'
+# 202 {"ad":{"id":"…","status":"queued"}}
+curl https://taktak.vip/api/public/ads/<id> -H "x-api-key: tkt_live_…"
+```
+
+### Banner publicitario en el feed (y qué se cobra)
+
+Los anuncios que crean los negocios no se quedan solo en su web: un
+administrador los publica y aparecen como banner flotante en el feed de TAK TAK,
+encima de los reels y por debajo de la barra superior. El usuario puede cerrarlo,
+y no vuelve a salirle en 12 horas.
+
+El banner lleva el sello *Publicidad* porque un anuncio sin etiquetar es un
+engaño, no publicidad.
+
+Cómo se cobra, y por qué así:
+
+- **Por usuario registrado, no por impresión ni por clic.** 0,05 € por cada
+  cuenta que se crea después de tocar el banner (`AD_PRICE_PER_SIGNUP_CENTS`,
+  por defecto `5`). Un clic que no acaba en cuenta no le sirve al anunciante, así
+  que cobrarlo sería vender humo; y con CPM habría que pagar por gente que ya
+  estaba registrada.
+- **El techo del precio es el margen del usuario, no el mercado.** Con un ticket
+  medio de ~7 $ y el 20 % del programa de referidos, 0,05 € por registro deja
+  margen de sobra. Por encima de ~0,50 € habría que justificarlo con datos de
+  retención.
+- **Atribución con cookie de 30 días** (`AD_ATTRIBUTION_DAYS`): `GET /r/:id`
+  cuenta el clic, deja `tt_ad=<id>` y redirige a la web del anunciante. Si esa
+  persona se registra después, el alta apunta el registro al anuncio y lo
+  factura. Es idempotente por usuario: nadie se cobra dos veces.
+- **Solo se cobra lo que se publicó.** Un anuncio retirado deja de acumular
+  registros y clics.
+
+Lo que ve el anunciante en Ajustes → *Anuncios para tu web*: registros
+conseguidos y euros facturados, para que sepa a qué está pagando.
+
+### Programa de referidos: 20 %
+
+Quien invita cobra el 20 % de lo que su invitado compra (`REFERRAL_PERCENT`, por
+defecto `0.2`), en monedas de regalo: gastables dentro de la app, no
+canjeables. Se paga sobre dinero real cobrado, no sobre monedas entregadas, así
+que el premio sale del margen y no crea deuda.
 
 ## Mejoras sobre el prototipo
 
-### Métodos de pago guardados (tarjeta y PayPal)
+### Métodos de pago guardados (tarjeta)
 
 El prototipo solo sabía cobrar de una vez: cada compra obligaba a escribir la
-tarjeta otra vez o a pasar por la pantalla de PayPal. Ahora el usuario registra
-sus métodos una vez, en **Ajustes → Monedero → Métodos de pago**, y después paga
-en un toque desde la tienda.
+tarjeta otra vez. Ahora el usuario registra sus métodos una vez, en
+**Ajustes → Monedero → Métodos de pago**, y después paga en un toque desde la
+tienda.
 
 La decisión que ordena todo esto: **el número de tarjeta nunca entra en TAK TAK**.
 El formulario lo pinta Stripe con la clave publicable y el número va del navegador
@@ -275,11 +437,6 @@ Guardar el número nos haría depositarios de datos de tarjeta (PCI-DSS) y
 convertiría un vuelco de la base en un lote de tarjetas usables. De la tarjeta
 solo guardamos lo que hace falta para pintarla: marca, últimos cuatro dígitos y
 caducidad, y siempre leídos de Stripe, nunca aceptados del cliente.
-
-En PayPal no hay tarjeta que tokenizar: lo que se guarda es la aprobación del
-usuario sobre su cuenta y un `vault_id` con el que se cobra después sin volver a
-pasar por su pantalla. Ese identificador es un secreto de cobro y no sale nunca en
-una respuesta de la API.
 
 Dos reglas más que se sostienen en los tests:
 
@@ -439,5 +596,5 @@ scripts/
 - `CORS_ORIGIN` debe apuntar al dominio del frontend, no a `*`.
 - La subida de archivos está fuera de alcance: el API acepta URLs de video ya
   alojadas. Para subida directa, integra S3/MinIO y valida tipo y tamaño.
-- Los retiros quedan en estado `pending`: la integración con la pasarela de pago
-  (PayPal, Zelle, cripto) es responsabilidad del operador.
+- Los retiros quedan en estado `pending`: el envío real del USDT a la billetera
+  del usuario es responsabilidad del operador.

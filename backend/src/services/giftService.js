@@ -18,6 +18,12 @@ const DEFAULT_GIFTS = [
     isFullScreen: true,
     sortOrder: 8,
   },
+  { name: 'Rayo', coinCost: 45, iconUrl: '/gifts/rayo.svg', category: 'intermediate', sortOrder: 9 },
+  { name: 'Trofeo', coinCost: 80, iconUrl: '/gifts/trofeo.svg', category: 'intermediate', sortOrder: 10 },
+  { name: 'Escudo', coinCost: 210, iconUrl: '/gifts/escudo.svg', category: 'premium', sortOrder: 11 },
+  { name: 'Diamante', coinCost: 250, iconUrl: '/gifts/diamante.svg', category: 'premium', sortOrder: 12 },
+  { name: 'Estrella', coinCost: 300, iconUrl: '/gifts/estrella.svg', category: 'premium', sortOrder: 13 },
+  { name: 'Mango Tak', coinCost: 750, iconUrl: '/gifts/pepa.svg', category: 'premium', sortOrder: 14 },
 ];
 
 /**

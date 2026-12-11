@@ -53,6 +53,10 @@ docker exec taktak-mongo mongosh --quiet --eval 'rs.initiate({_id:"rs0",members:
 - Arrancar un proceso con `nohup ... &` dentro de un script que luego termina
   deja el pipe de salida abierto y la terminal se queda colgada. Lanza el script
   con `setsid ... < /dev/null > log 2>&1 &` o usa `scripts/dev-up.sh`.
+- **El token de GitHub de la sesión puede ser de solo lectura.** Si `git push`
+  devuelve 403 (`Resource not accessible by personal access token`) y crear una
+  rama por API también, no es la rama protegida: es el alcance del token. Para
+  desplegar hace falta un PAT con *Contents: read and write*.
 
 ## Convenciones
 
@@ -79,8 +83,10 @@ docker exec taktak-mongo mongosh --quiet --eval 'rs.initiate({_id:"rs0",members:
   el violeta (`--primary` `#b04bfb`) y el turquesa (`--turquoise` `#00f7d4`).
   El turquesa se usa en lo que hay que leer de un vistazo (precios, ticks de
   leído, estados activos, títulos de sección); el violeta, en superficies y
-  cabeceras. No introduzcas un tercer color de marca: el rosa (`--pink`) queda
-  solo para el "me gusta" y los corazones.
+  cabeceras. No introduzcas un tercer color de marca: el violeta claro
+  (`--pink` `#c084fc`) es solo la variante luminosa del violeta para degradados,
+  el "me gusta" y los corazones. Nada de rojo de marca (se parecía a TikTok):
+  el rojo queda reservado a `--danger` para errores y acciones destructivas.
 - **Cada sección imita a su referente sin perder la paleta.** Feed≈TikTok
   (avatar circular con "+", acciones en discos sin caja, disco de audio
   girando), Facetak≈Facebook (barra de acciones con icono+etiqueta y
@@ -91,6 +97,22 @@ docker exec taktak-mongo mongosh --quiet --eval 'rs.initiate({_id:"rs0",members:
   los e2e los usan como selectores.
 
 ## Reglas importantes
+
+- **Nada de emoji como icono de interfaz.** Todo icono sale de
+  `frontend/src/components/icons.jsx` (SVG con `stroke="currentColor"`). El
+  emoji lo dibuja cada sistema a su manera y en los equipos sin fuente de emoji
+  aparece un cuadro vacío: pasaba en la barra superior, en TAK Creators, en los
+  avisos de actividad, en el vestíbulo del póker y en el directo. El texto que
+  escribe la gente sí puede llevarlos.
+- **44 px de área táctil como mínimo.** La app se usa con el dedo en un móvil de
+  390 px. Los botones base (`.btn-primary`, `.btn-ghost`, …) llevan
+  `min-height: 44px` y los que solo tienen icono, `min-width: 44px`. Si algo se
+  tiene que ver pequeño (el "+" de seguir del reel mide 20 px), se agranda el
+  área con un `::after` en vez de agrandar el dibujo.
+- **Enlace compartible de un creator:** `/?creator=<slug>` abre TAK Creators y
+  entra directo en ese creator (el botón de compartir del directo lo genera).
+  Si añades otra pantalla enlazable, hazlo por `?view=` o `?<algo>=` en
+  `App.jsx`, que ya lee esos parámetros una sola vez al arrancar.
 
 - **Toda ruta nueva debe montarse en `app.js`.** Cuatro módulos completos
   (`feed`, `analytics`, `gifts`, `sounds`) vivieron meses con tests en verde y
@@ -273,8 +295,10 @@ docker exec taktak-mongo mongosh --quiet --eval 'rs.initiate({_id:"rs0",members:
   la señalización (`call:invite`, `call:offer`, `call:answer`, `call:ice`,
   `call:accept`, `call:reject`, `call:end`). Con solo STUN configurado, una
   llamada funciona en la misma red pero se corta detrás de NAT estricto: para eso
-  hace falta un TURN (`VITE_TURN_URL`, `VITE_TURN_USERNAME`,
-  `VITE_TURN_CREDENTIAL`).
+  hace falta un TURN. Se configura **en el backend** (no en el frontend) con
+  `TURN_URL` (varias separadas por coma), `TURN_USERNAME` y `TURN_CREDENTIAL`, o
+  con `ICE_SERVERS_JSON` para el array completo. El cliente los pide a
+  `GET /api/calls/ice` (con sesión) y avisa con `hasTurn` cuando no hay ninguno.
 - El historial de llamadas reutiliza el hilo de mensajes. Una llamada es un
   `Message` con `kind: 'call'` y un subdocumento `call` (`kind`, `status`,
   `durationSeconds`). Así comparte orden, no leídos y paginación con el texto sin
@@ -327,9 +351,17 @@ Detalles que cuesta descubrir:
   `cty: 'twilio-fpa;v=1'`; sin él el SDK lo rechaza con un error poco claro.
 - El token de acceso necesita **API Key + secreto + TwiML App SID**, no solo el
   auth token. `voiceService.isConfigured()` exige los cuatro.
-- `navigator.contacts` solo existe en algunos navegadores móviles y exige
-  permiso. Se pide con un botón ("Importar"), nunca al montar: pedir los
-  contactos al abrir el marcador es invasivo y en escritorio la API no existe.
+- `navigator.contacts` solo existe en algunos navegadores móviles y **no tiene
+  permiso permanente**: cada `select()` abre el selector del sistema y exige un
+  gesto del usuario, que vuelve a elegir qué comparte (Chrome y MDN lo dicen:
+  el acceso es por uso). Por eso **no se puede leer la agenda "sola"** desde la
+  web. Lo que hace la app: la primera vez se pulsa «Importar»; los contactos
+  compartidos se cachean (`taktak_contacts_cache`) y **aparecen solos** al abrir
+  el marcador; el botón pasa a «Actualizar» para traer cambios recientes (con su
+  gesto). La lógica pura está en `frontend/src/lib/contacts.js` con tests en
+  `test/contacts.test.js`: `flattenContacts` aplana a una fila por teléfono y
+  `mergeContacts` fusiona con los manuales sin duplicar. El e2e
+  `test/e2e-dialer-contacts-autoload.mjs` simula la agenda y verifica el flujo.
 - La pulsación larga del 0 para escribir "+" necesita `onPointerDown/Up`, no
   `onClick` (que no distingue corta de larga), y `onContextMenu` con
   `preventDefault`, porque el menú contextual del móvil cancela la pulsación.
@@ -445,13 +477,34 @@ no está disponible". Con Web Push suena como WhatsApp: el servicio de push
   proveedor configurado, **falla cerrado**: `startVerification` lanza 503 en vez
   de dejar pasar. El proveedor `dev` (por defecto fuera de producción) **nunca
   auto-aprueba**: abre una sesión `pending` y solo un administrador la resuelve.
+- **Proveedor real: Didit** (`AGE_PROVIDER=didit`, `services/diditService.js`).
+  El flujo es hospedado: `POST /v3/session/` con `workflow_id` y `vendor_data`
+  (el id del usuario) devuelve una `url` a la que se manda al usuario; el
+  documento y la selfie los trata Didit, aquí solo se guarda `session_id` y
+  veredicto. Hacen falta `DIDIT_API_KEY`, `DIDIT_WORKFLOW_ID` y
+  `DIDIT_WEBHOOK_SECRET`; sin la API key y el workflow, `start` lanza 503.
+  `DIDIT_API_BASE` permite apuntar los tests a un servidor falso.
+- Didit devuelve estados con espacios (`Approved`, `Declined`, `In Review`,
+  `Awaiting User`, `Expired`, `Abandoned`…). `diditService.mapStatus` traduce
+  solo `Approved`→`verified` y `Declined/Expired/Abandoned`→`rejected`; **todo
+  lo demás queda en `pending`**. Un mapeo optimista convertiría "In Review" en
+  acceso, así que cualquier estado desconocido se trata como pendiente.
+- El webhook (`POST /api/verification/didit/webhook`) va **antes** del `auth`
+  (lo llama Didit, no el navegador) y se autentica con la firma HMAC
+  (`X-Signature-V2` sobre el JSON canónico de claves ordenadas, o `X-Signature`
+  sobre el cuerpo crudo). Se rechaza si el `X-Timestamp` tiene más de 5 minutos,
+  para que un webhook capturado no se pueda reenviar. `verifyWebhook` **solo
+  añade `req.rawBody` al JSON de la app** (ya estaba puesto para Stripe).
+  `applyProviderVerdict` busca por `vendor_data` y **nunca degrada** una cuenta
+  ya `verified`.
 - **Declarar la fecha de nacimiento no verifica.** `PUT /api/verification/age/declaration`
   guarda `dateOfBirth` para la experiencia de edad, pero deja el estado como
   está. Si esa ruta tocase `ageVerification.status`, cualquiera se verificaría
   escribiendo una fecha. La fecha se rechaza si es futura.
-- **El único camino que el propio usuario puede usar para llegar a `verified` es
-  `POST /api/verification/age/refresh`**, que relee el veredicto del proveedor.
-  No lo escribas a mano en una ruta de usuario.
+- **Los dos caminos que pueden llevar a `verified`** son
+  `POST /api/verification/age/refresh` (relee el veredicto del proveedor) y el
+  webhook de Didit. Los dos escriben solo lo que decidió el proveedor. No
+  escribas `verified` a mano en una ruta de usuario.
 - El gating del contenido adulto es **404, no 403**, y se aplica en tres sitios
   (feed, listado y vídeo individual): un 403 confirmaría que el vídeo existe. El
   creador conserva acceso a su propia subida. La misma comprobación
@@ -1035,19 +1088,28 @@ Por eso la estrategia es tapar con la marca propia, no borrar.
 
 ## Navegación y pantallas
 
-- La barra inferior (`.tabbar`, `Navigation.jsx`) tiene siete botones —la campana
-  de **Notificaciones** y seis pestañas: Inicio, Facetak, TAK Live Creator, Subir,
-  WhaTaka, Perfil— y **cada sección es su propia pantalla**. TAK TAK es una sola
-  aplicación con tres secciones grandes, cada una inspirada en una app conocida:
-  el feed vertical (como TikTok), el chat WhaTaka (como WhatsApp) y Facetak (como
-  Facebook). El resto de accesos (Ajustes, Monedero, Verificación, Salud de la
-  cuenta) van dentro del perfil, que es donde TikTok los esconde.
-- **No hay pestaña "Explorar"**: se entra por la **lupa 🔎 de la barra superior
-  de Inicio** (`.home-topbar .home-search`), pegada al selector
-  Vídeos/Publicaciones. Busca lo mismo que muestra el selector, así que comparten
-  renglón; la lupa abre `Explorar` con el buscador. Al quitarla de la barra, las
-  etiquetas largas que pidió el producto ("Notificaciones", "TAK Live Creator")
-  pasaron a caber sin desbordar el ancho del móvil.
+- La barra inferior (`.tabbar`, `Navigation.jsx`) tiene **dos filas de cinco**.
+  Arriba, las pestañas de siempre: Inicio, Juegos, Subir, Bandeja y Perfil. Abajo,
+  cinco paneles emergentes: Explorar, Avisos, Tienda, Facetak y Live. Cada
+  sección es su propia pantalla. TAK TAK es una sola aplicación con tres
+  secciones grandes, cada una inspirada en una app conocida: el feed vertical
+  (como TikTok), el chat WhaTaka (como WhatsApp) y Facetak (como Facebook). El
+  resto de accesos (Ajustes, Monedero, Verificación, Salud de la cuenta) van
+  dentro del perfil, que es donde TikTok los esconde.
+- **La barra superior (`.app-topbar`) solo lleva la billetera.** La lupa y la
+  campana se quitaron a petición del producto: ya eran "Explorar" y "Avisos" en
+  la barra de abajo, y dos copias del mismo acceso hacían dudar de cuál tocar.
+  No las devuelvas arriba. El contador de avisos sin leer vive ahora en el botón
+  "Avisos" (`.nav-badge`), que lo relee al cambiar de pantalla o de panel porque
+  abrir Avisos los marca leídos.
+- **Explorar tiene dos grupos de pestañas**, no una tira única: «En TAK TAK»
+  (Todo, Personas, Vídeos, Etiquetas) y «De internet» (Música, Vídeos web). Sin
+  escribir nada enseña cinco puertas y las tendencias del día, que salen de
+  `GET /api/search/trending` (etiquetas más usadas + vídeos con más likes). El
+  campo se lleva el foco al abrir: la lupa existe para escribir.
+- **No hay pestaña "Explorar" en la fila de arriba**: se entra por el botón
+  **Explorar** de la segunda fila de la barra inferior. También llegan ahí las
+  etiquetas del feed (`onOpenTag`), que abren el buscador ya con la consulta.
 - **No añadas más botones a la barra.** Con estos siete, las etiquetas largas
   ocupan dos líneas en pantallas de 320–360px: `.tabbar-label` usa
   `font-size: 0.55rem`, `line-height: 1.05`, `text-align: center` y
@@ -1081,6 +1143,17 @@ Por eso la estrategia es tapar con la marca propia, no borrar.
   `.tabbar-label`, actualiza `--tabbar-h` o el último reel se cortará por abajo.
 - El feed es la única vista sin `padding` ni `max-width` (clase `app-feed`): el
   reel ocupa toda la pantalla y la barra flota encima.
+- La barra se **pliega en las salas**. Al entrar en cualquier pantalla que no
+  sea el panel principal (`isRoomView` en `lib/rooms.js`), `.tabbar` recibe
+  `.tabbar--hidden`: baja fuera de la pantalla en 0,26 s, deja de recibir toques
+  y se oculta también para el teclado (`visibility: hidden` retrasada lo justo
+  para que la transición se vea). La flecha de regreso de la sala la vuelve a
+  subir. Mientras está plegada, `.app-room` devuelve su hueco al contenido (deja
+  18 px + área segura), así que la sala gana altura en vez de quedar tapada. Los
+  feeds (Inicio y Facetak) no se pliegan: son la misma superficie que el panel
+  principal y, sin barra, no habría forma de salir de ellos. Si añades una vista
+  nueva, clasifícala en `lib/rooms.js` y comprueba que tiene su flecha de
+  regreso: `test/rooms.test.js` cubre la lista.
 - Las pantallas que cuelgan del perfil (Ajustes, Monedero, Verificación, Salud)
   reciben `onBack` y pintan su cabecera con `.screen-head`. Respeta ese patrón:
   sin botón de volver, el usuario queda atrapado (no hay historial de router).
@@ -1114,6 +1187,22 @@ Dos caras del mismo problema, en `backend/src/services/safetyService.js` y
 - Regresión: `backend/test/safety.test.js` (18 casos) y el recorrido con
   navegador real `npm run e2e:explore`.
 
+### Huellas de contenido bloqueado (`BlockedHash`)
+
+- La subida calcula el SHA-256 del archivo en streaming
+  (`moderationHashService.hashFile`) y lo guarda en `Video.contentHash`. Se
+  consulta contra `BlockedHash` **antes** de cualquier otra comprobación:
+  reenviar el mismo archivo falla con 403 y el temporal se borra, así que no
+  queda ni un vídeo a medias ni un archivo ocupando disco.
+- **Rechazar un vídeo en el panel añade su huella a la lista.** Ese es el bucle
+  que hace útil el filtro: sin él, el mismo contenido volvía a entrar con otro
+  título o desde otra cuenta y había que revisarlo otra vez.
+- La lista se administra en `/api/admin/blocked-hashes` (GET/POST/DELETE): sirve
+  para cargar contenido conocido de fuera y para deshacer un bloqueo.
+- `contentHash` **no sale en la API**: se borra en el transform del modelo y en
+  `feedService` (el feed viene de `aggregate` y no pasa por el transform).
+- Regresión: `backend/test/moderation-hash.test.js`.
+
 ## Ranking del feed: `rankingBonus` no es un contador
 
 - La afinidad por etiquetas se suma al ranking como likes-equivalentes. Antes se
@@ -1122,6 +1211,24 @@ Dos caras del mismo problema, en `backend/src/services/safetyService.js` y
   `333.3333333333333`—. Ahora viaja en `rankingBonus`, el ranker lo suma en
   `computeEngagement`, y `feedService` lo elimina antes de responder. Si añades
   otra señal de ranking, dale su propio campo y bórralo al salir del servicio.
+
+## Precarga del feed: solo la ventana caliente descarga
+
+- `frontend/src/lib/video.js` expone `attachVideoSource(el, video, { autoLoad })`,
+  que devuelve `{ setLoading, destroy }`. El reproductor se crea una vez por
+  fuente y **sin pedir nada**: con `autoLoad: false` no sale ni el manifiesto ni
+  los segmentos hasta que el feed dice que la tarjeta está cerca. Encender pide
+  el manifiesto la primera vez (`loadSource` + `attachMedia`) y reanuda
+  (`startLoad`) las siguientes; apagar llama a `stopLoad`.
+- `isWarm(index, activeIndex)` define la ventana: la tarjeta visible, la de atrás
+  y las `PRELOAD_AHEAD` (2) siguientes. Fuera de ella la tarjeta se queda con su
+  miniatura (`preload="none"`).
+- Por qué: el feed monta todas las tarjetas a la vez y hls.js, por su cuenta,
+  bajaba segmentos de todas. Medido con 8 tarjetas y HLS real: al cargar solo
+  piden v0–v2; al bajar a la tercera entran v3–v5; las de más abajo no piden
+  nada.
+- Regresión: `frontend/test/video-hls.test.js` (sustituye hls.js por un doble
+  con `module.register`) y `frontend/test/video.test.js`.
 
 ## Que una llamada se note (tono, burbuja y aviso)
 
@@ -1363,8 +1470,8 @@ siguiendo el mismo patrón que el botón de Google.
   `graph.facebook.com` y `www.facebook.com` (conexión); sin eso el botón falla
   en el navegador aunque el backend esté bien.
 - **El Graph API se puede apuntar a un servidor falso** con
-  `FACEBOOK_GRAPH_BASE`, igual que Stripe y PayPal, para probar la ruta de
-  extremo a extremo sin salir a internet.
+  `FACEBOOK_GRAPH_BASE`, igual que Stripe, para probar la ruta de extremo a
+  extremo sin salir a internet.
 
 Verificación: `backend/test/facebook.test.js` (cerrado sin configurar, token
 inválido, token de otra app, alta nueva, enlace con cuenta existente, providers)
@@ -1442,11 +1549,11 @@ señalización SFU con acuse de recibo, códec de vídeo, aislamiento entre sala
 limpieza al desconectar). La disposición de la rejilla se prueba aparte, sin
 navegador, en `frontend/test/liveGrid.test.js`.
 
-## Métodos de pago guardados (tarjeta y PayPal)
+## Métodos de pago guardados (tarjeta)
 
-El usuario registra su tarjeta y su cuenta de PayPal una vez y luego paga en un
-toque. Pantalla: `frontend/src/components/PaymentMethods.jsx`, vista
-`metodos-pago` en `App.jsx`, alcanzable desde Monedero y desde la tienda.
+El usuario registra su tarjeta una vez y luego paga en un toque. Pantalla:
+`frontend/src/components/PaymentMethods.jsx`, vista `metodos-pago` en `App.jsx`,
+alcanzable desde Monedero y desde la tienda.
 
 - **El número de tarjeta NUNCA entra en TAK TAK.** Stripe.js lo manda del
   navegador directo a Stripe con la clave publicable (`/api/payments/config` la
@@ -1454,17 +1561,14 @@ toque. Pantalla: `frontend/src/components/PaymentMethods.jsx`, vista
   últimos 4 y caducidad, y siempre leídos de Stripe
   (`stripeService.retrievePaymentMethod`), nunca del cliente. Guardar el número
   metería al proyecto en PCI-DSS y un vuelco daría tarjetas usables.
-- **PayPal guarda un `vault_id`**, no una tarjeta. Es un secreto de cobro: vive
-  en `PaymentMethod.providerRef`, que no se expone jamás (hay test).
 - **Cobrar y acreditar están separados.** `POST /methods/:id/pay` lanza el cargo
-  (`chargeStoredPaymentMethod` / `chargeStoredVault`) pero NO acredita monedas:
+  (`chargeStoredPaymentMethod`) pero NO acredita monedas:
   eso lo hace el webhook del proveedor. Acreditar en la respuesta regalaría
   monedas si el banco rechaza el cargo después.
 - **El importe sale del catálogo del servidor** (`env.coinPackages`), nunca del
   cliente, igual que en el checkout.
 - **Clave de idempotencia** por (usuario, método, paquete, minuto) en cabecera
-  (`Idempotency-Key` en Stripe, `PayPal-Request-Id` en PayPal): un doble clic no
-  cobra dos veces.
+  (`Idempotency-Key` en Stripe): un doble clic no cobra dos veces.
 - **Propiedad**: todas las consultas filtran por `user`; conocer el id de otro no
   permite ver, cobrar ni borrar (test de aislamiento).
 - **Baja**: primero se revoca en Mongo y luego se intenta desvincular del
@@ -1475,12 +1579,11 @@ toque. Pantalla: `frontend/src/components/PaymentMethods.jsx`, vista
   un cliente; sin él Stripe lo rechaza.
 
 Config (`backend/.env`): `STRIPE_SECRET_KEY`, `STRIPE_PUBLISHABLE_KEY`,
-`STRIPE_WEBHOOK_SECRET`, `STRIPE_API_BASE` (para tests), `PAYPAL_CLIENT_ID`,
-`PAYPAL_CLIENT_SECRET`, `PAYPAL_WEBHOOK_ID`, `PAYPAL_API_BASE`.
+`STRIPE_WEBHOOK_SECRET`, `STRIPE_API_BASE` (para tests).
 
 Tests: `backend/test/payment-methods.test.js` contra un servidor falso real
-(`backend/test/fakeProviders.js`) que se levanta en localhost y al que se apuntan
-`stripeApiBase`/`paypalApiBase`. Es un HTTP de verdad, no un doble de funciones,
+(`backend/test/fakeProviders.js`) que se levanta en localhost y al que se apunta
+`stripeApiBase`. Es un HTTP de verdad, no un doble de funciones,
 así que ejercita form-encode, cabeceras y parseo. `stripeApiBase` se lee en cada
 llamada (`apiBase()`), no al cargar el módulo, para que el test pueda
 redirigirlo. Frontend: `frontend/test/stripe.test.js` sobre la lógica de
@@ -1514,6 +1617,46 @@ CSP por defecto, fallan y explican por qué.
 Esto no se detectó durante mucho tiempo porque los vídeos de prueba eran
 archivos falsos de un byte: sin un vídeo real, el reproductor fallaba igual con
 CSP y sin ella y la causa quedaba tapada.
+
+## Un icono sin importar deja la pantalla en blanco
+
+Vite no avisa de un identificador libre: `<IconCoin />` sin importar compila y el
+fallo aparece en el móvil al abrir esa pantalla ("IconCoin is not defined" y la
+pantalla entera en blanco, que es como se rompió la mesa de POKERTAK una vez).
+`npm test` incluye `test/icons-imported.test.js`, que recorre los componentes y
+comprueba que cada `<IconX>` está importado y que existe en `icons.jsx`. Antes de
+tocar iconos, ejecuta `node --test test/icons-imported.test.js` y, después de
+desplegar, abre la pantalla tocada: el build en verde no prueba nada.
+
+## POKERTAK: la mesa es una sala de caras
+
+La mesa reutiliza la sala de voz del creator (`useVoiceRoom`) y pinta la cara de
+cada jugador con `localStreamRef` (la tuya) y `remoteVideoStreamsRef` (las de los
+demás). Consecuencia práctica: **si la sala se abrió sin cámara, la mesa no
+tiene nada que enseñar**. Por eso:
+
+- `enableCamera()` (en `VoiceRoomContext`) pide la cámara si la sala se abrió
+  solo con micrófono, la añade al stream local y la publica: productor nuevo en
+  SFU y `addTrack` + oferta de renegociación en la malla. `toggleCamera()` no
+  sirve para esto, porque solo enciende una pista que ya existe.
+- La mesa llama a `enableCamera()` una vez al abrirse si la cámara estaba
+  apagada, y la cabecera lleva micro y cámara de 44 px con el estado en rojo.
+- La fase y el bote salieron de la cabecera: ya están en el tapete y en el pie,
+  y el hueco es justo el que necesitan los dos botones en un móvil de 390 px.
+- La mesa de prácticas no abre sala de voz ni pide permisos: no lleva estos
+  botones.
+- **Tira de cámaras (`PokerFaces`, `.ptak-faces`)**: encima del tapete, una fila
+  con la cara de cada persona de la sala (tú primero, luego los sentados por
+  orden de asiento y al final quien mira sin asiento). Es la "PokerFace" de la
+  maqueta nueva y la forma de verse sin dejar de mirar las cartas. Se desplaza
+  en horizontal; no se pinta en la mesa de prácticas.
+- **Ningún `<video>` de la mesa ni de la rejilla del directo lleva sonido.** La
+  voz la reproduce `VoiceRoomAudio` (un `<audio>` por par, montado en `App`). Si
+  la ventana también sonara, el par se oiría dos veces con un desfase de milisegundos:
+  se probó con dos navegadores y salían dos pistas de audio para la misma persona.
+- Los errores de la sala (`Creator no encontrado`, `El directo está lleno`, `Sin
+  cámara: entras solo con voz`) se pintan en la mesa: antes se perdían y el
+  jugador veía los asientos sin cara sin saber por qué.
 
 ## Despliegue (Docker y Render)
 
@@ -1574,6 +1717,73 @@ es que Render apaga la instancia que duerme: un `setInterval` dentro de ese
 proceso muere con el y jamas podria despertarlo. El worker vive en otro
 contenedor, sigue haciendo peticiones y es quien la despierta. Un worker
 gratuito no se duerme.
+
+### Cobrar el minado necesita POL, y se dice antes de intentarlo
+
+Los TKC viven en Polygon (chainId 137) y el cobro es una transaccion normal: la
+comision la paga la cartera del usuario. Sin POL, MetaMask/Trust rechaza la
+firma con "insufficient funds for gas", que no dice cuanto falta ni que el
+minado sigue pendiente.
+
+`claimGasCost` (en `frontend/src/lib/takcoin.js`) calcula lo que cuesta el cobro
+en ese momento: `eth_gasPrice` de la propia cartera x 150.000 de gas, con
+`MIN_GAS[chainId]` como suelo. No se usa `getFeeData()` porque para Polygon
+consulta gasstation.polygon.technology, que la CSP bloquea (dejaba un error en
+consola en cada carga). Con el precio en la mano el panel enseña el saldo de
+POL, avisa si no llega y **no** pide el vale ni abre la cartera: el vale se
+gasta igual y el usuario se queda sin saber que hacer.
+
+El precio del gas de Polygon baila entre 30 y 300 gwei el mismo dia: a 275 gwei
+un cobro son ~0,041 POL; a 40 gwei, ~0,006. Por eso el numero se calcula, no se
+fija. Si se quiere que el usuario no necesite POL nunca, la salida es un relé
+(el backend manda la transaccion y paga el gas): el vale firmado ya lo permite.
+
+### Barra inferior: dos filas y pestañas emergentes
+
+La barra tiene diez botones en dos filas de cinco:
+
+  Inicio  Juegos  Subir  Bandeja  Perfil        (destinos, pantalla completa)
+  Explorar  Avisos  Tienda  Facetak  Live       (pestañas emergentes)
+
+La primera fila cambia de vista como siempre. La segunda abre un `.app-sheet`
+encima de la pantalla actual: el feed sigue montado detrás y al cerrar (X o la
+flecha de vuelta de la propia pantalla) se vuelve donde se estaba, sin recargar
+ni perder el vídeo. `App` guarda el panel abierto en `sheet` y reutiliza las
+pantallas que ya existen; lo que abre otra sección cierra el panel antes de
+navegar para no apilar capas. Las que piden cuenta (Avisos, Tienda, Live) abren
+el acceso en vez de un panel vacío.
+
+`--tabbar-h` (index.css) es la altura real de las dos filas: 124 px. El feed y
+el relleno de las pantallas la usan para no quedar tapados, así que si cambian
+las filas hay que volver a medirla. El overlay del reel suma además la cola de
+las etiquetas (1,15 rem por debajo del disco) o "Compartir" desaparece detrás
+de la barra.
+
+### La BILLETERA vive en la barra superior
+
+El boton esta en `AppTopBar` (`WalletButton`): en el feed con el nombre a la
+vista, en Explorar y Actividad en icono, porque ahi la barra va a la derecha y
+no cabe sin echarse encima del titulo. Conecta con `connectWallet` y lleva a la
+tienda, que es donde estan el saldo, el minado y los enlaces de las carteras de
+movil. El punto verde es que hay cuenta conectada (`eth_accounts`, sin pedir
+permiso otra vez).
+
+Facetak y TAK Live Creator salieron de la barra para hacerle sitio: siguen en el
+menu del perfil, y Facetak tambien en la pestaña "Publicaciones" del feed.
+
+### Arranque en frio: se espera, no se dice "no hay conexion"
+
+Sin keep-alive el servicio se duerme a los 15 minutos y la primera visita espera
+cerca de un minuto. Durante ese rato las peticiones no reciben respuesta, y la
+app lo contaba como "no hay conexion con el servidor: comprueba tu red", que
+manda al usuario a revisar su red por algo que se arregla esperando.
+
+`frontend/src/lib/wake.js` pregunta por `/health` (publico, sin cache) al
+arrancar. `ServerWakeGate` envuelve la app: si contesta, entra directa; si no,
+enseña "Iniciando el servidor" y reintenta cada 2,5 s hasta dos minutos, con
+estado aparte para "sin conexion" (cuando el propio movil esta offline). Las
+pruebas de `frontend/test/wake.test.js` levantan servidores de verdad que fallan
+las primeras peticiones: no hay dobles de `fetch` que digan nada del caso real.
 
 ### El limite de 750 horas decide la arquitectura
 
@@ -2044,3 +2254,294 @@ Para recuperar una cuenta borrada por accidente, el alta sigue en el oplog
 se puede reinsertar el documento tal cual (mismo `_id` y hash de contraseña) y la
 sesión del teléfono vuelve a valer. Una copia de `.data/backups/` sirve igual si
 es anterior al borrado.
+
+## Android / PWA (junio 2026)
+
+- La app se entra **siempre por el feed** (`App.jsx` → `useState('feed')`); sin sesión
+  navega como invitada y las pestañas protegidas abren `AuthForm` en ese momento.
+- `frontend/public/manifest.webmanifest`: `id`, `display_override`, 3 iconos
+  (192, 512, 512 maskable) y 4 atajos (`/?ir=feed|upload|poker|messages`).
+  Los atajos los resuelve `App.jsx` en el estado inicial y limpia la URL.
+- `frontend/src/components/InstallApp.jsx`: barra de instalación. Usa
+  `beforeinstallprompt` en Android; en iOS muestra las instrucciones de Safari.
+  Descarte guardado 7 días en `localStorage['taktak:instalar-descartado']`.
+- Iconos generados desde `public/taktak-app-icon.png` con Pillow (192, 512, 1024,
+  maskable al 70 % sobre negro). No hay ImageMagick en el entorno.
+- Verificación móvil: Playwright en `frontend/node_modules` (Chromium ya instalado
+  en `~/.cache/ms-playwright`). Probar a 390x844 y 360x780 y comprobar
+  `document.documentElement.scrollWidth === innerWidth`.
+
+## Dominio taktak.vip (Render)
+
+- DNS en Porkbun (nameservers `*.ns.porkbun.com`): `A @ → 216.24.57.1` y
+  `CNAME www → taktak-y7k2.onrender.com`. Render sirve a través de Cloudflare,
+  así que el `A` apunta a una IP de Cloudflare: es lo esperado, no un error.
+- Si tras cambiar el DNS aparece **Cloudflare error 1000 «DNS points to
+  prohibited IP»**, el problema está en Render, no en el DNS: su *custom
+  hostname* no está activo. Se arregla borrando y volviendo a crear el dominio
+  en el servicio (API v1: `DELETE` y `POST /v1/services/{id}/custom-domains`).
+  Al recrearlo, Render reemite el certificado (Google Trust Services) en ~1 min.
+- El sitio de GitHub Pages sigue en `main` (solo una redirección a taktak.vip).
+  La app vive en la rama por defecto `mejoras-mensajeria-taktak`, que es la que
+  despliega Render. Las dos ramas no comparten historial: no se pueden fusionar.
+
+## Navegación: una sola entrada por sala
+
+Facetak tiene una única pantalla: la pestaña **Publicaciones** de Inicio. Todos los
+accesos (barra superior, índice del perfil, Actividad, `/?view=wall`) pasan por
+`goTo('wall')` en `App.jsx`, que pone `homeTab='posts'` y abre el feed. Antes existía
+además una vista `wall` suelta y el mismo muro se veía en dos sitios.
+
+La flecha de vuelta es **histórica**: `App.jsx` apila la sala anterior en
+`historyRef` y `goBack(fallback)` devuelve a ella. No hay destinos fijos, así que
+entrar a Administración desde el perfil y volver lleva al perfil, no a Ajustes.
+
+Todas las ventanas llevan flecha de vuelta (`button[aria-label="Volver"]`) en su
+cabecera: perfil, bandeja, Facetak embebido no (es una pestaña de Inicio), TAK Live
+Creator, Explorar, Billetera, Tienda, Actividad, Juegos, Verificación, Salud,
+Bloqueados, Ajustes, Administración y Subir. El índice de secciones del perfil
+(`.profile-sections` en `Profile.jsx`) es la lista completa de pantallas.
+
+## Regalos: catálogo y diseño
+
+El catálogo vive en `backend/src/services/giftService.js` (`DEFAULT_GIFTS`) y se
+siembra al arrancar con `$setOnInsert`, así que añadir un regalo es añadir una
+entrada ahí y su SVG en `frontend/public/gifts/`. El precio lo manda el servidor.
+
+Los iconos son SVG propios en la paleta de la marca (cian, violeta y oro).
+`GiftIcon` pinta `iconUrl` y cae al emoji si el archivo falta, para que el panel
+nunca quede con huecos.
+
+## Directo (TAK Live Creator)
+
+La sala es `LiveStage.jsx` y se abre desde un creator (`Squads.jsx`): "Entrar al
+directo" pide cámara y micro; "Ver como espectador" entra sin permisos. En Render
+el SFU está apagado (`SFU_ENABLED=false`, no hay UDP), así que el vídeo va en
+malla entre navegadores.
+
+Los controles y las herramientas de la cabecera son SVG (`components/icons.jsx`),
+no emoji: en equipos sin fuente de emoji salían cuadros vacíos. Si añades un
+botón ahí, usa un icono del mismo juego.
+
+Comprobación rápida de la sala sin cuentas reales: crear un creator público con
+`POST /api/squads` y entrar con dos sesiones (anfitrión y espectador) para ver
+los dos asientos y probar el envío de regalos.
+
+## Casinotak: la sala de juegos
+
+La pestaña **Juegos** (vista interna `poker`, no se renombra para no romper
+atajos ni enlaces) abre **Casinotak**, en `components/casino/CasinoTak.jsx`.
+POKERTAK es la mesa principal y conserva su vestíbulo (`PokerLobby`, que acepta
+`embedded` para no repetir cabecera), sus torneos y su mesa. Alrededor hay
+cuatro juegos de tablero: Monopolygon, ParchisTak, AjedrezTak y Dominó Tak.
+
+- **El emblema es una ruleta** (`components/casino/CasinoTakLogo.jsx`) y es lo
+  que se toca para entrar: en la pestaña Juegos y en la cabecera de la sala. Al
+  pulsarla la rueda gira (`casino-wheel-spin`) y salen fuegos artificiales con
+  `celebrate()` de `Fireworks.jsx`, desde el propio botón. Si añades otro punto
+  de entrada, dispara ahí el mismo gesto; no animes el logo por su cuenta.
+- **Los juegos de tablero no tocan el monedero.** Las fichas de Monopolygon y
+  los puntos del dominó son de práctica, en local, contra un bot. Ningún
+  componente de `casino/` llama a `/wallet` para escribir, ni a `sendGift`. El
+  único uso del saldo es informativo (la ficha "TTC" de la cabecera).
+- **La lógica va en `lib/casino/`, no en el componente.** `monopoly.js`,
+  `parchis.js`, `chess.js` y `domino.js` son funciones puras y se prueban en
+  `test/casino.test.js`. Si cambias una regla, cambia su test: es lo único que
+  fija que el ajedrez no deje mover una pieza clavada o que el dominó no acepte
+  una ficha que no encaja.
+- **La cámara de la barra lateral es local y solo se enciende al pulsarla.**
+  En la pestaña de POKERTAK no se monta: la mesa abre su propia cámara y dos
+  `getUserMedia` a la vez pelean por el dispositivo. Se apaga al desmontar.
+- **El chat de la sala es real**, no un juguete local: usa `LiveChat` con la
+  sala `casino-tak`, que viaja por el canal `live:*` (el mismo del directo). Un
+  invitado sin sesión puede leer la sala pero no escribir; la UI lo dice en vez
+  de dejar un formulario mudo.
+- **Nada de Tailwind ni Material Symbols.** La CSP de la app no carga el CDN de
+  Tailwind ni `script-src-attr` permite `onclick=`; los iconos salen de
+  `components/icons.jsx` (`IconChips`, `IconDice`, `IconChess`, `IconDomino`,
+  `IconBuilding`). Las maquetas de Stitch usan las dos cosas: sirven de
+  referencia de diseño, no se copian al código.
+- **Las piezas son figuras, no glifos.** `components/casino/figures.jsx` dibuja
+  en SVG el ajedrez (`ChessFigure`: el Ejército patriota en azul y oro contra el
+  Imperio español en rojo y plata, cada tipo con su silueta) y el parchís
+  (`ParchisPawn`: granjeros con sombrero de paja, peto del color de su ficha y
+  una herramienta en la mano). Se dibujan con `viewBox` y se escalan con el
+  contenedor: no hay imágenes ni fuentes de símbolos, y a 40 px lo que se lee es
+  el contraste, no el detalle. Son personajes de época y de granja, no el
+  parecido de personas reales.
+- **Movimiento 3D con CSS, no con WebGL.** `.fig-3d` pone la perspectiva y
+  `.fig-svg` inclina la figura; `useHop` (`components/casino/useHop.js`) mide
+  los rectángulos de las casillas (`data-cell`) y deja en `--hop-x/--hop-y` el
+  salto, que `.fig-hop` anima. Al comer, la pieza que gana se sacude con
+  `.fig-clash`. Si añades un tablero nuevo, marca sus casillas con `data-cell` y
+  usa el hook: nada de calcular distancias con el ancho del tablero.
+- **Pantallas arriba, tablero debajo.** En los cuatro juegos de mesa la tira de
+  cámaras (`CasinoScreens`) va encima del tablero y el chat al final
+  (`CasinoChat`), para que la mesa se mire primero y el tablero después. En
+  POKERTAK no se aplica: conserva su barra lateral (`CasinoMedia`). La cámara
+  vive en un hook (`useCasinoMedia`) para que las dos disposiciones compartan
+  lógica y solo haya un `getUserMedia` a la vez.
+- **Hay una vista previa sin cuenta: `preview.html`.** Compila junto a la app
+  (entrada extra en `vite.config.js`) y monta los cuatro tableros sin sesión, sin
+  cámara y sin chat, para enseñar los juegos desde el móvil aunque el despliegue
+  esté parado. Vive en `src/preview.jsx`; si cambias la maqueta de la sala,
+  revísala también.
+- **Publicarla en Pages.** `npx vite build --config vite.preview.config.js`
+  deja en `dist-preview/` solo esa página (unos 350 KB). Se copia
+  `preview.html` → `preview/index.html`, más `assets/` y `favicon.svg`, a la
+  rama `main` (que es la que sirve Pages) y queda en
+  `https://taktakmessenger.github.io/preview/`. `main` no ejecuta CI: es el
+  sitio estático.
+- **Vista 3D / 2D.** El botón `casino-3d` de la cabecera pone `.casino--flat`,
+  que apaga la perspectiva y los saltos sin tocar el juego. No lo escondas en
+  POKERTAK: ahí no tiene sentido y por eso solo se pinta en los tableros.
+- **Orden de cada juego.** Cabecera, ventanas de los jugadores arriba (mano,
+  marcador o registro), tablero, y la barra `.ct-under` pegada al borde inferior
+  del tablero con los botones de acción (tirar, comprar, reiniciar). El registro
+  va debajo de la barra. Todo el bloque del tablero vive en `.ct-board`, que fija
+  el ancho y recorta el radio inferior para que la barra quede unida.
+- **Geometría de los tableros.** Los tres son cuadrados y declaran filas y
+  columnas explícitas (`repeat(n, 1fr)`), así que cada casilla mide exactamente
+  un enésimo del tablero: ajedrez 8×8, parchís 6×6 con las 20 casillas en el
+  anillo y la casa/meta en el centro, monopoly 5×5 con las 16 casillas en el
+  anillo. Sin `grid-template-rows` las filas se dimensionan por el contenido y
+  las casillas salen más altas que anchas. Las figuras se dimensionan contra la
+  casilla, no contra la pantalla; medido con `getBBox()`, el dibujo queda al
+  ~70 % del alto de la casilla en ajedrez y parchís y al ~45 % en monopoly (ahí
+  la casilla también lleva nombre y precio).
+- **Un color de marca, dos tonos.** Los tableros usan violeta (`--primary`) en
+  superficies y turquesa (`--turquoise`) en lo que hay que leer de un vistazo
+  (precios, turnos, extremos). El rojo queda para `--danger`.
+- **Los estilos viven en `styles/casino.css`** y se cargan en `App.jsx` después
+  de `premium.css`. Mantén los nombres de clase: los e2e y los tests no los
+  cubren, pero renombrarlos deja la sala sin maquetar en silencio.
+
+## Maquetas de diseño (`/maquetas/`)
+
+Son HTML estático servido por el backend, `noindex`, y **no** son la app. Hay dos
+juegos: las 16 láminas antiguas en `frontend/public/maquetas/` y las 18 de Stitch
+en `frontend/public/maquetas/stitch/` (índice propio en `stitch/index.html`).
+
+Tres cosas que hay que respetar al tocar esa carpeta:
+
+- **CSP propia.** La de la app lleva `script-src-attr 'none'`, y estas láminas
+  usan `onclick="..."`: sin la excepción de `/maquetas/` en `backend/src/app.js`
+  se abren como una imagen fija, sin avisar. `security.test.js` lo vigila.
+- **Tailwind local.** Usan `../tailwind.js` (el build de navegador, 451 KB) en vez
+  de `cdn.tailwindcss.com`, que la CSP bloquea. El archivo se cachea una vez.
+- **Nada de imágenes externas.** Las fotos que traía el export de Stitch
+  (`lh3.googleusercontent.com`) ya devuelven 403; en `stitch/img/` hay
+  sustitutos locales. Si se añade una lámina nueva, se copia el patrón: Tailwind
+  local, `./img/...`, `<link rel="icon" href="../../favicon.svg">` y `noindex`.
+
+En un teléfono las tres láminas de escritorio (panel de administración, campaña y
+web) no cabían: se salían entre 70 y 600 px. `stitch/telefono.css` las adapta
+—barra lateral convertida en tira arriba, encabezados que se parten en dos
+líneas, accesos secundarios ocultos (`.solo-escritorio`) y barra inferior que
+cabe en 320 px— sin tocar la vista de escritorio, porque todo va en consultas
+de ancho.
+
+## Distribución del dinero (dónde sale cada euro)
+
+Cuatro repartos distintos conviven en la app y es fácil confundirlos. Todos se
+leen de `backend/src/config/env.js`; ninguno está escrito a mano en la UI.
+
+| Qué | Reparto | Dónde |
+| --- | --- | --- |
+| Compra de monedas | 60% bóveda · 20% incentivos · 20% admin | `vaultService.split` |
+| Regalo | 60% creador · 20% incentivos · 20% administración | `walletService.sendGift` |
+| Póker (mano) | 1% del bote a la casa | `pokerService` + `POKER_RAKE` |
+| Torneo | 10% casa · 40/30/20 a los tres primeros | `games/poker/prize.js` |
+| Referidos | 10% de lo comprado, en monedas de regalo, pagado con el fondo de incentivos | `referralService` |
+| Minado TKC | 1 TKC/vídeo, tope 20 TKC y 20 vídeos al día, 10% de mantenimiento | `miningService` |
+
+Trampas que ya están resueltas y no conviene deshacer:
+
+- **Las monedas pagadas se gastan antes que el bono** (`debitSpendable`). Hay un
+  test que lo fija: quien paga recibe Diamantes retirables, no monedas de regalo.
+- **El bono nunca se convierte en Diamantes.** Regalar con bono devuelve bono al
+  creador; si se pagara en Diamantes, crear cuentas sería fabricar dinero.
+- **El 40% del regalo son monedas, no dólares.** El dinero real se parte al
+  comprar (60/20/20). Por eso el margen real de la administración sobre una
+  venta es menor que el 20% que enseña el panel: la bóveda se queda con la
+  diferencia entre el 60% del importe y los Diamantes que se retiran a 0,01 USD.
+- **El fondo de incentivos es presupuesto, no ganancia.** Lo que entra por el
+  20% se gasta en referidos, premios y regalos promocionales (`incentive_spend`);
+  no respalda retiros ni se suma a la ganancia del dueño.
+- **Ningún paquete puede venderse por debajo de `TTC_USD_RATE`**, o comprar y
+  retirar daría beneficio. Se comprueba al arrancar (`assertPackagesCoverPayout`).
+- **Las mesas de POKERTAK se guardan en `PokerEscrow`.** La entrada se cobra al
+  sentarse, así que las fichas son dinero: cada `sitDown`, `standUp`, `showdown`
+  y `closeTable` escribe una foto de la mesa, y al arrancar
+  `pokerEscrow.recoverOrphanTables()` devuelve lo que quedó en el tapete. Si
+  añades un movimiento de fichas, persiste después: sin foto, el reinicio
+  devuelve la pila de antes de la mano.
+- **`platform` es ingreso y `platform_transfer` es una salida.** El corte de los
+  regalos se apunta como `platform` (monedas) y el traspaso a la app madre como
+  `platform_transfer` (dólares). Cuando compartían tipo, sacar dinero restaba del
+  "ingreso" del panel. `getPlatformEarnings` devuelve el desglose por fuente y
+  por moneda; no vuelvas a sumarlo todo en un número.
+- **La cuota de mantenimiento del minado se enseña antes de firmar.** El contrato
+  la cobra (`maintenanceBps`, inmutable, 0–2000) y el backend publica la misma
+  cifra en `/api/mining/config`; si divergen, la app miente al usuario. Se
+  cambian `MAINTENANCE_BPS` (despliegue) y `MINING_MAINTENANCE_BPS` (backend)
+  juntos.
+
+## Anuncios embebibles (`/embed`, `/api/public`)
+
+Una web de terceros puede poner TAK TAK dentro de su página para que sus
+visitantes creen un vídeo publicitario sin cuenta. Piezas:
+
+- `ApiKey` (hash SHA-256, prefijo visible, `allowedOrigins`, `dailyQuota`).
+  El secreto se enseña **una sola vez**; la lista solo devuelve el prefijo.
+- `AdVideo` aparte de `Video`: un anuncio no tiene likes, comentarios ni entra
+  en el feed. Si se publica en TAK TAK se crea un `Video` y se guarda su id.
+- `adVideoService` compone el MP4 (720×1280, 10 s) con ffmpeg y `drawtext`
+  desde ficheros de texto, y sube el resultado a R2 o a `/uploads`.
+- `routes/embed.js` sirve el widget con `frame-ancestors` propio: la CSP global
+  prohíbe enmarcar la app, y el widget **sí** tiene que poder ir en otro dominio.
+
+Decisiones que no conviene deshacer:
+
+- **La cuota se cobra al crear el vídeo, no en cada petición.** El widget
+  consulta el estado cada 2 s; si el sondeo contara, la cuota se agotaría sola.
+- **Un render a la vez** (cadena de promesas en `adVideoService.enqueue`): dos
+  ffmpeg en el plan de 512 MB matan la instancia.
+- **En `drawtext`, `y` usa `h`/`w`, no `ih`/`iw`.** La expresión de `drawtext`
+  no conoce `ih` y falla con "Undefined constant"; el error sale como "Could
+  not open encoder", que despista.
+- **Con foto de fondo las capas van con alfa.** Opacas, el dibujo tapa la
+  imagen y el vídeo sale idéntico al de fondo liso (mismo tamaño de archivo).
+- **Sin ffmpeg el endpoint responde 503 antes de gastar cuota**, para no cobrar
+  un vídeo que no se va a crear.
+- **El widget llama a la API desde su propio iframe**, así que el `Origin` que
+  llega es el nuestro, no el de la web anfitriona. `assertOrigin` deja pasar ese
+  caso: los dominios permitidos se aplican de verdad en `frame-ancestors`
+  (navegador) y en las llamadas directas, no en el `fetch` del iframe.
+- **helmet pone `Cross-Origin-Resource-Policy: same-origin`** y eso impide
+  cargar `/embed/widget.js` desde otra web (`ERR_BLOCKED_BY_RESPONSE`). Las
+  rutas de `embed` la sobrescriben a `cross-origin`.
+- **El banner se cobra por registro, no por impresión ni clic.** 0,05 € por
+  cuenta creada (`env.ads.pricePerSignupCents`). El enlace `GET /r/:id` deja la
+  cookie `tt_ad` y el alta la lee: si se cobrara por clic, un bot haría la
+  factura sin dar un solo usuario.
+- **La atribución es idempotente por usuario** (`AdVideo.attributedUsers`): un
+  reintento del alta o un registro repetido no puede facturar dos veces.
+- **El programa de referidos paga el 20 % de lo comprado** (`REFERRAL_PERCENT`),
+  en monedas de regalo. Es el incentivo de crecimiento; el banner es el canal.
+- **Un despliegue no está listo porque la transacción salga bien.** El fallo caro
+  es que la clave del oráculo del servidor no sea la que el contrato reconoce:
+  todos los cobros se rechazan y el usuario paga el gas para nada. Por eso
+  `npm run check-deploy` compara clave ↔ `reportSigner()` on-chain, y
+  `preflight` imprime los 8 argumentos del constructor en orden (uno fuera de
+  sitio compila igual y hace otra cosa).
+- **`MAINTENANCE_BPS` por defecto 1000**, igual que `MINING_MAINTENANCE_BPS`: si
+  el contrato cobra 0 y la app anuncia 10 %, la pantalla miente.
+- **Contrato vivo en Polygon (137):** `0x3961922dA67Cd8eDf0065E687035Ee933611bEe5`
+  (2026-12-10, 100 M TKC en el fondo, cuota 10 %, oráculo `0x249e5B75…6b9F`,
+  tesorería `0xb8AE…54fc`). El anterior `0x4DD676…08f8` declara 100 M y tiene 0:
+  no puede pagar y no se usa.
+- **Comprobar un despliegue antes de anunciarlo:** `npm run preflight` (imprime
+  los 8 argumentos del constructor), `npm run check-deploy` (contrato, oferta,
+  reglas, oráculo) y `npm run verify-claim` (firma un vale real y lo simula
+  contra el contrato; es lo único que prueba que el cobro pasará).

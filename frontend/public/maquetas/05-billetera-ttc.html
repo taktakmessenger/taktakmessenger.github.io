@@ -1,0 +1,209 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TakTak — Billetera TTC</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <script src="./tailwind.js"></script>
+  <script src="./config-05.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+
+  <div class="relative w-full max-w-md mx-auto min-h-[884px] bg-dark-surface flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Contextual Header -->
+    <header class="sticky top-0 z-30 bg-dark-surface border-b border-dark-outline px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Volver" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container text-dark-on-surface hover:bg-dark-surface-container-high transition-transform duration-state-change active:scale-95">
+          <span class="material-symbols-outlined">arrow_back</span>
+        </button>
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Billetera TTC</h1>
+      </div>
+
+      <span data-design-text-token="label-sm" class="font-label text-label-sm rounded-full bg-dark-surface-container-high border border-dark-outline px-gutter-md py-gutter-xs text-taktak-cyan">0x71C...9A4E</span>
+    </header>
+
+    <main class="flex-1 px-gutter-lg pt-gutter-lg flex flex-col gap-gutter-xl">
+
+      <!-- Total Balance Card -->
+      <section aria-label="Saldo total TTC" class="rounded-xl bg-dark-surface-container-low border border-dark-outline p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Saldo total disponible</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">Token TTC Activo</span>
+        </div>
+
+        <div class="flex items-baseline gap-gutter-sm">
+          <span id="wallet-balance" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile tabular-nums text-dark-on-surface">4,850 TTC</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums text-dark-on-surface-variant">~$145.50 USD</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm rounded-lg bg-dark-surface-container p-gutter-md">
+          <div class="flex flex-col">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">En app (Regalos)</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md tabular-nums text-taktak-cyan">1,350 TTC</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">On-chain (Bóveda)</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md tabular-nums text-dark-on-surface">3,500 TTC</span>
+          </div>
+        </div>
+
+        <!-- Primary Wallet Actions -->
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <button type="button" onclick="showWalletToast(&#39;Dirección copiada para depósito TTC&#39;)" class="rounded-full bg-dark-surface-container-high border border-dark-outline py-gutter-sm font-label text-label-sm text-dark-on-surface flex items-center justify-center gap-gutter-xs active:scale-95 transition-transform duration-state-change">
+            <span class="material-symbols-outlined text-taktak-cyan text-body-md" aria-hidden="true">south_west</span>
+            <span data-design-text-token="label-sm">Depositar</span>
+          </button>
+          <button type="button" onclick="document.getElementById(&#39;withdraw-amount&#39;).focus()" class="rounded-full bg-dark-primary text-dark-on-primary py-gutter-sm font-label text-label-sm flex items-center justify-center gap-gutter-xs active:scale-95 transition-transform duration-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">north_east</span>
+            <span data-design-text-token="label-sm">Retirar</span>
+          </button>
+          <button type="button" onclick="showWalletToast(&#39;Conversión instantánea activada&#39;)" class="rounded-full bg-dark-surface-container-high border border-dark-outline py-gutter-sm font-label text-label-sm text-dark-on-surface flex items-center justify-center gap-gutter-xs active:scale-95 transition-transform duration-state-change">
+            <span class="material-symbols-outlined text-taktak-pink text-body-md" aria-hidden="true">swap_horiz</span>
+            <span data-design-text-token="label-sm">Canjear</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Withdraw On-Chain Form -->
+      <section aria-labelledby="withdraw-title" class="rounded-xl bg-dark-surface-container-low border border-dark-outline p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 id="withdraw-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Retirar a Wallet</h2>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Tope diario: 2,500 TTC</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="withdraw-address" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Dirección destino</label>
+          <input id="withdraw-address" type="text" value="0x71C9F2A84E3B10D9A4E" class="w-full rounded-lg bg-dark-surface-container border border-dark-outline px-gutter-md py-gutter-sm font-body text-body-sm text-dark-on-surface focus:border-taktak-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-taktak-cyan">
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="withdraw-amount" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Monto (TTC)</label>
+          <input id="withdraw-amount" type="number" value="500" class="w-full rounded-lg bg-dark-surface-container border border-dark-outline px-gutter-md py-gutter-sm font-body text-body-md tabular-nums text-dark-on-surface focus:border-taktak-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-taktak-cyan">
+        </div>
+
+        <!-- COMPONENT: button-primary -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="submitWithdraw()" class="w-full inline-flex items-center justify-center rounded-full bg-dark-primary text-dark-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg transition-transform duration-state-change hover:opacity-90 active:scale-95">
+          <span data-design-text-token="label-lg">Confirmar retiro</span>
+        </button>
+      </section>
+
+      <!-- Recent Transactions -->
+      <section aria-labelledby="tx-title" class="flex flex-col gap-gutter-md">
+        <h2 id="tx-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Movimientos recientes</h2>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="rounded-lg bg-dark-surface-container-low border border-dark-outline px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-success" aria-hidden="true">emoji_events</span>
+              <div class="flex flex-col">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Torneo Beat Runner</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Hoy · Recompensa verificada</span>
+              </div>
+            </div>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums text-success">+320 TTC</span>
+          </div>
+
+          <div class="rounded-lg bg-dark-surface-container-low border border-dark-outline px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-taktak-pink" aria-hidden="true">redeem</span>
+              <div class="flex flex-col">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Regalo a @lunabeats</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Ayer · Corona Neón</span>
+              </div>
+            </div>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums text-dark-on-surface">-150 TTC</span>
+          </div>
+
+          <div class="rounded-lg bg-dark-surface-container-low border border-dark-outline px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-taktak-cyan" aria-hidden="true">playing_cards</span>
+              <div class="flex flex-col">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Mesa PokerTak Neón</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">02 Dic · Bote ganado</span>
+              </div>
+            </div>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums text-success">+640 TTC</span>
+          </div>
+        </div>
+      </section>
+
+      <div id="wallet-toast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-40 rounded-full bg-dark-surface-container-high border border-taktak-cyan px-gutter-lg py-gutter-xs">
+        <span id="wallet-toast-text" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Operación procesada</span>
+      </div>
+    </main>
+
+    <!-- Bottom Navigation Bar (Shared 5-Slot Shell) -->
+    <nav aria-label="Navegación principal" class="fixed bottom-0 inset-x-0 max-w-md mx-auto z-40 h-16 bg-dark-surface border-t border-dark-outline grid grid-cols-5 items-center px-gutter-sm">
+      <button type="button" class="flex flex-col items-center justify-center gap-gutter-xs text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Inicio</span>
+      </button>
+
+      <button type="button" class="flex flex-col items-center justify-center gap-gutter-xs text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined">sports_esports</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Juegos</span>
+      </button>
+
+      <div class="flex items-center justify-center">
+        <button type="button" aria-label="Grabar o subir vídeo" class="relative w-12 h-8 flex items-center justify-center transition-transform duration-state-change active:scale-95">
+          <span class="absolute left-0 w-10 h-8 rounded-md bg-taktak-cyan"></span>
+          <span class="absolute right-0 w-10 h-8 rounded-md bg-taktak-pink"></span>
+          <span class="relative z-10 w-10 h-8 rounded-md bg-dark-on-surface text-dark-surface flex items-center justify-center">
+            <span class="material-symbols-outlined">add</span>
+          </span>
+        </button>
+      </div>
+
+      <button type="button" class="flex flex-col items-center justify-center gap-gutter-xs text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined">chat</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Bandeja</span>
+      </button>
+
+      <button type="button" class="flex flex-col items-center justify-center gap-gutter-xs text-dark-on-surface" aria-current="page">
+        <span class="material-symbols-outlined text-taktak-cyan" style="font-variation-settings: &#39;FILL&#39; 1;">account_balance_wallet</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Billetera</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <script>
+    let currentBalance = 4850;
+
+    function showWalletToast(msg) {
+      const t = document.getElementById('wallet-toast');
+      document.getElementById('wallet-toast-text').textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2200);
+    }
+
+    function submitWithdraw() {
+      const amt = Number(document.getElementById('withdraw-amount').value || 0);
+      if (amt <= 0 || amt > currentBalance) {
+        showWalletToast('Monto inválido o saldo insuficiente');
+        return;
+      }
+      currentBalance -= amt;
+      document.getElementById('wallet-balance').textContent = `${currentBalance.toLocaleString('en-US')} TTC`;
+      showWalletToast(`Retiro de ${amt} TTC enviado a firma`);
+    }
+  </script>
+
+
+</body></html>

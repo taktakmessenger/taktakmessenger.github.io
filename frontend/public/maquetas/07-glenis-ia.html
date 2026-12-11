@@ -1,0 +1,145 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TakTak — Glenis IA (Asistente)</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <script src="./tailwind.js"></script>
+  <script src="./config-07.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+
+  <div class="relative w-full max-w-md mx-auto min-h-[884px] bg-dark-surface flex flex-col pb-20" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Contextual Header -->
+    <header class="sticky top-0 z-30 bg-dark-surface border-b border-dark-outline px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Volver" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container text-dark-on-surface hover:bg-dark-surface-container-high transition-transform duration-state-change active:scale-95">
+          <span class="material-symbols-outlined">arrow_back</span>
+        </button>
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded-full bg-dark-surface-container-high border border-taktak-cyan flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-taktak-cyan" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+          </div>
+          <div class="flex flex-col">
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Glenis IA</h1>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-success">En línea · Asistente TakTak</span>
+          </div>
+        </div>
+      </div>
+
+      <span data-design-text-token="label-sm" class="font-label text-label-sm rounded-full bg-dark-surface-container-high border border-dark-outline px-gutter-md py-gutter-xs text-taktak-cyan">IA</span>
+    </header>
+
+    <!-- Chat Messages Area -->
+    <main id="glenis-chat" class="flex-1 px-gutter-lg pt-gutter-lg pb-gutter-xl flex flex-col gap-gutter-md overflow-y-auto">
+
+      <!-- Glenis Welcome Bubble -->
+      <div class="flex items-start gap-gutter-sm max-w-xs">
+        <div class="w-8 h-8 rounded-full bg-dark-surface-container-high border border-taktak-cyan flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-taktak-cyan text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+        </div>
+        <div class="rounded-xl bg-dark-surface-container-low border border-dark-outline p-gutter-md flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-taktak-cyan">Glenis IA</span>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface text-pretty">
+            Hola, soy Glenis. Te ayudo con tu Billetera TTC, ideas para vídeos cortos, torneos de PokerTak o seguridad de tu cuenta. ¿Qué revisamos hoy?
+          </p>
+        </div>
+      </div>
+
+      <!-- Quick Suggestions -->
+      <div class="flex flex-wrap gap-gutter-xs">
+        <button type="button" onclick="askGlenis(&#39;¿Cómo retiro mis TTC?&#39;)" class="rounded-full bg-dark-surface-container-high border border-dark-outline px-gutter-md py-gutter-xs font-label text-label-sm text-dark-on-surface hover:border-taktak-cyan">
+          <span data-design-text-token="label-sm">¿Cómo retiro TTC?</span>
+        </button>
+        <button type="button" onclick="askGlenis(&#39;Dame un guion corto para TakTak&#39;)" class="rounded-full bg-dark-surface-container-high border border-dark-outline px-gutter-md py-gutter-xs font-label text-label-sm text-dark-on-surface hover:border-taktak-pink">
+          <span data-design-text-token="label-sm">Guion corto viral</span>
+        </button>
+        <button type="button" onclick="askGlenis(&#39;Estado de seguridad del contrato&#39;)" class="rounded-full bg-dark-surface-container-high border border-dark-outline px-gutter-md py-gutter-xs font-label text-label-sm text-dark-on-surface hover:border-taktak-cyan">
+          <span data-design-text-token="label-sm">Seguridad contrato</span>
+        </button>
+      </div>
+
+    </main>
+
+    <!-- Sticky Chat Input Bar -->
+    <form onsubmit="handleGlenisSubmit(event)" class="fixed bottom-0 inset-x-0 max-w-md mx-auto z-40 bg-dark-surface border-t border-dark-outline px-gutter-md py-gutter-sm flex items-center gap-gutter-sm">
+      <input id="glenis-input" type="text" placeholder="Pregúntale algo a Glenis IA..." aria-label="Mensaje para Glenis IA" class="flex-1 rounded-full bg-dark-surface-container border border-dark-outline px-gutter-lg py-gutter-sm font-body text-body-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-taktak-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-taktak-cyan">
+      <button type="submit" aria-label="Enviar mensaje" class="w-11 h-11 rounded-full bg-dark-primary text-dark-on-primary flex items-center justify-center shrink-0 transition-transform duration-state-change active:scale-95">
+        <span class="material-symbols-outlined">send</span>
+      </button>
+    </form>
+
+  </div>
+
+  <script>
+    function getGlenisReply(text) {
+      const q = text.toLowerCase();
+      if (q.includes('ttc') || q.includes('retiro') || q.includes('billetera') || q.includes('wallet')) {
+        return 'Tienes 4,850 TTC disponibles (1,350 en app y 3,500 en bóveda). Puedes retirar hasta 2,500 TTC al día desde Billetera TTC hacia tu dirección 0x71C...9A4E.';
+      }
+      if (q.includes('guion') || q.includes('video') || q.includes('vídeo') || q.includes('viral')) {
+        return 'Hook (0-3s): "¿Sabías que en TakTak puedes ganar TTC jugando?" Desarrollo (4-15s): Muestra tu partida de Beat Runner. Cierre: "Descarga y reta mi récord."';
+      }
+      if (q.includes('contrato') || q.includes('seguridad') || q.includes('admin')) {
+        return 'El contrato distribuidor está protegido con pausa de emergencia, tope diario de 10,000 TTC y firma multisig Safe 2/3.';
+      }
+      if (q.includes('regalo') || q.includes('lottie') || q.includes('juego') || q.includes('poker')) {
+        return 'Puedes enviar regalos licenciados como Corona Neón (150 TTC) o Trofeo Pixel (80 TTC) directo en las partidas de PokerTak y Beat Runner.';
+      }
+      return 'Entendido. Puedo ayudarte a revisar tu Billetera TTC, preparar un guion para tu próximo clip o consultar la seguridad de tu cuenta.';
+    }
+
+    function appendBubble(sender, text, isUser) {
+      const chat = document.getElementById('glenis-chat');
+      const wrap = document.createElement('div');
+      wrap.className = isUser ? 'flex justify-end' : 'flex items-start gap-gutter-sm max-w-xs';
+
+      if (isUser) {
+        wrap.innerHTML = `<div class="rounded-xl bg-dark-primary text-dark-on-primary px-gutter-md py-gutter-sm max-w-xs"><p data-design-text-token="body-md" class="font-body text-body-md text-pretty">${text}</p></div>`;
+      } else {
+        wrap.innerHTML = `
+          <div class="w-8 h-8 rounded-full bg-dark-surface-container-high border border-taktak-cyan flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-taktak-cyan text-body-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">auto_awesome</span>
+          </div>
+          <div class="rounded-xl bg-dark-surface-container-low border border-dark-outline p-gutter-md flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-taktak-cyan">Glenis IA</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface text-pretty">${text}</p>
+          </div>`;
+      }
+      chat.appendChild(wrap);
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    function askGlenis(msg) {
+      appendBubble('Tú', msg, true);
+      setTimeout(() => appendBubble('Glenis IA', getGlenisReply(msg), false), 220);
+    }
+
+    function handleGlenisSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('glenis-input');
+      const val = input.value.trim();
+      if (!val) return;
+      input.value = '';
+      askGlenis(val);
+    }
+  </script>
+
+
+</body></html>

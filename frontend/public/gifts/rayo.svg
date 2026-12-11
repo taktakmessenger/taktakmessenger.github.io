@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Rayo">
+  <defs>
+    <linearGradient id="yg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF59B"/><stop offset=".6" stop-color="#FFD166"/><stop offset="1" stop-color="#00F5D4"/>
+    </linearGradient>
+  </defs>
+  <path d="M36 6 16 36h12l-4 22 24-32H34l2-20Z" fill="url(#yg)" stroke="#B98A00" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M34 14l-10 16h9l-2 14 11-18h-9l1-12Z" fill="#FFFFFF" opacity=".45"/>
+</svg>

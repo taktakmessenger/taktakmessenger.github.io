@@ -62,12 +62,12 @@
 
 .nav-tab:hover {
   color: var(--text);
-  background: rgba(176, 75, 251, 0.12);
+  background: rgba(139, 92, 246, 0.12);
 }
 
 .nav-tab.active {
   color: #fff;
-  background: linear-gradient(135deg, rgba(255, 45, 141, 0.22), rgba(176, 75, 251, 0.28));
+  background: linear-gradient(135deg, rgba(192, 132, 252, 0.22), rgba(139, 92, 246, 0.28));
   border-color: var(--border-strong);
   box-shadow: 0 0 20px -6px var(--glow-purple);
 }
@@ -225,9 +225,9 @@
 }
 
 .auth-tabs button.active {
-  border-color: var(--accent, #00f7d4);
+  border-color: var(--accent, #00f5d4);
   color: var(--text, #fff);
-  background: rgba(0, 247, 212, 0.1);
+  background: rgba(0, 245, 212, 0.1);
 }
 
 .country-select {
@@ -240,8 +240,8 @@
 }
 
 .notice {
-  background: rgba(0, 247, 212, 0.1);
-  border: 1px solid rgba(0, 247, 212, 0.35);
+  background: rgba(0, 245, 212, 0.1);
+  border: 1px solid rgba(0, 245, 212, 0.35);
   border-radius: var(--radius-sm);
   padding: 0.6rem 0.8rem;
   font-size: 0.85rem;
@@ -257,7 +257,7 @@
   text-align: center;
   border: 1px dashed var(--border-strong);
   border-radius: var(--radius-sm);
-  background: rgba(176, 75, 251, 0.1);
+  background: rgba(139, 92, 246, 0.1);
   padding: 0.7rem 0.9rem;
 }
 
@@ -301,9 +301,9 @@
 }
 
 .code-input:focus {
-  border-color: var(--accent, #00f7d4);
+  border-color: var(--accent, #00f5d4);
   outline: none;
-  box-shadow: 0 0 0 3px rgba(0, 247, 212, 0.22);
+  box-shadow: 0 0 0 3px rgba(0, 245, 212, 0.22);
 }
 
 .code-input::placeholder {
@@ -811,8 +811,8 @@
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
-  border: 1px solid rgba(0, 247, 212, 0.35);
-  background: linear-gradient(135deg, rgba(0, 247, 212, 0.1), rgba(176, 75, 251, 0.1));
+  border: 1px solid rgba(0, 245, 212, 0.35);
+  background: linear-gradient(135deg, rgba(0, 245, 212, 0.1), rgba(139, 92, 246, 0.1));
   border-radius: var(--radius);
   padding: 1rem 1.1rem;
   margin: 1rem 0;
@@ -820,6 +820,46 @@
 
 .monetization-banner small {
   color: var(--muted);
+}
+
+/* Invita y gana: la tarjeta del programa de referidos en el monedero. */
+.referral-card {
+  border: 1px solid rgba(139, 92, 246, 0.35);
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(0, 245, 212, 0.08));
+  border-radius: var(--radius);
+  padding: 1rem 1.1rem;
+  margin: 1rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.referral-card h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.referral-card .referral-link {
+  margin: 0;
+  word-break: break-all;
+}
+
+.referral-card .referral-link code {
+  font-size: 0.85rem;
+  background: rgba(0, 0, 0, 0.25);
+  padding: 0.35rem 0.5rem;
+  border-radius: 6px;
+  display: inline-block;
+}
+
+.referral-stats {
+  display: flex;
+  gap: 1.25rem;
+  font-size: 0.9rem;
+}
+
+.referral-stats strong {
+  color: var(--accent, #00f5d4);
 }
 
 /* ------------------------------------------------------------------
@@ -844,10 +884,20 @@
   position: relative;
 }
 
-/* Control de sonido, fijo arriba a la derecha, por encima del vídeo. */
+/* Control de sonido, fijo arriba a la derecha, por encima del vídeo. Se
+   separa del borde superior con el área segura para no quedar bajo la barra de
+   estado ni el recorte redondeado del móvil. */
+.reel-sound::after,
+.reel-pause::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 999px;
+}
+
 .reel-sound {
   position: absolute;
-  top: 0.9rem;
+  top: calc(0.9rem + env(safe-area-inset-top, 0px));
   right: 0.9rem;
   z-index: 5;
   width: 2.4rem;
@@ -879,6 +929,7 @@
   top: 0.9rem;
   left: 50%;
   transform: translateX(-50%);
+  top: calc(0.9rem + env(safe-area-inset-top, 0px));
   z-index: 5;
   padding: 0.5rem 0.9rem;
   border-radius: 999px;
@@ -889,6 +940,36 @@
   font-weight: 600;
   backdrop-filter: blur(8px);
   cursor: pointer;
+}
+
+/* Botón de pausa/reanudar. Va debajo del de sonido para no taparlo y se
+   mantiene discreto: el vídeo es el protagonista, no el control. */
+.reel-pause {
+  position: absolute;
+  top: calc(0.9rem + 2.4rem + 0.5rem + env(safe-area-inset-top, 0px));
+  right: 0.9rem;
+  z-index: 5;
+  width: 2.4rem;
+  height: 2.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  line-height: 1;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: rgba(13, 10, 26, 0.6);
+  color: #fff;
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.2s ease;
+}
+.reel-pause:hover {
+  transform: scale(1.08);
+}
+.reel-pause.paused {
+  border-color: var(--accent);
+  box-shadow: 0 0 12px var(--glow-cyan);
 }
 
 .reel {
@@ -957,6 +1038,15 @@
   object-fit: cover;
 }
 
+.reel-follow::after {
+  /* El circulo se ve de 20 px para no tapar la cara del autor, pero el area
+     tactil es de 44 px: con 20 px se fallaba el toque en el movil. */
+  content: '';
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+}
+
 .reel-follow {
   position: absolute;
   left: 50%;
@@ -1012,6 +1102,19 @@
   .reel-disc.spin { animation: none; }
 }
 
+.reel-sound-name {
+  display: block;
+  max-width: 140px;
+  margin-top: 0.35rem;
+  font-size: 0.72rem;
+  color: #fff;
+  opacity: 0.85;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+}
+
 .reel-author p {
   margin: 0.3rem 0 0;
   font-weight: 600;
@@ -1026,7 +1129,7 @@
   margin-top: 0.4rem;
   padding: 0.18rem 0.6rem;
   border-radius: 999px;
-  background: linear-gradient(135deg, rgba(255, 45, 141, 0.35), rgba(176, 75, 251, 0.4));
+  background: linear-gradient(135deg, rgba(192, 132, 252, 0.35), rgba(139, 92, 246, 0.4));
   border: 1px solid var(--border-strong);
   font-size: 0.75rem;
 }
@@ -1068,6 +1171,11 @@
 .reel-action small {
   position: absolute;
   bottom: -1.15rem;
+  /* Sin esto el contador arranca en el borde izquierdo del disco: "Compartir"
+     se salía de la pantalla por la derecha en el móvil. */
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
   font-size: 0.7rem;
   font-weight: 600;
   color: rgba(255, 255, 255, 0.92);
@@ -1075,8 +1183,22 @@
 }
 
 .reel-action.liked {
-  background: rgba(255, 45, 141, 0.32);
+  background: rgba(192, 132, 252, 0.32);
   box-shadow: 0 0 22px -6px var(--glow-pink);
+}
+
+/* Los iconos son SVG: heredan el color del botón y no dependen de la fuente de
+   emoji del sistema, que en escritorio dibujaba cuadros vacíos. */
+.reel-action svg,
+.reel-pause svg,
+.reel-sound svg {
+  display: block;
+}
+.reel-action.liked svg {
+  color: #c084fc;
+}
+.reel-sound-hint svg {
+  vertical-align: -2px;
 }
 
 /* Etiquetas tocables: tocar una la silencia en el feed. */
@@ -1088,7 +1210,7 @@
 }
 
 .reel-tag {
-  background: rgba(176, 75, 251, 0.28);
+  background: rgba(139, 92, 246, 0.28);
   border: 1px solid var(--border-strong);
   border-radius: 999px;
   color: var(--accent);
@@ -1099,7 +1221,7 @@
 }
 
 .reel-tag:hover {
-  background: rgba(176, 75, 251, 0.55);
+  background: rgba(139, 92, 246, 0.55);
 }
 
 .reel-load {
@@ -1117,13 +1239,14 @@
   transform: translateX(-50%);
   z-index: 40;
   max-width: min(90vw, 26rem);
-  padding: 0.6rem 1.1rem;
+  padding: 0.45rem 1rem;
   border-radius: 999px;
-  border: 1px solid var(--border-strong);
-  background: rgba(13, 10, 26, 0.92);
+  border: 1px solid var(--accent);
+  background: var(--surface-3);
   backdrop-filter: blur(12px);
   color: var(--text);
-  font-size: 0.9rem;
+  font-family: 'Instrument Sans', system-ui, sans-serif;
+  font-size: var(--fs-body-sm);
   text-align: center;
 }
 
@@ -1205,7 +1328,7 @@
 
 .gift-option.selected {
   border-color: var(--accent);
-  background: rgba(0, 247, 212, 0.14);
+  background: rgba(0, 245, 212, 0.14);
   box-shadow: 0 0 24px -8px var(--glow-cyan);
 }
 
@@ -1234,9 +1357,23 @@
   margin: 0;
 }
 
+/* Cabecera de WhaTaka: el emblema del mango púrpura junto al nombre. El mango
+   es la marca de la sección y sustituye a los emojis 💬/📞, que cambiaban de
+   forma en cada sistema. */
+.whataka-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.whataka-title svg {
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 8px var(--glow-purple));
+}
+
 .btn-new-chat {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border-radius: 50%;
   display: grid;
@@ -1247,6 +1384,7 @@
 
 .inbox-search {
   width: 100%;
+  min-height: 44px;
   padding: 0.6rem 0.9rem;
   border: 1px solid var(--border);
   border-radius: 999px;
@@ -1257,7 +1395,7 @@
 .inbox-search:focus {
   outline: none;
   border-color: var(--border-strong);
-  box-shadow: 0 0 0 3px rgba(176, 75, 251, 0.18);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.18);
 }
 
 .start-chat {
@@ -1296,7 +1434,7 @@
 
 /* Un chat con mensajes sin leer se distingue de un vistazo, como en WhatsApp. */
 .conversation-item.unread {
-  background: linear-gradient(135deg, rgba(255, 45, 141, 0.14), rgba(176, 75, 251, 0.14));
+  background: linear-gradient(135deg, rgba(192, 132, 252, 0.14), rgba(139, 92, 246, 0.14));
   border-color: var(--border-strong);
 }
 
@@ -1367,13 +1505,17 @@
 .badge,
 .nav-badge {
   flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* Con icono al lado, una altura fija de 20 px partia el distintivo en dos
+     lineas (el icono arriba y el texto abajo). */
+  gap: 0.3rem;
   min-width: 20px;
-  height: 20px;
-  padding: 0 6px;
+  min-height: 22px;
+  padding: 0.15rem 0.55rem;
   border-radius: 999px;
-  display: grid;
-  place-items: center;
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   font-weight: 800;
   color: #fff;
   background: linear-gradient(135deg, var(--pink), var(--primary));
@@ -1403,7 +1545,7 @@
      pero en violeta. Va aquí y no en `.thread-body` para que también se vea
      detrás de la cabecera y el compositor, que son translúcidos. */
   background:
-    radial-gradient(rgba(176, 75, 251, 0.07) 1px, transparent 1px) 0 0 / 18px 18px,
+    radial-gradient(rgba(139, 92, 246, 0.07) 1px, transparent 1px) 0 0 / 18px 18px,
     linear-gradient(180deg, rgba(13, 10, 26, 0.92), rgba(7, 7, 13, 0.96));
   box-shadow: var(--shadow);
   overflow: hidden;
@@ -1412,11 +1554,11 @@
 .thread-header {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  padding: 0.55rem 0.7rem;
-  /* Cabecera sólida en degradado violeta, como la barra verde de WhatsApp:
-     el color de la marca marca dónde empieza la conversación. */
-  background: linear-gradient(135deg, var(--primary), var(--primary-hover) 60%, var(--turquoise-deep));
+  gap: 0.5rem;
+  padding: 0.4rem 0.5rem;
+  /* Cabecera sólida en el morado de la marca, como la barra verde de WhatsApp:
+     marca dónde empieza la conversación y da contraste a los iconos blancos. */
+  background: linear-gradient(135deg, var(--primary), var(--primary-hover));
   border-bottom: none;
   color: #fff;
 }
@@ -1433,12 +1575,19 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
+  flex: 1;
 }
 
-.thread-peer-id strong {
+/* Nombre y estado se recortan con puntos suspensivos: sin esto, un nombre o un
+   "última vez…" largos se salían de la columna y se montaban encima de los
+   botones de llamada. */
+.thread-peer-id strong,
+.thread-peer-id small {
+  display: block;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  max-width: 100%;
 }
 
 /* Dentro de la cabecera violeta el texto va en blanco: el gris de `--muted`
@@ -1464,7 +1613,59 @@
 
 .thread-call {
   display: flex;
-  gap: 0.35rem;
+  /* Un poco más de aire entre los botones de llamada: con 0.35rem se veían
+     pegados, y en una cabecera táctil el dedo necesita distinguirlos. */
+  gap: 0.4rem;
+  align-items: center;
+}
+
+/* Los botones de la cabecera del chat (volver, traducir, llamar, vídeo) van en
+   círculos de 42 px. `min-width` los mantiene cuadrados aunque el icono sea
+   estrecho, y `flex: 0 0 auto` evita que el nombre largo los aplaste. */
+.thread-header .btn-ghost,
+.thread-call .btn-secondary {
+  flex: 0 0 auto;
+  min-width: 2.6rem;
+  height: 2.6rem;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+/* Sobre el morado de la cabecera el gris de `btn-ghost` casi no se veía: aquí
+   el icono va en blanco y el fondo es un disco translúcido, como en WhatsApp. */
+.thread-header .btn-ghost {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.16);
+}
+.thread-header .btn-ghost:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.26);
+}
+
+/* En la cabecera el botón de llamada también va en disco translúcido blanco
+   para que los iconos blancos se lean sobre el morado. */
+.thread-call .btn-secondary {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+.thread-call .btn-secondary:hover:not(:disabled) {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.26);
+  border-color: rgba(255, 255, 255, 0.34);
+}
+.thread-call .btn-secondary:disabled {
+  opacity: 0.45;
+}
+
+/* El icono de traducir apagado va en blanco (hereda el color del botón); cuando
+   la traducción está encendida lo pone en fucsia el propio componente. */
+.thread-header .translate-toggle.on {
+  background: rgba(255, 255, 255, 0.28);
+  border-color: rgba(255, 255, 255, 0.4);
 }
 
 .thread-body {
@@ -1640,46 +1841,477 @@
   background: var(--surface-2);
 }
 
+/* --- Tarjetas de contenido rico dentro de la burbuja --- */
+.rich-card {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 12rem;
+  max-width: 100%;
+  padding: 0.55rem 0.6rem;
+  border-radius: var(--radius-sm);
+  background: rgba(10, 6, 20, 0.35);
+  border: 1px solid var(--border);
+  text-decoration: none;
+  color: inherit;
+}
+
+.bubble-row.mine .rich-card {
+  background: rgba(10, 6, 20, 0.28);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.rich-card-icon {
+  flex: none;
+  width: 2.6rem;
+  height: 2.6rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+}
+
+.rich-location .rich-card-icon {
+  background: linear-gradient(135deg, var(--accent-strong), var(--turquoise-deep));
+}
+
+.rich-event .rich-card-icon {
+  background: linear-gradient(135deg, var(--pink), var(--primary));
+}
+
+.rich-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.rich-card-body strong {
+  font-size: 0.92rem;
+}
+
+.rich-card-body small {
+  color: var(--muted);
+  font-size: 0.74rem;
+  overflow-wrap: anywhere;
+}
+
+.bubble-row.mine .rich-card-body small {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.rich-event-notes {
+  font-style: italic;
+}
+
+.rich-card-action {
+  flex: none;
+  margin-left: auto;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: #04241f;
+  background: linear-gradient(135deg, var(--turquoise), var(--turquoise-deep));
+}
+
+/* Encuesta: la tarjeta no es una fila sino un bloque con la pregunta arriba. */
+.rich-poll {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.45rem;
+  min-width: 13rem;
+}
+
+.rich-poll-question {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+}
+
+.rich-poll-options {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.rich-poll-option {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: rgba(10, 6, 20, 0.4);
+  color: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.rich-poll-option.chosen {
+  border-color: var(--accent);
+}
+
+.rich-poll-bar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: rgba(0, 245, 212, 0.18);
+  transition: width 0.2s ease;
+}
+
+.rich-poll-label,
+.rich-poll-count {
+  position: relative;
+  z-index: 1;
+}
+
+.rich-poll-count {
+  flex: none;
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.rich-poll-total {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+/* --- Menú de adjuntos (el clip) --- */
+.attach-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(4, 3, 10, 0.55);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.attach-sheet {
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto;
+  padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom));
+  background: var(--surface-2);
+  border-top: 1px solid var(--border);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  box-shadow: var(--shadow);
+  animation: comments-rise 0.18s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .attach-sheet {
+    animation: none;
+  }
+}
+
+.attach-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.9rem;
+  font-weight: 700;
+}
+
+.attach-close {
+  width: 2.2rem;
+  height: 2.2rem;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.attach-close:hover {
+  color: var(--text);
+  background: var(--surface-2);
+}
+
+.attach-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.6rem 0.4rem;
+}
+
+.attach-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.attach-option:disabled {
+  opacity: 0.45;
+}
+
+.attach-icon {
+  width: 3.2rem;
+  height: 3.2rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  transition: transform 0.1s ease;
+}
+
+.attach-option:hover .attach-icon {
+  transform: scale(1.06);
+}
+
+.attach-icon-violet {
+  background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+}
+.attach-icon-pink {
+  background: linear-gradient(135deg, var(--pink), var(--primary));
+}
+.attach-icon-cyan {
+  background: linear-gradient(135deg, var(--turquoise), var(--turquoise-deep));
+}
+.attach-icon-amber {
+  background: linear-gradient(135deg, #ffb347, #ff8a3d);
+}
+
+.attach-option small {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+/* --- Formularios de contenido rico (ubicación, contacto, encuesta, evento) --- */
+.rich-form-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: rgba(4, 3, 10, 0.7);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.rich-form {
+  width: 100%;
+  max-width: 420px;
+  max-height: 86dvh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 1.1rem;
+  background: linear-gradient(180deg, rgba(19, 14, 36, 0.99), rgba(11, 8, 22, 0.99));
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.rich-form h3 {
+  margin: 0 0 0.2rem;
+  font-size: 1.05rem;
+}
+
+.rich-form label,
+.rich-form-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.rich-form input,
+.rich-form textarea {
+  font-size: 0.95rem;
+  color: var(--text);
+  background: rgba(10, 6, 20, 0.75);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.8rem;
+  font-family: inherit;
+}
+
+.rich-form input:focus,
+.rich-form textarea:focus {
+  outline: none;
+  border-color: var(--turquoise);
+  box-shadow: 0 0 0 3px rgba(0, 245, 212, 0.22);
+}
+
+.rich-option-row {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.rich-option-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+.rich-option-remove {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.rich-option-remove:hover {
+  color: var(--pink);
+}
+
+.rich-inline-btn {
+  align-self: flex-start;
+  padding: 0.5rem 0.8rem;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--accent);
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.rich-check {
+  flex-direction: row !important;
+  align-items: center;
+  gap: 0.5rem !important;
+}
+
+.rich-check input {
+  width: 1.1rem;
+  height: 1.1rem;
+  padding: 0;
+}
+
+.rich-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 0.3rem;
+}
+
 .thread-composer {
   display: flex;
-  gap: 0.5rem;
-  padding: 0.6rem 0.7rem;
+  gap: 0.35rem;
+  padding: 0.5rem 0.55rem;
   border-top: 1px solid var(--border);
   background: rgba(13, 10, 26, 0.78);
   backdrop-filter: blur(6px);
-  /* El compositor admite una fila de vista previa encima; con `wrap`, el botón
-     de adjuntar y el campo no se aprietan cuando hay un adjunto elegido. */
+  /* El compositor admite una fila de vista previa encima; con `wrap`, la fila de
+     botones no se aprieta cuando hay un adjunto elegido. */
   flex-wrap: wrap;
   align-items: center;
 }
 
-/* Botón de adjuntar, redondo y con el acento de la marca. */
-.composer-attach {
+/* Botones de icono del compositor (emoji, clip, cámara). Son círculos discretos
+   para que no compitan con el turquesa del micro y el enviar. */
+.composer-icon {
   flex: 0 0 auto;
   width: 2.4rem;
   height: 2.4rem;
   display: grid;
   place-items: center;
-  font-size: 1.1rem;
-  border: 1px solid var(--border-strong, var(--border));
+  border: none;
   border-radius: 50%;
-  background: var(--surface-2);
-  color: var(--text);
+  background: transparent;
+  color: var(--muted);
   cursor: pointer;
-  transition: border-color 0.15s ease, transform 0.1s ease;
+  transition: color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+}
+
+.composer-icon:hover:not(:disabled) {
+  color: var(--text);
+  background: var(--surface-2);
+}
+
+.composer-icon:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+.composer-icon:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.composer-emoji[aria-expanded='true'] {
+  color: var(--accent);
+}
+
+/* Paleta de emojis: una rejilla que aparece encima del compositor. Se ancla al
+   propio formulario con `position: absolute` y este es su contexto. */
+.thread-composer {
+  position: relative;
+}
+
+.emoji-palette {
+  position: absolute;
+  bottom: calc(100% + 0.4rem);
+  left: 0.4rem;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.15rem;
+  padding: 0.5rem;
+  max-width: min(20rem, calc(100vw - 1.6rem));
+  background: linear-gradient(180deg, rgba(19, 14, 36, 0.99), rgba(11, 8, 22, 0.99));
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  animation: comments-rise 0.14s ease-out;
+}
+
+.emoji-palette button {
+  width: 2.3rem;
+  height: 2.3rem;
+  display: grid;
+  place-items: center;
+  font-size: 1.35rem;
+  line-height: 1;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  cursor: pointer;
+}
+
+.emoji-palette button:hover {
+  background: var(--surface-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .emoji-palette {
+    animation: none;
+  }
 }
 
 .composer-attach:hover:not(:disabled) {
-  border-color: var(--turquoise, var(--primary));
+  color: var(--turquoise, var(--primary));
 }
 
-.composer-attach:active:not(:disabled) {
-  transform: scale(0.94);
-}
-
-.composer-attach:disabled {
-  opacity: 0.5;
-  cursor: default;
+.composer-camera:hover:not(:disabled) {
+  color: var(--pink);
 }
 
 /* Vista previa del adjunto antes de enviarlo. Ocupa toda la fila, encima del
@@ -1745,7 +2377,7 @@
 
 .thread-composer > input[type='text']:focus {
   border-color: var(--turquoise);
-  box-shadow: 0 0 0 3px rgba(0, 247, 212, 0.22);
+  box-shadow: 0 0 0 3px rgba(0, 245, 212, 0.22);
 }
 
 /* El botón de enviar es turquesa y redondo, como el de WhatsApp. */
@@ -1867,7 +2499,7 @@
   justify-content: space-between;
   padding: 1.4rem;
   background:
-    radial-gradient(700px 520px at 50% 20%, rgba(176, 75, 251, 0.3), transparent 62%),
+    radial-gradient(700px 520px at 50% 20%, rgba(139, 92, 246, 0.3), transparent 62%),
     linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 60%, var(--bg) 100%);
 }
 
@@ -1954,6 +2586,16 @@
   color: var(--muted);
 }
 
+/* Reloj de la llamada, como el de WhatsApp: cuenta desde que se descuelga.
+   Cifras tabulares para que el número no baile al cambiar de segundo. */
+.call-info .call-timer {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
+}
+
 /* Aviso informativo: se distingue del error por el color, no por el tamaño, para
    que quede claro que la llamada sigue en pie. */
 .call-info .notice {
@@ -1962,15 +2604,14 @@
   max-width: 16rem;
 }
 
-/* Control de volumen de la voz remota. Se separa de la info para que no parezca
-   parte del texto del estado, y se limita el ancho para que el deslizador no
-   cruce toda la pantalla. */
+/* Control de volumen de la llamada. Va en su propia fila, entre el escenario y
+   los botones: antes flotaba anclado abajo dentro del escenario y en móvil
+   tapaba el nombre y el estado. Sin `position:absolute` ya no se solapa. */
 .call-volume {
-  position: absolute;
-  bottom: 4.6rem;
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  margin: 0.35rem auto 0;
   padding: 0.35rem 0.9rem;
   border-radius: 999px;
   border: 1px solid var(--border-strong);
@@ -1980,23 +2621,65 @@
 
 .call-volume input[type='range'] {
   width: 9rem;
+  max-width: 55vw;
   accent-color: var(--primary);
 }
 
 .call-actions {
   display: flex;
-  gap: 0.7rem;
-  padding-top: 1rem;
+  /* En un móvil la fila tiene que caber sin cortarse. `wrap` es la red de
+     seguridad: si aun con botones compactos no entran (pantallas de 320 px),
+     bajan a una segunda fila en vez de salirse por los lados. */
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  width: 100%;
+  max-width: 100%;
+  padding-top: 0.8rem;
 }
 
 .call-btn {
   border: 1px solid var(--border-strong);
   border-radius: 999px;
-  padding: 0.7rem 1.3rem;
+  /* Cuadrado de 44 px: el mínimo táctil recomendado en móvil. Como casi todos
+     son iconos, el ancho queda fijo y la fila no se desborda. */
+  min-width: 2.75rem;
+  height: 2.75rem;
+  padding: 0 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  font-size: 1.05rem;
   font-weight: 700;
+  line-height: 1;
   color: var(--text);
   background: var(--surface-2);
   backdrop-filter: blur(8px);
+  transition: transform 0.12s ease, background 0.18s ease;
+}
+
+/* Los botones de llamada llevan ahora iconos SVG en lugar de emojis. Se
+   alinean al centro del botón y responden al toque con un pequeño encogido,
+   como los de WhatsApp. */
+.call-btn svg {
+  display: block;
+}
+
+.call-btn:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+/* En un móvil la pantalla de llamada no debe llevar márgenes anchos: cada
+   píxel de ancho es un botón que cabe en la fila de abajo sin partirse. */
+@media (max-width: 640px) {
+  .call-overlay {
+    padding: 1rem 0.7rem;
+  }
+
+  .call-actions {
+    gap: 0.35rem;
+  }
 }
 
 .call-btn.accept {
@@ -2231,7 +2914,7 @@
 }
 
 .voice-btn.end {
-  background: rgba(255, 45, 141, 0.2);
+  background: rgba(192, 132, 252, 0.2);
   border-color: var(--pink);
 }
 
@@ -2266,7 +2949,7 @@
   z-index: 95;
   display: flex;
   flex-direction: column;
-  background: linear-gradient(180deg, #0d0a1a 0%, #150a24 55%, #1a0f2e 100%);
+  background: linear-gradient(180deg, #18181b 0%, #150a24 55%, #202024 100%);
   animation: live-stage-in 0.22s ease-out;
 }
 
@@ -2286,6 +2969,7 @@
   align-items: center;
   gap: 0.7rem;
   padding: calc(0.7rem + env(safe-area-inset-top)) 0.9rem 0.7rem;
+  position: relative;
 }
 
 .live-badge {
@@ -2318,6 +3002,91 @@
   flex: 1;
 }
 
+/* Ficha del anfitrión en la cabecera, como la de TikTok: avatar redondo con
+   anillo de directo, nombre y, debajo, la insignia EN VIVO y cuánta gente mira. */
+.live-host-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.live-host-avatar {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #fff;
+  background: linear-gradient(135deg, var(--primary), var(--pink));
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85), 0 0 0 4px var(--pink);
+}
+
+.live-host-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.live-host-text strong {
+  font-size: 0.95rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.live-host-text small {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.15rem;
+  /* Sin esto la fila de estado (EN VIVO, espectadores, Espectador, modo) se
+     salía del chip y se dibujaba debajo de los botones de la cabecera. */
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* En móvil estrecho el modo ("directo"/"grupo") es lo que menos aporta: se
+   oculta para que quepan la insignia EN VIVO, los espectadores y el rol. */
+@media (max-width: 430px) {
+  .voice-mode {
+    display: none;
+  }
+}
+
+/* Cuántos espectadores están mirando. */
+.live-viewers {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+/* Rótulo del rol cuando entras como espectador. */
+.live-role {
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #18181b;
+  background: var(--accent);
+  white-space: nowrap;
+}
+
+/* Botones de la derecha de la cabecera (diseño, comentarios, minimizar). */
+.live-stage-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
 .live-stage-title strong {
   font-size: 0.98rem;
   white-space: nowrap;
@@ -2331,8 +3100,8 @@
 }
 
 .live-stage-min {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   flex-shrink: 0;
   border-radius: 50%;
   border: 1px solid var(--border-strong);
@@ -2350,6 +3119,9 @@
   min-height: 0;
   display: flex;
   flex-direction: column;
+  /* Centrado en vertical: con una sola persona la ventana quedaba pegada arriba
+     y media pantalla vacía debajo. Así el hueco se reparte arriba y abajo. */
+  justify-content: center;
   gap: 0.5rem;
   padding: 0 0.75rem;
   overflow-y: auto;
@@ -2436,12 +3208,15 @@
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: #0d0a1a;
+  color: #18181b;
   background: linear-gradient(120deg, var(--accent), var(--accent-strong));
 }
 
 .live-tile-muted {
-  font-size: 0.72rem;
+  display: inline-flex;
+  align-items: center;
+  margin-left: 3px;
+  color: var(--rose, #c084fc);
 }
 
 /* Rejilla de invitados. `--live-cols` la fija el componente según cuántos
@@ -2455,6 +3230,38 @@
 
 .live-grid .live-tile {
   aspect-ratio: 3 / 4;
+}
+
+/* Diseño "Rejilla" (el otro de TikTok): el anfitrión deja de ser la ventana
+   grande y pasa a ser una más de la cuadrícula, así que se anula la altura fija
+   que tiene en el diseño de panel y todos comparten la misma proporción. */
+.live-grid.all-equal .live-tile.host {
+  height: auto;
+  width: auto;
+  flex-shrink: 1;
+  aspect-ratio: 3 / 4;
+}
+
+/* Aviso cuando el anfitrión está solo: invita a compartir el enlace. */
+.live-stage-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  margin: 0.4rem 0 0;
+  padding: 0.55rem 0.7rem;
+  min-height: 44px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 14px;
+  background: transparent;
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-align: center;
+  cursor: pointer;
+}
+.live-stage-hint:hover {
+  color: var(--text);
+  border-color: var(--accent);
 }
 
 .live-stage-controls {
@@ -2484,12 +3291,286 @@
 }
 
 .live-ctrl.end {
-  background: rgba(255, 45, 141, 0.2);
+  background: rgba(192, 132, 252, 0.2);
   border-color: var(--pink);
+}
+
+/* Sala de juegos: dos ases cruzados en V. El SVG se inclina un poco hacia
+   dentro para que las dos cartas se lean como una V. */
+.live-ctrl-aces {
+  width: 30px;
+  height: 24px;
+  display: block;
+}
+
+.live-ctrl-aces .ace-card {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 15px;
+  font-weight: 700;
+  fill: #fff;
+}
+
+.live-ctrl.games.active {
+  background: rgba(255, 217, 74, 0.22);
+  border-color: #ffd94a;
+}
+
+.live-ctrl.games.active .live-ctrl-aces .ace-card {
+  fill: #ffd94a;
 }
 
 .live-ctrl:active {
   transform: scale(0.94);
+}
+
+/* ------------------------------------------------------------------
+   Comentarios y regalos del directo (encima del vídeo, estilo TikTok)
+   ------------------------------------------------------------------ */
+.live-stage-view {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.live-chat {
+  position: absolute;
+  left: 0.6rem;
+  right: 0.6rem;
+  bottom: 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  pointer-events: none;
+}
+
+/* Oculta sin desmontar: el chat sigue suscrito a la sala mientras se eligen
+   regalos, para no perder el evento del regalo que se está enviando. */
+.live-chat-hidden {
+  display: none;
+}
+
+.live-chat-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 32vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  /* Los comentarios se leen sobre el vídeo: sin esto el texto se pierde en una
+     escena clara. */
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+  pointer-events: auto;
+}
+
+.live-chat-list li {
+  align-self: flex-start;
+  max-width: 92%;
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  color: #fff;
+  background: rgba(5, 3, 12, 0.55);
+  backdrop-filter: blur(4px);
+  word-break: break-word;
+}
+
+.live-chat-list li strong {
+  color: var(--accent);
+}
+
+.live-chat-system {
+  background: rgba(255, 92, 138, 0.28) !important;
+}
+
+/* Aviso de Asistak, el asistente administrativo: se distingue del sistema
+   normal para que se vea que viene de la moderación y no de un regalo. */
+.live-chat-asistak {
+  background: rgba(139, 92, 246, 0.32) !important;
+  border-left: 3px solid #c084fc;
+  font-style: italic;
+}
+
+.live-chat-error {
+  align-self: flex-start;
+  margin: 0;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  color: #fff;
+  background: rgba(192, 132, 252, 0.75);
+  pointer-events: auto;
+}
+
+.live-chat-form {
+  display: flex;
+  gap: 0.4rem;
+  pointer-events: auto;
+}
+
+.live-chat-form input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.55rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: rgba(5, 3, 12, 0.72);
+  color: #fff;
+  font-size: 0.85rem;
+  backdrop-filter: blur(6px);
+}
+
+.live-chat-form input::placeholder {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.live-chat-send {
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border-radius: 999px;
+  border: none;
+  font-weight: 700;
+  color: #18181b;
+  background: linear-gradient(120deg, var(--accent), var(--accent-strong));
+  cursor: pointer;
+}
+
+.live-chat-send:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* Regalos: tira de botones sobre el vídeo, con el saldo a la vista. */
+.live-gifts {
+  position: absolute;
+  left: 0.6rem;
+  right: 0.6rem;
+  bottom: 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.7rem;
+  border-radius: 16px;
+  background: rgba(5, 3, 12, 0.82);
+  border: 1px solid var(--border-strong);
+  backdrop-filter: blur(8px);
+  z-index: 2;
+}
+
+.live-gifts-balance {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--accent);
+}
+
+.live-gifts-row {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.2rem;
+}
+
+.live-gift-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  min-width: 64px;
+  padding: 0.5rem 0.4rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.7rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.live-gift-btn strong {
+  font-size: 0.72rem;
+}
+
+.live-gift-btn small {
+  color: var(--muted);
+}
+
+.live-gift-btn.selected {
+  border-color: var(--accent);
+  background: rgba(0, 245, 212, 0.16);
+  box-shadow: 0 0 20px -8px var(--glow-cyan);
+}
+
+.live-gift-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.live-gifts-send {
+  width: 100%;
+}
+
+.live-gifts-notice {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--accent);
+}
+
+/* Animación breve del regalo recibido: entra, se ve y se va sola. */
+.live-gift-flash {
+  position: absolute;
+  left: 50%;
+  top: 18%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  color: #fff;
+  background: linear-gradient(120deg, rgba(255, 92, 138, 0.92), rgba(139, 92, 246, 0.92));
+  box-shadow: 0 0 30px -6px var(--glow-purple);
+  animation: live-gift-flash 2.6s ease-out forwards;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.live-gift-flash-icon {
+  font-size: 1.3rem;
+}
+
+@keyframes live-gift-flash {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 12px) scale(0.9);
+  }
+  15% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -14px) scale(1);
+  }
+}
+
+/* Botón de comentarios activo en la cabecera del directo. */
+.live-stage-min.active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.voice-room-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2774,7 +3855,7 @@
 }
 
 .share-rows button:hover {
-  background: rgba(176, 75, 251, 0.2);
+  background: rgba(139, 92, 246, 0.2);
 }
 
 .share-notice {
@@ -2802,21 +3883,25 @@
 }
 
 /* ------------------------------------------------------------------
-   Pantalla de bienvenida (splash)
+   Portada (primera pantalla)
    ------------------------------------------------------------------ */
 .splash {
   position: fixed;
   inset: 0;
   z-index: 100;
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 0.35rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: calc(env(safe-area-inset-top, 0px) + 1.5rem) 1.5rem
+    calc(env(safe-area-inset-bottom, 0px) + 1.5rem);
+  text-align: center;
   background:
-    radial-gradient(760px 520px at 50% 38%, rgba(176, 75, 251, 0.28), transparent 62%),
-    radial-gradient(600px 460px at 82% 78%, rgba(255, 45, 141, 0.2), transparent 60%),
-    radial-gradient(560px 420px at 16% 84%, rgba(0, 247, 212, 0.16), transparent 60%),
-    linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 60%, var(--bg) 100%);
+    radial-gradient(720px 540px at 2% -4%, rgba(124, 58, 237, 0.42), transparent 60%),
+    radial-gradient(660px 500px at 104% 0%, rgba(0, 245, 212, 0.16), transparent 58%),
+    radial-gradient(700px 560px at 50% 58%, rgba(139, 92, 246, 0.24), transparent 66%),
+    linear-gradient(180deg, #150b26 0%, #171029 45%, #0b0f24 100%);
   opacity: 1;
   transition: opacity 0.55s ease, visibility 0.55s ease;
 }
@@ -2827,72 +3912,231 @@
   pointer-events: none;
 }
 
-.splash-glow {
-  position: absolute;
-  width: min(70vw, 420px);
-  height: min(70vw, 420px);
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 45, 141, 0.3), transparent 66%);
-  filter: blur(38px);
-  animation: splash-pulse 2.6s ease-in-out infinite;
+.splash-head {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.splash-badge {
+  padding: 0.35rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  animation: splash-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.splash-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 26rem;
 }
 
 .splash-logo {
-  position: relative;
   display: grid;
   place-items: center;
-  width: 148px;
-  height: 148px;
-  border-radius: 34px;
-  border: 1px solid var(--border-strong);
-  background: rgba(13, 10, 26, 0.72);
-  backdrop-filter: blur(16px) saturate(160%);
-  box-shadow: 0 24px 70px -24px var(--glow-purple);
+  width: min(48vw, 192px);
+  aspect-ratio: 1;
+  border-radius: 1.5rem;
+  border: 1px solid var(--border);
+  background: #000;
+  overflow: hidden;
+  box-shadow:
+    0 24px 60px -28px rgba(0, 0, 0, 0.95),
+    0 0 44px -14px var(--glow-pink);
   animation: splash-rise 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.splash-word {
-  position: relative;
-  margin: 1.1rem 0 0;
-  font-size: clamp(2.3rem, 9vw, 3.4rem);
-  font-weight: 900;
-  letter-spacing: 0.14em;
-  background: linear-gradient(120deg, var(--accent), var(--primary) 45%, var(--pink));
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 0 22px var(--glow-purple));
+.splash-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.splash-avatar {
+  flex: none;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  background: var(--surface-2);
+  overflow: hidden;
   animation: splash-rise 0.75s 0.12s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.splash-tagline {
-  position: relative;
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.92rem;
-  letter-spacing: 0.06em;
-  animation: splash-rise 0.75s 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+.splash-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 38%;
+  transform: scale(1.25);
+  display: block;
 }
 
-.splash-dots {
-  position: relative;
+.splash-copy {
   display: flex;
-  gap: 0.4rem;
-  margin-top: 1.6rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
 }
 
-.splash-dots span {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--pink), var(--primary));
-  animation: splash-bounce 1.15s ease-in-out infinite;
+.splash-title {
+  margin: 0;
+  font-size: clamp(1.9rem, 8.5vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  background: linear-gradient(90deg, var(--pink) 0%, var(--violet) 50%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: splash-rise 0.75s 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-.splash-dots span:nth-child(2) {
-  animation-delay: 0.16s;
+
+.splash-subtitle {
+  margin: 0;
+  max-width: 22rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+  animation: splash-rise 0.75s 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-.splash-dots span:nth-child(3) {
-  animation-delay: 0.32s;
+
+.splash-cta {
+  width: 100%;
+  max-width: 26rem;
+  padding: 0.95rem 1.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 18px 40px -22px rgba(176, 75, 251, 0.95);
+  transition: transform 0.15s ease, background 0.15s ease;
+  animation: splash-rise 0.75s 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.splash-cta:hover {
+  background: var(--primary-hover);
+}
+
+.splash-cta:active {
+  transform: scale(0.97);
+}
+
+/* Sin sesión la portada es la entrada, no solo la marca: el bloque de arriba se
+   encoge para que quepan las vías de acceso sin scroll en un móvil corriente. */
+.splash--landing {
+  overflow-y: auto;
+  gap: 1.25rem;
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 2rem);
+}
+
+.splash--landing .splash-logo {
+  width: min(38vw, 132px);
+  border-radius: 1.15rem;
+}
+
+.splash--landing .splash-avatar {
+  width: 72px;
+  height: 72px;
+}
+
+.splash--landing .splash-title {
+  font-size: clamp(1.65rem, 7.5vw, 2.1rem);
+}
+
+.splash--landing .splash-subtitle {
+  font-size: 0.9rem;
+}
+
+/* Móviles bajos (640 px o menos de alto): la marca se encoge otro paso para que
+   las formas de entrar quepan sin scroll. */
+@media (max-height: 700px) {
+  .splash--landing {
+    gap: 0.9rem;
+  }
+
+  .splash--landing .splash-logo {
+    width: min(32vw, 104px);
+  }
+
+  .splash--landing .splash-avatar {
+    width: 60px;
+    height: 60px;
+  }
+
+  .splash--landing .splash-title {
+    font-size: 1.5rem;
+  }
+
+  .splash--landing .splash-subtitle {
+    font-size: 0.85rem;
+  }
+}
+
+.splash-access {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  width: 100%;
+  max-width: 26rem;
+  animation: splash-rise 0.75s 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.splash-access-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem;
+}
+
+.splash-cta--ghost {
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--text);
+  font-size: 0.95rem;
+  box-shadow: none;
+}
+
+.splash-cta--ghost:hover {
+  background: var(--surface-2);
+}
+
+.splash-access-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem 1.1rem;
+}
+
+.splash-link {
+  padding: 0.35rem 0.2rem;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
 }
 
 @keyframes splash-rise {
@@ -2980,7 +4224,30 @@
 
   .reels,
   .reel {
-    height: calc(100dvh - 130px);
+    /* A sangre hasta el borde inferior: el vídeo pasa por detrás de la barra de
+       navegación, como en TikTok. Se descuenta solo la barra del feed, que ahora
+       ocupa espacio real; sin eso el reel arrancaba 40 px por debajo y se comía
+       el final del vídeo. */
+    height: calc(100dvh - var(--home-header-h, 0px));
+  }
+
+  /* El autor y las acciones suben por encima de la barra fija, que ahora flota
+     sobre el vídeo. */
+  .reel-overlay {
+    /* El contador de cada acción ("Compartir") cuelga 1,15 rem por debajo del
+       disco, así que el hueco de la barra tiene que contar también esa cola: con
+       solo la barra, la última etiqueta quedaba debajo de las dos filas. */
+    padding-bottom: calc(var(--tabbar-h) + 2.6rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* La barra se funde con el vídeo en vez de cortarlo con un borde duro. */
+  .tabbar {
+    background: linear-gradient(
+      to top,
+      rgba(8, 6, 16, 0.97) 55%,
+      rgba(8, 6, 16, 0.72)
+    );
+    border-top: none;
   }
 }
 
@@ -3048,6 +4315,26 @@
   padding: 0 0.4rem;
   font-size: 0.85rem;
   opacity: 0.8;
+}
+
+.upload-sound {
+  border: 1px solid var(--border, #2a2a2a);
+  border-radius: 8px;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.upload-sound legend {
+  padding: 0 0.4rem;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.sound-preview {
+  width: 100%;
+  height: 36px;
 }
 
 /* Panel de comentarios. Ocupa la parte inferior de la pantalla, como una hoja
@@ -3245,6 +4532,11 @@
 
 .whataka-tab {
   flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 44px;
   padding: 0.55rem 0.75rem;
   border: none;
   border-radius: 999px;
@@ -3253,6 +4545,10 @@
   font-weight: 700;
   font-size: 0.85rem;
   transition: color 0.18s ease, background 0.18s ease;
+}
+
+.whataka-tab svg {
+  flex-shrink: 0;
 }
 
 .whataka-tab.active {
@@ -3664,22 +4960,84 @@
   padding: 0;
 }
 
+/* En una sala la barra inferior se aparta, así que su hueco se devuelve al
+   contenido: solo queda el aire del indicador de inicio. */
+.app-room {
+  padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+}
+
+/* El aviso de instalar vive pegado a la barra; sin barra no tiene dónde
+   agarrarse y taparía la sala. */
+.app-room .install-bar {
+  display: none;
+}
+
 .tabbar {
   position: fixed;
   left: 0;
   right: 0;
   bottom: 0;
   z-index: 40;
+  /* Dos filas de cinco botones: la de destinos (Inicio, Juegos, Subir, Bandeja,
+     Perfil) y la de pestañas emergentes (Explorar, Avisos, Tienda, Facetak,
+     Live). La segunda fila se abre encima de la pantalla actual. */
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0.3rem 0.4rem calc(0.35rem + env(safe-area-inset-bottom, 0px));
+  background: rgba(10, 7, 20, 0.92);
+  border-top: 1px solid var(--border);
+  backdrop-filter: blur(18px) saturate(160%);
+  transition: transform 0.26s ease, opacity 0.2s ease, visibility 0s;
+}
+
+/* Plegada: baja fuera de la pantalla al entrar en una sala y sube al salir por
+   la flecha de regreso. `visibility` se retrasa al ocultar para que la
+   transición se vea, y es inmediata al mostrar; así tampoco se puede tabular a
+   botones que ya no están en pantalla. */
+.tabbar--hidden {
+  transform: translateY(calc(100% + 10px));
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform 0.26s ease, opacity 0.2s ease, visibility 0s linear 0.26s;
+}
+
+.tabbar-row {
   display: flex;
   align-items: stretch;
   justify-content: space-around;
   gap: 0.15rem;
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 0.45rem 0.5rem calc(0.45rem + env(safe-area-inset-bottom, 0px));
-  background: rgba(10, 7, 20, 0.92);
-  border-top: 1px solid var(--border);
-  backdrop-filter: blur(18px) saturate(160%);
+}
+
+/* La fila de pestañas emergentes va más apretada y separada por una línea fina:
+   se lee como "accesos", no como las cinco secciones de siempre. */
+.tabbar-row-sheet {
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  padding-top: 0.12rem;
+}
+
+.tabbar-btn-sheet {
+  min-height: 44px;
+  gap: 0.05rem;
+  padding: 0.15rem 0.1rem;
+}
+
+.tabbar-btn-sheet .tabbar-label {
+  font-size: 0.53rem;
+  font-weight: 600;
+  letter-spacing: 0.1px;
+}
+
+/* Encendida mientras su panel emergente está abierto. */
+.tabbar-btn-sheet.active {
+  color: var(--accent);
+}
+
+.tabbar-btn-sheet.active .tabbar-icon {
+  filter: drop-shadow(0 0 8px var(--glow-cyan));
 }
 
 .tabbar-btn {
@@ -3713,7 +5071,12 @@
 }
 
 .tabbar-btn.active {
-  color: #fff;
+  color: var(--accent);
+}
+
+/* El icono activo se enciende como en la referencia (cian con halo). */
+.tabbar-btn.active .tabbar-icon {
+  filter: drop-shadow(0 0 8px var(--glow-cyan));
 }
 
 .tabbar-icon {
@@ -3721,31 +5084,72 @@
   line-height: 1;
 }
 
+.tabbar-icon svg {
+  display: block;
+}
+.tabbar-btn.primary .tabbar-icon svg {
+  color: #04121b;
+}
+
 .tabbar-label {
   /* Seis pestañas más la campana en la barra. Las etiquetas largas
      ("Notificaciones", "Live Creator") no caben en un renglón en pantallas de
      320–360px, así que se permite el salto y se centra el texto: preferimos dos
      líneas legibles a un texto recortado o a una barra que desborda el ancho. */
-  font-size: 0.55rem;
-  font-weight: 700;
-  letter-spacing: 0.01em;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.2px;
   line-height: 1.05;
   text-align: center;
   overflow-wrap: anywhere;
 }
 
+/* "POKERTAK" es una sola palabra y, con el tamaño general, no cabía en el ancho
+   del botón: la K caía sola a un segundo renglón. Va más pequeña y sin salto,
+   que es como se lee de un vistazo. */
+.tabbar-label-poker {
+  font-size: 0.46rem;
+  letter-spacing: 0;
+  overflow-wrap: normal;
+  white-space: nowrap;
+}
+
 /* El botón central (Subir) va destacado como en TikTok. */
+/* Botón de crear de la referencia: un bloque cian a la izquierda, otro rosa a
+   la derecha y encima el cuadrado claro con el "+". */
 .tabbar-btn.primary .tabbar-icon {
+  position: relative;
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 30px;
-  border-radius: 10px;
-  color: #04121b;
+  width: 40px;
+  height: 32px;
+  border-radius: 6px;
+  color: var(--bg);
   font-size: 1.15rem;
   font-weight: 900;
-  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
-  box-shadow: 0 0 20px -4px var(--glow-cyan);
+  background: var(--text);
+  box-shadow: none;
+  z-index: 1;
+}
+
+.tabbar-btn.primary .tabbar-icon::before,
+.tabbar-btn.primary .tabbar-icon::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  z-index: -1;
+}
+
+.tabbar-btn.primary .tabbar-icon::before {
+  background: var(--accent);
+  transform: translateX(-5px);
+}
+
+.tabbar-btn.primary .tabbar-icon::after {
+  background: var(--pink);
+  transform: translateX(5px);
 }
 
 .tabbar-btn.primary.active .tabbar-icon {
@@ -3762,7 +5166,8 @@
   margin-bottom: 1rem;
 }
 
-.screen-head h2 {
+.screen-head h2,
+.screen-head h3 {
   margin: 0;
   font-size: 1.35rem;
 }
@@ -3857,7 +5262,7 @@
 }
 
 .settings-link:hover:not(:disabled) {
-  background: rgba(176, 75, 251, 0.1);
+  background: rgba(139, 92, 246, 0.1);
 }
 
 .settings-link:active {
@@ -3877,6 +5282,31 @@
 
 .settings-logout {
   margin-top: 0.25rem;
+}
+
+/* Clave de API recién creada. Se enseña una sola vez, así que el bloque tiene
+   que leerse bien y copiarse sin seleccionar a mano. */
+.api-key-secret,
+.api-key-snippet {
+  display: block;
+  margin: 0.4rem 0 0.6rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--accent);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  word-break: break-all;
+  white-space: pre-wrap;
+}
+
+.api-key-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.8rem;
 }
 
 .settings-hint {
@@ -3924,7 +5354,7 @@
 .settings-toggle.on {
   color: var(--turquoise);
   border-color: var(--turquoise);
-  background: rgba(0, 247, 212, 0.1);
+  background: rgba(0, 245, 212, 0.1);
 }
 
 .settings-toggle:disabled {
@@ -3937,14 +5367,17 @@
 .notif-prompt {
   position: fixed;
   left: 50%;
-  bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+  /* Por encima de la barra, no dentro: con 72px la tarjeta se montaba sobre la
+     fila de destinos y sus botones ("Activar", "Ahora no") se comían el toque
+     de Inicio, Juegos, Subir y Perfil, que parecían muertos. */
+  bottom: calc(var(--tabbar-h) + 0.6rem + env(safe-area-inset-bottom, 0px));
   transform: translateX(-50%);
   z-index: 60;
   width: min(92vw, 420px);
   padding: 0.7rem 0.85rem;
   border-radius: 14px;
   background: rgba(18, 12, 28, 0.96);
-  border: 1px solid var(--accent, #e6007a);
+  border: 1px solid var(--accent, #00f5d4);
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
   backdrop-filter: blur(12px);
   /* Es un aviso flotante, no un modal: no debe robar el toque a lo que queda
@@ -4155,6 +5588,50 @@
   line-height: 1.4;
 }
 
+.store-closed a.btn-primary {
+  display: inline-block;
+  align-self: flex-start;
+  margin-top: 0.6rem;
+  text-decoration: none;
+  text-align: center;
+}
+
+/* Botones de cartera (una por wallet instalada o enlace directo). */
+.wallet-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+.wallet-options .btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  text-decoration: none;
+}
+
+.wallet-options .btn-primary img {
+  border-radius: 4px;
+}
+
+/* Nota para importar TKC a mano en la cartera. */
+.takcoin-manual {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: 0.85rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius);
+  border: 1px dashed var(--border-strong);
+  background: var(--surface);
+}
+
+.takcoin-manual small {
+  color: var(--muted);
+  line-height: 1.45;
+}
+
 .package-list {
   list-style: none;
   padding: 0;
@@ -4241,6 +5718,49 @@
   font-size: 0.85rem;
 }
 
+/* Enlace directo a la cuenta de cobro. Va como botón ancho y llamativo porque
+   es el paso que el usuario no podía resolver antes: saber a quién pagar. */
+.manual-pay-link {
+  display: block;
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.6rem;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.manual-pay-link:active {
+  filter: brightness(0.92);
+}
+
+/* El enlace también como texto copiable: el usuario tiene que llevárselo a otra
+   app para pagar, así que tiene que poder leerlo y copiarlo en un toque. */
+.manual-pay-copy {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.manual-pay-value {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem 0.6rem;
+  border-radius: 0.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--muted);
+  font-size: 0.72rem;
+  overflow-wrap: anywhere;
+}
+
+.manual-pay-copy-btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
 /* Sugerencia del asistente en la cola de pagos manuales. Se colorea según lo
    que propone para que el ojo distinga de un vistazo aprobar de rechazar. */
 .assistant-hint {
@@ -4301,7 +5821,7 @@
    que se va a cobrar sin preguntar, y eso tiene que verse de un vistazo. */
 .method-card.is-default {
   border-color: var(--accent);
-  box-shadow: 0 0 0 1px rgba(0, 247, 212, 0.25), var(--shadow);
+  box-shadow: 0 0 0 1px rgba(0, 245, 212, 0.25), var(--shadow);
 }
 
 .method-icon {
@@ -4479,9 +5999,9 @@
   inset: -20%;
   pointer-events: none;
   background:
-    radial-gradient(620px 520px at 50% 22%, rgba(176, 75, 251, 0.3), transparent 62%),
-    radial-gradient(520px 460px at 86% 78%, rgba(255, 45, 141, 0.24), transparent 62%),
-    radial-gradient(560px 480px at 12% 86%, rgba(0, 247, 212, 0.18), transparent 62%);
+    radial-gradient(620px 520px at 50% 22%, rgba(139, 92, 246, 0.3), transparent 62%),
+    radial-gradient(520px 460px at 86% 78%, rgba(192, 132, 252, 0.24), transparent 62%),
+    radial-gradient(560px 480px at 12% 86%, rgba(0, 245, 212, 0.18), transparent 62%);
   filter: blur(6px);
 }
 
@@ -4650,7 +6170,7 @@
 
 .password-toggle:hover {
   opacity: 1;
-  background: rgba(176, 75, 251, 0.16);
+  background: rgba(139, 92, 246, 0.16);
 }
 
 /* ------------------------------------------------------------------
@@ -4873,7 +6393,7 @@
   color: #fff;
   font-weight: 700;
   font-size: 0.8rem;
-  box-shadow: 0 0 0 2px rgba(7, 7, 13, 0.9), 0 0 0 3.5px rgba(176, 75, 251, 0.55);
+  box-shadow: 0 0 0 2px rgba(7, 7, 13, 0.9), 0 0 0 3.5px rgba(139, 92, 246, 0.55);
 }
 
 .wall-avatar img {
@@ -4979,7 +6499,7 @@
 .wall-comment-form input:focus {
   outline: none;
   border-color: var(--turquoise);
-  box-shadow: 0 0 0 3px rgba(0, 247, 212, 0.2);
+  box-shadow: 0 0 0 3px rgba(0, 245, 212, 0.2);
 }
 
 .wall-comment-list {
@@ -5096,7 +6616,7 @@
 
 .market-chip.active {
   border-color: var(--turquoise);
-  background: rgba(0, 247, 212, 0.14);
+  background: rgba(0, 245, 212, 0.14);
   color: var(--turquoise);
 }
 
@@ -5414,6 +6934,11 @@
 .home {
   position: relative;
   height: 100%;
+  display: flex;
+  flex-direction: column;
+  /* Alto real de la barra superior. El feed descuenta este alto para no
+     quedar cortado por abajo. */
+  --home-header-h: 2.5rem;
 }
 
 /* El selector flota sobre el vídeo, como el "Para ti / Siguiendo" de TikTok.
@@ -5424,30 +6949,80 @@
    añadir la lupa, el renglón pasa a ser un flex para que los dos se coloquen
    solos y no se pisen cuando el texto del selector crece. */
 .home-topbar {
-  position: absolute;
-  top: 0.9rem;
-  left: 0;
-  right: 0;
+  position: relative;
   z-index: 6;
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0 0.75rem;
-  pointer-events: none;
+  justify-content: space-between;
+  gap: 0.75rem;
+  box-sizing: border-box;
+  min-height: var(--home-header-h);
+  padding: 0.4rem 1rem;
+  background: var(--surface-container-low, #18181b);
+  border-bottom: 1px solid var(--outline, #3f3f46);
+}
+
+.home-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.home-brand-mark {
+  display: inline-flex;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--pink, #c084fc);
+}
+
+.home-brand-mark svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.home-brand-name {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text, #f5f5f7);
 }
 
 .home-topbar > * {
   pointer-events: auto;
 }
 
-.home-search {
-  position: absolute;
+/* Barra superior: la campana y la lupa, fuera de la barra inferior.
+   Va por encima del contenido, sin ocupar alto (flota), para no empujar el feed
+   ni las cabeceras de las demás pantallas. */
+.app-topbar {
+  position: fixed;
+  top: calc(0.6rem + env(safe-area-inset-top, 0px));
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  pointer-events: none;
+}
+
+.app-topbar--right {
+  right: 0.75rem;
+}
+
+.app-topbar--left {
   left: 0.75rem;
+}
+
+.app-topbar-btn {
+  position: relative;
+  pointer-events: auto;
   display: grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   border-radius: 999px;
   border: 1px solid var(--border);
   background: rgba(7, 7, 13, 0.55);
@@ -5457,46 +7032,58 @@
   cursor: pointer;
 }
 
+.app-topbar-btn.active {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* Selector del feed como en el design system: texto suelto, sin píldora, y
+   subrayado cian de 2px en la pestaña activa. */
 .home-switch {
   position: static;
   transform: none;
   display: flex;
-  gap: 0.25rem;
-  padding: 0.2rem;
-  border-radius: 999px;
-  background: rgba(7, 7, 13, 0.55);
-  backdrop-filter: blur(8px);
-  border: 1px solid var(--border);
+  align-items: center;
+  gap: var(--fs-label-lg);
+  padding: 0;
+  border: none;
+  background: none;
+  backdrop-filter: none;
 }
 
 .home-switch-btn {
-  padding: 0.35rem 0.9rem;
+  min-height: 44px;
+  padding: 0 2px 4px;
   border: none;
-  border-radius: 999px;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
   background: transparent;
   color: var(--muted);
-  font: inherit;
-  font-size: 0.85rem;
-  font-weight: 700;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: var(--fs-label-lg);
+  line-height: 18px;
+  font-weight: 600;
+  letter-spacing: 0.1px;
   cursor: pointer;
-  transition: color 0.15s ease, background 0.15s ease;
+  transition: color 120ms ease, border-color 120ms ease;
 }
 
 .home-switch-btn.active {
-  background: var(--primary);
-  color: #fff;
+  background: none;
+  color: var(--text);
+  border-bottom-color: var(--accent);
 }
 
 /* El panel de vídeo ocupa todo el alto disponible bajo la barra. */
 .home-pane {
-  height: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
 }
 
 /* Las publicaciones no son a pantalla completa: van en una columna con scroll
    normal, así que este panel sí scrollea por su cuenta. */
 .home-pane-posts {
   overflow-y: auto;
-  padding-top: 3.2rem;
 }
 
 /* Dentro de Inicio la cabecera de Facetak sobra: ya está el selector. */
@@ -5509,7 +7096,9 @@
    informativo y no un control, no captura toques (pointer-events: none). */
 .connection-banner {
   position: fixed;
-  top: calc(env(safe-area-inset-top, 0px) + 10px);
+  /* Debajo de la cabecera: en 10px tapaba el título de la sala (POKERTAK,
+     Perfil…) y no se leía qué pantalla estabas viendo. */
+  top: calc(env(safe-area-inset-top, 0px) + 62px);
   left: 50%;
   transform: translateX(-50%);
   z-index: 70;
@@ -5519,7 +7108,7 @@
   padding: 0.5rem 0.9rem;
   border-radius: 999px;
   background: rgba(18, 12, 28, 0.96);
-  border: 1px solid var(--accent, #e6007a);
+  border: 1px solid var(--accent, #00f5d4);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
   backdrop-filter: blur(12px);
   color: #fff;
@@ -5532,7 +7121,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--accent, #e6007a);
+  background: var(--accent, #00f5d4);
   animation: connection-pulse 1.2s ease-in-out infinite;
 }
 
@@ -5583,6 +7172,12 @@
   outline: none;
 }
 
+/* Chromium dibuja su propia ✖ de borrado en los campos de búsqueda; con la
+   nuestra salían dos seguidas. */
+.explore-search input::-webkit-search-cancel-button {
+  display: none;
+}
+
 .explore-tabs {
   display: flex;
   gap: 0.4rem;
@@ -5614,9 +7209,202 @@
   color: #fff;
 }
 
-.explore-empty {
-  padding: 2rem 0.5rem;
-  text-align: center;
+/* Puertas y grupos de la pantalla de búsqueda. Los estilos siguen el lenguaje
+   de las maquetas: tarjetas con borde, esquinas de 16 px y el turquesa solo en
+   lo que se puede tocar. */
+/* Barra de progreso de la subida: sin ella un vídeo grande parece colgado. */
+.upload-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+  margin: 0.25rem 0 0.75rem;
+}
+
+.upload-progress-bar {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  transition: width 0.2s ease;
+}
+
+.explore-tab-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 0.55rem;
+}
+
+.explore-tab-label {
+  padding-left: 0.3rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.explore-start {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.explore-start-block h3 {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin: 0 0 0.5rem;
+}
+
+.explore-doors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.6rem;
+}
+
+.explore-door {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  padding: 0.85rem 0.9rem;
+  text-align: left;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface-2);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.explore-door:hover,
+.explore-door:focus-visible {
+  border-color: var(--accent);
+}
+
+.explore-door:active {
+  transform: scale(0.98);
+}
+
+.explore-door-icon {
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+
+.explore-door-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.explore-door-hint {
+  font-size: 0.78rem;
+  line-height: 1.3;
+  color: var(--muted);
+}
+
+.explore-trends {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+
+.explore-trends li + li {
+  border-top: 1px solid var(--border);
+}
+
+.explore-trend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.explore-trend:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.explore-trend-tag {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.explore-trend-count {
+  flex: none;
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.explore-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.explore-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--surface-2);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.explore-card:active {
+  transform: scale(0.99);
+}
+
+.explore-card-thumb {
+  display: block;
+  aspect-ratio: 3 / 4;
+  background: #000;
+}
+
+.explore-card-thumb img,
+.explore-card-thumb video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.explore-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 0.45rem 0.6rem;
+  font-size: 0.75rem;
+}
+
+.explore-card-user {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.explore-card-likes {
+  flex: none;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
 }
 
 .explore-section {
@@ -5642,7 +7430,7 @@
   padding: 0.35rem 0.75rem;
   border-radius: 999px;
   border: 1px solid var(--accent);
-  background: rgba(0, 247, 212, 0.08);
+  background: rgba(0, 245, 212, 0.08);
   color: var(--accent);
   font-size: 0.85rem;
   cursor: pointer;
@@ -5670,6 +7458,60 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   background: var(--surface);
+}
+
+/* Resultado de fuera de TAK TAK (música o vídeo con licencia libre). Se lee
+   como una fila con su botón de traer a la derecha; en pantalla estrecha el
+   botón baja debajo para no aplastar el título. */
+.ext-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.ext-item-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.ext-item-body strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ext-item-body audio {
+  width: 100%;
+  margin-top: 0.3rem;
+}
+
+.ext-thumb {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  flex: 0 0 auto;
+  background: var(--surface-2);
+}
+
+.ext-item .btn-primary {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 420px) {
+  .ext-item {
+    flex-wrap: wrap;
+  }
+  .ext-item .btn-primary {
+    width: 100%;
+  }
 }
 
 .search-user-main {
@@ -5835,6 +7677,26 @@
   gap: 0.5rem;
 }
 
+/* Formulario de edición de un vídeo: los mismos campos que la subida, en el
+   diálogo de confirmación. */
+.edit-video-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.edit-video-form input,
+.edit-video-form textarea {
+  width: 100%;
+  padding: 0.6rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-2);
+  color: var(--text);
+  font-family: inherit;
+  resize: vertical;
+}
+
 .report-done {
   display: flex;
   flex-direction: column;
@@ -5895,13 +7757,17 @@
    ------------------------------------------------------------------ */
 .composer-mic {
   flex: 0 0 auto;
-  width: 40px;
-  height: 40px;
+  width: 2.6rem;
+  height: 2.6rem;
+  display: grid;
+  place-items: center;
   border-radius: 50%;
-  border: 1px solid var(--border-strong);
-  background: transparent;
-  color: var(--text);
-  font-size: 1.1rem;
+  border: none;
+  /* Círculo turquesa, igual que el botón de enviar: en WhatsApp el micro ocupa
+     el mismo sitio que el avión de papel cuando no hay texto escrito. */
+  background: linear-gradient(135deg, var(--turquoise), var(--turquoise-deep));
+  color: #04241f;
+  box-shadow: 0 6px 16px -8px var(--glow-cyan);
   cursor: pointer;
   touch-action: none;
   user-select: none;
@@ -6048,6 +7914,101 @@
   margin: 0;
 }
 
+/* Identidad de GLENIS IA, la asistente del administrador: su retrato real en un
+   marco circular con el aro dorado de la marca, junto a su nombre. */
+.glenis-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.glenis-avatar {
+  flex: 0 0 auto;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  padding: 2px;
+  background: linear-gradient(135deg, #e1c889, #d2a12d 45%, #8a6d15);
+  box-shadow: 0 6px 18px -8px rgba(210, 161, 45, 0.6);
+  display: block;
+}
+
+.glenis-avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  border: 2px solid var(--bg, #121214);
+}
+
+.glenis-id {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  min-width: 0;
+}
+
+.glenis-id h3 {
+  margin: 0;
+}
+
+.glenis-role {
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted, #a99cc9);
+}
+
+/* Asistente del administrador: chat sencillo, con el historial arriba y la caja
+   de texto abajo. Solo se muestra dentro del panel de admin. */
+.admin-chat-log {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-height: 45vh;
+  overflow-y: auto;
+  padding: 0.5rem 0;
+}
+
+.admin-chat-msg {
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.admin-chat-msg strong {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--turquoise);
+  margin-bottom: 0.2rem;
+}
+
+.admin-chat-msg p {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.admin-chat-msg.user {
+  border-color: var(--turquoise);
+  background: rgba(0, 245, 212, 0.08);
+}
+
+.admin-chat-form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.admin-chat-form input {
+  flex: 1;
+  min-width: 0;
+}
+
 .admin-filters {
   display: flex;
   gap: 0.35rem;
@@ -6083,7 +8044,7 @@
   margin: 0 0 0.5rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  background: rgba(0, 247, 212, 0.07);
+  background: rgba(0, 245, 212, 0.07);
   color: var(--accent);
   font-size: 0.8rem;
 }
@@ -6116,7 +8077,7 @@
 
 .translate-btn:hover:not(:disabled) {
   color: var(--accent);
-  background: rgba(0, 247, 212, 0.1);
+  background: rgba(0, 245, 212, 0.1);
 }
 
 .translate-btn.active {
@@ -6137,7 +8098,7 @@
   padding: 0.4rem 0.6rem;
   border-left: 2px solid var(--accent);
   border-radius: 0 8px 8px 0;
-  background: rgba(0, 247, 212, 0.08);
+  background: rgba(0, 245, 212, 0.08);
   animation: translate-in 0.18s ease-out;
 }
 
@@ -6210,7 +8171,7 @@
   padding: 0.4rem 0.6rem;
   border-left: 2px solid var(--accent);
   border-radius: 0 8px 8px 0;
-  background: rgba(0, 247, 212, 0.08);
+  background: rgba(0, 245, 212, 0.08);
 }
 
 .voice-transcript-original {
@@ -6342,4 +8303,1958 @@
   .call-btn-dot {
     animation: none;
   }
+}
+
+/* ------------------------------------------------------------------ */
+/* POKERTAK: mesa de póker privada dentro del directo                  */
+/* ------------------------------------------------------------------ */
+
+.ptak-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255, 214, 90, 0.08), transparent 60%),
+    linear-gradient(160deg, #0d3b2e 0%, #0a2a22 60%, #071c17 100%);
+  color: #f4f7f5;
+  overflow: hidden;
+}
+
+/* Tira de cámaras de la mesa (PokerFace). Va pegada bajo la cabecera y se
+   desplaza en horizontal: nueve caras no caben de ancho en un móvil. */
+.ptak-faces {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 6px;
+  padding: 6px 10px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  background: rgba(0, 0, 0, 0.24);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  scrollbar-width: none;
+}
+
+.ptak-faces::-webkit-scrollbar {
+  display: none;
+}
+
+.ptak-tile {
+  position: relative;
+  flex: 0 0 auto;
+  width: 64px;
+  height: 78px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: linear-gradient(160deg, #1d5c46, #0c3628);
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+}
+
+/* Tu cara, marcada: es la que buscas primero al abrir la mesa. */
+.ptak-tile.self {
+  border-color: rgba(255, 217, 74, 0.85);
+  box-shadow: 0 0 10px rgba(255, 217, 74, 0.25);
+}
+
+.ptak-tile-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ptak-tile-initial {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: #eafff6;
+}
+
+.ptak-tile-name {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  padding: 1px 5px;
+  font-size: 0.55rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #f4f7f5;
+  background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.75) 55%);
+}
+
+.ptak-tile-mic {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  color: #06110d;
+  background: rgba(120, 240, 190, 0.9);
+}
+
+.ptak-tile-mic.off {
+  color: #fff;
+  background: rgba(220, 60, 60, 0.92);
+}
+
+.ptak-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  background: rgba(0, 0, 0, 0.28);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  /* Sin salto de línea: si algo no cabe, se encoge o se recorta, pero nunca se
+     apila un botón encima de otro ni se sale de la pantalla. */
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
+
+.ptak-head-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+.ptak-name {
+  display: block;
+  font-size: 18px;
+  letter-spacing: 2px;
+  color: #ffd94a;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  white-space: nowrap;
+}
+
+.ptak-tagline {
+  display: block;
+  font-size: 11px;
+  color: #cfe6d8;
+  letter-spacing: 1px;
+}
+
+.ptak-head-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+/* Micro y cámara de la mesa. 44 px para el dedo, redondos como el resto de
+   controles de la cabecera, y apagados en rojo para que el estado se vea de un
+   vistazo (un micrófono abierto sin querer se nota). */
+.ptak-head-btn {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+  cursor: pointer;
+}
+
+.ptak-head-btn.off {
+  border-color: rgba(255, 99, 99, 0.7);
+  background: rgba(255, 60, 60, 0.22);
+  color: #ffb3b3;
+}
+
+.ptak-head-btn:active {
+  transform: scale(0.94);
+}
+
+.ptak-phase,
+.ptak-pot {
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 42vw;
+}
+
+.ptak-pot {
+  background: rgba(255, 217, 74, 0.16);
+  color: #ffe98a;
+}
+
+/* Menú de tres puntos: el chat y el cerrar caben aquí sin apilarse. */
+.ptak-menu-wrap {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.ptak-menu-btn {
+  min-width: 40px;
+  font-size: 20px;
+  line-height: 1;
+  padding: 6px 10px;
+}
+
+/* El panel flota sobre la mesa, anclado a la esquina derecha, justo bajo la
+   cabecera. Como la cabecera recorta lo que sobresale, vive fuera de ella y por
+   eso necesita su propio `position: fixed` y una capa por encima del tapete. */
+.ptak-menu {
+  position: fixed;
+  right: 10px;
+  top: 52px;
+  z-index: 80;
+  min-width: 190px;
+  display: flex;
+  flex-direction: column;
+  padding: 6px;
+  border-radius: 12px;
+  background: #0d3b2e;
+  border: 1px solid rgba(255, 217, 74, 0.4);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+}
+
+.ptak-menu-item {
+  text-align: left;
+  border: none;
+  background: transparent;
+  color: #f4f7f5;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.ptak-menu-item:hover,
+.ptak-menu-item.on {
+  background: rgba(255, 217, 74, 0.16);
+}
+
+.ptak-btn {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: inherit;
+  border-radius: 10px;
+  min-height: 44px;
+  padding: 9px 14px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.ptak-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ptak-btn:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+.ptak-btn.primary {
+  background: linear-gradient(180deg, #ffd94a, #f0a91b);
+  border-color: #b9790a;
+  color: #3a2600;
+  font-weight: 700;
+}
+
+.ptak-btn.allin {
+  background: linear-gradient(180deg, #ff7a59, #d63a1f);
+  border-color: #8f2410;
+  font-weight: 700;
+}
+
+.ptak-btn.ghost {
+  padding: 6px 10px;
+  background: transparent;
+}
+
+.ptak-error {
+  margin: 8px 14px 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(214, 58, 31, 0.22);
+  border: 1px solid rgba(255, 122, 89, 0.5);
+  font-size: 13px;
+}
+
+.ptak-felt {
+  position: relative;
+  flex: 1 1 auto;
+  /* La mesa es un óvalo contenido: no se estira hasta llenar toda la pantalla ni
+     se sale de ella. Con el ancho máximo y el alto acotado, en el móvil queda a
+     la vista entera, con los controles debajo siempre alcanzables. */
+  width: min(100%, 620px);
+  /* Alargada hacia arriba: con nueve asientos el óvalo necesita más alto para
+     que las caras de arriba y de abajo no se junten en el centro. */
+  min-height: 58vh;
+  max-height: 72vh;
+  margin: 8px auto;
+  border-radius: 46% / 34%;
+  background:
+    radial-gradient(ellipse at center, #1a6b52 0%, #12503d 55%, #0c3628 100%);
+  border: 8px solid #5a3a1c;
+  box-shadow:
+    inset 0 0 60px rgba(0, 0, 0, 0.5),
+    0 12px 30px rgba(0, 0, 0, 0.45);
+  min-height: 0;
+}
+
+.ptak-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: min(60%, 320px);
+  pointer-events: none;
+}
+
+.ptak-center-name {
+  margin: 2px 0 0;
+  font-size: 22px;
+  letter-spacing: 4px;
+  color: #ffd94a;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.ptak-center-tagline {
+  margin: 0;
+  font-size: 12px;
+  font-style: italic;
+  color: #ffe98a;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+}
+
+.ptak-board {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+  min-height: 58px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.ptak-board-empty {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.ptak-last {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Cartas */
+.ptak-card {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 60px;
+  border-radius: 7px;
+  background: #fff;
+  color: #14202b;
+  font-weight: 800;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  line-height: 1;
+}
+
+.ptak-card.red {
+  color: #cf2b2b;
+}
+
+.ptak-card-rank {
+  font-size: 19px;
+}
+
+.ptak-card-suit {
+  font-size: 17px;
+}
+
+.ptak-card.back {
+  background:
+    repeating-linear-gradient(45deg, #1d4ed8 0 6px, #1e3a8a 6px 12px);
+  border: 2px solid #0f1e46;
+}
+
+.ptak-card.empty {
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: none;
+  border: 1px dashed rgba(255, 255, 255, 0.25);
+}
+
+/* Póker face: la cara del jugador en un óvalo. Vertical, como un retrato, para
+   que quepa la cara y no se deforme; el borde dorado marca la mesa de póker. */
+.ptak-face {
+  position: relative;
+  width: 66px;
+  height: 80px;
+  border-radius: 50% / 50%;
+  overflow: hidden;
+  background: linear-gradient(160deg, #1d5c46, #0c3628);
+  border: 2px solid rgba(255, 217, 74, 0.55);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ptak-face.off {
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+/* Óvalo de un asiento libre: hueco, con un "+", para que la mesa enseñe las
+   plazas que quedan sin parecer rota. */
+.ptak-face.empty {
+  border-style: dashed;
+  border-color: rgba(255, 217, 74, 0.28);
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.ptak-face-plus {
+  font-size: 24px;
+  color: rgba(255, 217, 74, 0.5);
+}
+
+.ptak-face-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ptak-face-initial {
+  font-size: 26px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.ptak-face-muted {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  font-size: 11px;
+  line-height: 1;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 999px;
+  padding: 1px 3px;
+}
+
+/* Asientos */
+.ptak-seat {
+  position: absolute;
+  /* El escalado va aquí y no en las medidas sueltas: así la cara, las cartas y
+     los datos encogen juntos cuando se sientan muchos, sin descuadrar nada. */
+  transform: translate(-50%, -50%) scale(var(--seat-scale, 1));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  /* Ajustado al contenido: la cara manda el ancho, no una caja fija. Con nueve
+     jugadores esto es lo que evita que los recuadros se pisen entre ellos. */
+  width: max-content;
+  max-width: 108px;
+  padding: 6px;
+  border-radius: 12px;
+  background: rgba(4, 20, 15, 0.72);
+  border: 2px solid rgba(255, 255, 255, 0.12);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Asiento libre: se ve, pero sin robar protagonismo a los jugadores. */
+.ptak-seat.empty {
+  background: rgba(4, 20, 15, 0.32);
+  border-style: dashed;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.ptak-seat-free {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.ptak-seat.turn {
+  border-color: #ffd94a;
+  box-shadow: 0 0 0 3px rgba(255, 217, 74, 0.35), 0 0 18px rgba(255, 217, 74, 0.5);
+}
+
+.ptak-seat.self {
+  border-color: #4ade80;
+}
+
+.ptak-seat.folded {
+  opacity: 0.45;
+}
+
+.ptak-seat.allin {
+  border-color: #ff7a59;
+}
+
+.ptak-seat.winner {
+  border-color: #ffd94a;
+  background: rgba(255, 217, 74, 0.18);
+}
+
+.ptak-seat-cards {
+  display: flex;
+  gap: 3px;
+  min-height: 45px;
+  align-items: center;
+}
+
+.ptak-seat-cards .ptak-card {
+  width: 29px;
+  height: 41px;
+}
+
+.ptak-seat-cards .ptak-card-rank {
+  font-size: 14px;
+}
+
+.ptak-seat-cards .ptak-card-suit {
+  font-size: 13px;
+}
+
+.ptak-seat-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.ptak-seat-info strong {
+  font-size: 11px;
+  max-width: 66px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ptak-seat-stack {
+  font-size: 11px;
+  color: #ffe98a;
+}
+
+.ptak-seat-bet,
+.ptak-seat-hand {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.ptak-seat-crown {
+  position: absolute;
+  top: -14px;
+  font-size: 20px;
+}
+
+/* Botón del repartidor: marca a quién le toca repartir, como la ficha "D". */
+.ptak-seat-dealer {
+  position: absolute;
+  top: -10px;
+  right: -8px;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #fff;
+  color: #0c3628;
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+/* Asistak, el repartidor, en la esquina superior izquierda del tapete: abajo
+   chocaba con el asiento propio y los controles, y arriba en el centro chocaba
+   con el asiento de arriba cuando hay pocos jugadores (con dos, el asiento de
+   arriba cae justo en el medio). La esquina está libre con cualquier número de
+   jugadores. Va estrecho para no comerse el tapete. */
+.ptak-dealer {
+  position: absolute;
+  /* El tapete es más ancho que la pantalla (el óvalo se sale a propósito), así
+     que `left: 6px` dejaba la ficha fuera del móvil y se cortaba el nombre. Se
+     ancla a 10px del borde visible, sea cual sea el ancho del tapete. */
+  left: calc((100% - 100vw) / -2 + 10px);
+  top: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding: 2px 4px;
+  border-radius: 9px;
+  background: rgba(4, 20, 15, 0.72);
+  border: 1px solid rgba(255, 217, 74, 0.35);
+  pointer-events: none;
+  z-index: 6;
+  max-width: 40px;
+}
+
+.ptak-dealer-name {
+  font-size: 8px;
+  font-weight: 700;
+  color: #ffd94a;
+  letter-spacing: 0.3px;
+}
+
+.ptak-dealer-role {
+  font-size: 6px;
+  color: rgba(255, 255, 255, 0.7);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.ptak-empty {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.7);
+  text-align: center;
+}
+
+/* Comentarios de la mesa: el mismo hilo del directo, encajado sobre el tapete.
+   Se ancla a la derecha para no tapar el centro ni los asientos de arriba. */
+.ptak-chat {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: min(72%, 320px);
+  max-height: 55%;
+  z-index: 5;
+}
+
+.ptak-chat .live-chat {
+  position: relative;
+  inset: auto;
+  max-height: 100%;
+}
+
+/* Controles */
+.ptak-controls {
+  padding: 10px 14px calc(12px + env(safe-area-inset-bottom));
+  background: rgba(0, 0, 0, 0.32);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ptak-buyin,
+.ptak-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Entrada: atajos de importe, control para subirlo y botón de sentarse. */
+.ptak-buyin {
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.ptak-buyin-quick {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.ptak-buyin-quick .ptak-btn {
+  flex: 1;
+  min-width: 64px;
+}
+
+.ptak-buyin-custom {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ptak-buyin-custom label {
+  font-size: 13px;
+  color: #ffe98a;
+  text-align: center;
+}
+
+.ptak-buyin-custom input[type='range'] {
+  width: 100%;
+  accent-color: #ffd94a;
+}
+
+.ptak-actions .ptak-btn {
+  flex: 1;
+  min-width: 96px;
+}
+
+/* Las tres acciones de la mano, siempre presentes: retirarse, igualar/pasar y
+   subir o all-in. El color separa las que retiran (rojo suave) de las que meten
+   fichas (dorado). */
+.ptak-actions .ptak-btn.fold {
+  border-color: rgba(255, 122, 89, 0.5);
+  background: rgba(214, 58, 31, 0.18);
+}
+
+.ptak-actions .ptak-btn.call {
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.ptak-actions .ptak-btn.raise {
+  font-weight: 700;
+}
+
+.ptak-raise {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Fila de reparto de Asistak: su cara y el botón de dar las cartas. */
+.ptak-deal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.ptak-raise input[type='range'] {
+  flex: 1;
+  accent-color: #ffd94a;
+}
+
+.ptak-wait {
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.ptak-closed {
+  margin: auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 24px;
+}
+
+@media (max-width: 480px) {
+  /* En el móvil el recuadro va algo más grande que antes: el asiento ocupado se
+     agranda por encima de esto (escala) y el libre se queda en este tamaño, así
+     las nueve plazas caben y las caras de los que juegan se ven mejor. */
+  .ptak-seat {
+    width: max-content;
+    max-width: 92px;
+    padding: 5px;
+  }
+  .ptak-seat-info strong {
+    max-width: 54px;
+  }
+  .ptak-face {
+    width: 54px;
+    height: 66px;
+  }
+  .ptak-face-initial {
+    font-size: 24px;
+  }
+  .ptak-felt {
+    /* Alargada: con nueve asientos el óvalo necesita más alto para que las caras
+       de arriba y de abajo no se junten. */
+    min-height: 54vh;
+    max-height: 70vh;
+    margin: 6px auto;
+    border-width: 6px;
+  }
+  .ptak-center {
+    width: 62%;
+  }
+  .ptak-center-name {
+    font-size: 16px;
+    letter-spacing: 2px;
+  }
+  .ptak-center-tagline {
+    font-size: 10px;
+  }
+  .ptak-board {
+    min-height: 50px;
+    margin-top: 6px;
+  }
+  .ptak-card {
+    width: 34px;
+    height: 49px;
+  }
+  .ptak-card-rank {
+    font-size: 16px;
+  }
+  .ptak-card-suit {
+    font-size: 14px;
+  }
+  .ptak-seat-cards .ptak-card {
+    width: 26px;
+    height: 37px;
+  }
+  .ptak-dealer {
+    padding: 3px 8px;
+  }
+}
+
+
+/* ------------------------------------------------------------------ */
+/* Torneos de POKERTAK                                                 */
+/* ------------------------------------------------------------------ */
+/* El cartel de torneos vive encima de los botones de entrada, solo para quien
+   aún no tiene asiento. Enseña hora, entrada, inscritos y lo que se llevaría
+   cada puesto, para que se sepa qué se paga antes de inscribirse. */
+.ptak-tourneys {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.ptak-tourney {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.ptak-tourney-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ptak-tourney-when {
+  font-size: 0.78rem;
+  opacity: 0.75;
+  text-transform: capitalize;
+}
+
+.ptak-tourney-meta,
+.ptak-tourney-prizes {
+  margin: 0;
+  font-size: 0.82rem;
+  opacity: 0.9;
+}
+
+.ptak-tourney .ptak-btn {
+  margin-top: 4px;
+}
+
+.ptak-tourneys-error {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #ffb4b4;
+}
+
+/* ------------------------------------------------------------------
+   Llamada grupal ad-hoc (malla WebRTC, hasta 4 personas)
+   ------------------------------------------------------------------ */
+
+.groupcall-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  background:
+    radial-gradient(700px 520px at 50% 15%, rgba(139, 92, 246, 0.28), transparent 62%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 60%, var(--bg) 100%);
+}
+
+.groupcall-overlay.minimized {
+  inset: auto 0 0 0;
+  height: auto;
+  padding: 0.6rem 1rem;
+  border-top: 1px solid var(--border-strong);
+}
+
+.groupcall-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.2rem 0.2rem 0.8rem;
+}
+
+.groupcall-state {
+  flex: 1;
+  font-size: 0.9rem;
+  opacity: 0.85;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.groupcall-min {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+/* Rejilla: dos columnas hasta cuatro personas, que es el tope de la llamada. */
+.groupcall-grid {
+  flex: 1;
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: 1fr;
+  min-height: 0;
+}
+
+.groupcall-grid.count-1 {
+  grid-template-columns: 1fr;
+}
+
+.groupcall-tile {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: #000;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+
+.groupcall-tile video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* El vídeo propio se refleja, como en cualquier app de vídeo. */
+}
+
+.groupcall-tile.self video {
+  transform: scaleX(-1);
+}
+
+.groupcall-tile-avatar {
+  display: grid;
+  place-items: center;
+}
+
+.groupcall-tile-name {
+  position: absolute;
+  left: 0.5rem;
+  bottom: 0.5rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  font-size: 0.75rem;
+  color: #fff;
+}
+
+.groupcall-audio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+}
+
+.groupcall-controls {
+  display: flex;
+  justify-content: center;
+  gap: 1.2rem;
+  padding: 1rem 0 0.4rem;
+}
+
+/* --- Selector de personas ----------------------------------------- */
+
+.groupcall-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 0.8rem;
+}
+
+.groupcall-picker-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.groupcall-picker-head strong {
+  flex: 1;
+}
+
+.groupcall-picker-back {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  cursor: pointer;
+}
+
+.groupcall-picker-count {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.groupcall-chosen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.groupcall-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.6rem 0.25rem 0.25rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: rgba(139, 92, 246, 0.15);
+  color: #fff;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.groupcall-chip .avatar {
+  width: 24px;
+  height: 24px;
+  font-size: 0.7rem;
+}
+
+.groupcall-people {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  overflow-y: auto;
+}
+
+.groupcall-person {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.5rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.03);
+  color: #fff;
+  cursor: pointer;
+  text-align: left;
+}
+
+.groupcall-person.on {
+  border-color: var(--primary);
+  background: rgba(139, 92, 246, 0.12);
+}
+
+.groupcall-person-name {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.groupcall-person-name small {
+  opacity: 0.7;
+}
+
+.groupcall-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border-strong);
+  color: var(--primary);
+}
+
+.groupcall-picker-foot {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ------------------------------------------------------------------
+   Pago con billetera cripto (USDT)
+   ------------------------------------------------------------------ */
+
+/* El botón de la wallet va primero y se distingue del resto: es la vía
+   preferida. El filo turquesa lo separa de los métodos manuales. */
+.wallet-pay-btn {
+  border: 1px solid var(--turquoise);
+}
+
+.wallet-pay {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.wallet-pay-amount {
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.wallet-pay-amount strong {
+  color: var(--turquoise);
+}
+
+/* La red va en su propio recuadro de aviso: enviar USDT por la red equivocada
+   pierde el dinero, así que no puede ser letra pequeña perdida. */
+.wallet-pay-network {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 0.6rem;
+  border: 1px solid var(--pink);
+  background: rgba(192, 132, 252, 0.12);
+  font-size: 0.85rem;
+}
+
+.wallet-pay-network strong {
+  color: var(--pink);
+}
+
+.wallet-pay-network small {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.wallet-pay-qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* Fondo blanco explícito: el QR tiene que ser escaneable aunque el tema sea
+   oscuro. Un QR claro sobre fondo oscuro no lo lee la mitad de las cámaras. */
+.wallet-pay-qr img {
+  width: 200px;
+  height: 200px;
+  border-radius: var(--radius-sm);
+  background: #fff;
+  padding: 0.5rem;
+}
+
+.wallet-pay-qr small {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.wallet-pay input {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border-radius: 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.05);
+  color: inherit;
+  font-size: 0.85rem;
+}
+
+/* Cartera de TakCoin en el panel de minería: la dirección completa se muestra
+   entera (no cortada) y se parte por donde haga falta para que no desborde en
+   pantallas pequeñas. El botón de copiar queda siempre visible a la derecha. */
+.takcoin-address {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.35rem 0;
+}
+
+.takcoin-address-value {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem 0.6rem;
+  border-radius: 0.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+
+/* ------------------------------------------------------------------ */
+/* POKERTAK: pestaña propia y vestíbulo                               */
+/* ------------------------------------------------------------------ */
+/* El emblema del juego (el queso con la semilla de mango) en la barra: se pinta
+   en SVG y sustituye al icono de texto de la pestaña. */
+.tabbar-poker-logo {
+  width: 24px;
+  height: 24px;
+  display: block;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+  /* Sin esto el SVG recorta su propio lienzo y el destello dorado del toque
+     (`ptak-logo-glow`) queda cortado en seco al abrir el juego. */
+  overflow: visible;
+}
+
+.ptak-lobby {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-top: 0.25rem;
+}
+
+.ptak-lobby-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.ptak-lobby-title {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+  min-width: 0;
+}
+
+.ptak-lobby-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.ptak-lobby-h {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  font-size: 1rem;
+}
+
+.ptak-lobby-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+/* La mesa es una tarjeta con fondo de fieltro: el vestíbulo se lee como la
+   antesala de una sala de póker, no como una lista de ajustes. */
+.ptak-lobby-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.85rem;
+  border-radius: 14px;
+  background:
+    radial-gradient(ellipse at top left, rgba(26, 107, 82, 0.55), transparent 70%),
+    var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.ptak-lobby-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.ptak-lobby-mine {
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: #3a2600;
+  background: linear-gradient(180deg, #ffd94a, #f0a91b);
+}
+
+.ptak-lobby-owner {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+/* Mesa de prácticas: se distingue de las mesas reales con un borde propio, para
+   que quede claro que ahí no se juegan monedas. */
+.ptak-practice-card {
+  background:
+    radial-gradient(ellipse at top left, rgba(74, 60, 160, 0.5), transparent 70%),
+    var(--surface-2);
+  border-color: rgba(150, 120, 255, 0.45);
+}
+
+.ptak-practice-badge {
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: #eae3ff;
+  background: rgba(120, 90, 230, 0.35);
+  border: 1px solid rgba(150, 120, 255, 0.5);
+}
+
+.ptak-lobby-empty {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.ptak-lobby .ptak-btn.primary {
+  align-self: flex-start;
+}
+
+/* Bote en el centro del tapete: una ficha dorada con el importe, para que se
+   lea de un vistazo sin ir a la cabecera. */
+.ptak-center-pot {
+  margin-top: 6px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #3a2600;
+  background: linear-gradient(180deg, #ffe98a, #f0a91b);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+}
+
+/* Atajos de subida: una fila de botones con los tamaños típicos (mínimo, medio
+   bote, bote, all-in). Se separan del deslizador para no confundirse con él. */
+.ptak-raise-presets {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 6px;
+}
+
+.ptak-raise-presets .ptak-btn {
+  flex: 1;
+  min-width: 56px;
+  padding: 6px 8px;
+  font-size: 13px;
+  border-color: rgba(255, 217, 74, 0.4);
+}
+
+.ptak-raise-presets .ptak-btn.on {
+  background: rgba(255, 217, 74, 0.22);
+  border-color: #ffd94a;
+  color: #ffe98a;
+}
+
+/* ------------------------------------------------------------------
+   Barra para instalar la app (Android: prompt nativo; iOS: instrucciones)
+   ------------------------------------------------------------------ */
+.install-bar {
+  position: fixed;
+  left: 0.7rem;
+  right: 0.7rem;
+  bottom: calc(var(--tabbar-h) + 0.7rem + env(safe-area-inset-bottom, 0px));
+  z-index: 45;
+  max-width: 560px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.6rem 0.7rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(18, 12, 30, 0.94);
+  backdrop-filter: blur(16px) saturate(150%);
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.9);
+  animation: install-in 0.28s ease-out;
+}
+
+.install-icon {
+  flex: none;
+  border-radius: 10px;
+}
+
+.install-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.install-text strong {
+  font-size: 0.9rem;
+  color: #fff;
+}
+
+.install-text span {
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.65);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.install-cta {
+  flex: none;
+  border: none;
+  border-radius: 999px;
+  padding: 0.5rem 0.95rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #fff;
+  background: linear-gradient(135deg, #c084fc, #8b5cf6);
+  cursor: pointer;
+}
+
+.install-close {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+@keyframes install-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Indice de secciones del perfil: todas las pantallas de la app en un sitio. */
+.profile-sections {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0.9rem 0 1.2rem;
+}
+
+.profile-section-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-2);
+  color: var(--text);
+  font-size: var(--fs-body-sm);
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.profile-section-btn svg {
+  flex: none;
+  color: var(--turquoise);
+}
+
+.profile-section-btn:active {
+  transform: scale(0.98);
+}
+
+.profile-section-btn:focus-visible {
+  outline: 2px solid var(--turquoise);
+  outline-offset: 2px;
+}
+
+/* Iconos de regalo: vienen del catálogo del servidor (/gifts/*.svg). */
+.gift-icon {
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
+}
+
+.gift-icon-fallback {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+/* Panel de regalos del directo: rejilla de cuatro, con scroll, para que los
+   catorce regalos del catálogo entren sin empujar el botón de enviar. */
+.live-gifts-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.live-gifts-head > strong {
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+  color: var(--text);
+}
+
+.live-gifts-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.45rem;
+  max-height: 38vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 2px;
+}
+
+.live-gift-btn {
+  min-width: 0;
+  gap: 0.25rem;
+  padding: 0.5rem 0.3rem;
+  border-radius: var(--radius-md);
+}
+
+.live-gift-btn strong {
+  font-size: 0.68rem;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.live-gift-btn small {
+  font-size: 0.66rem;
+  color: var(--turquoise);
+  font-weight: 700;
+}
+
+.live-gifts-note {
+  margin: 0.35rem 0 0;
+  font-size: 0.76rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ------------------------------------------------------------------
+   Iconos dentro de una línea de texto
+   ------------------------------------------------------------------ */
+/* Un icono SVG que acompaña a un texto (títulos, etiquetas, botones) se centra
+   con la línea en vez de quedar colgando de la línea base. Se usa en los sitios
+   donde antes había un emoji: los emoji cambian de forma según el sistema y en
+   algunos Android salían como cuadros vacíos. */
+.h-ico,
+.ptak-seat-stack,
+.ptak-center-pot,
+.ptak-prize {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.btn-primary svg,
+.btn-secondary svg,
+.btn-ghost svg,
+.wallet-pay-btn svg {
+  vertical-align: -0.18em;
+}
+
+/* ------------------------------------------------------------------
+   Espera al arranque del servidor (plan gratuito de Render)
+   ------------------------------------------------------------------ */
+/* El servicio gratuito se duerme a los 15 min sin tráfico y tarda hasta un
+   minuto en volver. Esta pantalla ocupa la app solo mientras arranca, para que
+   el usuario no vea un error de red por algo que se arregla esperando. */
+.wake-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: var(--bg);
+}
+
+.wake-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  max-width: 20rem;
+  text-align: center;
+}
+
+.wake-spinner {
+  width: 34px;
+  height: 34px;
+  margin-bottom: 0.4rem;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent, #6d4aff);
+  border-radius: 50%;
+  animation: wake-spin 0.9s linear infinite;
+}
+
+@keyframes wake-spin {
+  to { transform: rotate(360deg); }
+}
+
+.wake-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.wake-text {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wake-spinner { animation-duration: 2.4s; }
+}
+
+/* ------------------------------------------------------------------
+   BILLETERA en la barra superior
+   ------------------------------------------------------------------ */
+/* Misma altura que los botones redondos de al lado, pero con el nombre a la
+   vista: es una acción que se busca por su nombre ("conectar la billetera"),
+   no un icono que haya que adivinar. El punto dice si ya hay cartera conectada. */
+.app-topbar-wallet {
+  position: relative;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  height: 44px;
+  padding: 0 0.55rem 0 0.45rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(7, 7, 13, 0.55);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  cursor: pointer;
+}
+
+.app-topbar-wallet:active {
+  transform: scale(0.97);
+}
+
+.app-topbar-wallet-label {
+  font-size: 0.56rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  line-height: 1;
+}
+
+/* El punto solo aparece cuando hay cartera conectada: en el feed el hueco se
+   mide al píxel y un punto gris permanente no aporta nada. */
+.app-topbar-wallet:not(.connected) .app-topbar-wallet-dot {
+  display: none;
+}
+
+.app-topbar-wallet-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--muted, #8b8b9b);
+}
+
+.app-topbar-wallet.connected {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.app-topbar-wallet.connected .app-topbar-wallet-dot {
+  background: #2fd67b;
+  box-shadow: 0 0 6px rgba(47, 214, 123, 0.8);
+}
+
+/* Fuera del feed la barra va a la derecha, donde el título de la pantalla no
+   llega: la billetera se queda en icono para no empujar el grupo encima del
+   título, y el punto de "conectada" pasa a la esquina. En el feed sí cabe el
+   nombre completo. */
+.app-topbar--right .app-topbar-wallet {
+  width: 44px;
+  padding: 0;
+  justify-content: center;
+  gap: 0;
+}
+
+.app-topbar--right .app-topbar-wallet-label {
+  display: none;
+}
+
+.app-topbar--right .app-topbar-wallet-dot {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
+
+/* Aviso de POL insuficiente en el panel de minado: va debajo del saldo, en
+   pequeño, para que no tape el botón de cobrar pero se lea antes de pulsarlo. */
+.takcoin-gas-warning {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--warning, #ffb84d);
+  line-height: 1.35;
+}
+
+/* Botón con icono delante del texto: el icono y la palabra tienen que quedar
+   centrados en la misma línea, no uno encima del otro. */
+.btn-primary.btn-icon,
+.btn-ghost.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.takcoin-gas-needed {
+  color: var(--muted, #8b8b9b);
+}
+
+/* ------------------------------------------------------------------
+   Pestaña emergente (segunda fila de la barra inferior)
+   ------------------------------------------------------------------ */
+.app-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  /* Se para justo encima de la barra: así se puede cambiar de sección sin
+     cerrar el panel, que es lo que hace útil tener las dos filas. */
+  bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px));
+  z-index: 35;
+  display: flex;
+  flex-direction: column;
+  max-width: 960px;
+  margin: 0 auto;
+  background: var(--bg);
+  border-radius: 18px 18px 0 0;
+  box-shadow: 0 -20px 44px -24px rgba(0, 0, 0, 0.9);
+  animation: app-sheet-in 0.18s ease-out;
+}
+
+@keyframes app-sheet-in {
+  from {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.app-sheet-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0.35rem 0.6rem 0.2rem;
+  border-bottom: 1px solid var(--border);
+}
+
+/* La rayita de agarre: dice "esto se cierra" sin ocupar sitio. */
+.app-sheet-grip {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 38px;
+  height: 4px;
+  margin-left: -19px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.app-sheet-title {
+  margin-top: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: var(--text);
+  text-transform: uppercase;
+}
+
+.app-sheet-close {
+  position: absolute;
+  right: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+}
+
+.app-sheet-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Dentro del panel no hace falta el hueco de la barra: el panel ya termina
+   encima de ella, y ese relleno dejaba una franja vacía al final. */
+.app-sheet-body .explore,
+.app-sheet-body .activity,
+.app-sheet-body .store,
+.app-sheet-body .wall {
+  padding-bottom: 1rem;
+}
+
+/* Banner publicitario del feed ------------------------------------------- */
+/* Flota bajo la barra superior, a la izquierda, para no tapar los botones
+   laterales del vídeo. Fondo oscuro translúcido con borde violeta: se lee
+   sobre cualquier fotograma sin parecer parte del vídeo. */
+.ad-banner {
+  position: absolute;
+  top: calc(3.7rem + env(safe-area-inset-top, 0px));
+  left: 0.75rem;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: min(20rem, calc(100% - 5.5rem));
+  padding: 0.5rem 0.65rem 0.5rem 0.5rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: rgba(12, 10, 22, 0.82);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 12px 30px -18px rgba(0, 0, 0, 0.9);
+  animation: ad-banner-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes ad-banner-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ad-banner-media {
+  flex: 0 0 auto;
+  width: 3.1rem;
+  height: 4.4rem;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  background: #000;
+}
+
+.ad-banner-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+  padding-right: 0.9rem;
+}
+
+.ad-banner-tag {
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.ad-banner-name {
+  font-size: 0.9rem;
+  line-height: 1.15;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ad-banner-claim {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.25;
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ad-banner-cta {
+  align-self: flex-start;
+  margin-top: 0.25rem;
+  padding: 0.3rem 0.7rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ad-banner-cta:hover {
+  background: var(--primary-hover);
+}
+
+.ad-banner-cta.is-static {
+  background: transparent;
+  color: var(--pink);
+  padding-left: 0;
+  cursor: default;
+}
+
+.ad-banner-close {
+  position: absolute;
+  top: 0.1rem;
+  right: 0.15rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ad-banner-close:hover {
+  color: var(--text);
 }

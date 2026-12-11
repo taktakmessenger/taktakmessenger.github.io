@@ -1,0 +1,345 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TakTak Web — Panel de Regalos (Desktop)</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <script src="./tailwind.js"></script>
+  <script src="./config-16.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] w-full bg-dark-surface flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Top Desktop Header -->
+    <header class="sticky top-0 z-40 h-16 bg-dark-surface border-b border-dark-outline px-gutter-xl flex items-center justify-between gap-gutter-xl">
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <img src="./logo-taktak.webp" alt="TakTak" class="w-9 h-9 rounded-md object-cover">
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">TakTak</span>
+      </div>
+
+      <div class="flex-1 max-w-md relative flex items-center">
+        <span class="material-symbols-outlined absolute left-gutter-md text-dark-on-surface-variant" aria-hidden="true">search</span>
+        <input type="search" placeholder="Buscar vídeos, creadores, PokerTak o MarkeTak..." aria-label="Buscar en TakTak" class="w-full rounded-full bg-dark-surface-container border border-dark-outline pl-10 pr-gutter-lg py-gutter-sm font-body text-body-sm text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-taktak-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-taktak-cyan">
+      </div>
+
+      <div class="flex items-center gap-gutter-md shrink-0">
+        <button data-component-id="button-secondary-with-icon" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-dark-surface-container-high text-dark-on-surface border border-dark-outline px-gutter-lg py-gutter-sm font-label text-label-lg transition-transform duration-state-change active:scale-95">
+          <span class="material-symbols-outlined text-taktak-pink" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg">Subir</span>
+        </button>
+
+        <div class="inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline px-gutter-md py-gutter-xs">
+          <span class="material-symbols-outlined text-taktak-cyan text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">toll</span>
+          <span id="web-balance" data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-dark-on-surface">4,850 TTC</span>
+        </div>
+
+        <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" role="img" aria-label="Tu perfil @lunabeats" class="w-9 h-9 rounded-full overflow-hidden border border-taktak-cyan bg-dark-surface-container shrink-0">
+          <img src="./avatar.svg" alt="Luna Beats" class="w-full h-full object-cover">
+        </div>
+      </div>
+    </header>
+
+    <!-- 3-Column Desktop Body -->
+    <div class="flex-1 grid grid-cols-12">
+
+      <!-- Shared Left Navigation Sidebar -->
+      <aside aria-label="Navegación principal" class="col-span-3 lg:col-span-2 min-h-[1024px] border-r border-dark-outline bg-dark-surface-container-low p-gutter-lg flex flex-col gap-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <nav class="flex flex-col gap-gutter-xs">
+          <button type="button" class="flex items-center gap-gutter-md rounded-lg px-gutter-md py-gutter-sm text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined">home</span>
+            <span data-design-text-token="label-lg">Para ti</span>
+          </button>
+          <button type="button" class="flex items-center gap-gutter-md rounded-lg px-gutter-md py-gutter-sm text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined">group</span>
+            <span data-design-text-token="label-lg">Siguiendo</span>
+          </button>
+          <button type="button" class="flex items-center gap-gutter-md rounded-lg px-gutter-md py-gutter-sm text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined">sports_esports</span>
+            <span data-design-text-token="label-lg">PokerTak</span>
+          </button>
+          <button type="button" class="flex items-center gap-gutter-md rounded-lg px-gutter-md py-gutter-sm text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined">videocam</span>
+            <span data-design-text-token="label-lg">FaceTak</span>
+          </button>
+          <button type="button" class="flex items-center gap-gutter-md rounded-lg px-gutter-md py-gutter-sm text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined">shopping_bag</span>
+            <span data-design-text-token="label-lg">MarkeTak</span>
+          </button>
+          <button type="button" class="flex items-center gap-gutter-md rounded-lg px-gutter-md py-gutter-sm text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined">person</span>
+            <span data-design-text-token="label-lg">Perfil</span>
+          </button>
+        </nav>
+
+        <div class="border-t border-dark-outline pt-gutter-lg flex flex-col gap-gutter-md">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Cuentas seguidas</span>
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <img src="./avatar.svg" alt="Mateo Dev" class="w-8 h-8 rounded-full object-cover shrink-0">
+              <div class="flex flex-col">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">@mateodev</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">En PokerTak</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <img src="./avatar.svg" alt="Valeria Rojas" class="w-8 h-8 rounded-full object-cover shrink-0">
+              <div class="flex flex-col">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">@valeria</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">En vivo</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center Gift Catalog -->
+      <main class="col-span-5 lg:col-span-6 p-gutter-xl flex flex-col gap-gutter-lg bg-dark-surface">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface">Panel de Regalos</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Paquetes animados y gráficos con licencia verificada para apoyar creadores</p>
+          </div>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div role="tablist" aria-label="Categorías de regalos" class="flex items-center gap-gutter-sm flex-wrap">
+          <button role="tab" type="button" aria-selected="true" onclick="filterWebGifts(this, &#39;all&#39;)" class="web-gift-tab rounded-full bg-dark-primary text-dark-on-primary px-gutter-md py-gutter-xs font-label text-label-sm">
+            <span data-design-text-token="label-sm">Todos</span>
+          </button>
+          <button role="tab" type="button" aria-selected="false" onclick="filterWebGifts(this, &#39;lottie&#39;)" class="web-gift-tab rounded-full bg-dark-surface-container-high text-dark-on-surface-variant px-gutter-md py-gutter-xs font-label text-label-sm">
+            <span data-design-text-token="label-sm">Animados · LottieFiles</span>
+          </button>
+          <button role="tab" type="button" aria-selected="false" onclick="filterWebGifts(this, &#39;cc0&#39;)" class="web-gift-tab rounded-full bg-dark-surface-container-high text-dark-on-surface-variant px-gutter-md py-gutter-xs font-label text-label-sm">
+            <span data-design-text-token="label-sm">Kenney / OpenGameArt</span>
+          </button>
+          <button role="tab" type="button" aria-selected="false" onclick="filterWebGifts(this, &#39;custom&#39;)" class="web-gift-tab rounded-full bg-dark-surface-container-high text-dark-on-surface-variant px-gutter-md py-gutter-xs font-label text-label-sm">
+            <span data-design-text-token="label-sm">Exclusivos TakTak</span>
+          </button>
+        </div>
+
+        <!-- 3-Column Gift Grid -->
+        <section aria-label="Catálogo de regalos" class="grid grid-cols-2 lg:grid-cols-3 gap-gutter-md items-stretch">
+
+          <button type="button" data-cat="lottie" data-name="Corona Neón" data-price="150" data-license="LottieFiles · Animación JSON" data-icon="workspace_premium" onclick="selectWebGift(this)" class="web-gift-card h-full rounded-xl bg-dark-surface-container-high border-2 border-taktak-pink p-gutter-lg flex flex-col items-center text-center gap-gutter-sm transition-transform duration-state-change active:scale-95">
+            <div class="w-14 h-14 rounded-full bg-dark-surface-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-taktak-pink" style="font-variation-settings: &#39;FILL&#39; 1;">workspace_premium</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Corona Neón</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">LottieFiles · Animado</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-taktak-cyan">150 TTC</span>
+          </button>
+
+          <button type="button" data-cat="lottie" data-name="Cohete Turbo" data-price="320" data-license="LottieFiles · Animación JSON" data-icon="rocket_launch" onclick="selectWebGift(this)" class="web-gift-card h-full rounded-xl bg-dark-surface-container-low border border-dark-outline p-gutter-lg flex flex-col items-center text-center gap-gutter-sm transition-transform duration-state-change active:scale-95">
+            <div class="w-14 h-14 rounded-full bg-dark-surface-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-taktak-cyan" style="font-variation-settings: &#39;FILL&#39; 1;">rocket_launch</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Cohete Turbo</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">LottieFiles · Animado</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-taktak-cyan">320 TTC</span>
+          </button>
+
+          <button type="button" data-cat="cc0" data-name="Trofeo Pixel" data-price="80" data-license="Kenney · Dominio público CC0" data-icon="emoji_events" onclick="selectWebGift(this)" class="web-gift-card h-full rounded-xl bg-dark-surface-container-low border border-dark-outline p-gutter-lg flex flex-col items-center text-center gap-gutter-sm transition-transform duration-state-change active:scale-95">
+            <div class="w-14 h-14 rounded-full bg-dark-surface-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-warning" style="font-variation-settings: &#39;FILL&#39; 1;">emoji_events</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Trofeo Pixel</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Kenney · CC0</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-taktak-cyan">80 TTC</span>
+          </button>
+
+          <button type="button" data-cat="custom" data-name="Diamante Tak" data-price="500" data-license="Paquete personalizado TakTak" data-icon="diamond" onclick="selectWebGift(this)" class="web-gift-card h-full rounded-xl bg-dark-surface-container-low border border-dark-outline p-gutter-lg flex flex-col items-center text-center gap-gutter-sm transition-transform duration-state-change active:scale-95">
+            <div class="w-14 h-14 rounded-full bg-dark-surface-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-taktak-violet" style="font-variation-settings: &#39;FILL&#39; 1;">diamond</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Diamante Tak</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">TakTak · Propio</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-taktak-cyan">500 TTC</span>
+          </button>
+
+          <button type="button" data-cat="cc0" data-name="Rayo Beat" data-price="45" data-license="OpenGameArt · Licencia CC-BY" data-icon="bolt" onclick="selectWebGift(this)" class="web-gift-card h-full rounded-xl bg-dark-surface-container-low border border-dark-outline p-gutter-lg flex flex-col items-center text-center gap-gutter-sm transition-transform duration-state-change active:scale-95">
+            <div class="w-14 h-14 rounded-full bg-dark-surface-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-taktak-cyan" style="font-variation-settings: &#39;FILL&#39; 1;">bolt</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Rayo Beat</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">OpenGameArt · CC-BY</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-taktak-cyan">45 TTC</span>
+          </button>
+
+          <button type="button" data-cat="custom" data-name="Escudo Pro" data-price="210" data-license="Kenney · Dominio público CC0" data-icon="shield" onclick="selectWebGift(this)" class="web-gift-card h-full rounded-xl bg-dark-surface-container-low border border-dark-outline p-gutter-lg flex flex-col items-center text-center gap-gutter-sm transition-transform duration-state-change active:scale-95">
+            <div class="w-14 h-14 rounded-full bg-dark-surface-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-success" style="font-variation-settings: &#39;FILL&#39; 1;">shield</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Escudo Pro</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Kenney · CC0</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-taktak-cyan">210 TTC</span>
+          </button>
+
+        </section>
+
+        <!-- Recharge TTC Packs -->
+        <section aria-label="Recargar monedas TTC" class="rounded-xl bg-dark-surface-container-low border border-dark-outline p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Recargar monedas TTC</h2>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Pago seguro</span>
+          </div>
+          <div class="grid grid-cols-3 gap-gutter-sm">
+            <button type="button" onclick="rechargeTTC(500)" class="rounded-lg bg-dark-surface-container border border-dark-outline p-gutter-md flex flex-col items-center gap-gutter-xs hover:border-taktak-cyan">
+              <span data-design-text-token="title-md" class="font-title text-title-md tabular-nums text-taktak-cyan">500 TTC</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums text-dark-on-surface-variant">$4.99</span>
+            </button>
+            <button type="button" onclick="rechargeTTC(1200)" class="rounded-lg bg-dark-surface-container border border-dark-outline p-gutter-md flex flex-col items-center gap-gutter-xs hover:border-taktak-cyan">
+              <span data-design-text-token="title-md" class="font-title text-title-md tabular-nums text-taktak-cyan">1,200 TTC</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums text-dark-on-surface-variant">$9.99</span>
+            </button>
+            <button type="button" onclick="rechargeTTC(5000)" class="rounded-lg bg-dark-surface-container border border-dark-outline p-gutter-md flex flex-col items-center gap-gutter-xs hover:border-taktak-cyan">
+              <span data-design-text-token="title-md" class="font-title text-title-md tabular-nums text-taktak-cyan">5,000 TTC</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums text-dark-on-surface-variant">$39.99</span>
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <!-- Right Preview & Send Column -->
+      <aside class="col-span-4 min-h-[1024px] border-l border-dark-outline bg-dark-surface-container-low p-gutter-xl flex flex-col gap-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <section aria-label="Vista previa del envío" class="rounded-xl bg-dark-surface-container border border-dark-outline p-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Vista previa</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm rounded-full bg-dark-surface-container-high text-taktak-cyan px-gutter-md py-gutter-xs">VERIFICADO</span>
+          </div>
+
+          <div class="rounded-xl bg-dark-surface p-gutter-xl flex flex-col items-center text-center gap-gutter-md border border-dark-outline">
+            <div class="w-16 h-16 rounded-full bg-dark-surface-container-high flex items-center justify-center">
+              <span id="preview-icon" class="material-symbols-outlined text-taktak-pink" style="font-variation-settings: &#39;FILL&#39; 1;">workspace_premium</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span id="preview-name" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Corona Neón</span>
+              <span id="preview-license" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">LottieFiles · Animación JSON</span>
+            </div>
+            <span id="preview-price" data-design-text-token="title-md" class="font-title text-title-md tabular-nums text-taktak-cyan">150 TTC</span>
+          </div>
+
+          <!-- Recipient -->
+          <div class="flex items-center gap-gutter-md rounded-lg bg-dark-surface p-gutter-md border border-dark-outline">
+            <img src="./avatar.svg" alt="Luna Beats" class="w-10 h-10 rounded-full object-cover shrink-0">
+            <div class="flex flex-col">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Para @lunabeats</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">En vivo · Beat Runner</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="web-gift-note" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Dedicatoria</label>
+            <input id="web-gift-note" type="text" placeholder="¡Gran partida en Beat Runner!" class="w-full rounded-lg bg-dark-surface border border-dark-outline px-gutter-md py-gutter-sm font-body text-body-sm text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-taktak-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-taktak-cyan">
+          </div>
+
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="sendWebGift()" class="w-full inline-flex items-center justify-center rounded-full bg-dark-primary text-dark-on-primary px-gutter-lg py-gutter-md font-label text-label-lg transition-transform duration-state-change hover:opacity-90 active:scale-95">
+            <span id="web-send-label" data-design-text-token="label-lg">Enviar Corona Neón · 150 TTC</span>
+          </button>
+
+          <p id="web-gift-status" class="hidden text-center font-body text-body-sm text-taktak-cyan" data-design-text-token="body-sm"></p>
+        </section>
+
+        <!-- License Safety Note -->
+        <section aria-label="Control de licencias" class="rounded-xl bg-dark-surface-container p-gutter-lg border border-dark-outline flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-success" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Recursos alojados en TakTak</span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">
+            Cada animación Lottie y gráfico CC0 se valida y sirve desde el almacenamiento privado de TakTak sin enlaces externos en vivo.
+          </p>
+        </section>
+      </aside>
+
+    </div>
+  </div>
+
+  <script>
+    let webBalance = 4850;
+    let webName = 'Corona Neón';
+    let webPrice = 150;
+
+    function selectWebGift(card) {
+      document.querySelectorAll('.web-gift-card').forEach(c => {
+        const active = c === card;
+        c.classList.toggle('border-2', active);
+        c.classList.toggle('border-taktak-pink', active);
+        c.classList.toggle('bg-dark-surface-container-high', active);
+        c.classList.toggle('border', !active);
+        c.classList.toggle('border-dark-outline', !active);
+        c.classList.toggle('bg-dark-surface-container-low', !active);
+      });
+      webName = card.dataset.name;
+      webPrice = Number(card.dataset.price);
+      document.getElementById('preview-name').textContent = webName;
+      document.getElementById('preview-license').textContent = card.dataset.license;
+      document.getElementById('preview-price').textContent = `${webPrice} TTC`;
+      document.getElementById('preview-icon').textContent = card.dataset.icon;
+      document.getElementById('web-send-label').textContent = `Enviar ${webName} · ${webPrice} TTC`;
+    }
+
+    function filterWebGifts(btn, cat) {
+      document.querySelectorAll('.web-gift-tab').forEach(b => {
+        const active = b === btn;
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+        b.classList.toggle('bg-dark-primary', active);
+        b.classList.toggle('text-dark-on-primary', active);
+        b.classList.toggle('bg-dark-surface-container-high', !active);
+        b.classList.toggle('text-dark-on-surface-variant', !active);
+      });
+      document.querySelectorAll('.web-gift-card').forEach(c => {
+        c.classList.toggle('hidden', cat !== 'all' && c.dataset.cat !== cat);
+      });
+    }
+
+    function sendWebGift() {
+      if (webBalance < webPrice) return;
+      webBalance -= webPrice;
+      document.getElementById('web-balance').textContent = `${webBalance.toLocaleString('en-US')} TTC`;
+      const status = document.getElementById('web-gift-status');
+      status.textContent = `${webName} enviado a @lunabeats`;
+      status.classList.remove('hidden');
+      setTimeout(() => status.classList.add('hidden'), 2500);
+    }
+
+    function rechargeTTC(amount) {
+      webBalance += amount;
+      document.getElementById('web-balance').textContent = `${webBalance.toLocaleString('en-US')} TTC`;
+      const status = document.getElementById('web-gift-status');
+      status.textContent = `+${amount.toLocaleString('en-US')} TTC acreditados`;
+      status.classList.remove('hidden');
+      setTimeout(() => status.classList.add('hidden'), 2500);
+    }
+  </script>
+
+
+</body></html>

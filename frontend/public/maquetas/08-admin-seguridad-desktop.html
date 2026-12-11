@@ -1,0 +1,284 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TakTak Web — Panel de Administración y Seguridad (Desktop)</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <script src="./tailwind.js"></script>
+  <script src="./config-08.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] w-full bg-dark-surface flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Top Desktop Header -->
+    <header class="sticky top-0 z-40 h-16 bg-dark-surface border-b border-dark-outline px-gutter-xl flex items-center justify-between gap-gutter-xl">
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <img src="./logo-taktak.webp" alt="TakTak" class="w-9 h-9 rounded-md object-cover">
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">TakTak</span>
+      </div>
+
+      <div class="flex-1 max-w-md relative flex items-center">
+        <span class="material-symbols-outlined absolute left-gutter-md text-dark-on-surface-variant" aria-hidden="true">search</span>
+        <input type="search" placeholder="Buscar vídeos, creadores, PokerTak o MarkeTak..." aria-label="Buscar en TakTak" class="w-full rounded-full bg-dark-surface-container border border-dark-outline pl-10 pr-gutter-lg py-gutter-sm font-body text-body-sm text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-taktak-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-taktak-cyan">
+      </div>
+
+      <div class="flex items-center gap-gutter-md shrink-0">
+        <button data-component-id="button-secondary-with-icon" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-dark-surface-container-high text-dark-on-surface border border-dark-outline px-gutter-lg py-gutter-sm font-label text-label-lg transition-transform duration-state-change active:scale-95">
+          <span class="material-symbols-outlined text-taktak-pink" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg">Subir</span>
+        </button>
+
+        <div class="inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline px-gutter-md py-gutter-xs">
+          <span class="material-symbols-outlined text-taktak-cyan text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">toll</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-dark-on-surface">4,850 TTC</span>
+        </div>
+
+        <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" role="img" aria-label="Tu perfil @lunabeats" class="w-9 h-9 rounded-full overflow-hidden border border-taktak-cyan bg-dark-surface-container shrink-0">
+          <img src="./avatar.svg" alt="Luna Beats" class="w-full h-full object-cover">
+        </div>
+      </div>
+    </header>
+
+    <!-- 3-Column Desktop Body -->
+    <div class="flex-1 grid grid-cols-12">
+
+      <!-- Shared Left Navigation Sidebar -->
+      <aside aria-label="Navegación principal" class="col-span-3 lg:col-span-2 min-h-[1024px] border-r border-dark-outline bg-dark-surface-container-low p-gutter-lg flex flex-col gap-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <nav class="flex flex-col gap-gutter-xs">
+          <button type="button" class="flex items-center gap-gutter-md rounded-lg px-gutter-md py-gutter-sm text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined">home</span>
+            <span data-design-text-token="label-lg">Para ti</span>
+          </button>
+          <button type="button" class="flex items-center gap-gutter-md rounded-lg px-gutter-md py-gutter-sm text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined">sports_esports</span>
+            <span data-design-text-token="label-lg">PokerTak</span>
+          </button>
+          <button type="button" class="flex items-center gap-gutter-md rounded-lg px-gutter-md py-gutter-sm text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined">account_balance_wallet</span>
+            <span data-design-text-token="label-lg">Billetera</span>
+          </button>
+          <button type="button" class="flex items-center gap-gutter-md rounded-lg px-gutter-md py-gutter-sm text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined">shopping_bag</span>
+            <span data-design-text-token="label-lg">MarkeTak</span>
+          </button>
+          <button type="button" aria-current="page" class="flex items-center gap-gutter-md rounded-lg bg-dark-surface-container-high px-gutter-md py-gutter-sm text-dark-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-taktak-cyan" style="font-variation-settings: &#39;FILL&#39; 1;">admin_panel_settings</span>
+            <span data-design-text-token="label-lg">Seguridad</span>
+          </button>
+        </nav>
+
+        <div class="border-t border-dark-outline pt-gutter-lg flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Multisig Owner</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums text-taktak-cyan">Safe 2/3 · 0x8A2...41F</span>
+        </div>
+      </aside>
+
+      <!-- Center: Suspicious Nodes & Content Moderation -->
+      <main class="col-span-5 lg:col-span-6 p-gutter-xl flex flex-col gap-gutter-xl bg-dark-surface">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface">Panel de Administración y Seguridad</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Control de bóveda TTC, auditoría de nodos P2P y cola de moderación</p>
+          </div>
+          <span id="web-contract-badge" data-design-text-token="label-sm" class="font-label text-label-sm rounded-full bg-dark-surface-container-high border border-dark-outline px-gutter-md py-gutter-xs text-success shrink-0">ACTIVO</span>
+        </div>
+
+        <!-- Suspicious P2P Nodes -->
+        <section aria-label="Nodos P2P sospechosos" class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Nodos P2P sospechosos</h2>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-warning">2 alertas activas</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <article class="rounded-xl bg-dark-surface-container-low border border-dark-outline p-gutter-lg flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">peer_8821x</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-error">Riesgo alto</span>
+                </div>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Intentó reportar 9,400 unidades de minería en 2 minutos</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm shrink-0">
+                <button type="button" onclick="webResolve(this, &#39;Nodo peer_8821x bloqueado&#39;)" class="rounded-full bg-dark-surface border border-error px-gutter-md py-gutter-xs font-label text-label-sm text-dark-on-surface">
+                  <span data-design-text-token="label-sm">Bloquear</span>
+                </button>
+              </div>
+            </article>
+
+            <article class="rounded-xl bg-dark-surface-container-low border border-dark-outline p-gutter-lg flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">peer_4019k</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-warning">Firma duplicada</span>
+                </div>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Reenvío repetido de hash en canal PubSub</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm shrink-0">
+                <button type="button" onclick="webResolve(this, &#39;Nodo peer_4019k bloqueado&#39;)" class="rounded-full bg-dark-surface border border-error px-gutter-md py-gutter-xs font-label text-label-sm text-dark-on-surface">
+                  <span data-design-text-token="label-sm">Bloquear</span>
+                </button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Content Moderation Queue -->
+        <section aria-label="Cola de moderación" class="flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Cola de moderación</h2>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <article class="rounded-xl bg-dark-surface-container-low border border-dark-outline p-gutter-lg flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Clip #4921 · @user91</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">3 reportes de spam en comentarios · Feed Para ti</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm shrink-0">
+                <button type="button" onclick="webResolve(this, &#39;Clip #4921 descartado&#39;)" class="rounded-full bg-dark-surface-container-high border border-dark-outline px-gutter-md py-gutter-xs font-label text-label-sm text-dark-on-surface-variant">
+                  <span data-design-text-token="label-sm">Descartar</span>
+                </button>
+                <button type="button" onclick="webResolve(this, &#39;Clip #4921 ocultado&#39;)" class="rounded-full bg-dark-primary px-gutter-md py-gutter-xs font-label text-label-sm text-dark-on-primary">
+                  <span data-design-text-token="label-sm">Ocultar</span>
+                </button>
+              </div>
+            </article>
+
+            <article class="rounded-xl bg-dark-surface-container-low border border-dark-outline p-gutter-lg flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Regalo personalizado #118</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Verificación de licencia LottieFiles antes de publicar</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm shrink-0">
+                <button type="button" onclick="webResolve(this, &#39;Regalo #118 aprobado&#39;)" class="rounded-full bg-dark-surface-container-high border border-taktak-cyan px-gutter-md py-gutter-xs font-label text-label-sm text-taktak-cyan">
+                  <span data-design-text-token="label-sm">Aprobar</span>
+                </button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- API & QuantumCall Security Controls -->
+        <section aria-label="Controles de API y QuantumCall" class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Controles de API y QuantumCall</h2>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">Auditoría aplicada</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-sm">
+            <article class="rounded-xl bg-dark-surface-container-low border border-dark-outline p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">JWT + PIN scrypt</span>
+                <span class="material-symbols-outlined text-success text-body-md" aria-hidden="true">verified_user</span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Sin fallback demo_user; propiedad validada en /api/wallet/*</span>
+            </article>
+
+            <article class="rounded-xl bg-dark-surface-container-low border border-dark-outline p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">QuantumCall</span>
+                <span class="material-symbols-outlined text-success text-body-md" aria-hidden="true">lock</span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Sesiones persistidas por callerAddress + rate-limit</span>
+            </article>
+
+            <article class="rounded-xl bg-dark-surface-container-low border border-dark-outline p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Firebase y S3</span>
+                <span class="material-symbols-outlined text-taktak-cyan text-body-md" aria-hidden="true">shield</span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Custom Claim admin, Helmet/CORS y presign validado</span>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <!-- Right Column: Contract Controls & Daily Caps -->
+      <aside class="col-span-4 min-h-[1024px] border-l border-dark-outline bg-dark-surface-container-low p-gutter-xl flex flex-col gap-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <section aria-label="Control de emergencia del contrato" class="rounded-xl bg-dark-surface-container border border-dark-outline p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Bóveda TTC</h2>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-taktak-cyan">124,500 TTC</span>
+          </div>
+
+          <div class="rounded-lg bg-dark-surface p-gutter-md border border-dark-outline flex flex-col gap-gutter-xs">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Emitido hoy</span>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md tabular-nums text-dark-on-surface">3,420 / 10,000 TTC</span>
+          </div>
+
+          <button type="button" onclick="toggleWebContract()" class="w-full inline-flex items-center justify-center gap-gutter-xs rounded-full bg-dark-primary text-dark-on-primary px-gutter-lg py-gutter-md font-label text-label-lg transition-transform duration-state-change hover:opacity-90 active:scale-95">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">pause_circle</span>
+            <span id="web-pause-label" data-design-text-token="label-lg">Pausar pagos del contrato</span>
+          </button>
+        </section>
+
+        <section aria-label="Ajustar topes del contrato" class="rounded-xl bg-dark-surface-container border border-dark-outline p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Topes de seguridad</h2>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="web-daily-cap" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Tope diario global (TTC)</label>
+            <input id="web-daily-cap" type="number" value="10000" class="w-full rounded-lg bg-dark-surface border border-dark-outline px-gutter-md py-gutter-sm font-body text-body-md tabular-nums text-dark-on-surface focus:border-taktak-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-taktak-cyan">
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="web-report-cap" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Máximo por reporte (TTC)</label>
+            <input id="web-report-cap" type="number" value="500" class="w-full rounded-lg bg-dark-surface border border-dark-outline px-gutter-md py-gutter-sm font-body text-body-md tabular-nums text-dark-on-surface focus:border-taktak-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-taktak-cyan">
+          </div>
+
+          <button type="button" onclick="showWebAdminStatus(&#39;Topes enviados a firma multisig Safe&#39;)" class="w-full inline-flex items-center justify-center rounded-full bg-dark-surface-container-high border border-dark-outline text-dark-on-surface px-gutter-lg py-gutter-sm font-label text-label-lg transition-transform duration-state-change active:scale-95">
+            <span data-design-text-token="label-lg">Actualizar topes</span>
+          </button>
+
+          <p id="web-admin-status" class="hidden text-center font-body text-body-sm text-taktak-cyan" data-design-text-token="body-sm"></p>
+        </section>
+      </aside>
+
+    </div>
+  </div>
+
+  <script>
+    let webPaused = false;
+
+    function showWebAdminStatus(msg) {
+      const s = document.getElementById('web-admin-status');
+      s.textContent = msg;
+      s.classList.remove('hidden');
+      setTimeout(() => s.classList.add('hidden'), 2500);
+    }
+
+    function toggleWebContract() {
+      webPaused = !webPaused;
+      const badge = document.getElementById('web-contract-badge');
+      const label = document.getElementById('web-pause-label');
+      badge.textContent = webPaused ? 'CONTRATO PAUSADO' : 'CONTRATO ACTIVO';
+      badge.classList.toggle('text-success', !webPaused);
+      badge.classList.toggle('text-error', webPaused);
+      label.textContent = webPaused ? 'Reanudar pagos del contrato' : 'Pausar pagos del contrato';
+      showWebAdminStatus(webPaused ? 'Pausa de emergencia activada' : 'Pagos del contrato reanudados');
+    }
+
+    function webResolve(btn, msg) {
+      const card = btn.closest('article');
+      if (card) card.classList.add('opacity-50');
+      btn.disabled = true;
+      showWebAdminStatus(msg);
+    }
+  </script>
+
+
+</body></html>
