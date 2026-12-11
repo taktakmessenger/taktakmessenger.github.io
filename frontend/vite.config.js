@@ -64,6 +64,12 @@ export default defineConfig({
     // librerías cambian poco y se cachean aparte; el resto del código se
     // recompila sin invalidar su caché.
     rollupOptions: {
+      // `preview.html` es la vista previa de los tableros de Casinotak: se
+      // compila junto a la app y se sirve como página suelta, sin sesión.
+      input: {
+        main: 'index.html',
+        preview: 'preview.html',
+      },
       output: {
         manualChunks: {
           react: ['react', 'react-dom'],

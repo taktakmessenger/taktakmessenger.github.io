@@ -2347,6 +2347,11 @@ cuatro juegos de tablero: Monopolygon, ParchisTak, AjedrezTak y Dominó Tak.
   POKERTAK no se aplica: conserva su barra lateral (`CasinoMedia`). La cámara
   vive en un hook (`useCasinoMedia`) para que las dos disposiciones compartan
   lógica y solo haya un `getUserMedia` a la vez.
+- **Hay una vista previa sin cuenta: `preview.html`.** Compila junto a la app
+  (entrada extra en `vite.config.js`) y monta los cuatro tableros sin sesión, sin
+  cámara y sin chat, para enseñar los juegos desde el móvil aunque el despliegue
+  esté parado. Vive en `src/preview.jsx`; si cambias la maqueta de la sala,
+  revísala también.
 - **Vista 3D / 2D.** El botón `casino-3d` de la cabecera pone `.casino--flat`,
   que apaga la perspectiva y los saltos sin tocar el juego. No lo escondas en
   POKERTAK: ahí no tiene sentido y por eso solo se pinta en los tableros.
