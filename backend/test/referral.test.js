@@ -117,11 +117,15 @@ test('una compra del invitado paga el porcentaje acordado al invitador, en moned
     const res = await purchase(agent, buyer, { externalId: 'evt_ref_1' });
     assert.equal(res.status, 200);
 
-    // El premio es un porcentaje de lo pagado, truncado a céntimos.
+    // El premio es un porcentaje de lo pagado, truncado a céntimos y no
+    // redondeado. El porcentaje sale de `REFERRAL_PERCENT`, que cada entorno
+    // configura (0,10 en `.env.example`), así que se calcula con el mismo valor
+    // en vez de fijar un número: con 6,99 $ al 10% son 0,69 $ y al 20% 1,39 $,
+    // y ambos productos tienen un tercer decimal, así que redondear en vez de
+    // truncar haría fallar la comparación de abajo.
+    assert.ok(env.referral.percent > 0, 'el test necesita el programa de referidos activo');
     const expected =
       Math.floor(Math.round(starter.priceUsd * 100) * env.referral.percent) / 100;
-    // Con el 20% por defecto, 6,99 $ -> 1,39 $ (se trunca, no se redondea).
-    assert.equal(expected, 1.39);
 
     const inviterAfter = await User.findById(inviter.user.id).select('wallet referral');
     // El premio entra como regalo: gastable, no retirable.
