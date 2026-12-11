@@ -725,7 +725,8 @@
 
 .chess-piece {
   display: block;
-  width: 88%;
+  /* Media casilla: la figura se ve entera y no se monta sobre la de al lado. */
+  width: 44%;
   pointer-events: none;
 }
 
