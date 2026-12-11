@@ -480,15 +480,24 @@
    centro libre. Al ser cuadrada, cada casilla mide exactamente un quinto del
    tablero y las fichas se dimensionan contra esa casilla, no contra el ancho de
    la pantalla. */
-.mono-board {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  grid-template-rows: repeat(5, minmax(0, 1fr));
-  gap: 0.3rem;
+/* El marco fija el alto con la proporción 1:1 y el tablero se estira dentro:
+   así las cinco filas miden exactamente lo mismo que las columnas aunque el
+   texto de una casilla pida más alto. */
+.mono-frame {
   width: 100%;
   max-width: 460px;
   margin: 0 auto;
   aspect-ratio: 1;
+  position: relative;
+}
+
+.mono-board {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+  gap: 0.3rem;
 }
 
 .mono-tile {
@@ -521,9 +530,9 @@
 }
 
 .mono-tile-name {
-  font-size: clamp(7px, 1.95vw, 9px);
+  font-size: clamp(6.5px, 1.75vw, 8px);
   font-weight: 700;
-  line-height: 1.12;
+  line-height: 1.08;
   letter-spacing: -0.01em;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -532,7 +541,7 @@
 }
 
 .mono-tile-price {
-  font-size: clamp(6.5px, 1.7vw, 8px);
+  font-size: clamp(6px, 1.55vw, 7.5px);
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }

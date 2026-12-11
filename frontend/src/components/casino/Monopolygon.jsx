@@ -131,50 +131,52 @@ export default function Monopolygon() {
         )}
       </div>
 
-      <div className="mono-board" ref={rootRef}>
-        {MONOPOLY_BOARD.map((item) => {
-          const owner = game.owner[item.id];
-          const hereYou = game.you.pos === item.id;
-          const hereBot = game.bot.pos === item.id;
-          return (
-            <div
-              key={item.id}
-              data-cell={item.id}
-              style={{ gridArea: ringArea(item.id) }}
-              className={[
-                'mono-tile',
-                `kind-${item.kind}`,
-                owner ? `owned-${owner}` : '',
-                game.pendingBuy === item.id ? 'pending' : '',
-              ].filter(Boolean).join(' ')}
-            >
-              <span className="mono-tile-name">{item.name}</span>
-              {item.kind === 'district' ? (
-                <span className="mono-tile-price">
-                  {item.price} · renta {item.rent}
+      <div className="mono-frame">
+        <div className="mono-board" ref={rootRef}>
+          {MONOPOLY_BOARD.map((item) => {
+            const owner = game.owner[item.id];
+            const hereYou = game.you.pos === item.id;
+            const hereBot = game.bot.pos === item.id;
+            return (
+              <div
+                key={item.id}
+                data-cell={item.id}
+                style={{ gridArea: ringArea(item.id) }}
+                className={[
+                  'mono-tile',
+                  `kind-${item.kind}`,
+                  owner ? `owned-${owner}` : '',
+                  game.pendingBuy === item.id ? 'pending' : '',
+                ].filter(Boolean).join(' ')}
+              >
+                <span className="mono-tile-name">{item.name}</span>
+                {item.kind === 'district' ? (
+                  <span className="mono-tile-price">
+                    {item.price} · renta {item.rent}
+                  </span>
+                ) : (
+                  <span className="mono-tile-price mono-tile-special">
+                    {item.kind === 'bonus' ? 'Cobra 150' : item.kind === 'tax' ? 'Paga 120' : 'Casilla'}
+                  </span>
+                )}
+                <span className="mono-tile-owner">
+                  {owner === 'you' ? 'Tuya' : owner === 'bot' ? 'Bot Tak' : ''}
                 </span>
-              ) : (
-                <span className="mono-tile-price mono-tile-special">
-                  {item.kind === 'bonus' ? 'Cobra 150' : item.kind === 'tax' ? 'Paga 120' : 'Casilla'}
+                <span className="mono-tokens">
+                  {hereYou && token('you', 'Tu ficha', item.id)}
+                  {hereBot && token('bot', 'Ficha del bot', item.id)}
                 </span>
-              )}
-              <span className="mono-tile-owner">
-                {owner === 'you' ? 'Tuya' : owner === 'bot' ? 'Bot Tak' : ''}
-              </span>
-              <span className="mono-tokens">
-                {hereYou && token('you', 'Tu ficha', item.id)}
-                {hereBot && token('bot', 'Ficha del bot', item.id)}
-              </span>
-            </div>
-          );
-        })}
+              </div>
+            );
+          })}
 
-        <div className="mono-center">
-          <p className="mono-center-title">Monopolygon</p>
-          <span className="mono-center-dice" aria-hidden="true">
-            {dice ? `${dice[0]} · ${dice[1]}` : '—'}
-          </span>
-          <p className="mono-center-sub">{MONOPOLY_BOARD[game.you.pos].name}</p>
+          <div className="mono-center">
+            <p className="mono-center-title">Monopolygon</p>
+            <span className="mono-center-dice" aria-hidden="true">
+              {dice ? `${dice[0]} · ${dice[1]}` : '—'}
+            </span>
+            <p className="mono-center-sub">{MONOPOLY_BOARD[game.you.pos].name}</p>
+          </div>
         </div>
       </div>
 
