@@ -1187,6 +1187,22 @@ Dos caras del mismo problema, en `backend/src/services/safetyService.js` y
 - Regresión: `backend/test/safety.test.js` (18 casos) y el recorrido con
   navegador real `npm run e2e:explore`.
 
+### Huellas de contenido bloqueado (`BlockedHash`)
+
+- La subida calcula el SHA-256 del archivo en streaming
+  (`moderationHashService.hashFile`) y lo guarda en `Video.contentHash`. Se
+  consulta contra `BlockedHash` **antes** de cualquier otra comprobación:
+  reenviar el mismo archivo falla con 403 y el temporal se borra, así que no
+  queda ni un vídeo a medias ni un archivo ocupando disco.
+- **Rechazar un vídeo en el panel añade su huella a la lista.** Ese es el bucle
+  que hace útil el filtro: sin él, el mismo contenido volvía a entrar con otro
+  título o desde otra cuenta y había que revisarlo otra vez.
+- La lista se administra en `/api/admin/blocked-hashes` (GET/POST/DELETE): sirve
+  para cargar contenido conocido de fuera y para deshacer un bloqueo.
+- `contentHash` **no sale en la API**: se borra en el transform del modelo y en
+  `feedService` (el feed viene de `aggregate` y no pasa por el transform).
+- Regresión: `backend/test/moderation-hash.test.js`.
+
 ## Ranking del feed: `rankingBonus` no es un contador
 
 - La afinidad por etiquetas se suma al ranking como likes-equivalentes. Antes se
@@ -1195,6 +1211,24 @@ Dos caras del mismo problema, en `backend/src/services/safetyService.js` y
   `333.3333333333333`—. Ahora viaja en `rankingBonus`, el ranker lo suma en
   `computeEngagement`, y `feedService` lo elimina antes de responder. Si añades
   otra señal de ranking, dale su propio campo y bórralo al salir del servicio.
+
+## Precarga del feed: solo la ventana caliente descarga
+
+- `frontend/src/lib/video.js` expone `attachVideoSource(el, video, { autoLoad })`,
+  que devuelve `{ setLoading, destroy }`. El reproductor se crea una vez por
+  fuente y **sin pedir nada**: con `autoLoad: false` no sale ni el manifiesto ni
+  los segmentos hasta que el feed dice que la tarjeta está cerca. Encender pide
+  el manifiesto la primera vez (`loadSource` + `attachMedia`) y reanuda
+  (`startLoad`) las siguientes; apagar llama a `stopLoad`.
+- `isWarm(index, activeIndex)` define la ventana: la tarjeta visible, la de atrás
+  y las `PRELOAD_AHEAD` (2) siguientes. Fuera de ella la tarjeta se queda con su
+  miniatura (`preload="none"`).
+- Por qué: el feed monta todas las tarjetas a la vez y hls.js, por su cuenta,
+  bajaba segmentos de todas. Medido con 8 tarjetas y HLS real: al cargar solo
+  piden v0–v2; al bajar a la tercera entran v3–v5; las de más abajo no piden
+  nada.
+- Regresión: `frontend/test/video-hls.test.js` (sustituye hls.js por un doble
+  con `module.register`) y `frontend/test/video.test.js`.
 
 ## Que una llamada se note (tono, burbuja y aviso)
 

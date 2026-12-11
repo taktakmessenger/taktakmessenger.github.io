@@ -100,7 +100,7 @@ async function getForYouFeed(userId, { limit = 10, page = 1, excludeVideoIds = [
   // El HLS se reescribe al proxy propio: estos objetos vienen de `aggregate` y
   // no pasan por el transform del modelo, así que sin esto el bucket sin CORS
   // los dejaría en negro.
-  return ranked.slice(0, safeLimit).map(({ rankingBonus, ...video }) => ({
+  return ranked.slice(0, safeLimit).map(({ rankingBonus, contentHash, ...video }) => ({
     ...video,
     hlsUrl: toProxyUrl(video.hlsUrl),
   }));

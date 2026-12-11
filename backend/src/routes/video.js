@@ -13,6 +13,7 @@ const storageService = require('../services/storageService');
 const { isAcceptedVideo } = require('../lib/videoUpload');
 const { toProxyUrl } = require('../lib/mediaUrl');
 const feedService = require('../services/feedService');
+const moderationHashService = require('../services/moderationHashService');
 const newsService = require('../services/newsService');
 const commentService = require('../services/commentService');
 const notificationService = require('../services/notificationService');
@@ -224,6 +225,15 @@ router.post(
   asyncHandler(async (req, res) => {
     if (!req.file) throw new HttpError(400, 'Falta el archivo de video');
 
+    // Huella del archivo antes que cualquier otra comprobación: si este contenido
+    // ya está bloqueado no se gasta ni una consulta más ni una conversión. Multer
+    // ya escribió el archivo en disco, así que al rechazar hay que borrarlo.
+    const contentHash = await moderationHashService.hashFile(req.file.path);
+    if (await moderationHashService.isBlocked(contentHash)) {
+      await fs.unlink(req.file.path).catch(() => {});
+      throw new HttpError(403, 'Este vídeo está bloqueado por moderación');
+    }
+
     const isNSFW = req.body.isNSFW === 'true';
 
     // Same two gates as the JSON endpoint: adult content requires a verified
@@ -252,6 +262,7 @@ router.post(
       tags,
       duration: req.body.duration,
       videoUrl: `/uploads/${req.file.filename}`,
+      contentHash,
       isNSFW,
       newsSource: req.body.newsSource || null,
       sourceUrl: req.body.sourceUrl,

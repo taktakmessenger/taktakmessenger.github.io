@@ -10,6 +10,7 @@ const phoneService = require('../services/phoneService');
 const ageService = require('../services/ageService');
 const newsService = require('../services/newsService');
 const safetyService = require('../services/safetyService');
+const moderationHashService = require('../services/moderationHashService');
 const manualPaymentService = require('../services/manualPaymentService');
 const vaultService = require('../services/vaultService');
 const asistakService = require('../services/asistakService');
@@ -331,7 +332,64 @@ router.patch(
       { new: true }
     );
     if (!video) throw new HttpError(404, 'Video no encontrado');
+
+    // Rechazar un vídeo también bloquea su archivo: sin esto el mismo contenido
+    // volvía a entrar con otro título o desde otra cuenta y había que revisarlo
+    // de nuevo. Solo aplica a subidas propias, que son las que tienen huella.
+    if (req.body.status === 'rejected' && video.contentHash) {
+      await moderationHashService.blockHash({
+        hash: video.contentHash,
+        reason: 'Rechazado en moderación',
+        video: video._id,
+        createdBy: req.user.userId,
+      });
+    }
+
     res.json({ video });
+  })
+);
+
+// --- Huellas bloqueadas ----------------------------------------------------
+//
+// La lista que llena el rechazo de arriba. Se puede consultar, ampliar a mano
+// (contenido que ya se conoce de fuera) y quitar cuando una decisión se revierte.
+const HASH_PATTERN = /^[a-f0-9]{64}$/i;
+
+router.get(
+  '/blocked-hashes',
+  [query('limit').optional().isInt({ min: 1, max: 500 })],
+  validate,
+  asyncHandler(async (req, res) => {
+    const hashes = await moderationHashService.listBlocked({
+      limit: req.query.limit ? Number(req.query.limit) : undefined,
+    });
+    res.json({ hashes });
+  })
+);
+
+router.post(
+  '/blocked-hashes',
+  [
+    body('hash').trim().matches(HASH_PATTERN).withMessage('Huella inválida'),
+    body('reason').optional().trim().isLength({ max: 200 }),
+  ],
+  validate,
+  asyncHandler(async (req, res) => {
+    const entry = await moderationHashService.blockHash({
+      hash: req.body.hash,
+      reason: req.body.reason || '',
+      createdBy: req.user.userId,
+    });
+    res.status(201).json({ hash: entry });
+  })
+);
+
+router.delete(
+  '/blocked-hashes/:hash',
+  [param('hash').matches(HASH_PATTERN).withMessage('Huella inválida')],
+  validate,
+  asyncHandler(async (req, res) => {
+    res.json(await moderationHashService.unblockHash(req.params.hash));
   })
 );
 

@@ -7,6 +7,10 @@ const { toProxyUrl } = require('../lib/mediaUrl');
 // deja el vídeo en negro.
 function proxyMediaUrls(_doc, ret) {
   if (ret.hlsUrl) ret.hlsUrl = toProxyUrl(ret.hlsUrl);
+  // La huella del archivo es asunto de moderación, no de la API pública: sirve
+  // para reconocer un archivo ya bloqueado, no para que un tercero pueda
+  // confirmar si alguien subió un vídeo concreto.
+  delete ret.contentHash;
   return ret;
 }
 
@@ -69,6 +73,11 @@ const videoSchema = new mongoose.Schema(
       required: true,
       index: true,
     },
+
+    // SHA-256 del archivo original. Se compara con `BlockedHash` en la subida
+    // para que un vídeo rechazado no vuelva a entrar con otro título, y se
+    // guarda aquí para poder bloquearlo justo cuando moderación lo rechaza.
+    contentHash: { type: String, index: true },
 
     moderationStatus: {
       type: String,

@@ -68,9 +68,9 @@ function PlayerSlide({ video, active, onExport, onReprocess, onEdit, onDelete })
   useEffect(() => {
     const el = videoRef.current;
     if (!el || !active) return undefined;
-    const detach = attachVideoSource(el, video);
+    const player = attachVideoSource(el, video);
     el.play().catch(() => {});
-    return detach;
+    return () => player.destroy();
   }, [active, video]);
 
   // Se ofrece optimizar cuando la conversión falló o cuando nunca se hizo

@@ -78,9 +78,9 @@ function Slide({ video, active }) {
   useEffect(() => {
     const el = videoRef.current;
     if (!el || !active) return undefined;
-    const detach = attachVideoSource(el, video);
+    const player = attachVideoSource(el, video);
     el.play().catch(() => {});
-    return detach;
+    return () => player.destroy();
   }, [active, video]);
 
   return (
