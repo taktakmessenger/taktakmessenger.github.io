@@ -2361,6 +2361,15 @@ cuatro juegos de tablero: Monopolygon, ParchisTak, AjedrezTak y Dominó Tak.
 - **Vista 3D / 2D.** El botón `casino-3d` de la cabecera pone `.casino--flat`,
   que apaga la perspectiva y los saltos sin tocar el juego. No lo escondas en
   POKERTAK: ahí no tiene sentido y por eso solo se pinta en los tableros.
+- **Geometría de los tableros.** Los tres son cuadrados y declaran filas y
+  columnas explícitas (`repeat(n, 1fr)`), así que cada casilla mide exactamente
+  un enésimo del tablero: ajedrez 8×8, parchís 6×6 con las 20 casillas en el
+  anillo y la casa/meta en el centro, monopoly 5×5 con las 16 casillas en el
+  anillo. Sin `grid-template-rows` las filas se dimensionan por el contenido y
+  las casillas salen más altas que anchas. Las figuras se dimensionan contra la
+  casilla, no contra la pantalla; medido con `getBBox()`, el dibujo queda al
+  ~70 % del alto de la casilla en ajedrez y parchís y al ~45 % en monopoly (ahí
+  la casilla también lleva nombre y precio).
 - **Un color de marca, dos tonos.** Los tableros usan violeta (`--primary`) en
   superficies y turquesa (`--turquoise`) en lo que hay que leer de un vistazo
   (precios, turnos, extremos). El rojo queda para `--danger`.

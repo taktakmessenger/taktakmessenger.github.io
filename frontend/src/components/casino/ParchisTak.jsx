@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   GOAL,
   HOME,
@@ -9,8 +9,24 @@ import {
   rollParchis,
 } from '../../lib/casino/parchis';
 import { IconDice } from '../icons';
-import { ParchisPawn } from './figures';
+import { FARM_TEAMS, ParchisPawn } from './figures';
 import { useHop } from './useHop';
+
+// Las 20 casillas van en el anillo de una rejilla de 6x6 y la meta ocupa el
+// centro. Así el tablero es cuadrado y cada casilla mide exactamente una sexta
+// parte: el granjero se dimensiona contra su casilla, no contra la pantalla.
+function ringArea(index) {
+  if (index < 6) return `6 / ${6 - index} / 7 / ${7 - index}`;
+  if (index < 10) return `${5 - (index - 6)} / 1 / ${6 - (index - 6)} / 2`;
+  if (index < 16) return `1 / ${index - 9} / 2 / ${index - 8}`;
+  return `${index - 14} / 6 / ${index - 13} / 7`;
+}
+
+// Un paso por casilla, no un salto al destino: se ve al granjero caminar por
+// la pista igual que la pieza del ajedrez.
+const FARM_COLORS = FARM_TEAMS.you.colors;
+const STEP_MS = 300;
+const LAST_MS = 700;
 
 function posLabel(pos) {
   if (pos === HOME) return 'En casa';
@@ -24,14 +40,71 @@ function posLabel(pos) {
 // y verde) y los del Rival Tak de ámbar, cada uno con su herramienta.
 export default function ParchisTak() {
   const [game, setGame] = useState(createParchis);
+  // Casilla en la que se pinta una ficha mientras camina; el estado de la
+  // partida solo se actualiza cuando termina el último paso.
+  const [view, setView] = useState({});
+  const timers = useRef([]);
   const { rootRef, hopFromTo, clear, forPiece } = useHop();
   const cells = Array.from({ length: TRACK_CELLS }, (_, i) => i);
+  const walking = Object.keys(view).length > 0;
+
+  useEffect(() => () => timers.current.forEach(clearTimeout), []);
+
+  const shown = (team, index) => view[`${team}-${index}`] ?? game[team][index];
+
+  function pathFor(from, to) {
+    if (from === HOME) return [0];
+    const path = [];
+    for (let cell = from + 1; cell <= to; cell += 1) path.push(cell);
+    return path;
+  }
+
+  function walk(moves, done) {
+    const steps = [];
+    moves.forEach((move) => {
+      let prev = move.from;
+      pathFor(move.from, move.to).forEach((cell) => {
+        steps.push({ id: move.id, from: prev, to: cell });
+        prev = cell;
+      });
+    });
+    if (steps.length === 0) {
+      done();
+      return;
+    }
+
+    let at = 0;
+    steps.forEach((step, k) => {
+      const last = k === steps.length - 1;
+      timers.current.push(
+        setTimeout(() => {
+          setView((prev) => ({ ...prev, [step.id]: step.to }));
+          hopFromTo(step.id, step.from, step.to, { quick: !last });
+          if (last) timers.current.push(setTimeout(done, LAST_MS));
+        }, at),
+      );
+      at += last ? 0 : STEP_MS;
+    });
+  }
 
   function play(index) {
-    const from = game.you[index];
-    const next = moveParchisPiece(game, index);
-    hopFromTo(`you-${index}`, from, next.you[index]);
-    setGame(next);
+    if (walking) return;
+    const before = game;
+    const after = moveParchisPiece(before, index);
+    if (after === before) return;
+
+    const moves = [];
+    if (after.you[index] !== before.you[index]) {
+      moves.push({ id: `you-${index}`, from: before.you[index], to: after.you[index] });
+    }
+    after.rival.forEach((pos, i) => {
+      if (pos !== before.rival[i]) moves.push({ id: `rival-${i}`, from: before.rival[i], to: pos });
+    });
+
+    walk(moves, () => {
+      setView({});
+      setGame(after);
+    });
   }
 
   function pawn(team, index, cell) {
@@ -40,7 +113,7 @@ export default function ParchisTak() {
     return (
       <span
         key={id}
-        className={`parchis-piece ${team}${hop ? ' fig-hop' : ''}`}
+        className={`parchis-piece ${team}${hop ? ` fig-hop${hop.quick ? ' fig-hop--quick' : ''}` : ''}`}
         style={hop ? { '--hop-x': `${hop.dx}px`, '--hop-y': `${hop.dy}px` } : undefined}
         onAnimationEnd={() => hop && clear(id)}
         title={`${team === 'you' ? 'Tu ficha' : 'Rival'} ${index + 1}`}
@@ -70,7 +143,7 @@ export default function ParchisTak() {
             type="button"
             className="ct-btn primary"
             onClick={() => setGame((prev) => rollParchis(prev))}
-            disabled={game.dice !== null || Boolean(game.winner)}
+            disabled={game.dice !== null || Boolean(game.winner) || walking}
           >
             <IconDice size={18} />
             Lanzar dado
@@ -91,7 +164,7 @@ export default function ParchisTak() {
                     type="button"
                     className={`parchis-piece-btn${movable ? ' movable' : ''}`}
                     onClick={() => play(index)}
-                    disabled={!movable}
+                    disabled={!movable || walking}
                   >
                     <span className="parchis-fig">
                       <ParchisPawn team="you" index={index} />
@@ -127,13 +200,14 @@ export default function ParchisTak() {
 
       <div className="parchis-track" aria-label="Pista de 20 casillas" ref={rootRef}>
         {cells.map((cell) => {
-          const mine = game.you.reduce((acc, pos, i) => (pos === cell ? [...acc, i] : acc), []);
-          const rivals = game.rival.reduce((acc, pos, i) => (pos === cell ? [...acc, i] : acc), []);
+          const mine = game.you.map((_, i) => i).filter((i) => shown('you', i) === cell);
+          const rivals = game.rival.map((_, i) => i).filter((i) => shown('rival', i) === cell);
           return (
             <div
               key={cell}
               data-cell={cell}
-              className={`parchis-cell${cell === TRACK_CELLS - 1 ? ' last' : ''}`}
+              style={{ gridArea: ringArea(cell) }}
+              className={`parchis-cell tone-${cell % 4}${cell === TRACK_CELLS - 1 ? ' last' : ''}`}
             >
               <span className="parchis-cell-n">{cell + 1}</span>
               <span className="parchis-cell-pieces">
@@ -143,11 +217,24 @@ export default function ParchisTak() {
             </div>
           );
         })}
-        <div className="parchis-cell goal" data-cell={GOAL}>
-          <span className="parchis-cell-n">Meta</span>
-          <span className="parchis-cell-pieces">
-            {game.you.map((pos, i) => (pos === GOAL ? pawn('you', i, GOAL) : null))}
-            {game.rival.map((pos, i) => (pos === GOAL ? pawn('rival', i, GOAL) : null))}
+        {/* El centro es la casa: de ahí saltan las fichas a la casilla 1. La
+            meta va dentro, con las que ya han llegado. */}
+        <div className="parchis-center" data-cell={HOME}>
+          <p className="parchis-center-title">Casa</p>
+          <span className="parchis-center-chips" aria-hidden="true">
+            {game.you.map((_, i) => (
+              <span key={i} style={{ background: FARM_COLORS[i % FARM_COLORS.length] }} />
+            ))}
+          </span>
+          <div className="parchis-goal" data-cell={GOAL}>
+            <span className="parchis-goal-label">Meta</span>
+            <span className="parchis-cell-pieces">
+              {game.you.map((_, i) => (shown('you', i) === GOAL ? pawn('you', i, GOAL) : null))}
+              {game.rival.map((_, i) => (shown('rival', i) === GOAL ? pawn('rival', i, GOAL) : null))}
+            </span>
+          </div>
+          <span className="parchis-center-note">
+            {game.you.filter((pos) => pos === HOME).length} tuyas sin salir
           </span>
         </div>
       </div>

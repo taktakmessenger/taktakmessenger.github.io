@@ -12,6 +12,16 @@ import { IconBuilding, IconCoin, IconDice } from '../icons';
 import { ParchisPawn } from './figures';
 import { useHop } from './useHop';
 
+// Las 16 casillas van en el anillo de una rejilla de 5x5 (perímetro exacto) y
+// el centro queda libre para el emblema y el dado. El tablero es cuadrado, así
+// que cada casilla mide un quinto exacto y la ficha se mide contra ella.
+function ringArea(index) {
+  if (index < 5) return `5 / ${5 - index} / 6 / ${6 - index}`;
+  if (index < 8) return `${4 - (index - 5)} / 1 / ${5 - (index - 5)} / 2`;
+  if (index < 13) return `1 / ${index - 7} / 2 / ${index - 6}`;
+  return `${index - 11} / 5 / ${index - 10} / 6`;
+}
+
 // Monopolygon: un tablero de 16 casillas contra un bot. Las fichas son de
 // mentira (no se toca el monedero TTC); lo que se aprende es a comprar renta.
 export default function Monopolygon() {
@@ -130,6 +140,7 @@ export default function Monopolygon() {
             <div
               key={item.id}
               data-cell={item.id}
+              style={{ gridArea: ringArea(item.id) }}
               className={[
                 'mono-tile',
                 `kind-${item.kind}`,
@@ -157,6 +168,14 @@ export default function Monopolygon() {
             </div>
           );
         })}
+
+        <div className="mono-center">
+          <p className="mono-center-title">Monopolygon</p>
+          <span className="mono-center-dice" aria-hidden="true">
+            {dice ? `${dice[0]} · ${dice[1]}` : '—'}
+          </span>
+          <p className="mono-center-sub">{MONOPOLY_BOARD[game.you.pos].name}</p>
+        </div>
       </div>
 
       {game.winner && (

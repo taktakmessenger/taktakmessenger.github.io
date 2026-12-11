@@ -13,7 +13,10 @@ export function useHop() {
   const rootRef = useRef(null);
   const [hops, setHops] = useState({});
 
-  const hopFromTo = useCallback((id, from, to) => {
+  // `quick` acorta el salto: se usa cuando la ficha recorre varias casillas y
+  // cada paso tiene que encadenarse con el siguiente sin que la partida se
+  // eternice.
+  const hopFromTo = useCallback((id, from, to, options = {}) => {
     const root = rootRef.current;
     if (!root || from == null || to == null || from === to) return;
     const a = root.querySelector(`[data-cell="${from}"]`);
@@ -27,6 +30,7 @@ export function useHop() {
         index: to,
         dx: Math.round(ra.left - rb.left),
         dy: Math.round(ra.top - rb.top),
+        quick: Boolean(options.quick),
         n: Date.now(),
       },
     }));
