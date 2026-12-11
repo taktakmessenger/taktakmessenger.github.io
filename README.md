@@ -178,18 +178,20 @@ se devuelve como retirable y la de regalo como monedas de regalo, para que una
 mesa no convierta fichas de regalo en dinero. La comisión de la casa se cobra al
 llegar al showdown.
 
-### Casino Tak: los juegos de tablero
+### Casinotak: los juegos de tablero
 
-La pestaña **Juegos** abre **Casino Tak**. POKERTAK sigue siendo la mesa
+La pestaña **Juegos** abre **Casinotak**. POKERTAK sigue siendo la mesa
 principal (vestíbulo, torneos y mesa) y a su lado se sientan cuatro juegos:
 Monopolygon, ParchisTak, AjedrezTak y Dominó Tak (clásico doble 6 y cubano
 doble 9). Los cuatro se juegan en local contra un bot y **no tocan el
 monedero**: las fichas de Monopolygon y los puntos del dominó son de práctica.
 
-La barra lateral enciende cámara y micrófono del dispositivo y comparte el chat
-de la sala (`casino-tak`) por el mismo canal de comentarios del directo. La
-lógica de cada juego vive aparte del componente, en
-`frontend/src/lib/casino/`, y se prueba en `frontend/test/casino.test.js`.
+El emblema de la sala es una ruleta: al tocarla (en la pestaña **Juegos** o en
+la cabecera) gira y estalla en fuegos artificiales. La barra lateral enciende
+cámara y micrófono del dispositivo y comparte el chat de la sala (`casino-tak`)
+por el mismo canal de comentarios del directo. La lógica de cada juego vive
+aparte del componente, en `frontend/src/lib/casino/`, y se prueba en
+`frontend/test/casino.test.js`.
 
 ## Requisitos
 

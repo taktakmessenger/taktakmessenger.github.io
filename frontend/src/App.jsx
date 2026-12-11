@@ -435,7 +435,7 @@ function Shell() {
       case 'squads':
         return <Squads onBack={() => goBack('feed')} initialSlug={initialCreator} />;
       case 'poker':
-        // Casino Tak: POKERTAK sigue siendo la mesa principal y, a su lado, se
+        // Casinotak: POKERTAK sigue siendo la mesa principal y, a su lado, se
         // sientan los juegos de tablero. La vista interna sigue llamándose
         // 'poker' para no romper atajos ni enlaces.
         return <CasinoTak onBack={() => goBack('feed')} />;

@@ -2282,14 +2282,19 @@ Comprobación rápida de la sala sin cuentas reales: crear un creator público c
 `POST /api/squads` y entrar con dos sesiones (anfitrión y espectador) para ver
 los dos asientos y probar el envío de regalos.
 
-## Casino Tak: la sala de juegos
+## Casinotak: la sala de juegos
 
 La pestaña **Juegos** (vista interna `poker`, no se renombra para no romper
-atajos ni enlaces) abre **Casino Tak**, en `components/casino/CasinoTak.jsx`.
+atajos ni enlaces) abre **Casinotak**, en `components/casino/CasinoTak.jsx`.
 POKERTAK es la mesa principal y conserva su vestíbulo (`PokerLobby`, que acepta
 `embedded` para no repetir cabecera), sus torneos y su mesa. Alrededor hay
 cuatro juegos de tablero: Monopolygon, ParchisTak, AjedrezTak y Dominó Tak.
 
+- **El emblema es una ruleta** (`components/casino/CasinoTakLogo.jsx`) y es lo
+  que se toca para entrar: en la pestaña Juegos y en la cabecera de la sala. Al
+  pulsarla la rueda gira (`casino-wheel-spin`) y salen fuegos artificiales con
+  `celebrate()` de `Fireworks.jsx`, desde el propio botón. Si añades otro punto
+  de entrada, dispara ahí el mismo gesto; no animes el logo por su cuenta.
 - **Los juegos de tablero no tocan el monedero.** Las fichas de Monopolygon y
   los puntos del dominó son de práctica, en local, contra un bot. Ningún
   componente de `casino/` llama a `/wallet` para escribir, ni a `sendGift`. El

@@ -6,12 +6,12 @@ import { IconCamera, IconMic } from '../icons';
 
 const CHAT_ROOM = 'casino-tak';
 
-// Cámara, micrófono y chat de la sala de Casino Tak.
+// Cámara, micrófono y chat de la sala de Casinotak.
 //
 // La cámara es local: sirve para verse antes de entrar a una mesa y para probar
 // el equipo. El chat sí es compartido: usa el canal de comentarios de la sala,
 // el mismo que el directo, así que los mensajes llegan a todos los que estén en
-// Casino Tak.
+// Casinotak.
 export default function CasinoMedia({ allowCamera = true }) {
   const { user } = useAuth();
   const [stream, setStream] = useState(null);
@@ -180,7 +180,7 @@ export default function CasinoMedia({ allowCamera = true }) {
         {user ? (
           <LiveChat room={CHAT_ROOM} />
         ) : (
-          <p className="ct-hint">Inicia sesión para escribir en el chat de Casino Tak.</p>
+          <p className="ct-hint">Inicia sesión para escribir en el chat de Casinotak.</p>
         )}
       </div>
     </aside>

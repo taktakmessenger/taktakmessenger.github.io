@@ -1,19 +1,24 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import api from '../../api/client';
 import { useAuth } from '../../contexts/AuthContext';
 import { formatCoins } from '../../lib/pokerUi';
+import Fireworks, { celebrate, useFireworks } from '../Fireworks';
 import PokerLobby from '../PokerLobby';
 import PokerTakLogo from '../PokerTakLogo';
 import { IconBuilding, IconChess, IconChips, IconDomino } from '../icons';
+import CasinoTakLogo from './CasinoTakLogo';
 import AjedrezTak from './AjedrezTak';
 import CasinoMedia from './CasinoMedia';
 import DominoTak from './DominoTak';
 import Monopolygon from './Monopolygon';
 import ParchisTak from './ParchisTak';
 
-// Casino Tak: la sala de juegos. POKERTAK sigue siendo la mesa principal y
+// Casinotak: la sala de juegos. POKERTAK sigue siendo la mesa principal y
 // conserva su vestíbulo, sus torneos y su mesa; alrededor se sientan cuatro
 // juegos de tablero que se juegan en local, sin tocar el monedero.
+//
+// La ruleta es el emblema de la sala: al tocarla da una vuelta y estalla en
+// fuegos artificiales, el mismo gesto que el botón de la barra inferior.
 const GAMES = [
   { id: 'pokertak', label: 'PokerTak', hint: 'Mesa principal' },
   { id: 'monopolygon', label: 'Monopolygon', hint: 'Compra distritos' },
@@ -34,6 +39,19 @@ export default function CasinoTak({ onBack }) {
   const { user } = useAuth();
   const [game, setGame] = useState('pokertak');
   const [coins, setCoins] = useState(null);
+  const [spinning, setSpinning] = useState(false);
+  const { bursts, fire } = useFireworks();
+
+  // La ruleta gira y celebra justo donde se ha tocado: el estallido sale del
+  // propio emblema, no del centro de la pantalla.
+  const spinEmblem = useCallback((event) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = event.clientX || rect.left + rect.width / 2;
+    const y = event.clientY || rect.top + rect.height / 2;
+    celebrate(fire, x, y);
+    setSpinning(true);
+    setTimeout(() => setSpinning(false), 1200);
+  }, [fire]);
 
   // El saldo es informativo: los juegos de tablero no cobran ni pagan. Solo se
   // pide cuando hay sesión, para no llenar de 401 la consola del invitado.
@@ -56,11 +74,16 @@ export default function CasinoTak({ onBack }) {
           <button type="button" className="casino-back" onClick={onBack} aria-label="Volver">
             ←
           </button>
-          <span className="casino-mark" aria-hidden="true">
-            <IconChips size={20} />
-          </span>
+          <button
+            type="button"
+            className="casino-emblem"
+            onClick={spinEmblem}
+            aria-label="Casinotak: girar la ruleta"
+          >
+            <CasinoTakLogo size={42} spinning={spinning} />
+          </button>
           <div className="casino-brand-text">
-            <strong className="casino-name">Casino Tak</strong>
+            <strong className="casino-name">Casinotak</strong>
             <span className="casino-sub">Sala en vivo · 5 mesas con cámara y voz</span>
           </div>
         </div>
@@ -73,7 +96,7 @@ export default function CasinoTak({ onBack }) {
         )}
       </header>
 
-      <nav className="casino-tabs" role="tablist" aria-label="Juegos de Casino Tak">
+      <nav className="casino-tabs" role="tablist" aria-label="Juegos de Casinotak">
         {GAMES.map((item) => (
           <button
             key={item.id}
@@ -108,6 +131,8 @@ export default function CasinoTak({ onBack }) {
         </main>
         <CasinoMedia allowCamera={game !== 'pokertak'} />
       </div>
+
+      <Fireworks bursts={bursts} />
     </div>
   );
 }

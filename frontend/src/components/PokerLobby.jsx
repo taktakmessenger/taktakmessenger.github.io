@@ -56,20 +56,20 @@ export default function PokerLobby({ onBack, embedded = false }) {
 
   return (
     <div className={`ptak-lobby${embedded ? ' ptak-lobby-embedded' : ''}`}>
-      {!embedded && (
-        <header className="ptak-lobby-head">
-          {onBack && (
-            <button type="button" className="ptak-btn ghost" onClick={onBack} aria-label="Volver">
-              ←
-            </button>
-          )}
-          <PokerTakLogo size={44} />
-          <div className="ptak-lobby-title">
-            <strong className="ptak-name">POKERTAK</strong>
-            <span className="ptak-tagline">Somos la PEPA DEL QUIERO</span>
-          </div>
-        </header>
-      )}
+      <header className="ptak-lobby-head">
+        {!embedded && onBack && (
+          <button type="button" className="ptak-btn ghost" onClick={onBack} aria-label="Volver">
+            ←
+          </button>
+        )}
+        <PokerTakLogo size={embedded ? 32 : 44} />
+        <div className="ptak-lobby-title">
+          <strong className="ptak-name">POKERTAK</strong>
+          <span className="ptak-tagline">
+            {embedded ? 'Mesa principal de Casinotak' : 'Somos la PEPA DEL QUIERO'}
+          </span>
+        </div>
+      </header>
 
       {error && <p className="ptak-error" role="alert">{error}</p>}
 

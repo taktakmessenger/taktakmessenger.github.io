@@ -1,4 +1,4 @@
-/* Casino Tak: la sala de juegos.
+/* Casinotak: la sala de juegos.
    La identidad es la de siempre —violeta en superficies y cabeceras, turquesa
    en lo que hay que leer de un vistazo (precios, turnos, extremos de la mesa)—.
    Nada de un tercer color de marca: los tableros usan las mismas fichas. */
@@ -41,16 +41,67 @@
   transform: translateY(1px);
 }
 
-.casino-mark {
-  width: 40px;
-  height: 40px;
+.casino-emblem {
+  width: 48px;
+  height: 48px;
   flex: 0 0 auto;
   display: grid;
   place-items: center;
-  border-radius: 12px;
-  color: var(--on-primary);
-  background: linear-gradient(135deg, var(--primary), var(--violet));
-  box-shadow: 0 10px 24px -12px var(--glow-purple);
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  transition: transform 0.12s ease;
+}
+
+.casino-emblem:active {
+  transform: scale(0.94);
+}
+
+.casino-emblem .casino-logo-svg {
+  display: block;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55));
+}
+
+/* La ruleta: emblema de la sala. La rueda gira dentro del SVG, así que la
+   aguja y la bola se quedan quietas. El gesto lo dispara el botón que se toca
+   (la pestaña Juegos y el emblema de la cabecera). */
+.casino-logo-svg {
+  display: block;
+  overflow: visible;
+}
+
+.casino-logo-wheel {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+}
+
+.casino-logo-svg.spinning .casino-logo-wheel,
+.tabbar-btn.casino-spinning .casino-logo-wheel {
+  animation: casino-wheel-spin 1.2s cubic-bezier(0.16, 0.84, 0.3, 1);
+}
+
+.casino-logo-svg.spinning,
+.tabbar-btn.casino-spinning .casino-logo-svg {
+  animation: casino-logo-glow 1.2s ease;
+}
+
+.tabbar-casino-logo {
+  width: 24px;
+  height: 24px;
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+}
+
+@keyframes casino-wheel-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(1080deg); }
+}
+
+@keyframes casino-logo-glow {
+  0%, 100% { filter: drop-shadow(0 0 0 rgba(0, 245, 212, 0)); }
+  35% { filter: drop-shadow(0 0 12px var(--glow-cyan)); }
 }
 
 .casino-brand-text {

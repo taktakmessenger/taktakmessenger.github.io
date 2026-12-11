@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { useSocket } from '../contexts/SocketContext';
-import PokerTakLogo from './PokerTakLogo';
+import CasinoTakLogo from './casino/CasinoTakLogo';
 import {
   IconHome,
   IconPlus,
@@ -22,7 +22,7 @@ import { pulseIcon } from '../lib/tapFx';
 // superior, para no perder el acceso a ninguna pantalla.
 const TABS = [
   { id: 'feed', label: 'Inicio', Icon: IconHome },
-  // El juego de Tak, con su propio emblema (el queso con la semilla de mango).
+  // La sala de juegos, con su emblema (la ruleta de Casinotak).
   { id: 'poker', label: 'Juegos', poker: true },
   { id: 'upload', label: 'Subir', Icon: IconPlus, primary: true },
   { id: 'messages', label: 'Bandeja', Icon: IconMessage },
@@ -52,11 +52,11 @@ export default function Navigation({ currentView, setCurrentView, sheet, onOpenS
   // Avisos sin leer. El número vivía en la campana de arriba; al quitarla, el
   // contador se muda al botón "Avisos" para no perder el aviso.
   const [alerts, setAlerts] = useState(0);
-  // Fuegos artificiales del botón POKERTAK: al tocar la pestaña que abre el
-  // juego, las cartas del emblema se levantan y estallan los fuegos. La capa se
-  // pinta por encima de todo y se apaga sola.
+  // Fuegos artificiales del botón de Juegos: al tocar la pestaña que abre
+  // Casinotak, la ruleta da una vuelta y estallan los fuegos. La capa se pinta
+  // por encima de todo y se apaga sola.
   const { bursts, fire } = useFireworks();
-  const [pokerPlaying, setPokerPlaying] = useState(false);
+  const [casinoSpinning, setCasinoSpinning] = useState(false);
 
   const tabs = TABS;
 
@@ -122,18 +122,18 @@ export default function Navigation({ currentView, setCurrentView, sheet, onOpenS
     };
   }, [user, subscribe, currentView, sheet]);
 
-  // Tocar el botón POKERTAK (el de la barra inferior) abre el juego y, de paso,
-  // celebra la entrada: las cartas del emblema se levantan y salen fuegos desde
-  // el propio botón. El evento da la posición para que estallen justo ahí.
-  const openPoker = useCallback(
+  // Tocar el botón de Juegos (el de la barra inferior) abre Casinotak y, de
+  // paso, celebra la entrada: la ruleta gira y salen fuegos desde el propio
+  // botón. El evento da la posición para que estallen justo ahí.
+  const openCasino = useCallback(
     (event) => {
       setCurrentView('poker');
       const rect = event.currentTarget.getBoundingClientRect();
       const x = event.clientX || rect.left + rect.width / 2;
       const y = event.clientY || rect.top + rect.height / 2;
       celebrate(fire, x, y);
-      setPokerPlaying(true);
-      setTimeout(() => setPokerPlaying(false), 900);
+      setCasinoSpinning(true);
+      setTimeout(() => setCasinoSpinning(false), 1200);
     },
     [fire, setCurrentView],
   );
@@ -147,13 +147,13 @@ export default function Navigation({ currentView, setCurrentView, sheet, onOpenS
             type="button"
             className={`tabbar-btn ${currentView === tab.id && !sheet ? 'active' : ''} ${
               tab.primary ? 'primary' : ''
-            } ${tab.poker && pokerPlaying ? 'poker-playing' : ''}`}
-            onClick={tab.poker ? openPoker : () => setCurrentView(tab.id)}
+            } ${tab.poker && casinoSpinning ? 'casino-spinning' : ''}`}
+            onClick={tab.poker ? openCasino : () => setCurrentView(tab.id)}
             aria-current={currentView === tab.id && !sheet ? 'page' : undefined}
           >
             <span className="tabbar-icon" data-tak-icon={tab.id} aria-hidden="true">
               {tab.poker ? (
-                <PokerTakLogo size={24} className="tabbar-poker-logo" playing={pokerPlaying} />
+                <CasinoTakLogo size={24} className="tabbar-casino-logo" spinning={casinoSpinning} />
               ) : (
                 <tab.Icon size={24} />
               )}
@@ -191,7 +191,7 @@ export default function Navigation({ currentView, setCurrentView, sheet, onOpenS
           </button>
         ))}
       </div>
-      {/* Los fuegos del botón POKERTAK, en una capa fija por encima de todo. */}
+      {/* Los fuegos del botón de Juegos, en una capa fija por encima de todo. */}
       <Fireworks bursts={bursts} />
     </nav>
   );
