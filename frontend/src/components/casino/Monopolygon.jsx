@@ -67,21 +67,6 @@ export default function Monopolygon() {
             Compra distritos TakTak, cobra rentas y deja al Bot Tak sin fichas.
           </p>
         </div>
-        <div className="ct-actions">
-          <span className="ct-badge" aria-live="polite">
-            <IconDice size={16} />
-            Dados: {dice ? `${dice[0]} + ${dice[1]}` : '—'}
-          </span>
-          <button
-            type="button"
-            className="ct-btn primary"
-            onClick={roll}
-            disabled={game.pendingBuy !== null || Boolean(game.winner)}
-          >
-            <IconDice size={18} />
-            Tirar dados
-          </button>
-        </div>
       </header>
 
       <div className="mono-scores">
@@ -109,74 +94,95 @@ export default function Monopolygon() {
           </strong>
         </div>
         {tile ? (
-          <div className="ct-panel-buttons">
-            <button
-              type="button"
-              className="ct-btn primary"
-              onClick={() => setGame((prev) => buyPending(prev))}
-              disabled={!canBuy(game)}
-            >
-              Comprar por {tile.price}
-            </button>
-            <button
-              type="button"
-              className="ct-btn ghost"
-              onClick={() => setGame((prev) => skipPending(prev))}
-            >
-              Dejar pasar
-            </button>
-          </div>
+          <span className="ct-hint">Puedes comprar {tile.name} por {tile.price}.</span>
         ) : (
           <span className="ct-hint">Tira los dados para mover tu ficha.</span>
         )}
       </div>
 
-      <div className="mono-frame">
-        <div className="mono-board" ref={rootRef}>
-          {MONOPOLY_BOARD.map((item) => {
-            const owner = game.owner[item.id];
-            const hereYou = game.you.pos === item.id;
-            const hereBot = game.bot.pos === item.id;
-            return (
-              <div
-                key={item.id}
-                data-cell={item.id}
-                style={{ gridArea: ringArea(item.id) }}
-                className={[
-                  'mono-tile',
-                  `kind-${item.kind}`,
-                  owner ? `owned-${owner}` : '',
-                  game.pendingBuy === item.id ? 'pending' : '',
-                ].filter(Boolean).join(' ')}
-              >
-                <span className="mono-tile-name">{item.name}</span>
-                {item.kind === 'district' ? (
-                  <span className="mono-tile-price">
-                    {item.price} · renta {item.rent}
+      <div className="ct-board">
+        <div className="mono-frame">
+          <div className="mono-board" ref={rootRef}>
+            {MONOPOLY_BOARD.map((item) => {
+              const owner = game.owner[item.id];
+              const hereYou = game.you.pos === item.id;
+              const hereBot = game.bot.pos === item.id;
+              return (
+                <div
+                  key={item.id}
+                  data-cell={item.id}
+                  style={{ gridArea: ringArea(item.id) }}
+                  className={[
+                    'mono-tile',
+                    `kind-${item.kind}`,
+                    owner ? `owned-${owner}` : '',
+                    game.pendingBuy === item.id ? 'pending' : '',
+                  ].filter(Boolean).join(' ')}
+                >
+                  <span className="mono-tile-name">{item.name}</span>
+                  {item.kind === 'district' ? (
+                    <span className="mono-tile-price">
+                      {item.price} · renta {item.rent}
+                    </span>
+                  ) : (
+                    <span className="mono-tile-price mono-tile-special">
+                      {item.kind === 'bonus' ? 'Cobra 150' : item.kind === 'tax' ? 'Paga 120' : 'Casilla'}
+                    </span>
+                  )}
+                  <span className="mono-tile-owner">
+                    {owner === 'you' ? 'Tuya' : owner === 'bot' ? 'Bot Tak' : ''}
                   </span>
-                ) : (
-                  <span className="mono-tile-price mono-tile-special">
-                    {item.kind === 'bonus' ? 'Cobra 150' : item.kind === 'tax' ? 'Paga 120' : 'Casilla'}
+                  <span className="mono-tokens">
+                    {hereYou && token('you', 'Tu ficha', item.id)}
+                    {hereBot && token('bot', 'Ficha del bot', item.id)}
                   </span>
-                )}
-                <span className="mono-tile-owner">
-                  {owner === 'you' ? 'Tuya' : owner === 'bot' ? 'Bot Tak' : ''}
-                </span>
-                <span className="mono-tokens">
-                  {hereYou && token('you', 'Tu ficha', item.id)}
-                  {hereBot && token('bot', 'Ficha del bot', item.id)}
-                </span>
-              </div>
-            );
-          })}
+                </div>
+              );
+            })}
 
-          <div className="mono-center">
-            <p className="mono-center-title">Monopolygon</p>
-            <span className="mono-center-dice" aria-hidden="true">
-              {dice ? `${dice[0]} · ${dice[1]}` : '—'}
-            </span>
-            <p className="mono-center-sub">{MONOPOLY_BOARD[game.you.pos].name}</p>
+            <div className="mono-center">
+              <p className="mono-center-title">Monopolygon</p>
+              <span className="mono-center-dice" aria-hidden="true">
+                {dice ? `${dice[0]} · ${dice[1]}` : '—'}
+              </span>
+              <p className="mono-center-sub">{MONOPOLY_BOARD[game.you.pos].name}</p>
+            </div>
           </div>
+        </div>
+
+        <div className="ct-under">
+          <span className="ct-badge" aria-live="polite">
+            <IconDice size={16} />
+            Dados: {dice ? `${dice[0]} + ${dice[1]}` : '—'}
+          </span>
+          <button
+            type="button"
+            className="ct-btn primary"
+            onClick={roll}
+            disabled={game.pendingBuy !== null || Boolean(game.winner)}
+          >
+            <IconDice size={18} />
+            Tirar dados
+          </button>
+          {tile && (
+            <>
+              <button
+                type="button"
+                className="ct-btn primary"
+                onClick={() => setGame((prev) => buyPending(prev))}
+                disabled={!canBuy(game)}
+              >
+                Comprar por {tile.price}
+              </button>
+              <button
+                type="button"
+                className="ct-btn ghost"
+                onClick={() => setGame((prev) => skipPending(prev))}
+              >
+                Dejar pasar
+              </button>
+            </>
+          )}
         </div>
       </div>
 

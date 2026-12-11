@@ -94,25 +94,9 @@ export default function AjedrezTak() {
             Toca una pieza y después la casilla destino.
           </p>
         </div>
-        <div className="ct-actions">
-          <span className={`ct-badge${status === 'check' || status === 'checkmate' ? ' alert' : ''}`}>
-            <IconChess size={16} />
-            {statusText(status, turn)}
-          </span>
-          <button type="button" className="ct-btn ghost" onClick={reset}>
-            Reiniciar
-          </button>
-        </div>
       </header>
 
-      {/* La pantalla de la partida va arriba; el tablero, debajo. */}
-      <ul className="ct-log" aria-label="Jugadas">
-        {log.slice(-3).map((line, i) => (
-          <li key={`${i}-${line}`}>{line}</li>
-        ))}
-      </ul>
-
-      <div className="chess-wrap">
+      <div className="ct-board">
         <div className="chess-board" role="group" aria-label="Tablero de ajedrez" ref={rootRef}>
           {board.map((piece, index) => {
             const row = Math.floor(index / 8);
@@ -155,7 +139,24 @@ export default function AjedrezTak() {
             );
           })}
         </div>
+
+        <div className="ct-under">
+          <span className={`ct-badge${status === 'check' || status === 'checkmate' ? ' alert' : ''}`}>
+            <IconChess size={16} />
+            {statusText(status, turn)}
+          </span>
+          <button type="button" className="ct-btn ghost" onClick={reset}>
+            Reiniciar
+          </button>
+        </div>
       </div>
+
+      {/* La pantalla de la partida va arriba; el tablero, debajo. */}
+      <ul className="ct-log" aria-label="Jugadas">
+        {log.slice(-3).map((line, i) => (
+          <li key={`${i}-${line}`}>{line}</li>
+        ))}
+      </ul>
 
       {(status === 'checkmate' || status === 'stalemate') && (
         <div className="ct-result" role="status">

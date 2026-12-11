@@ -61,22 +61,6 @@ export default function DominoTak() {
             {DOMINO_MODES[game.mode].label}: encaja tus fichas por cualquiera de los dos extremos.
           </p>
         </div>
-        <div className="ct-actions">
-          <button
-            type="button"
-            className={`ct-btn${game.mode === 'clasico' ? ' primary' : ' ghost'}`}
-            onClick={() => setGame(createDominoGame('clasico'))}
-          >
-            Clásico (Doble 6)
-          </button>
-          <button
-            type="button"
-            className={`ct-btn${game.mode === 'cubano' ? ' primary' : ' ghost'}`}
-            onClick={() => setGame(createDominoGame('cubano'))}
-          >
-            Cubano (Doble 9)
-          </button>
-        </div>
       </header>
 
       <div className="ct-panel">
@@ -96,14 +80,6 @@ export default function DominoTak() {
       <div className="ct-panel column">
         <div className="ct-panel-row">
           <span className="ct-label">Tu mano (toca una ficha para jugarla)</span>
-          <button
-            type="button"
-            className="ct-btn ghost"
-            onClick={() => setGame((prev) => drawDominoTile(prev))}
-            disabled={Boolean(game.winner)}
-          >
-            Robar / Pasar
-          </button>
         </div>
         <div className="domino-hand">
           {game.you.length === 0 ? (
@@ -126,14 +102,43 @@ export default function DominoTak() {
         </div>
       </div>
 
-      <div className="domino-chain" aria-label="Fichas jugadas">
-        {game.chain.length === 0 ? (
-          <span className="ct-hint">La mesa está vacía: empieza tú.</span>
-        ) : (
-          game.chain.map((tile, index) => (
-            <DominoTile key={`${tile.a}-${tile.b}-${index}`} tile={tile} className="on-table" disabled />
-          ))
-        )}
+      <div className="ct-board">
+        <div className="domino-chain" aria-label="Fichas jugadas">
+          {game.chain.length === 0 ? (
+            <span className="ct-hint">La mesa está vacía: empieza tú.</span>
+          ) : (
+            game.chain.map((tile, index) => (
+              <DominoTile key={`${tile.a}-${tile.b}-${index}`} tile={tile} className="on-table" disabled />
+            ))
+          )}
+        </div>
+
+        <div className="ct-under">
+          <button
+            type="button"
+            className="ct-btn primary"
+            onClick={() => setGame((prev) => drawDominoTile(prev))}
+            disabled={Boolean(game.winner)}
+          >
+            Robar / Pasar
+          </button>
+          <button
+            type="button"
+            className="ct-btn ghost"
+            aria-pressed={game.mode === 'clasico'}
+            onClick={() => setGame(createDominoGame('clasico'))}
+          >
+            Clásico (Doble 6)
+          </button>
+          <button
+            type="button"
+            className="ct-btn ghost"
+            aria-pressed={game.mode === 'cubano'}
+            onClick={() => setGame(createDominoGame('cubano'))}
+          >
+            Cubano (Doble 9)
+          </button>
+        </div>
       </div>
 
       {game.winner && (

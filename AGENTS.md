@@ -2361,6 +2361,11 @@ cuatro juegos de tablero: Monopolygon, ParchisTak, AjedrezTak y Dominó Tak.
 - **Vista 3D / 2D.** El botón `casino-3d` de la cabecera pone `.casino--flat`,
   que apaga la perspectiva y los saltos sin tocar el juego. No lo escondas en
   POKERTAK: ahí no tiene sentido y por eso solo se pinta en los tableros.
+- **Orden de cada juego.** Cabecera, ventanas de los jugadores arriba (mano,
+  marcador o registro), tablero, y la barra `.ct-under` pegada al borde inferior
+  del tablero con los botones de acción (tirar, comprar, reiniciar). El registro
+  va debajo de la barra. Todo el bloque del tablero vive en `.ct-board`, que fija
+  el ancho y recorta el radio inferior para que la barra quede unida.
 - **Geometría de los tableros.** Los tres son cuadrados y declaran filas y
   columnas explícitas (`repeat(n, 1fr)`), así que cada casilla mide exactamente
   un enésimo del tablero: ajedrez 8×8, parchís 6×6 con las 20 casillas en el
