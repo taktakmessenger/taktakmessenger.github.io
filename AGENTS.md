@@ -2352,6 +2352,12 @@ cuatro juegos de tablero: Monopolygon, ParchisTak, AjedrezTak y Dominó Tak.
   cámara y sin chat, para enseñar los juegos desde el móvil aunque el despliegue
   esté parado. Vive en `src/preview.jsx`; si cambias la maqueta de la sala,
   revísala también.
+- **Publicarla en Pages.** `npx vite build --config vite.preview.config.js`
+  deja en `dist-preview/` solo esa página (unos 350 KB). Se copia
+  `preview.html` → `preview/index.html`, más `assets/` y `favicon.svg`, a la
+  rama `main` (que es la que sirve Pages) y queda en
+  `https://taktakmessenger.github.io/preview/`. `main` no ejecuta CI: es el
+  sitio estático.
 - **Vista 3D / 2D.** El botón `casino-3d` de la cabecera pone `.casino--flat`,
   que apaga la perspectiva y los saltos sin tocar el juego. No lo escondas en
   POKERTAK: ahí no tiene sentido y por eso solo se pinta en los tableros.
